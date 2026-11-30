@@ -107,6 +107,7 @@ section h2{text-shadow:0 0 30px rgba(54,229,211,.12);font-size:clamp(30px,4.2vw,
 .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.78))}
 .badge{position:absolute;z-index:1;font:700 13px var(--body);background:rgba(0,0,0,.7);padding:5px 10px;border-radius:8px}
 .badge.br{right:10px;bottom:10px}
+.badge.bl{left:10px;top:10px;bottom:auto;background:rgba(83,252,24,.85);color:#06150a;font-size:11px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .views{position:absolute;left:12px;bottom:10px;z-index:1;font:700 18px var(--display)}
 .vid .t{padding:12px 14px 2px;font-size:14px;color:#dedbe9;line-height:1.4}
 .vid .m{padding:2px 14px 14px;font-size:13px;color:var(--muted)}
@@ -146,7 +147,7 @@ section h2{text-shadow:0 0 30px rgba(54,229,211,.12);font-size:clamp(30px,4.2vw,
 .spot.r3{--c:var(--bronze);--glow:rgba(201,138,90,.45)} .spot.r3 .block{height:90px}
 .floor{height:10px;max-width:860px;margin:0 auto 56px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,transparent,rgba(54,229,211,.6),transparent);box-shadow:0 0 24px rgba(54,229,211,.5)}
 .spark{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px var(--gold);opacity:.8}
-@media(max-width:560px){.stage{gap:8px}.who svg{width:64px;height:64px}.spot.r1 .who svg{width:80px;height:80px}.spot.r1 .block{height:130px}.spot.r2 .block{height:95px}.spot.r3 .block{height:70px}}
+@media(max-width:560px){.who .nm{font-size:14px!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:normal}.stage{gap:8px}.who svg{width:64px;height:64px}.spot.r1 .who svg{width:80px;height:80px}.spot.r1 .block{height:130px}.spot.r2 .block{height:95px}.spot.r3 .block{height:70px}}
 
 
 /* scroll reveal */
@@ -220,6 +221,48 @@ section h2{text-shadow:0 0 30px rgba(54,229,211,.12);font-size:clamp(30px,4.2vw,
 .chips2 span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--bg3);border:1px solid var(--line)}
 .sy .none{color:var(--muted);font-size:14px}
 @media(max-width:860px){.sy{grid-template-columns:1fr}}
+
+
+.vip{color:#ff7ad9!important;text-shadow:0 0 14px rgba(255,122,217,.45)}
+
+/* modern motion */
+.scrollbar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),#9af5ec,var(--gold));z-index:50;box-shadow:0 0 12px rgba(54,229,211,.6)}
+.hero{isolation:isolate}
+.hero::after{content:"";position:absolute;inset:-30% -20% auto -20%;height:520px;z-index:-1;pointer-events:none;
+  background:conic-gradient(from 0deg at 50% 50%,rgba(54,229,211,.0),rgba(54,229,211,.12),rgba(231,180,90,.06),rgba(54,229,211,.0));filter:blur(60px);animation:aurora 18s linear infinite}
+@keyframes aurora{to{transform:rotate(360deg)}}
+.hero h1 em{animation:flick 2.6s ease .6s 1 both}
+@keyframes flick{0%,18%,22%,25%,53%,57%{opacity:1}20%,24%,55%{opacity:.35}100%{opacity:1}}
+.js .rv{filter:blur(8px)}
+.js .rv.in{filter:blur(0);transition:opacity .75s ease,transform .8s cubic-bezier(.2,.75,.2,1),filter .7s ease}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+.btn:hover::after{transform:translateX(120%)}
+.vid .th{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.vid{overflow:hidden}
+.vid:hover .th{transform:scale(1.06)}
+.vid:hover,.plat:hover,.vod:hover,.card:hover{border-color:rgba(54,229,211,.45)!important;box-shadow:0 10px 30px -12px rgba(54,229,211,.35)}
+.plat,.card,.vid{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
+.plat:hover,.card:hover{transform:translateY(-4px)}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .25s}
+.nav a:hover::after,.nav a.cur::after{transform:scaleX(1)}
+.nav a.cur{color:var(--text)}
+@media(prefers-reduced-motion:reduce){.hero::after,.hero h1 em{animation:none}.scrollbar{display:none}}
+/* mobile */
+.mnav{display:none}
+@media(max-width:820px){
+  .mnav{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-top:1px solid var(--line);scrollbar-width:none}
+  .mnav::-webkit-scrollbar{display:none}
+  .mnav a{flex:none;font-size:13px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);padding:7px 13px;border-radius:999px}
+  .mnav a.cur{color:var(--on-accent);background:var(--accent-bg);border-color:var(--accent-bg)}
+  section{padding:48px 0}
+  .hero{padding:40px 0 36px}
+  .wrap{padding:0 16px}
+  .side{padding:14px 16px}.side .big{font-size:34px}
+  .tbl{overflow-x:auto}
+  .sumstrip b{font-size:21px}
+}
 
 /* community */
 .sumstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
@@ -298,7 +341,11 @@ footer a:hover{color:var(--text)}
       </div>
     </nav>
   </div>
+  <nav class="mnav" aria-label="Bölümler">
+    <a href="#ayin" data-i18n="m_ay">Ayın enleri</a><a href="#canli" data-i18n="nav_live">Canlı</a><a href="#videolar" data-i18n="nav_ct">Videolar</a><a href="#tekrarlar" data-i18n="m_vod">Yayınlar</a><a href="#klipler" data-i18n="nav_cl">Klipler</a><a href="#topluluk" data-i18n="nav_cm">Topluluk</a><a href="#markalar" data-i18n="nav_br">Markalar için</a><a href="links.html" data-i18n="nav_links">Linkler</a>
+  </nav>
 </header>
+<div class="scrollbar" id="sbar"></div>
 
 <main>
 <div class="hero">
@@ -399,12 +446,7 @@ footer a:hover{color:var(--text)}
 <section id="tekrarlar">
   <div class="wrap">
     <div class="head"><h2 data-i18n="vod_h">Son yayınlar.</h2><a class="more" href="https://kick.com/davoltaa/videos" target="_blank" rel="noopener" data-i18n="all_vods">Tüm yayın tekrarları →</a></div>
-    <div class="grid4">
-      <a class="vod" href="https://kick.com/davoltaa/videos/47924c24-d510-41b3-9afd-88c696e93f5a" target="_blank" rel="noopener"><span class="game">Space Marine II</span><span class="t">tamam abi</span><span class="m"><span data-i18n="vd1">29 Kas</span><span data-i18n="h754">7 sa 54 dk</span><span data-i18n="w72">72 izlenme</span></span></a>
-      <a class="vod" href="https://kick.com/davoltaa/videos/851f4987-1ca9-4982-b4e5-2704b7985f9b" target="_blank" rel="noopener"><span class="game">Just Chatting</span><span class="t">E</span><span class="m"><span data-i18n="vd2">28 Kas</span><span data-i18n="h745">7 sa 45 dk</span><span data-i18n="w68">68 izlenme</span></span></a>
-      <a class="vod" href="https://kick.com/davoltaa/videos/5afd89ab-48c4-4a12-a300-4252f68bdb8c" target="_blank" rel="noopener"><span class="game">Battlefield VI</span><span class="t">Battlefield VI</span><span class="m"><span data-i18n="vd3">27 Kas</span><span data-i18n="h456">4 sa 56 dk</span><span data-i18n="w92">92 izlenme</span></span></a>
-      <a class="vod" href="https://kick.com/davoltaa/videos/d37eea37-e37e-46ba-b5ef-af9a9e71915c" target="_blank" rel="noopener"><span class="game">Dead as Disco</span><span class="t">Helo merğaba</span><span class="m"><span data-i18n="vd4">26 Kas</span><span data-i18n="h335">3 sa 35 dk</span><span data-i18n="w56">56 izlenme</span></span></a>
-    </div>
+    <div class="grid4" id="vods"></div>
   </div>
 </section>
 
@@ -502,6 +544,7 @@ footer a:hover{color:var(--text)}
 
 <script src="data.js"></script>
 <script src="mesajlar.js"></script>
+<script src="vods.js"></script>
 <script src="yildizlar.js" onerror="void 0"></script>
 <script>
 // Son yayının yıldızları: veri yildizlar.js (kick-oyun yayın bitince yazar ve GitHub'a yollar)
@@ -592,12 +635,22 @@ renderSY();
   const sec0=document.getElementById("ayin");
   new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ countAyin(); o.disconnect(); } }),{threshold:.3}).observe(sec0);
   renderAyin("month");
+
+  // son yayınlar (vods.js)
+  (function(){ const V=window.DAVOLTA_VODS||[]; const el=document.getElementById("vods"); if(!el) return;
+    const en=()=>document.documentElement.lang==="en";
+    const mon=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"], monE=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    window.renderVods=function(){ const E=en();
+      el.innerHTML=V.map(v=>{ const [y,m,d]=v.start.split("-"); const h=Math.floor(v.dur/3600), mi=Math.round(v.dur%3600/60);
+        const date=E?`${monE[+m-1]} ${+d}`:`${+d} ${mon[+m-1]}`, dur=E?`${h}h ${mi}m`:`${h} sa ${mi} dk`, w=E?`${v.views} views`:`${v.views} izlenme`;
+        return `<a class="vid vodc" href="https://kick.com/davoltaa/videos/${v.uuid}" target="_blank" rel="noopener"><div class="th wide"${v.img?` style="background-image:url(${v.img})"`:""}><span class="badge bl">${esc(v.game)}</span><span class="badge br">${dur}</span></div><div class="t">${esc(v.title)||"—"}</div><div class="m">${date} · ${w}</div></a>`; }).join(""); };
+    renderVods(); })();
   const d=D.updated.split("-"); document.getElementById("cnote").insertAdjacentHTML("afterend",`<p class="note" style="margin-top:4px">⟳ ${d[2]}.${d[1]}.${d[0]}</p>`);
 })();
 </script>
 <script>
 const EN={
- nav_cm:"Community",ay_h:"Most active this month.",ay_sub:"Watch time + chat + gifted subs, all in one score.",ay_sub0:"Monthly counting starts on December 1. All-time ranking for now.",cm_h:"Most loyal viewers.",th_user:"User",th_lvl:"Level",th_hrs:"Watched",th_gift:"Gifted subs",th_score:"Score",th_msg:"Messages",th_since:"Following",d_s:"days",gift_h:"Top sub gifters",
+ nav_cm:"Community",m_ay:"Top of month",m_vod:"Streams",ay_h:"Most active this month.",ay_sub:"Watch time + chat + gifted subs, all in one score.",ay_sub0:"Monthly counting starts on December 1. All-time ranking for now.",cm_h:"Most loyal viewers.",th_user:"User",th_lvl:"Level",th_hrs:"Watched",th_gift:"Gifted subs",th_score:"Score",th_msg:"Messages",th_since:"Following",d_s:"days",gift_h:"Top sub gifters",
  crown:"Most loyal",r1:"place",r2:"place",lvl:"Level",hrs:"hours watched",gft:"gifted subs",h_s:"h",sub_s:"subs",gm:"Gifter of the month",gm_none:"Nobody yet, be the first",
  cm_note:"Score = watch hours + chat XP + gifted subs. Data from Botrix and Kick.",
  nav_live:"Live",nav_ct:"Videos",nav_cl:"Clips",nav_br:"For brands",nav_links:"Links",
@@ -633,9 +686,20 @@ function setLang(l){
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
   try{localStorage.setItem("lang",l)}catch(e){}
 }
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang); if(window.renderAyin) renderAyin(); if(window.renderSY) renderSY();});
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang); if(window.renderAyin) renderAyin(); if(window.renderSY) renderSY(); if(window.renderVods) renderVods();});
 let saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
 setLang(saved || ((navigator.language||"tr").toLowerCase().startsWith("tr") ? "tr" : "en")); if(window.renderAyin) renderAyin(); if(window.renderSY) renderSY();
+</script>
+<script>
+(function(){ const bar=document.getElementById("sbar"); const links=[...document.querySelectorAll('.nav a[href^="#"],.mnav a[href^="#"]')];
+  const secs=[...new Set(links.map(a=>a.getAttribute("href")))].map(h=>document.querySelector(h)).filter(Boolean).sort((a,b)=>a.offsetTop-b.offsetTop);
+  let tick=false; const upd=()=>{ const h=document.documentElement; bar.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)||0})`;
+    let cur=null; secs.forEach(s=>{ if(s.getBoundingClientRect().top<innerHeight*.35) cur="#"+s.id; });
+    links.forEach(a=>a.classList.toggle("cur",a.getAttribute("href")===cur));
+    const m=document.querySelector(".mnav a.cur"); if(m&&m.dataset.lastcur!=="1"){ document.querySelectorAll(".mnav a").forEach(x=>x.dataset.lastcur=""); m.dataset.lastcur="1"; m.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); }
+    tick=false; };
+  addEventListener("scroll",()=>{ if(!tick){ tick=true; requestAnimationFrame(upd);} },{passive:true}); upd();
+})();
 </script>
 <script>
 (function(){
@@ -645,6 +709,12 @@ setLang(saved || ((navigator.language||"tr").toLowerCase().startsWith("tr") ? "t
   groups.forEach(sel=>{ const els=[...document.querySelectorAll(sel)]; els.forEach((e,i)=>{ e.classList.add("rv"); e.style.setProperty("--d",(Math.min(i,7)*0.08)+"s"); }); });
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.15,rootMargin:"0px 0px -40px 0px"});
   document.querySelectorAll(".rv, .ayin").forEach(e=>io.observe(e));
+})();
+</script>
+<script>
+(function(){ const VIP=new Set(["nerisssaa"]);
+  const paint=()=>document.querySelectorAll("b,td,div,span,li,em,strong,a").forEach(e=>{ if(e.children.length===0||e.classList.contains("nm")){ const t=(e.firstChild&&e.firstChild.nodeType===3?e.firstChild.nodeValue:e.textContent).trim().toLowerCase(); if(VIP.has(t)) e.classList.add("vip"); }});
+  paint(); new MutationObserver(()=>{ clearTimeout(window.__vt); window.__vt=setTimeout(paint,60); }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
