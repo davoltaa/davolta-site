@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil · Davolta</title>
+<meta name="description" content="Davolta yayınının izleyici profili: seviye, XP, izleme saati, sıralama.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#0d1214">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1214; --bg2:#141b1e; --bg3:#1a2427; --line:#24373a; --text:#eaf3f3; --muted:#9db1b1; --gold:#e7b45a;
+  --accent:#36e5d3; --accent2:#9af5ec; --accent-bg:#2fd8c6; --on-accent:#03201d; --kick:#53fc18;
+  --r:18px; --display:"Bricolage Grotesque",Onest,system-ui,sans-serif; --body:Onest,system-ui,sans-serif;
+  --me:#36e5d3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color-scheme:dark}
+body{background:radial-gradient(1000px 600px at 50% -10%,rgba(54,229,211,.13),transparent 60%) no-repeat,var(--bg);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
+.top{position:sticky;top:0;z-index:10;background:rgba(12,11,16,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{max-width:1160px;display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.logo{font:800 20px var(--display);letter-spacing:.02em;color:#dfe7e9}.logo .o{color:var(--accent);text-shadow:0 0 10px rgba(54,229,211,.8)}
+.nav{display:flex;gap:14px;align-items:center;font-size:14px;color:var(--muted)}
+.nav .back:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 12px var(--body);padding:7px 12px;cursor:pointer}
+.lang button.on{background:var(--accent-bg);color:var(--on-accent)}
+@media(max-width:620px){.nav .back{display:none}.top .wrap{padding:0 14px}}
+
+main{padding:40px 0 70px}
+.card{position:relative;background:linear-gradient(180deg,#152024,#10181b);border:1px solid var(--line);border-radius:24px;padding:34px;overflow:hidden}
+.card::before{content:"";position:absolute;inset:-40% -20% auto auto;width:420px;height:420px;background:radial-gradient(closest-side,color-mix(in srgb,var(--me) 22%,transparent),transparent);pointer-events:none}
+.who{display:flex;align-items:center;gap:26px;position:relative}
+.av{width:128px;height:128px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--me);box-shadow:0 0 0 6px rgba(13,18,20,.9),0 0 34px color-mix(in srgb,var(--me) 55%,transparent);background:var(--bg3)}
+.nm{font-size:clamp(34px,6vw,54px);font-weight:800;color:var(--me);text-shadow:0 0 22px color-mix(in srgb,var(--me) 45%,transparent);word-break:break-word}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:600 12.5px var(--body);padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--muted)}
+.chip b{color:var(--text)}
+.chip.gold{border-color:rgba(231,180,90,.5);color:var(--gold);background:rgba(231,180,90,.08)}
+.chip.vip{border-color:rgba(255,122,217,.5);color:#ff7ad9;background:rgba(255,122,217,.08)}
+.chip.k{border-color:rgba(83,252,24,.45);color:var(--kick);background:rgba(83,252,24,.07)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.st{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.st b{display:block;font:800 30px var(--display);line-height:1.1}
+.st span{color:var(--muted);font-size:13px}
+.st.hl b{color:var(--accent);text-shadow:0 0 14px rgba(54,229,211,.45)}
+.sec{margin-top:22px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.sec h2{font-size:20px;margin-bottom:12px}
+.sec p{color:var(--muted);font-size:14px}
+.sy{display:flex;flex-wrap:wrap;gap:10px}
+.sy div{flex:1 1 150px;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sy b{display:block;font:700 20px var(--display)}
+.sy span{font-size:12.5px;color:var(--muted)}
+.pal{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.sw{width:42px;height:42px;border-radius:50%;border:2px solid transparent;cursor:pointer;background:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent);transition:transform .15s}
+.sw:hover{transform:scale(1.1)}
+.sw.on{border-color:#fff;outline:2px solid var(--c);outline-offset:3px}
+.sw:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--body);padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+.btn:hover{background:var(--bg3)}
+.btn.pri{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg)}
+.btn.kick{background:var(--kick);color:#0b0b0b;border-color:var(--kick)}
+.ok{font-size:13px;color:var(--accent2)}
+.prev{font:800 22px var(--display);color:var(--me);text-shadow:0 0 16px color-mix(in srgb,var(--me) 50%,transparent)}
+.empty{text-align:center;padding:10px 0 4px}
+.empty .av{margin:0 auto 18px}
+.empty h1{font-size:clamp(28px,5vw,42px)}
+.empty p{color:var(--muted);max-width:44ch;margin:10px auto 18px}
+.foot{margin-top:18px;color:var(--muted);font-size:12.5px;text-align:center}
+.skel{opacity:.5}
+@media(max-width:640px){.card{padding:24px 18px}.who{flex-direction:column;text-align:center;gap:16px}.chips{justify-content:center}.av{width:108px;height:108px}.grid{grid-template-columns:repeat(2,1fr)}.st b{font-size:24px}}
+</style>
+<link rel="stylesheet" href="giris.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" class="logo">DAV<span class="o">O</span>LTA</a>
+    <nav class="nav">
+      <a class="back" href="index.html#topluluk" data-t="back">← Sıralamaya dön</a>
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" class="on">TR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="kg-btn" id="kgBtn"><span class="kg-k">K</span><span class="kg-tx">Kick ile giriş</span></button>
+    </nav>
+  </div>
+  <div class="kg-pan" id="kgPan" hidden></div>
+</header>
+<main><div class="wrap" id="app"><div class="card skel"><div class="who"><div class="av"></div><div class="nm">…</div></div></div></div></main>
+
+<script src="data.js"></script>
+<script src="mesajlar.js"></script>
+<script src="yildizlar.js" onerror="void 0"></script>
+<script>
+// Dil: ana sayfayla aynı tercih
+(function(){ let l=null; try{l=localStorage.getItem("lang")}catch(e){} document.documentElement.lang=l||((navigator.language||"tr").toLowerCase().startsWith("tr")?"tr":"en"); })();
+</script>
+<script src="giris.js"></script>
+<script src="ortak.js"></script>
+<script>
+(function(){
+  const API="https://davolta-giris.davolta.workers.dev";
+  const app=document.getElementById("app");
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const lc=s=>String(s||"").trim().toLowerCase();
+  const T={
+    tr:{back:"← Sıralamaya dön",mrank:"Bu ay",arank:"Genel sıra",follow:"gündür takipte",since:"Takip başlangıcı",lvl:"Seviye",xp:"XP",hrs:"Saat izleme",msg:"Mesaj (bu ay)",gift:"Hediye abonelik",score:"Toplam puan",vip:"VIP",gm:"Ayın hediyecisi",
+        sy_h:"Son yayında",sy_chat:"sohbette sıra",sy_msgs:"mesaj",sy_sub:"Abone oldu",sy_resub:". ay aboneliği",sy_gift:"hediye abone",sy_kicks:"KICKs gönderdi",sy_fol:"Yeni takipçi oldu",
+        col_h:"İsmimin rengi",col_p:"Seçtiğin renk sitedeki her yerde isminde görünür.",def:"Varsayılan",saved:"Kaydedildi ✓",saving:"Kaydediliyor…",err:"Kaydedilmedi, tekrar dene.",preview:"Önizleme",
+        mine_h:"Bu senin profilin mi?",mine_p:"Kick ile giriş yap, isminin rengini kendin seç.",
+        none_h:"Henüz veri yok",none_p:"{n} henüz sıralamaya girmemiş. Yayına gel, sohbete katıl; ilk 20'ye girince istatistiklerin burada görünür.",go:"Yayına git",lb:"Sıralamaya bak",
+        nou_h:"Kimin profili?",nou_p:"Bir izleyicinin profilini görmek için sitedeki ismine tıkla ya da Kick ile giriş yapıp kendi sayfana bak.",
+        login:"Kick ile giriş",upd:"Veriler Botrix ve Kick'ten, her gün 06:00'da güncellenir.",h:"sa",d:"gün",title:"Profil"},
+    en:{back:"← Back to ranking",mrank:"This month",arank:"All-time",follow:"days following",since:"Following since",lvl:"Level",xp:"XP",hrs:"Hours watched",msg:"Messages (month)",gift:"Gifted subs",score:"Total score",vip:"VIP",gm:"Gifter of the month",
+        sy_h:"Last stream",sy_chat:"chat rank",sy_msgs:"messages",sy_sub:"Subscribed",sy_resub:" month sub",sy_gift:"gifted subs",sy_kicks:"KICKs sent",sy_fol:"New follower",
+        col_h:"My name color",col_p:"The color you pick shows on your name everywhere on the site.",def:"Default",saved:"Saved ✓",saving:"Saving…",err:"Not saved, try again.",preview:"Preview",
+        mine_h:"Is this your profile?",mine_p:"Log in with Kick and pick your own name color.",
+        none_h:"No data yet",none_p:"{n} isn't in the ranking yet. Come to the stream and chat; once you're in the top 20 your stats show up here.",go:"Go to stream",lb:"See the ranking",
+        nou_h:"Whose profile?",nou_p:"Click a viewer's name on the site, or log in with Kick to see your own page.",
+        login:"Log in with Kick",upd:"Data from Botrix and Kick, updated daily at 06:00.",h:"h",d:"days",title:"Profile"}};
+  const t=()=>T[document.documentElement.lang==="en"?"en":"tr"];
+  const q=new URLSearchParams(location.search).get("u")||"";
+  const valid=/^[A-Za-z0-9_]{2,25}$/.test(q);
+  let avatar="", status="";
+  function find(name){
+    const D=window.DAVOLTA||{}, k=lc(name), eq=x=>lc(x.name)===k;
+    const L=D.loyal||[], li=L.findIndex(eq), l=li>=0?L[li]:null;
+    const M=(D.periods||{}).month||{}, mt=M.top||[], mi=M.ok?mt.findIndex(eq):-1;
+    const g=(D.gifters||[]).find(eq), gm=(D.gifters_month||[])[0];
+    const thisMonth=new Date().toISOString().slice(0,7), MU=(window.DAVOLTA_MSG&&window.DAVOLTA_MSG.month===thisMonth&&window.DAVOLTA_MSG.users)||{};
+    const mk=Object.keys(MU).find(x=>lc(x)===k);
+    const days=l&&l.since&&D.updated?Math.max(0,Math.round((new Date(D.updated+"T12:00:00")-new Date(l.since+"T12:00:00"))/864e5)):null;
+    // Son yayının yıldızları
+    const S=window.SON_YAYIN, sy={}; let inSy=false;
+    if(S){ const ci=(S.en_cok_yazanlar||[]).findIndex(x=>lc(x.kullanici)===k); if(ci>=0){ sy.chat=ci+1; sy.msgs=S.en_cok_yazanlar[ci].sayi; inSy=true; }
+      const sb=(S.aboneler||[]).find(x=>lc(x.kullanici)===k); if(sb){ sy.sub=sb.ay||1; inSy=true; }
+      const gf=(S.abonelik_hediye_edenler||[]).find(x=>lc(x.kullanici)===k); if(gf){ sy.gift=gf.sayi; inSy=true; }
+      const kk=(S.kicks||[]).find(x=>lc(x.kullanici)===k); if(kk){ sy.kicks=kk.sayi; inSy=true; }
+      if((S.yeni_takipciler||[]).some(x=>lc(x)===k)){ sy.fol=true; inSy=true; }
+      sy.date=S.basladi?new Date(S.basladi*1000):null; }
+    const nm=(l&&l.name)||(mi>=0&&mt[mi].name)||(g&&g.name)||mk||name;
+    if(!l&&mi<0&&!g&&mk==null&&!inSy) return null;
+    return {name:nm, l, arank:li>=0?li+1:null, mrank:mi>=0?mi+1:null, gifts:g?g.n:(l&&l.gifts)||null, msg:mk!=null?MU[mk]:null, days, since:l&&l.since, gm:!!(gm&&lc(gm.name)===k), sy:inSy?sy:null};
+  }
+  const avImg=(n)=>avatar||("data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#1a2427"/><text x="20" y="27" font-family="sans-serif" font-size="19" font-weight="700" fill="#36e5d3" text-anchor="middle">${esc(String(n||"?")[0].toUpperCase())}</text></svg>`));
+  function colorPicker(name){
+    const x=t(), cur=window.DV_ISIM.renk(name), P=window.DV_ISIM.PALET;
+    return `<div class="sec" id="colsec" data-nopn><h2>${x.col_h}</h2><p>${x.col_p}</p>
+      <div class="pal" role="radiogroup" aria-label="${x.col_h}">${P.map(c=>`<button type="button" class="sw${cur===c?" on":""}" style="--c:${c}" data-c="${c}" role="radio" aria-checked="${cur===c}" aria-label="${c}"></button>`).join("")}</div>
+      <div class="row"><button type="button" class="btn" data-c="">${x.def}</button><span class="ok" id="colok">${status}</span></div></div>`;
+  }
+  async function saveColor(name,c){
+    const G=window.DV_GIRIS, x=t(); const ok=document.getElementById("colok");
+    if(ok) ok.textContent=x.saving;
+    try{
+      const r=await fetch(API+"/renk",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+G.tok()},body:JSON.stringify({c})});
+      if(r.status===401){ G.logout(); return; }
+      if(!r.ok) throw 0;
+      window.DV_ISIM.set(name,c); status=x.saved; render();
+    }catch(e){ status=x.err; render(); }
+  }
+  function render(){
+    const x=t(), loc=document.documentElement.lang==="en"?"en-GB":"tr-TR", f=n=>n==null?"–":Number(n).toLocaleString(loc);
+    document.querySelectorAll("[data-t]").forEach(e=>e.textContent=x[e.dataset.t]);
+    const G=window.DV_GIRIS, me=G&&G.me(), name=valid?q:(me?me.n:"");
+    if(!name){
+      document.title=`${x.title} · Davolta`;
+      app.innerHTML=`<div class="card"><div class="empty"><h1>${x.nou_h}</h1><p>${x.nou_p}</p><div class="row" style="justify-content:center"><a class="btn pri" href="index.html#topluluk">${x.lb}</a><button type="button" class="btn kick" id="lg">${x.login}</button></div></div></div>`;
+      document.getElementById("lg").onclick=()=>G.login(); return;
+    }
+    const own=!!(me&&lc(me.n)===lc(name));
+    if(own&&me.a&&!avatar) avatar=me.a;
+    const c=window.DV_ISIM.renk(name)||"#36e5d3";
+    document.documentElement.style.setProperty("--me",c);
+    const d=find(name), shown=d?d.name:name;
+    document.title=`${shown} · Davolta`;
+    if(!d){
+      app.innerHTML=`<div class="card"><div class="empty" data-nopn><img class="av" src="${esc(avImg(shown))}" alt="" referrerpolicy="no-referrer"><h1 class="nm">${esc(shown)}</h1><p>${esc(x.none_p).replace("{n}",`<b>${esc(shown)}</b>`)}</p><div class="row" style="justify-content:center"><a class="btn kick" href="index.html#canli">${x.go}</a><a class="btn" href="index.html#topluluk">${x.lb}</a></div></div></div>${own?colorPicker(shown):""}`;
+      bind(shown); return;
+    }
+    const l=d.l||{}, isVip=lc(shown)==="nerisssaa";
+    const chips=[
+      isVip?`<span class="chip vip">★ ${x.vip}</span>`:"",
+      d.mrank?`<span class="chip gold">${x.mrank} <b>#${d.mrank}</b></span>`:"",
+      d.arank?`<span class="chip">${x.arank} <b>#${d.arank}</b></span>`:"",
+      d.days!=null?`<span class="chip k"><b>${f(d.days)}</b> ${x.follow}</span>`:"",
+      d.gm?`<span class="chip gold">🎁 ${x.gm}</span>`:""].join("");
+    const st=(v,lab,hl)=>`<div class="st${hl?" hl":""}"><b>${v}</b><span>${lab}</span></div>`;
+    let syHtml="";
+    if(d.sy){ const s=d.sy, it=[];
+      if(s.chat) it.push(`<div><b>#${s.chat}</b><span>${x.sy_chat} · ${f(s.msgs)} ${x.sy_msgs}</span></div>`);
+      if(s.sub) it.push(`<div><b>⭐</b><span>${s.sub>1?s.sub+x.sy_resub:x.sy_sub}</span></div>`);
+      if(s.gift) it.push(`<div><b>🎁 ${f(s.gift)}</b><span>${x.sy_gift}</span></div>`);
+      if(s.kicks) it.push(`<div><b>${f(s.kicks)}</b><span>${x.sy_kicks}</span></div>`);
+      if(s.fol) it.push(`<div><b>💚</b><span>${x.sy_fol}</span></div>`);
+      syHtml=`<div class="sec"><h2>${x.sy_h}${s.date?` <small style="font:500 13px var(--body);color:var(--muted)">· ${s.date.toLocaleDateString(loc,{day:"numeric",month:"long"})}</small>`:""}</h2><div class="sy">${it.join("")}</div></div>`; }
+    app.innerHTML=`<div class="card" data-nopn>
+        <div class="who"><img class="av" src="${esc(avImg(shown))}" alt="" referrerpolicy="no-referrer"><div><h1 class="nm">${esc(shown)}</h1><div class="chips">${chips}</div></div></div>
+        <div class="grid">${st(f(l.level),x.lvl,true)}${st(f(l.xp),x.xp)}${st(l.hours!=null?f(l.hours)+` <small style="font-size:16px">${x.h}</small>`:"–",x.hrs)}${st(f(d.msg),x.msg)}${st(f(d.gifts),x.gift)}${st(f(l.score),x.score)}</div>
+        ${d.since?`<p class="foot">${x.since}: ${new Date(d.since+"T12:00:00").toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"})}</p>`:""}
+      </div>${syHtml}
+      ${own?colorPicker(shown):(!me?`<div class="sec"><h2>${x.mine_h}</h2><p>${x.mine_p}</p><div class="row"><button type="button" class="btn kick" id="lg">${x.login}</button></div></div>`:"")}
+      <p class="foot">${x.upd}</p>`;
+    const lg=document.getElementById("lg"); if(lg) lg.onclick=()=>G.login();
+    bind(shown);
+  }
+  function bind(name){
+    document.querySelectorAll("#colsec [data-c]").forEach(b=>b.onclick=()=>saveColor(name,b.dataset.c));
+  }
+  document.querySelectorAll(".lang button").forEach(b=>{
+    b.classList.toggle("on",b.dataset.lang===document.documentElement.lang);
+    b.addEventListener("click",()=>{ document.documentElement.lang=b.dataset.lang; try{localStorage.setItem("lang",b.dataset.lang)}catch(e){} document.querySelectorAll(".lang button").forEach(x=>x.classList.toggle("on",x===b)); status=""; render(); });
+  });
+  document.addEventListener("giris",()=>{ if(window.DV_ISIM) render(); });
+  render();
+  // Avatar ve renkler gelince yeniden çiz
+  const n0=valid?q:((window.DV_GIRIS&&window.DV_GIRIS.me())||{}).n;
+  if(n0) fetch(API+"/avatar?u="+encodeURIComponent(n0)).then(r=>r.json()).then(j=>{ if(j.a&&!avatar){ avatar=j.a; render(); } }).catch(()=>{});
+  document.addEventListener("renkler",render);
+})();
+</script>
+</body>
+</html>

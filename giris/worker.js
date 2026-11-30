@@ -12,6 +12,8 @@ const ORIGINS = ["https://davoltamedia.com", "https://www.davoltamedia.com"];
 const okOrigin = (o) => ORIGINS.includes(o) || /^http:\/\/localhost:\d{2,5}$/.test(o || "");
 const SCOPE = "user:read";
 const SESSION_DAYS = 30;
+// İsim renkleri: okunur neon palet (serbest renk yok)
+const PALET = ["#36e5d3", "#9af5ec", "#53fc18", "#b6ff5c", "#ffd25a", "#ff9a4d", "#ff5c7a", "#ff7ad9", "#c38bff", "#7aa8ff", "#5cd2ff", "#f2f6f7"];
 
 const enc = new TextEncoder();
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -34,11 +36,14 @@ async function verify(token, secret) {
   if (!token || token.length > 4000) return null;
   const [body, sig] = token.split(".");
   if (!body || !sig) return null;
-  const ok = await crypto.subtle.verify(
-    "HMAC", await hmacKey(secret),
-    Uint8Array.from(atob(sig.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((sig.length + 3) % 4)), (c) => c.charCodeAt(0)),
-    enc.encode(body)
-  );
+  let ok = false;
+  try {
+    ok = await crypto.subtle.verify(
+      "HMAC", await hmacKey(secret),
+      Uint8Array.from(atob(sig.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((sig.length + 3) % 4)), (c) => c.charCodeAt(0)),
+      enc.encode(body)
+    );
+  } catch { return null; }
   if (!ok) return null;
   try {
     const obj = JSON.parse(unb64u(body));
@@ -59,7 +64,7 @@ const clearTx = `${TX}=; Path=/callback; Max-Age=0; HttpOnly; Secure; SameSite=L
 function cors(req) {
   const o = req.headers.get("Origin");
   return okOrigin(o)
-    ? { "Access-Control-Allow-Origin": o, "Access-Control-Allow-Headers": "Authorization", "Access-Control-Allow-Methods": "GET", Vary: "Origin" }
+    ? { "Access-Control-Allow-Origin": o, "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Allow-Methods": "GET, POST", Vary: "Origin" }
     : {};
 }
 
@@ -88,7 +93,9 @@ export default {
       const back = pickOrigin(url.searchParams.get("r"));
       const state = rand(16), verifier = rand(48);
       const challenge = b64u(await crypto.subtle.digest("SHA-256", enc.encode(verifier)));
-      const tx = await sign({ s: state, v: verifier, r: back, exp: Math.floor(Date.now() / 1000) + 600 }, env.SESSION_SECRET);
+      const p = url.searchParams.get("p") || "/";
+      const path = /^\/(?!\/)[\w.\-\/?=&%]*$/.test(p) ? p : "/";
+      const tx = await sign({ s: state, v: verifier, r: back, p: path, exp: Math.floor(Date.now() / 1000) + 600 }, env.SESSION_SECRET);
       const q = new URLSearchParams({
         response_type: "code", client_id: env.KICK_CLIENT_ID, redirect_uri: callback, scope: SCOPE,
         code_challenge: challenge, code_challenge_method: "S256", state,
@@ -134,7 +141,9 @@ export default {
         id: u.user_id, n: u.name, a: u.profile_picture || "",
         exp: Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400,
       }, env.SESSION_SECRET);
-      return redirect(`${back}/#kick=${session}`, { "Set-Cookie": clearTx });
+      // Profil sayfaları için avatarı hatırla (sadece herkese açık Kick avatarı)
+      if (env.RENK && u.profile_picture) await env.RENK.put("a:" + u.name.toLowerCase(), u.profile_picture).catch(() => {});
+      return redirect(`${back}${(tx.p || "/").split("#")[0]}#kick=${session}`, { "Set-Cookie": clearTx });
     }
 
     // 3) Site oturum belgesini doğrulatır
@@ -143,6 +152,51 @@ export default {
       const s = await verify((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), env.SESSION_SECRET);
       if (!s) return new Response('{"ok":false}', { status: 401, headers: h });
       return new Response(JSON.stringify({ ok: true, id: s.id, name: s.n, avatar: s.a }), { headers: h });
+    }
+
+    // 4) İsim renkleri: herkes okur, sadece giriş yapan kişi KENDİ rengini değiştirir
+    if (url.pathname === "/renkler") {
+      const h = { "Content-Type": "application/json", "Cache-Control": "public, max-age=30", ...cors(req) };
+      const cache = caches.default, key = new Request("https://cache.davolta/renkler");
+      let hit = await cache.match(key);
+      if (!hit) {
+        const out = {};
+        let cur;
+        do {
+          const l = await env.RENK.list({ prefix: "c:", cursor: cur });
+          await Promise.all(l.keys.map(async (k) => { out[k.name.slice(2)] = await env.RENK.get(k.name); }));
+          cur = l.list_complete ? null : l.cursor;
+        } while (cur);
+        hit = new Response(JSON.stringify(out), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } });
+        await cache.put(key, hit.clone());
+      }
+      return new Response(hit.body, { headers: h });
+    }
+    if (url.pathname === "/renk" && req.method === "POST") {
+      const h = { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors(req) };
+      if (!okOrigin(req.headers.get("Origin"))) return new Response('{"ok":false}', { status: 403, headers: h });
+      const s = await verify((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), env.SESSION_SECRET);
+      if (!s) return new Response('{"ok":false}', { status: 401, headers: h });
+      const body = await req.json().catch(() => ({}));
+      const c = String(body.c || "").toLowerCase();
+      const k = "c:" + String(s.n).toLowerCase();
+      if (c === "") await env.RENK.delete(k);
+      else if (PALET.includes(c)) await env.RENK.put(k, c);
+      else return new Response('{"ok":false,"err":"renk"}', { status: 400, headers: h });
+      await caches.default.delete(new Request("https://cache.davolta/renkler"));
+      return new Response(JSON.stringify({ ok: true, c }), { headers: h });
+    }
+    // 5) Profil avatarı: girişte kaydedilen ya da Kick kanal sayfasından (7 gün saklanır)
+    if (url.pathname === "/avatar") {
+      const h = { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600", ...cors(req) };
+      const n = String(url.searchParams.get("u") || "").toLowerCase();
+      if (!/^[a-z0-9_]{2,25}$/.test(n)) return new Response('{"a":""}', { headers: h });
+      let a = await env.RENK.get("a:" + n);
+      if (!a) {
+        a = await kanalAvatar(n).catch(() => "");
+        if (a) await env.RENK.put("a:" + n, a, { expirationTtl: 7 * 86400 });
+      }
+      return new Response(JSON.stringify({ a: a || "" }), { headers: h });
     }
 
     if (url.pathname === "/") return new Response("davolta-giris çalışıyor", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
@@ -184,4 +238,12 @@ async function canliDurum(env) {
   const ls = (await r2.json()).livestream;
   if (!ls) return { live: false, src: "v2" };
   return { live: !!ls.is_live, title: ls.session_title || "", game: ((ls.categories || [])[0] || {}).name || "", viewers: +ls.viewer_count || 0, started: ls.start_time || ls.created_at || null, src: "v2" };
+}
+
+async function kanalAvatar(n) {
+  const r = await fetch("https://kick.com/api/v2/channels/" + n, { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" } });
+  if (!r.ok) return "";
+  const j = await r.json();
+  const a = (j.user || {}).profile_pic || "";
+  return a.startsWith("https://") ? a : "";
 }
