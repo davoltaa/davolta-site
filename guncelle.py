@@ -18,17 +18,31 @@ def get(url):
         return json.loads(r.read().decode("utf-8"))
 
 
+def previous():
+    """Önceki data.js'i oku (Kick reddederse eski hediye verisini korumak için)."""
+    f = HERE / "data.js"
+    if not f.exists():
+        return {}
+    txt = f.read_text(encoding="utf-8").strip()
+    try:
+        return json.loads(txt[txt.index("=") + 1:].rstrip(";"))
+    except Exception:
+        return {}
+
+
 def main():
+    prev = previous()
     botrix = get(f"https://botrix.live/api/public/leaderboard?platform=kick&user={CHANNEL}")
     try:
         kick_lb = get(f"https://kick.com/api/v2/channels/{CHANNEL}/leaderboards")
-    except Exception as e:  # Kick bazen bot korumasıyla reddeder
-        print("Kick leaderboard alınamadı:", e)
-        kick_lb = {"gifts": [], "gifts_month": []}
+    except Exception as e:  # Kick bazen bot korumasıyla reddeder -> eski veriyi kullan
+        print("Kick leaderboard alınamadı, önceki veri korunuyor:", e)
+        kick_lb = {"gifts": [{"username": g["name"], "quantity": g["n"]} for g in prev.get("gifters", [])],
+                   "gifts_month": [{"username": g["name"], "quantity": g["n"]} for g in prev.get("gifters_month", [])]}
     try:
         followers = get(f"https://kick.com/api/v2/channels/{CHANNEL}").get("followers_count")
     except Exception:
-        followers = None
+        followers = prev.get("kick_followers")
 
     gifts = {g["username"].lower(): g["quantity"] for g in kick_lb.get("gifts", [])}
     people = []
