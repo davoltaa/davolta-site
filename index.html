@@ -173,6 +173,16 @@ section h2{text-shadow:0 0 30px rgba(54,229,211,.12);font-size:clamp(30px,4.2vw,
 .rest li em{font-style:normal;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
 @media(max-width:560px){.rest li{grid-template-columns:28px 1fr auto}.rest li span{display:none}}
 
+
+.block{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;gap:2px}
+.block .rk{font:800 clamp(38px,5.5vw,60px)/1 var(--display)}
+.block .cnt{font:700 clamp(14px,1.6vw,18px) var(--display);color:rgba(5,12,14,.85);font-variant-numeric:tabular-nums}
+.block .cnt.sm{font-size:clamp(12px,1.3vw,14px);opacity:.85}
+.spot.r1 .block{height:210px!important}.spot.r2 .block{height:160px!important}.spot.r3 .block{height:128px!important}
+.ayin .who .nm{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.ayin .spot.done .who .nm{opacity:1;transform:none}
+@media(max-width:560px){.spot.r1 .block{height:170px!important}.spot.r2 .block{height:132px!important}.spot.r3 .block{height:108px!important}.block .cnt.sm{display:none}}
+
 /* community */
 .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
 .pod{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
@@ -268,12 +278,7 @@ footer a:hover{color:var(--text)}
 
 <section class="ayin" id="ayin">
   <div class="wrap">
-    <div class="head"><h2 id="ay_h">Bugünün en aktifleri.</h2><p id="ay_sub">İzleme + sohbet + hediye abonelik, hepsi tek puanda.</p></div>
-    <div class="ptabs" role="tablist" aria-label="Dönem">
-      <button type="button" role="tab" data-p="day" class="on">Bugün</button>
-      <button type="button" role="tab" data-p="week">Bu hafta</button>
-      <button type="button" role="tab" data-p="month">Bu ay</button>
-    </div>
+    <div class="head"><h2 id="ay_h">Bu ayın en aktifleri.</h2><p id="ay_sub">İzleme + sohbet + hediye abonelik, hepsi tek puanda.</p></div>
     <div class="stage" id="stage"></div>
   </div>
   <div class="floor"></div>
@@ -455,24 +460,34 @@ footer a:hover{color:var(--text)}
     en:{day:"Most active today.",week:"Most active this week.",month:"Most active this month.",tday:"Today",tweek:"This week",tmonth:"This month",sub:"Watch time + chat + gifted subs, all in one score.",
       wait:{day:"Daily ranking refreshes every morning at 06:00 (TRT). All-time ranking until the first count is ready.",week:"Weekly ranking fills up in a few days. All-time ranking for now.",month:"Monthly counting starts on December 1. All-time ranking for now."},
       h:"h",pts:"pts",rest:"Everyone else (4–20)",none:"Nobody yet for this period. Join the stream and be first!"}};
-  const hues=[42,195,22], order=[1,0,2]; let cur="day";
+  const hues=[42,195,22], order=[1,0,2]; let cur="month";
   const L=()=>T[document.documentElement.lang==="en"?"en":"tr"];
   window.renderAyin=function(p){ cur=p||cur; const t=L(), P=(D.periods||{})[cur]||{ok:false,top:D.loyal||[]}, rows=P.top||[];
     document.getElementById("ay_h").textContent=t[cur];
     document.getElementById("ay_sub").textContent=P.ok?t.sub:t.wait[cur];
-    document.querySelectorAll(".ptabs button").forEach(b=>{b.textContent=t["t"+b.dataset.p];b.classList.toggle("on",b.dataset.p===cur);b.setAttribute("aria-selected",b.dataset.p===cur)});
     const st=document.getElementById("stage");
     st.innerHTML='<span class="spark" style="left:8%;top:30%"></span><span class="spark" style="left:92%;top:18%"></span><span class="spark" style="left:70%;top:6%"></span><span class="spark" style="left:24%;top:4%"></span>'+
       (rows.length? order.map(i=>{const x=rows[i]; if(!x) return `<div></div>`;
-       return `<div class="spot r${i+1}"><div class="who">${i===0?'<span class="crown">👑</span>':''}${fig(hues[i])}<div class="nm">${esc(x.name)}</div><div class="st">${fmt(x.hours)} ${t.h} · ${fmt(x.xp)} XP${x.gifts?` · ${x.gifts} 🎁`:''}</div></div><div class="block">${i+1}</div></div>`}).join("") : `<div class="empty">${t.none}</div>`);
+       return `<div class="spot r${i+1}"><div class="who">${i===0?'<span class="crown">👑</span>':''}${fig(hues[i])}<div class="nm">${esc(x.name)}</div></div><div class="block"><span class="rk">${i+1}</span><span class="cnt"><b data-to="${x.xp}" data-dec="0">0</b> XP</span><span class="cnt sm"><b data-to="${x.hours}" data-dec="0">0</b> ${t.h}${x.gifts?` · ${x.gifts} 🎁`:''}</span></div></div>`}).join("") : `<div class="empty">${t.none}</div>`);
     const rest=rows.slice(3,20);
     document.getElementById("rest").style.display=rest.length?"":"none";
     document.getElementById("rest_s").textContent=t.rest;
     document.getElementById("rest_l").innerHTML=rest.map(x=>`<li><b>${esc(x.name)}</b><span>${fmt(x.hours)} ${t.h} · ${fmt(x.xp)} XP</span><em>${fmt(x.score)} ${t.pts}</em></li>`).join("");
-    const sec=document.getElementById("ayin"); if(sec.classList.contains("in")){ sec.classList.remove("in"); void sec.offsetWidth; sec.classList.add("in"); }
+    const sec=document.getElementById("ayin"); if(sec.classList.contains("in")){ sec.classList.remove("in"); void sec.offsetWidth; sec.classList.add("in"); if(window.countAyin) countAyin(); }
   };
-  document.querySelectorAll(".ptabs button").forEach(b=>b.addEventListener("click",()=>renderAyin(b.dataset.p)));
-  renderAyin("day");
+  // sayma animasyonu: basamak yükselirken XP ve saat sıfırdan artar, isim en son çıkar
+  const DELAY={1:700,2:400,3:150}, DUR=1100;
+  window.countAyin=function(){ const sec=document.getElementById("ayin"); const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sec.querySelectorAll(".spot").forEach(sp=>{ const r=+sp.className.match(/r(\d)/)[1]; sp.classList.remove("done");
+      sp.querySelectorAll("b[data-to]").forEach(b=>{ const to=+b.dataset.to, dec=+b.dataset.dec;
+        const show=v=>b.textContent=v.toLocaleString("tr-TR",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+        if(reduce){show(to);return;} show(0); const start=performance.now()+DELAY[r];
+        const step=now=>{ const k=Math.min(1,Math.max(0,(now-start)/DUR)); show(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); };
+        requestAnimationFrame(step); });
+      setTimeout(()=>sp.classList.add("done"), reduce?0:DELAY[r]+DUR); }); };
+  const sec0=document.getElementById("ayin");
+  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ countAyin(); o.disconnect(); } }),{threshold:.3}).observe(sec0);
+  renderAyin("month");
   const d=D.updated.split("-"); document.getElementById("cnote").insertAdjacentHTML("afterend",`<p class="note" style="margin-top:4px">⟳ ${d[2]}.${d[1]}.${d[0]}</p>`);
 })();
 </script>
