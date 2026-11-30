@@ -1,0 +1,8 @@
+name = "davolta-giris"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Kick geliştirici ayarlarındaki Client ID (gizli değil). Client Secret burada DEĞİL:
+# `npx wrangler secret put KICK_CLIENT_SECRET` ile Cloudflare'in şifreli kasasına girilir.
+KICK_CLIENT_ID = "01M7KXZJ6V1PF8SRRZ3TCBRPYW"
