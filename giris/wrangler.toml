@@ -6,7 +6,12 @@ compatibility_date = "2026-11-01"
 # Kick geliştirici ayarlarındaki Client ID (gizli değil). Client Secret burada DEĞİL:
 # `npx wrangler secret put KICK_CLIENT_SECRET` ile Cloudflare'in şifreli kasasına girilir.
 KICK_CLIENT_ID = "01M7KXZJ6V1PF8SRRZ3TCBRPYW"
+# Web Push (VAPID) açık anahtarı. Özel anahtar sadece secret: VAPID_JWK
+VAPID_PUBLIC = "BCgfsEFkCl0oE9q80Z3FKKIA7N8v9PXRG_ePM3JaYA21VSVM2CwNyaS8uBy61qa4Pm5tKHpJuAoOhcTS-9K3SCM"
 
 [[kv_namespaces]]
 binding = "RENK"
 id = "4706fbb14cf2492fa6645d1861932df1"
+
+[triggers]
+crons = ["* * * * *"]

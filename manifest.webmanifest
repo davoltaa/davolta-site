@@ -1,0 +1,14 @@
+{
+  "name": "Davolta",
+  "short_name": "Davolta",
+  "description": "Davolta: her gün 22:00'de Kick'te canlı.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d1214",
+  "theme_color": "#0d1214",
+  "lang": "tr",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "64x64", "type": "image/png", "purpose": "any" }
+  ]
+}

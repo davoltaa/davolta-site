@@ -31,6 +31,15 @@ async function listAll(env, prefix) {
   } while (cursor);
   return keys;
 }
+// KV "list" ücretsiz planda günde 1000 ile sınırlı: toplu sonuçları kısa süre önbellekte tut.
+async function cached(name, ttl, fn) {
+  const key = new Request("https://cache.davolta/" + name), hit = await caches.default.match(key);
+  if (hit) return hit.json();
+  const data = await fn();
+  await caches.default.put(key, new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=" + ttl } }));
+  return data;
+}
+const bust = (name) => caches.default.delete(new Request("https://cache.davolta/" + name));
 // Türkiye saatine göre ay: "2026-12"
 const ayOf = (d) => new Date(d.getTime() + TR_OFF).toISOString().slice(0, 7);
 function ayEkle(ay, n) { const [y, m] = ay.split("-").map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); return d.toISOString().slice(0, 7); }
@@ -68,17 +77,16 @@ async function klipTurlari(env, user) {
   const now = new Date(), cur = ayOf(now), prev = ayEkle(cur, -1), prev2 = ayEkle(cur, -2);
   const clips = await kickKlipleri(env).catch(() => []);
   const tur = async (ay) => {
-    const keys = await listAll(env, `kot:${ay}:`);
-    const votes = {}; let mine = null;
-    for (const k of keys) {
-      const v = (k.metadata || {}).v; if (!v) continue;
-      votes[v] = (votes[v] || 0) + 1;
-      if (user && k.name === `kot:${ay}:${user}`) mine = v;
-    }
+    const { votes, total } = await cached("kot-" + ay, now <= kapanis(ay) ? 45 : 3600, async () => {
+      const keys = await listAll(env, `kot:${ay}:`), votes = {};
+      for (const k of keys) { const v = (k.metadata || {}).v; if (v) votes[v] = (votes[v] || 0) + 1; }
+      return { votes, total: keys.length };
+    });
+    const mine = user ? await env.RENK.get(`kot:${ay}:${user}`) : null;
     const list = clips.filter((c) => c.ay === ay).map((c) => ({ ...c, votes: votes[c.id] || 0 }));
     list.sort((a, b) => b.votes - a.votes || (a.at < b.at ? 1 : -1));
     const until = kapanis(ay);
-    return { ay, open: now <= until, until: until.toISOString(), clips: list, mine, total: keys.length };
+    return { ay, open: now <= until, until: until.toISOString(), clips: list, mine, total };
   };
   // Açık turlar: bu ay + (7'sine kadar) geçen ay. Biten son tur: kürsü için.
   const rounds = [await tur(cur)];
@@ -88,6 +96,16 @@ async function klipTurlari(env, user) {
   else finished = prevT;
   finished.open = false;
   return { rounds, finished: finished.clips.length ? finished : null };
+}
+
+function oyunListesi(env) {
+  return cached("oyunlar", 45, async () => {
+    const [games, votes] = await Promise.all([listAll(env, "oyun:"), listAll(env, "goy:")]);
+    const cnt = {};
+    for (const k of votes) { const v = (k.metadata || {}).v; if (v) cnt[v] = (cnt[v] || 0) + 1; }
+    return games.map((k) => ({ id: k.name.slice(5), ...(k.metadata || {}), votes: cnt[k.name.slice(5)] || 0 }))
+      .sort((a, b) => b.votes - a.votes || (a.at < b.at ? -1 : 1));
+  });
 }
 
 export async function oylama(req, env, url, { verify, cors, okOrigin, secret }) {
@@ -103,11 +121,8 @@ export async function oylama(req, env, url, { verify, cors, okOrigin, secret }) 
   const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
 
   if (p === "/oyunlar") {
-    const [games, votes] = await Promise.all([listAll(env, "oyun:"), listAll(env, "goy:")]);
-    const cnt = {}; let mine = null;
-    for (const k of votes) { const v = (k.metadata || {}).v; if (v) cnt[v] = (cnt[v] || 0) + 1; if (user && k.name === "goy:" + user) mine = v; }
-    const items = games.map((k) => ({ id: k.name.slice(5), ...(k.metadata || {}), votes: cnt[k.name.slice(5)] || 0 }))
-      .sort((a, b) => b.votes - a.votes || (a.at < b.at ? -1 : 1));
+    const items = await oyunListesi(env);
+    const mine = user ? await env.RENK.get("goy:" + user) : null;
     return out({ items, mine, admin: !!(user && ADMINS.includes(user)), me: user }, c);
   }
 
@@ -122,6 +137,7 @@ export async function oylama(req, env, url, { verify, cors, okOrigin, secret }) 
     const n = norm(ad);
     const dup = games.find((k) => norm((k.metadata || {}).ad) === n);
     if (dup) return out({ ok: false, err: "var", id: dup.name.slice(5) }, c, 409);
+    await bust("oyunlar");
     if (games.length >= 60) return out({ ok: false, err: "dolu" }, c, 409);
     const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     const meta = { ad, by: s.n, at: new Date().toISOString() };
@@ -129,14 +145,16 @@ export async function oylama(req, env, url, { verify, cors, okOrigin, secret }) 
     if (!isAdmin) await env.RENK.put("lim:" + user, "1", { expirationTtl: 12 * 3600 });
     // Öneren kişi kendi önerisine otomatik oy verir (önceki oyu yoksa)
     if (!(await env.RENK.get("goy:" + user))) await env.RENK.put("goy:" + user, id, { metadata: { v: id } });
+    await bust("oyunlar");
     return out({ ok: true, id }, c);
   }
 
   if (p === "/oy") {
     const id = String(body.id || "");
-    if (!id) { await env.RENK.delete("goy:" + user); return out({ ok: true, id: null }, c); }
+    if (!id) { await env.RENK.delete("goy:" + user); await bust("oyunlar"); return out({ ok: true, id: null }, c); }
     if (!(await env.RENK.get("oyun:" + id))) return out({ ok: false, err: "yok" }, c, 404);
     await env.RENK.put("goy:" + user, id, { metadata: { v: id } });
+    await bust("oyunlar");
     return out({ ok: true, id }, c);
   }
 
@@ -147,6 +165,7 @@ export async function oylama(req, env, url, { verify, cors, okOrigin, secret }) 
     // Bu oyuna verilen oyları da temizle
     const votes = await listAll(env, "goy:");
     await Promise.all(votes.filter((k) => (k.metadata || {}).v === id).map((k) => env.RENK.delete(k.name)));
+    await bust("oyunlar");
     return out({ ok: true }, c);
   }
 
@@ -158,10 +177,11 @@ export async function oylama(req, env, url, { verify, cors, okOrigin, secret }) 
     const ay = String(body.ay || ""), id = String(body.id || "");
     if (!/^\d{4}-\d{2}$/.test(ay)) return out({ ok: false }, c, 400);
     if (new Date() > kapanis(ay) || ay > ayOf(new Date())) return out({ ok: false, err: "kapali" }, c, 409);
-    if (!id) { await env.RENK.delete(`kot:${ay}:${user}`); return out({ ok: true, id: null }, c); }
+    if (!id) { await env.RENK.delete(`kot:${ay}:${user}`); await bust("kot-" + ay); return out({ ok: true, id: null }, c); }
     const clips = await kickKlipleri(env).catch(() => []);
     if (!clips.some((x) => x.id === id && x.ay === ay)) return out({ ok: false, err: "yok" }, c, 404);
     await env.RENK.put(`kot:${ay}:${user}`, id, { metadata: { v: id } });
+    await bust("kot-" + ay);
     return out({ ok: true, id }, c);
   }
   return out({ ok: false }, c, 404);

@@ -1,4 +1,5 @@
 import { oylama } from "./oylama.js";
+import { bildirim, bildirimCron } from "./bildirim.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -70,6 +71,10 @@ function cors(req) {
 }
 
 export default {
+  // Dakikada bir: yayın açıldıysa abonelere bildirim
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(bildirimCron(env, canliDurum));
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     const callback = url.origin + "/callback";
@@ -154,6 +159,9 @@ export default {
       if (!s) return new Response('{"ok":false}', { status: 401, headers: h });
       return new Response(JSON.stringify({ ok: true, id: s.id, name: s.n, avatar: s.a }), { headers: h });
     }
+
+    // 8) Web Push abonelikleri
+    if (url.pathname.startsWith("/bildirim/")) return bildirim(req, env, url, { cors, okOrigin });
 
     // 6) Oyun önerileri + oylama, 7) Ayın klibi oylaması
     if (["/oyunlar", "/oyun", "/oy", "/oyun-sil", "/klipler", "/klip-oy"].includes(url.pathname)) {
