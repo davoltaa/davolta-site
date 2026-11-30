@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Davolta · Oyun yayıncısı & içerik üreticisi</title>
+<meta name="description" content="Davolta: her gün 22:00'de Kick'te canlı. Hiç bilmediği oyunlara dalan Türk yayıncı. İş birliği: business@davoltamedia.com">
+<meta property="og:title" content="Davolta · Davolta Media">
+<meta property="og:description" content="Her gün 22:00'de Kick'te canlı. İş birliği: business@davoltamedia.com">
+<meta property="og:image" content="og.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1214; --bg2:#141b1e; --bg3:#1a2427; --line:#24373a; --text:#eaf3f3; --muted:#9db1b1; --gold:#e7b45a; --silver:#c9d3d6; --bronze:#c98a5a;
+  --accent:#36e5d3; --accent2:#9af5ec; --accent-bg:#2fd8c6; --on-accent:#03201d; --kick:#53fc18; --yt:#ff2b4a;
+  --r:18px; --display:"Bricolage Grotesque",Onest,system-ui,sans-serif; --body:Onest,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
+body{background:radial-gradient(1200px 700px at 15% -5%,rgba(54,229,211,.10),transparent 60%) no-repeat,var(--bg);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(12,11,16,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:800 20px var(--display);letter-spacing:.02em}
+.logo{color:#dfe7e9}.logo .o{color:var(--accent);text-shadow:0 0 10px rgba(54,229,211,.8)}
+.nav{display:flex;gap:20px;align-items:center;font-size:14px;color:var(--muted)}
+.nav a:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 12px var(--body);padding:7px 12px;cursor:pointer}
+.lang button.on{background:var(--accent-bg);color:var(--on-accent)}
+@media(max-width:820px){.nav a{display:none}}
+
+/* hero */
+.hero{padding:64px 0 56px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-160px;top:-180px;width:640px;height:640px;background:radial-gradient(circle,rgba(54,229,211,.20),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:10px;font:600 13px var(--body);color:var(--kick);background:rgba(83,252,24,.08);border:1px solid rgba(83,252,24,.25);padding:7px 14px;border-radius:999px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--kick)}
+
+.hero h1{font-size:clamp(64px,11vw,132px);font-weight:800;margin:22px 0 12px}
+.hero h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 18px rgba(54,229,211,.65),0 0 42px rgba(54,229,211,.35)}
+.hero h1{background:linear-gradient(180deg,#fff,#b9c6c9 70%,#8d9ca0);-webkit-background-clip:text;background-clip:text}
+.hero h1 em{-webkit-text-fill-color:var(--accent)}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:#d2cee2;max-width:32ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--body);padding:13px 20px;border-radius:12px;border:1px solid var(--line);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.kick{background:var(--kick);color:#0b0b0b;border-color:var(--kick)}
+.btn.ghost:hover{background:var(--bg2)}
+.photo{position:relative;justify-self:center;width:100%;max-width:260px}
+.photo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid var(--accent);box-shadow:0 0 0 6px rgba(54,229,211,.08),0 0 40px rgba(54,229,211,.35)}
+.photo .tag{position:absolute;left:-30px;bottom:6px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13px;color:var(--muted)}
+.photo .tag b{display:block;color:var(--text);font:700 20px var(--display)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo{justify-self:start;max-width:200px}.photo .tag{left:12px}}
+
+/* sections */
+section{padding:64px 0;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+section h2{text-shadow:0 0 30px rgba(54,229,211,.12);font-size:clamp(30px,4.2vw,46px);font-weight:700;max-width:22ch}
+.more{font:600 14px var(--body);color:var(--accent2);white-space:nowrap}
+.more:hover{color:#fff}
+
+/* live */
+.livebox{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.player{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000}
+.player iframe{width:100%;height:100%;border:0}
+.side{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:18px}
+.side .big{font:800 44px var(--display);line-height:1}
+.side .sub{color:var(--muted);font-size:15px}
+.side .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+@media(max-width:860px){.livebox{grid-template-columns:1fr}}
+
+/* platforms */
+.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plat{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:border-color .2s,transform .15s}
+.plat:hover{transform:translateY(-3px);border-color:#3a3546}
+.ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.plat .ic{margin-bottom:18px}
+.plat .n{font:800 34px var(--display)}
+.plat .l{color:var(--muted);font-size:14px}
+@media(max-width:860px){.plats{grid-template-columns:repeat(2,1fr)}}
+
+/* video grids */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:960px){.grid4{grid-template-columns:repeat(2,1fr)}}
+.vid{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .15s,border-color .2s}
+.vid:hover{transform:translateY(-3px);border-color:#3a3546}
+.th{background:#000 center/cover no-repeat;position:relative}
+.th.tall{aspect-ratio:3/4}
+.th.wide{aspect-ratio:16/9}
+.th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.78))}
+.badge{position:absolute;z-index:1;font:700 13px var(--body);background:rgba(0,0,0,.7);padding:5px 10px;border-radius:8px}
+.badge.br{right:10px;bottom:10px}
+.views{position:absolute;left:12px;bottom:10px;z-index:1;font:700 18px var(--display)}
+.vid .t{padding:12px 14px 2px;font-size:14px;color:#dedbe9;line-height:1.4}
+.vid .m{padding:2px 14px 14px;font-size:13px;color:var(--muted)}
+
+/* vods (text cards) */
+.vod{display:flex;flex-direction:column;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:transform .15s,border-color .2s;min-height:170px}
+.vod:hover{transform:translateY(-3px);border-color:rgba(83,252,24,.4)}
+.vod .game{font:600 12px var(--body);color:var(--kick);text-transform:uppercase;letter-spacing:.06em}
+.vod .t{font:700 22px var(--display);line-height:1.15}
+.vod .m{margin-top:auto;color:var(--muted);font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* clips two columns */
+.clipcols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.clipcols h3{font-size:22px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.clipcols h3 small{font:500 13px var(--body);color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.clipcols{grid-template-columns:1fr}}
+
+
+/* monthly podium */
+.ayin{position:relative;overflow:hidden;padding:56px 0 0}
+.ayin::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 85%,rgba(54,229,211,.16),transparent 70%),radial-gradient(500px 260px at 20% 0%,rgba(231,180,90,.08),transparent 70%);pointer-events:none}
+.ayin .head{justify-content:center;text-align:center;flex-direction:column;align-items:center}
+.ayin .head p{color:var(--muted);font-size:14px;margin-top:8px}
+.stage{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:14px;max-width:820px;margin:8px auto 0;position:relative}
+.spot{display:flex;flex-direction:column;align-items:center;text-align:center}
+.who{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:12px}
+.who svg{width:92px;height:92px;filter:drop-shadow(0 0 14px var(--glow))}
+.spot.r1 .who svg{width:118px;height:118px}
+.who .crown{font-size:26px;line-height:1;margin-bottom:-4px;filter:drop-shadow(0 0 8px rgba(231,180,90,.8))}
+.who .nm{font:800 clamp(17px,2.2vw,24px) var(--display);word-break:break-word;max-width:100%}
+.who .st{color:var(--muted);font-size:13px}
+.block{width:100%;border-radius:14px 14px 0 0;display:grid;place-items:center;font:800 clamp(40px,6vw,64px) var(--display);color:var(--bg);position:relative;
+ background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 78%,#000));box-shadow:0 0 30px color-mix(in srgb,var(--c) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+.spot.r1{--c:var(--gold);--glow:rgba(231,180,90,.55)} .spot.r1 .block{height:170px}
+.spot.r2{--c:var(--silver);--glow:rgba(201,211,214,.45)} .spot.r2 .block{height:120px}
+.spot.r3{--c:var(--bronze);--glow:rgba(201,138,90,.45)} .spot.r3 .block{height:90px}
+.floor{height:10px;max-width:860px;margin:0 auto 56px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,transparent,rgba(54,229,211,.6),transparent);box-shadow:0 0 24px rgba(54,229,211,.5)}
+.spark{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px var(--gold);opacity:.8}
+@media(max-width:560px){.stage{gap:8px}.who svg{width:64px;height:64px}.spot.r1 .who svg{width:80px;height:80px}.spot.r1 .block{height:130px}.spot.r2 .block{height:95px}.spot.r3 .block{height:70px}}
+
+
+/* scroll reveal */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .75s ease,transform .8s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .hero .rv{transform:translateY(18px)}
+.js .ayin .block{transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.9,.25,1.15)}
+.js .ayin.in .block{transform:scaleY(1)}
+.js .ayin .spot.r3 .block{transition-delay:.15s}.js .ayin .spot.r2 .block{transition-delay:.4s}.js .ayin .spot.r1 .block{transition-delay:.7s}
+.js .ayin .who{opacity:0;transform:translateY(-14px);transition:opacity .6s ease,transform .6s ease}
+.js .ayin.in .who{opacity:1;transform:none}
+.js .ayin .spot.r3 .who{transition-delay:.7s}.js .ayin .spot.r2 .who{transition-delay:.95s}.js .ayin .spot.r1 .who{transition-delay:1.3s}
+.js .ayin .crown{display:inline-block;transform:translateY(-30px) scale(.4);opacity:0;transition:transform .6s cubic-bezier(.3,1.6,.5,1) 1.7s,opacity .3s ease 1.7s}
+.js .ayin.in .crown{transform:none;opacity:1}
+@media(prefers-reduced-motion:reduce){.js .rv,.js .ayin .block,.js .ayin .who,.js .ayin .crown{opacity:1!important;transform:none!important}}
+
+/* community */
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.pod{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.pod.first{background:linear-gradient(160deg,rgba(54,229,211,.18),var(--bg2) 60%);border-color:rgba(54,229,211,.45)}
+.pod .rank{font:800 15px var(--display);color:var(--accent2)}
+.pod .nm{font:800 clamp(22px,2.6vw,30px) var(--display);margin:8px 0 2px;word-break:break-word}
+.pod .lv{color:var(--muted);font-size:14px}
+.pod .stats{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
+.pod .stats b{display:block;font:700 20px var(--display)}
+.pod .stats span{color:var(--muted);font-size:12px}
+.comm{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.tbl{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font:600 12px var(--body);color:var(--muted);padding:14px 16px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.r{color:var(--muted);width:40px}
+.tbl td.n{font-weight:600}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.gift{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.gift h3{font-size:20px;margin-bottom:14px}
+.gift ol{list-style:none;display:flex;flex-direction:column;gap:10px}
+.gift li{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.gift li span{color:var(--muted)}
+.gift .month{margin-top:20px;padding:14px 16px;border-radius:12px;background:rgba(83,252,24,.07);border:1px solid rgba(83,252,24,.22)}
+.gift .month small{display:block;color:var(--kick);font:600 12px var(--body);margin-bottom:4px}
+.gift .month b{font:700 20px var(--display)}
+.note{margin-top:14px;color:var(--muted);font-size:13px}
+@media(max-width:860px){.podium,.comm{grid-template-columns:1fr}.tbl .hide-s{display:none}}
+
+/* brands */
+.offer{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.proof{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.proof div{border-left:2px solid var(--accent);padding:4px 0 4px 16px}
+.proof b{display:block;font:800 28px var(--display)}
+.proof span{color:var(--muted);font-size:14px}
+@media(max-width:760px){.offer,.proof{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center;padding:84px 0}
+.contact h2{margin:0 auto 16px;max-width:none}
+.contact p{color:var(--muted);margin-bottom:28px}
+.mail{display:inline-flex;align-items:center;gap:12px;font:700 clamp(18px,3vw,28px) var(--display);background:var(--accent-bg);color:var(--on-accent);padding:18px 30px;box-shadow:0 0 28px rgba(54,229,211,.35);border-radius:16px;transition:transform .15s}
+.mail:hover{transform:translateY(-2px)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a:hover{color:var(--text)}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="logo">DAV<span class="o">O</span>LTA</a>
+    <nav class="nav">
+      <a href="#canli" data-i18n="nav_live">Canlı</a>
+      <a href="#videolar" data-i18n="nav_ct">Videolar</a>
+      <a href="#klipler" data-i18n="nav_cl">Klipler</a>
+      <a href="#topluluk" data-i18n="nav_cm">Topluluk</a>
+      <a href="#markalar" data-i18n="nav_br">Markalar için</a>
+      <a href="links.html" data-i18n="nav_links">Linkler</a>
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" class="on">TR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="live"><span class="dot"></span><span data-i18n="live">Her gün 22:00 · Kick'te canlı</span></span>
+      <h1>Davol<em>ta</em></h1>
+      <p class="lead" data-i18n="lead">Hiç bilmediğim oyunlara dalıyorum, bakalım ne çıkacak.</p>
+      <div class="cta">
+        <a class="btn kick" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="cta_watch">Yayına gel</a>
+        <a class="btn ghost" href="#markalar" data-i18n="cta_brand">İş birliği</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="davolta.jpg" alt="Davolta" width="800" height="800">
+      <div class="tag"><b>3.600+</b><span data-i18n="tag">takipçi, 4 platform</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="ayin" id="ayin">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="ay_h">Bu ayın en aktifleri.</h2><p id="ay_sub" data-i18n="ay_sub">İzleme + sohbet + hediye abonelik, hepsi tek puanda.</p></div>
+    <div class="stage" id="stage">
+      <span class="spark" style="left:8%;top:30%"></span><span class="spark" style="left:92%;top:18%"></span><span class="spark" style="left:70%;top:6%"></span><span class="spark" style="left:24%;top:4%"></span>
+    </div>
+  </div>
+  <div class="floor"></div>
+</section>
+
+<section id="kanallar">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="ch_h">Her yerde aynı adam.</h2></div>
+    <div class="plats">
+      <a class="plat" href="https://kick.com/davoltaa" target="_blank" rel="noopener">
+        <div class="ic" style="background:rgba(83,252,24,.12);color:var(--kick)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h6v5h2V6h2V4h2V3h6v6h-2v2h-2v2h2v2h2v6h-6v-1h-2v-2h-2v-2H9v5H3z"/></svg></div>
+        <div class="n">516</div><div class="l">Kick</div>
+      </a>
+      <a class="plat" href="https://www.youtube.com/@davoltaa" target="_blank" rel="noopener">
+        <div class="ic" style="background:rgba(255,43,74,.12);color:var(--yt)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg></div>
+        <div class="n">1.530</div><div class="l">YouTube</div>
+      </a>
+      <a class="plat" href="https://www.instagram.com/da.volta" target="_blank" rel="noopener">
+        <div class="ic" style="background:rgba(225,48,108,.12);color:#ff5c8a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+        <div class="n">1.375</div><div class="l">Instagram</div>
+      </a>
+      <a class="plat" href="https://www.tiktok.com/@davoltaaa" target="_blank" rel="noopener">
+        <div class="ic" style="background:rgba(37,244,238,.1);color:#25f4ee"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.3 1.9 3.9 4.2 4.1v3.2a7.6 7.6 0 0 1-4.1-1.3v6.3a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.3a2.6 2.6 0 1 0 1.7 2.4V3z"/></svg></div>
+        <div class="n">259</div><div class="l">TikTok</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="canli">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="live_h">Yayın burada.</h2><a class="more" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="live_more">Kick'te aç →</a></div>
+    <div class="livebox">
+      <div class="player"><iframe src="https://player.kick.com/davoltaa?muted=true&autoplay=false" title="Davolta Kick" allowfullscreen loading="lazy"></iframe></div>
+      <div class="side">
+        <div><div class="big">22:00</div><div class="sub" data-i18n="live_sub">Her gün, Türkiye saatiyle. Sohbet, korku, saçmalık. Yayın kapalıysa yukarıda son yayın görünür.</div></div>
+        <div class="row">
+          <a class="btn kick" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="follow">Takip et</a>
+          <a class="btn ghost" href="https://discord.gg/ePPK7vJ6" target="_blank" rel="noopener">Discord</a>
+          <a class="btn ghost" href="https://donate.bynogame.com/davolta" target="_blank" rel="noopener" data-i18n="donate">Bağış</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="videolar">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="long_h">Yeni çıkanlar.</h2><a class="more" href="https://www.youtube.com/@davoltaa/videos" target="_blank" rel="noopener" data-i18n="all_videos">Tüm videolar →</a></div>
+    <div class="grid4">
+      <a class="vid" href="https://www.youtube.com/watch?v=Fvrknf_1sls" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://i.ytimg.com/vi/Fvrknf_1sls/hqdefault.jpg)"><span class="badge br">6:58</span></div><div class="t">Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme</div><div class="m" data-i18n="d1">143 izlenme · 2 gün önce</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=m4BNMGFhgVM" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://i.ytimg.com/vi/m4BNMGFhgVM/hqdefault.jpg)"><span class="badge br">44:40</span></div><div class="t" data-i18n="l2">GTA 6 Türkçe altyazılı · Bölüm 1</div><div class="m" data-i18n="d2">37 izlenme · 11 gün önce</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=M5R8bby6OHw" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://i.ytimg.com/vi/M5R8bby6OHw/hqdefault.jpg)"><span class="badge br">39:21</span></div><div class="t">Bu Dedeye Bulaşmayın! | Scary Game 2</div><div class="m" data-i18n="d3">56 izlenme · 13 gün önce</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=7eLVHSiftqI" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://i.ytimg.com/vi/7eLVHSiftqI/hqdefault.jpg)"><span class="badge br">11:43:46</span></div><div class="t" data-i18n="l4">Escape The Backrooms · tüm sonlar, tek oturuş</div><div class="m" data-i18n="d4">234 izlenme · 2 ay önce</div></a>
+    </div>
+
+    <div class="head" style="margin-top:56px"><h2 data-i18n="top_h">En çok izlenenler.</h2><a class="more" href="https://www.youtube.com/@davoltaa/shorts" target="_blank" rel="noopener" data-i18n="all_shorts">Tüm Shorts →</a></div>
+    <div class="grid4">
+      <a class="vid" href="https://www.youtube.com/shorts/fjsgs1Hrkkg" target="_blank" rel="noopener"><div class="th tall" style="background-image:url(https://i.ytimg.com/vi/fjsgs1Hrkkg/hqdefault.jpg)"><span class="views" data-n>53B</span></div><div class="t" data-i18n="v1">Tarayıcıda NFS 2 online</div><div class="m">Short</div></a>
+      <a class="vid" href="https://www.youtube.com/shorts/fLkiIBm-2ao" target="_blank" rel="noopener"><div class="th tall" style="background-image:url(https://i.ytimg.com/vi/fLkiIBm-2ao/hqdefault.jpg)"><span class="views" data-n>5B</span></div><div class="t" data-i18n="v2">Phasmophobia hayalet rehberi: Jinn</div><div class="m">Short</div></a>
+      <a class="vid" href="https://www.youtube.com/shorts/KHwq7imT6mM" target="_blank" rel="noopener"><div class="th tall" style="background-image:url(https://i.ytimg.com/vi/KHwq7imT6mM/hqdefault.jpg)"><span class="views" data-n>4,5B</span></div><div class="t" data-i18n="v3">Phasmophobia hayalet rehberi: Spirit</div><div class="m">Short</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=HwyoyySY8xw" target="_blank" rel="noopener"><div class="th tall" style="background-image:url(https://i.ytimg.com/vi/HwyoyySY8xw/hqdefault.jpg)"><span class="views" data-n>3,3B</span></div><div class="t" data-i18n="v4">Havit GK65 mikrofon incelemesi</div><div class="m" data-i18n="review">İnceleme</div></a>
+    </div>
+  </div>
+</section>
+
+<section id="tekrarlar">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="vod_h">Son yayınlar.</h2><a class="more" href="https://kick.com/davoltaa/videos" target="_blank" rel="noopener" data-i18n="all_vods">Tüm yayın tekrarları →</a></div>
+    <div class="grid4">
+      <a class="vod" href="https://kick.com/davoltaa/videos/47924c24-d510-41b3-9afd-88c696e93f5a" target="_blank" rel="noopener"><span class="game">Space Marine II</span><span class="t">tamam abi</span><span class="m"><span data-i18n="vd1">29 Kas</span><span data-i18n="h754">7 sa 54 dk</span><span data-i18n="w72">72 izlenme</span></span></a>
+      <a class="vod" href="https://kick.com/davoltaa/videos/851f4987-1ca9-4982-b4e5-2704b7985f9b" target="_blank" rel="noopener"><span class="game">Just Chatting</span><span class="t">E</span><span class="m"><span data-i18n="vd2">28 Kas</span><span data-i18n="h745">7 sa 45 dk</span><span data-i18n="w68">68 izlenme</span></span></a>
+      <a class="vod" href="https://kick.com/davoltaa/videos/5afd89ab-48c4-4a12-a300-4252f68bdb8c" target="_blank" rel="noopener"><span class="game">Battlefield VI</span><span class="t">Battlefield VI</span><span class="m"><span data-i18n="vd3">27 Kas</span><span data-i18n="h456">4 sa 56 dk</span><span data-i18n="w92">92 izlenme</span></span></a>
+      <a class="vod" href="https://kick.com/davoltaa/videos/d37eea37-e37e-46ba-b5ef-af9a9e71915c" target="_blank" rel="noopener"><span class="game">Dead as Disco</span><span class="t">Helo merğaba</span><span class="m"><span data-i18n="vd4">26 Kas</span><span data-i18n="h335">3 sa 35 dk</span><span data-i18n="w56">56 izlenme</span></span></a>
+    </div>
+  </div>
+</section>
+
+<section id="klipler">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="clip_h">Klipler.</h2></div>
+    <div class="clipcols">
+      <div>
+        <h3><span class="ic" style="width:28px;height:28px;background:rgba(83,252,24,.12);color:var(--kick)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h6v5h2V6h2V4h2V3h6v6h-2v2h-2v2h2v2h2v6h-6v-1h-2v-2h-2v-2H9v5H3z"/></svg></span><span data-i18n="kick_clips">Kick'te en çok izlenen</span></h3>
+        <div class="grid2">
+          <a class="vid" href="https://kick.com/davoltaa/clips/clip_01KVK80G4K50Y8V8Q8RABMG4YF" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kick.com/clips/e5/clip_01KVK80G4K50Y8V8Q8RABMG4YF/thumbnail.webp)"><span class="badge br">1:00</span></div><div class="t">DaVolta ysinav anısı</div><div class="m">Backrooms · 119</div></a>
+          <a class="vid" href="https://kick.com/davoltaa/clips/clip_01KXEYXBAAV8S0NFVNG38QMZNB" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kick.com/clips/92/clip_01KXEYXBAAV8S0NFVNG38QMZNB/thumbnail.webp)"><span class="badge br">2:24</span></div><div class="t">uyku</div><div class="m">Naraka: Bladepoint · 106</div></a>
+          <a class="vid" href="https://kick.com/davoltaa/clips/clip_01KR9YY6GQ266XSGV3FDBB9VH6" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kick.com/clips/86/clip_01KR9YY6GQ266XSGV3FDBB9VH6/thumbnail.webp)"><span class="badge br">0:30</span></div><div class="t">hayalet ozanı</div><div class="m">Battlefield 2042 · 94</div></a>
+          <a class="vid" href="https://kick.com/davoltaa/clips/clip_01KY256FQRGHBN95A38C8Z59F8" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kick.com/clips/ea/clip_01KY256FQRGHBN95A38C8Z59F8/thumbnail.webp)"><span class="badge br">3:00</span></div><div class="t">hehe</div><div class="m">Palworld · 92</div></a>
+        </div>
+      </div>
+      <div>
+        <h3><span class="ic" style="width:28px;height:28px;background:rgba(54,229,211,.14);color:var(--accent2)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg></span><span data-i18n="kb_clips">KickBot'ta son klipler</span></h3>
+        <div class="grid2">
+          <a class="vid" href="https://kickbot.com/clip/y2v2xf7leack" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kickbot.com/kickbot-hls/y2v2xf7leack/first_frame.jpg)"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb1">chrisjericho46 kırptı</div><div class="m" data-i18n="kbd1">2 gün önce</div></a>
+          <a class="vid" href="https://kickbot.com/clip/maqphz7m2izd" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kickbot.com/kickbot-hls/maqphz7m2izd/first_frame.jpg)"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb2">Nerisssaa kırptı</div><div class="m" data-i18n="kbd2">3 gün önce</div></a>
+          <a class="vid" href="https://kickbot.com/clip/pzbedxaltakp" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kickbot.com/kickbot-hls/pzbedxaltakp/first_frame.jpg)"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb2">Nerisssaa kırptı</div><div class="m" data-i18n="kbd3">12 gün önce</div></a>
+          <a class="vid" href="https://kickbot.com/clip/rinuf2fnuk6u" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kickbot.com/kickbot-hls/rinuf2fnuk6u/first_frame.jpg)"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb4">SoniK0002 kırptı</div><div class="m" data-i18n="kbd4">14 gün önce</div></a>
+        </div>
+        <a class="more" style="display:inline-block;margin-top:14px" href="https://kickbot.com/clips/Davoltaa" target="_blank" rel="noopener" data-i18n="all_clips">93 klibin hepsi →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="topluluk">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="cm_h">En sıkı izleyiciler.</h2></div>
+    <div class="podium" id="podium"></div>
+    <div class="comm">
+      <div class="tbl">
+        <table>
+          <thead><tr><th>#</th><th data-i18n="th_user">Kullanıcı</th><th class="num" data-i18n="th_lvl">Seviye</th><th class="num" data-i18n="th_hrs">İzleme</th><th class="num hide-s" data-i18n="th_gift">Hediye abone</th><th class="num" data-i18n="th_score">Puan</th></tr></thead>
+          <tbody id="loyal"></tbody>
+        </table>
+      </div>
+      <div class="gift">
+        <h3 data-i18n="gift_h">En çok abonelik hediye edenler</h3>
+        <ol id="gifters"></ol>
+        <div class="month" id="gmonth"></div>
+      </div>
+    </div>
+    <p class="note" id="cnote" data-i18n="cm_note">Puan = izleme saati + sohbet XP'si + hediye abonelikler. Veriler Botrix ve Kick'ten.</p>
+  </div>
+</section>
+
+<section id="markalar">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="br_h">Ürününü gerçekten kullanan biri.</h2></div>
+    <div class="offer">
+      <div class="card"><h3 data-i18n="o1h">Ürün incelemesi</h3><p data-i18n="o1p">Dürüst, sade bir inceleme videosu ve 2-3 Short. Kulaklık, mikrofon, klavye, yayın ekipmanı.</p></div>
+      <div class="card"><h3 data-i18n="o2h">Yayında tanıtım</h3><p data-i18n="o2p">Kick yayınlarında ürünü kullanma, sohbette anlatma, panel ve komutla link paylaşma.</p></div>
+      <div class="card"><h3 data-i18n="o3h">Oyun tanıtımı</h3><p data-i18n="o3p">Yeni ve indie oyunlar, özellikle korku ve co-op. Canlı ilk bakış ve öne çıkan anlardan klipler.</p></div>
+      <div class="card"><h3 data-i18n="o4h">Kısa video paketi</h3><p data-i18n="o4p">YouTube Shorts, Instagram Reels ve TikTok'ta aynı anda yayınlanan dikey videolar.</p></div>
+    </div>
+    <div class="proof">
+      <div><b data-i18n="p1b">3,3B</b><span data-i18n="p1s">kendi parasıyla aldığı Havit mikrofonun inceleme izlenmesi</span></div>
+      <div><b>40+</b><span data-i18n="p2s">Phasmophobia rehber Short'u</span></div>
+      <div><b data-i18n="p3b">Her gün</b><span data-i18n="p3s">22:00'de canlı yayın</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2 data-i18n="c_h">Birlikte bir şey yapalım.</h2>
+    <p data-i18n="c_p">İş birliği, sponsorluk ve tanıtım için yaz.</p>
+    <a class="mail" href="mailto:business@davoltamedia.com">business@davoltamedia.com</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Davolta Media</span>
+    <span><a href="links.html" data-i18n="all_links">Tüm linkler</a> · <a href="https://kick.com/davoltaa" target="_blank" rel="noopener">Kick</a> · <a href="https://www.youtube.com/@davoltaa" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/da.volta" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@davoltaaa" target="_blank" rel="noopener">TikTok</a></span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  const D=window.DAVOLTA; if(!D) return;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt=n=>Number(n).toLocaleString("tr-TR");
+  const p=D.loyal.slice(0,3), labels=["1.","2.","3."];
+  document.getElementById("podium").innerHTML=p.map((x,i)=>`<div class="pod${i===0?" first":""}"><div class="rank">${labels[i]} <span data-i18n="${i===0?"crown":"r"+i}">${i===0?"Bir numara":"sıra"}</span></div><div class="nm">${esc(x.name)}</div><div class="lv"><span data-i18n="lvl">Seviye</span> ${x.level}</div><div class="stats"><div><b>${fmt(x.hours)}</b><span data-i18n="hrs">saat izleme</span></div><div><b>${fmt(x.xp)}</b><span>XP</span></div>${x.gifts?`<div><b>${x.gifts}</b><span data-i18n="gft">hediye abone</span></div>`:""}</div></div>`).join("");
+  document.getElementById("loyal").innerHTML=D.loyal.map((x,i)=>`<tr><td class="r">${i+1}</td><td class="n">${esc(x.name)}</td><td class="num">${x.level}</td><td class="num">${fmt(x.hours)} <span data-i18n="h_s">sa</span></td><td class="num hide-s">${x.gifts||"–"}</td><td class="num"><b>${fmt(x.score)}</b></td></tr>`).join("");
+  document.getElementById("gifters").innerHTML=D.gifters.map(g=>`<li><b>${esc(g.name)}</b><span>${g.n} <span data-i18n="sub_s">abone</span></span></li>`).join("");
+  const m=D.gifters_month[0];
+  document.getElementById("gmonth").innerHTML=m?`<small data-i18n="gm">Bu ayın hediyecisi</small><b>${esc(m.name)}</b> · ${m.n} <span data-i18n="sub_s">abone</span>`:`<small data-i18n="gm">Bu ayın hediyecisi</small><span data-i18n="gm_none">Henüz yok, ilk sen ol</span>`;
+
+  // aylık kürsü
+  const M=(D.month_top||[]).slice(0,3);
+  const fig=(hue)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g${hue}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue} 70% 62%)"/><stop offset="1" stop-color="hsl(${hue} 60% 38%)"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="#0f1a1c" stroke="rgba(54,229,211,.5)" stroke-width="2"/><path d="M22 112c4-22 20-34 38-34s34 12 38 34" fill="url(#g${hue})"/><circle cx="60" cy="48" r="22" fill="url(#g${hue})"/><path d="M36 48a24 24 0 0 1 48 0" fill="none" stroke="#36e5d3" stroke-width="5" stroke-linecap="round"/><rect x="30" y="44" width="9" height="16" rx="4" fill="#36e5d3"/><rect x="81" y="44" width="9" height="16" rx="4" fill="#36e5d3"/><rect x="50" y="44" width="20" height="7" rx="3" fill="#0f1a1c"/></svg>`;
+  const hues=[42,195,22], order=[1,0,2];
+  const st=document.getElementById("stage");
+  st.insertAdjacentHTML("beforeend", order.map(i=>{const x=M[i]; if(!x) return `<div></div>`;
+    return `<div class="spot r${i+1}"><div class="who">${i===0?'<span class="crown">👑</span>':''}${fig(hues[i])}<div class="nm">${esc(x.name)}</div><div class="st">${fmt(x.hours)} <span data-i18n="h_s">sa</span> · ${fmt(x.xp)} XP${x.gifts?` · ${x.gifts} 🎁`:''}</div></div><div class="block">${i+1}</div></div>`}).join(""));
+  if(!D.monthly_ok){ document.getElementById("ay_sub").setAttribute("data-i18n","ay_sub0"); document.getElementById("ay_sub").textContent="Aylık sayım 1 Aralık'ta başlıyor. Şimdilik tüm zamanların sıralaması."; }
+  const d=D.updated.split("-"); document.getElementById("cnote").insertAdjacentHTML("afterend",`<p class="note" style="margin-top:4px">⟳ ${d[2]}.${d[1]}.${d[0]}</p>`);
+})();
+</script>
+<script>
+const EN={
+ nav_cm:"Community",ay_h:"Most active this month.",ay_sub:"Watch time + chat + gifted subs, all in one score.",ay_sub0:"Monthly counting starts on December 1. All-time ranking for now.",cm_h:"Most loyal viewers.",th_user:"User",th_lvl:"Level",th_hrs:"Watched",th_gift:"Gifted subs",th_score:"Score",gift_h:"Top sub gifters",
+ crown:"Most loyal",r1:"place",r2:"place",lvl:"Level",hrs:"hours watched",gft:"gifted subs",h_s:"h",sub_s:"subs",gm:"Gifter of the month",gm_none:"Nobody yet, be the first",
+ cm_note:"Score = watch hours + chat XP + gifted subs. Data from Botrix and Kick.",
+ nav_live:"Live",nav_ct:"Videos",nav_cl:"Clips",nav_br:"For brands",nav_links:"Links",
+ live:"Live every day at 22:00 (TRT) · Kick",
+ lead:"Turkish streamer jumping into games he knows nothing about. Let's see what happens.",
+ cta_watch:"Watch the stream",cta_brand:"Work with me",tag:"followers, 4 platforms",
+ ch_h:"Same guy, everywhere.",
+ live_h:"The stream lives here.",live_more:"Open on Kick →",live_sub:"Every day, Turkey time. Chatting, horror, chaos. When offline, the last stream shows above.",follow:"Follow",donate:"Donate",
+ top_h:"Most watched.",all_shorts:"All Shorts →",
+ v1:"NFS 2 online in the browser",v2:"Phasmophobia ghost guide: Jinn",v3:"Phasmophobia ghost guide: Spirit",v4:"Havit GK65 microphone review",review:"Review",
+ long_h:"Fresh uploads.",all_videos:"All videos →",
+ d1:"143 views · 2 days ago",l2:"GTA 6 with Turkish subtitles · Episode 1",d2:"37 views · 11 days ago",d3:"56 views · 13 days ago",l4:"Escape The Backrooms · all endings, one sitting",d4:"234 views · 2 months ago",
+ vod_h:"Latest streams.",all_vods:"All past streams →",
+ vd1:"Nov 29",vd2:"Nov 28",vd3:"Nov 27",vd4:"Nov 26",h754:"7h 54m",h745:"7h 45m",h456:"4h 56m",h335:"3h 35m",w72:"72 views",w68:"68 views",w92:"92 views",w56:"56 views",
+ clip_h:"Clips.",kick_clips:"Most watched on Kick",kb_clips:"Latest on KickBot",
+ kb1:"Clipped by chrisjericho46",kb2:"Clipped by Nerisssaa",kb4:"Clipped by SoniK0002",kbd1:"2 days ago",kbd2:"3 days ago",kbd3:"12 days ago",kbd4:"14 days ago",all_clips:"All 93 clips →",
+ br_h:"Someone who actually uses your product.",
+ o1h:"Product review",o1p:"An honest, simple review video plus 2–3 Shorts. Headsets, microphones, keyboards, streaming gear.",
+ o2h:"Live integration",o2p:"Using the product on Kick streams, talking about it in chat, sharing the link via panel and chat command.",
+ o3h:"Game showcase",o3p:"New and indie games, especially horror and co-op. Live first look plus highlight clips.",
+ o4h:"Short-form pack",o4p:"Vertical videos published together on YouTube Shorts, Instagram Reels and TikTok.",
+ p1b:"3.3K",p1s:"views on a Havit microphone review he bought with his own money",p2s:"Phasmophobia guide Shorts",p3b:"Daily",p3s:"live streams at 22:00",
+ c_h:"Let's make something together.",c_p:"Write for collaborations, sponsorships and promotions.",all_links:"All links"
+};
+const EN_N={"53B":"53K","5B":"5K","4,5B":"4.5K","3,3B":"3.3K"};
+const els=[...document.querySelectorAll("[data-i18n]")];els.forEach(e=>e.dataset.tr=e.innerHTML);
+const nums=[...document.querySelectorAll("[data-n]")];nums.forEach(v=>v.dataset.tr=v.textContent);
+function setLang(l){
+  document.documentElement.lang=l;
+  els.forEach(e=>e.innerHTML=(l==="en"&&EN[e.dataset.i18n])?EN[e.dataset.i18n]:e.dataset.tr);
+  nums.forEach(v=>v.textContent=l==="en"?(EN_N[v.dataset.tr]||v.dataset.tr):v.dataset.tr);
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+  try{localStorage.setItem("lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+let saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
+setLang(saved || ((navigator.language||"tr").toLowerCase().startsWith("tr") ? "tr" : "en"));
+</script>
+<script>
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("js");
+  const groups=[".hero .wrap > div:first-child > *",".hero .photo","section .head",".plats > *",".grid4 > *",".grid2 > *",".livebox > *",".podium > *",".comm > *",".offer > *",".proof > div",".contact .wrap > *",".clipcols h3",".note"];
+  groups.forEach(sel=>{ const els=[...document.querySelectorAll(sel)]; els.forEach((e,i)=>{ e.classList.add("rv"); e.style.setProperty("--d",(Math.min(i,7)*0.08)+"s"); }); });
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".rv, .ayin").forEach(e=>io.observe(e));
+})();
+</script>
+</body>
+</html>
