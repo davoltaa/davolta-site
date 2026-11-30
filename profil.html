@@ -70,6 +70,11 @@ main{padding:40px 0 70px}
 .btn.kick{background:var(--kick);color:#0b0b0b;border-color:var(--kick)}
 .ok{font-size:13px;color:var(--accent2)}
 .prev{font:800 22px var(--display);color:var(--me);text-shadow:0 0 16px color-mix(in srgb,var(--me) 50%,transparent)}
+.rzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.rzc{display:flex;align-items:center;gap:12px;background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.rzc .ri{font-size:26px;line-height:1;filter:drop-shadow(0 0 8px rgba(54,229,211,.35))}
+.rzc b{display:block;font:700 14.5px var(--display)}
+.rzc span:not(.ri){font-size:12px;color:var(--muted)}
 .empty{text-align:center;padding:10px 0 4px}
 .empty .av{margin:0 auto 18px}
 .empty h1{font-size:clamp(28px,5vw,42px)}
@@ -100,6 +105,7 @@ main{padding:40px 0 70px}
 <script src="data.js"></script>
 <script src="mesajlar.js"></script>
 <script src="yildizlar.js" onerror="void 0"></script>
+<script src="rozetler.js" onerror="void 0"></script>
 <script>
 // Dil: ana sayfayla aynı tercih
 (function(){ let l=null; try{l=localStorage.getItem("lang")}catch(e){} document.documentElement.lang=l||((navigator.language||"tr").toLowerCase().startsWith("tr")?"tr":"en"); })();
@@ -114,14 +120,14 @@ main{padding:40px 0 70px}
   const lc=s=>String(s||"").trim().toLowerCase();
   const T={
     tr:{back:"← Sıralamaya dön",mrank:"Bu ay",arank:"Genel sıra",follow:"gündür takipte",since:"Takip başlangıcı",lvl:"Seviye",xp:"XP",hrs:"Saat izleme",msg:"Mesaj (bu ay)",gift:"Hediye abonelik",score:"Toplam puan",vip:"VIP",gm:"Ayın hediyecisi",
-        sy_h:"Son yayında",sy_chat:"sohbette sıra",sy_msgs:"mesaj",sy_sub:"Abone oldu",sy_resub:". ay aboneliği",sy_gift:"hediye abone",sy_kicks:"KICKs gönderdi",sy_fol:"Yeni takipçi oldu",
+        sy_h:"Son yayında",rz_h:"Rozetler",streak:"yayın",sy_chat:"sohbette sıra",sy_msgs:"mesaj",sy_sub:"Abone oldu",sy_resub:". ay aboneliği",sy_gift:"hediye abone",sy_kicks:"KICKs gönderdi",sy_fol:"Yeni takipçi oldu",
         col_h:"İsmimin rengi",col_p:"Seçtiğin renk sitedeki her yerde isminde görünür.",def:"Varsayılan",saved:"Kaydedildi ✓",saving:"Kaydediliyor…",err:"Kaydedilmedi, tekrar dene.",preview:"Önizleme",
         mine_h:"Bu senin profilin mi?",mine_p:"Kick ile giriş yap, isminin rengini kendin seç.",
         none_h:"Henüz veri yok",none_p:"{n} henüz sıralamaya girmemiş. Yayına gel, sohbete katıl; ilk 20'ye girince istatistiklerin burada görünür.",go:"Yayına git",lb:"Sıralamaya bak",
         nou_h:"Kimin profili?",nou_p:"Bir izleyicinin profilini görmek için sitedeki ismine tıkla ya da Kick ile giriş yapıp kendi sayfana bak.",
         login:"Kick ile giriş",upd:"Veriler Botrix ve Kick'ten, her gün 06:00'da güncellenir.",h:"sa",d:"gün",title:"Profil"},
     en:{back:"← Back to ranking",mrank:"This month",arank:"All-time",follow:"days following",since:"Following since",lvl:"Level",xp:"XP",hrs:"Hours watched",msg:"Messages (month)",gift:"Gifted subs",score:"Total score",vip:"VIP",gm:"Gifter of the month",
-        sy_h:"Last stream",sy_chat:"chat rank",sy_msgs:"messages",sy_sub:"Subscribed",sy_resub:" month sub",sy_gift:"gifted subs",sy_kicks:"KICKs sent",sy_fol:"New follower",
+        sy_h:"Last stream",rz_h:"Badges",streak:"streams",sy_chat:"chat rank",sy_msgs:"messages",sy_sub:"Subscribed",sy_resub:" month sub",sy_gift:"gifted subs",sy_kicks:"KICKs sent",sy_fol:"New follower",
         col_h:"My name color",col_p:"The color you pick shows on your name everywhere on the site.",def:"Default",saved:"Saved ✓",saving:"Saving…",err:"Not saved, try again.",preview:"Preview",
         mine_h:"Is this your profile?",mine_p:"Log in with Kick and pick your own name color.",
         none_h:"No data yet",none_p:"{n} isn't in the ranking yet. Come to the stream and chat; once you're in the top 20 your stats show up here.",go:"Go to stream",lb:"See the ranking",
@@ -152,6 +158,12 @@ main{padding:40px 0 70px}
     return {name:nm, l, arank:li>=0?li+1:null, mrank:mi>=0?mi+1:null, gifts:g?g.n:(l&&l.gifts)||null, msg:mk!=null?MU[mk]:null, days, since:l&&l.since, gm:!!(gm&&lc(gm.name)===k), sy:inSy?sy:null};
   }
   const avImg=(n)=>avatar||("data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#1a2427"/><text x="20" y="27" font-family="sans-serif" font-size="19" font-weight="700" fill="#36e5d3" text-anchor="middle">${esc(String(n||"?")[0].toUpperCase())}</text></svg>`));
+  function rozetHtml(name,loc){
+    const Z=window.DAVOLTA_ROZET, x=t(), E=document.documentElement.lang==="en"; if(!Z||!Z.users) return "";
+    const list=Z.users[lc(name)]||[]; if(!list.length) return "";
+    const ex=b=>{ if(!b.x) return ""; if(/^d{4}-d{2}$/.test(b.x)) return new Date(b.x+"-15").toLocaleDateString(loc,{month:"long",year:"numeric"}); return b.x+" "+x.streak; };
+    return `<div class="sec" data-nopn><h2>${x.rz_h} <small style="font:500 13px var(--body);color:var(--muted)">· ${list.length}</small></h2><div class="rzg">${list.map(b=>{ const d=Z.defs[b.id]; if(!d) return ""; return `<div class="rzc" title="${esc(E?d.den:d.dtr)}"><span class="ri">${d.i}</span><div><b>${esc(E?d.en:d.tr)}</b><span>${esc(ex(b)||(E?d.den:d.dtr))}</span></div></div>`; }).join("")}</div></div>`;
+  }
   function colorPicker(name){
     const x=t(), cur=window.DV_ISIM.renk(name), P=window.DV_ISIM.PALET;
     return `<div class="sec" id="colsec" data-nopn><h2>${x.col_h}</h2><p>${x.col_p}</p>
@@ -207,7 +219,7 @@ main{padding:40px 0 70px}
         <div class="who"><img class="av" src="${esc(avImg(shown))}" alt="" referrerpolicy="no-referrer"><div><h1 class="nm">${esc(shown)}</h1><div class="chips">${chips}</div></div></div>
         <div class="grid">${st(f(l.level),x.lvl,true)}${st(f(l.xp),x.xp)}${st(l.hours!=null?f(l.hours)+` <small style="font-size:16px">${x.h}</small>`:"–",x.hrs)}${st(f(d.msg),x.msg)}${st(f(d.gifts),x.gift)}${st(f(l.score),x.score)}</div>
         ${d.since?`<p class="foot">${x.since}: ${new Date(d.since+"T12:00:00").toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"})}</p>`:""}
-      </div>${syHtml}
+      </div>${rozetHtml(shown,loc)}${syHtml}
       ${own?colorPicker(shown):(!me?`<div class="sec"><h2>${x.mine_h}</h2><p>${x.mine_p}</p><div class="row"><button type="button" class="btn kick" id="lg">${x.login}</button></div></div>`:"")}
       <p class="foot">${x.upd}</p>`;
     const lg=document.getElementById("lg"); if(lg) lg.onclick=()=>G.login();

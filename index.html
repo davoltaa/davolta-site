@@ -358,6 +358,7 @@ footer a:hover{color:var(--text)}
 @media(max-width:600px){.livet{max-width:100%}.live.on .lx .g{display:none}}
 </style>
 <link rel="stylesheet" href="giris.css">
+<link rel="stylesheet" href="oyla.css">
 <style id="cafcaf">
 /* arka plan: yavaş süzülen neon kıvılcımlar + ince ızgara */
 #fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -411,7 +412,7 @@ section:not(.ayin)::before{content:"";position:absolute;left:10%;right:10%;top:0
       <a href="#canli" data-i18n="nav_live">Canlı</a>
       <a href="#videolar" data-i18n="nav_ct">Videolar</a>
       <a href="#klipler" data-i18n="nav_cl">Klipler</a>
-      <a href="#topluluk" data-i18n="nav_cm">Topluluk</a>
+      <a href="#topluluk" data-i18n="nav_cm">Topluluk</a><a href="#oylama" data-oy-nav>Oylama</a>
       <a href="#markalar" data-i18n="nav_br">Markalar için</a>
       <a href="links.html" data-i18n="nav_links">Linkler</a>
       <div class="lang" role="group" aria-label="Dil / Language">
@@ -423,7 +424,7 @@ section:not(.ayin)::before{content:"";position:absolute;left:10%;right:10%;top:0
   </div>
   <div class="kg-pan" id="kgPan" hidden></div>
   <nav class="mnav" aria-label="Bölümler">
-    <a href="#ayin" data-i18n="m_ay">Ayın enleri</a><a href="#canli" data-i18n="nav_live">Canlı</a><a href="#videolar" data-i18n="nav_ct">Videolar</a><a href="#tekrarlar" data-i18n="m_vod">Yayınlar</a><a href="#klipler" data-i18n="nav_cl">Klipler</a><a href="#topluluk" data-i18n="nav_cm">Topluluk</a><a href="#markalar" data-i18n="nav_br">Markalar için</a><a href="links.html" data-i18n="nav_links">Linkler</a>
+    <a href="#ayin" data-i18n="m_ay">Ayın enleri</a><a href="#canli" data-i18n="nav_live">Canlı</a><a href="#videolar" data-i18n="nav_ct">Videolar</a><a href="#tekrarlar" data-i18n="m_vod">Yayınlar</a><a href="#klipler" data-i18n="nav_cl">Klipler</a><a href="#topluluk" data-i18n="nav_cm">Topluluk</a><a href="#oylama" data-oy-nav>Oylama</a><a href="#markalar" data-i18n="nav_br">Markalar için</a><a href="links.html" data-i18n="nav_links">Linkler</a>
   </nav>
 </header>
 <div class="scrollbar" id="sbar"></div>
@@ -584,6 +585,8 @@ section:not(.ayin)::before{content:"";position:absolute;left:10%;right:10%;top:0
     <p class="note" id="cnote" data-i18n="cm_note">Puan = izleme saati + sohbet XP'si + hediye abonelikler. Veriler Botrix ve Kick'ten.</p>
   </div>
 </section>
+
+<section id="oylama"></section>
 
 <section id="markalar">
   <div class="wrap">
@@ -788,8 +791,10 @@ setLang(saved || ((navigator.language||"tr").toLowerCase().startsWith("tr") ? "t
   document.querySelectorAll(".rv, .ayin").forEach(e=>io.observe(e));
 })();
 </script>
+<script src="rozetler.js" onerror="void 0"></script>
 <script src="ortak.js"></script>
 <script src="giris.js"></script>
+<script src="oyla.js"></script>
 <script>
 // Canlı yayın durumu + sonraki yayına geri sayım. Veri: Worker /canli (Kick API, 45 sn önbellek).
 (function(){

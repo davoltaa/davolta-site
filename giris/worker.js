@@ -1,3 +1,4 @@
+import { oylama } from "./oylama.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -152,6 +153,11 @@ export default {
       const s = await verify((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), env.SESSION_SECRET);
       if (!s) return new Response('{"ok":false}', { status: 401, headers: h });
       return new Response(JSON.stringify({ ok: true, id: s.id, name: s.n, avatar: s.a }), { headers: h });
+    }
+
+    // 6) Oyun önerileri + oylama, 7) Ayın klibi oylaması
+    if (["/oyunlar", "/oyun", "/oy", "/oyun-sil", "/klipler", "/klip-oy"].includes(url.pathname)) {
+      return oylama(req, env, url, { verify, cors, okOrigin, secret: env.SESSION_SECRET });
     }
 
     // 4) İsim renkleri: herkes okur, sadece giriş yapan kişi KENDİ rengini değiştirir

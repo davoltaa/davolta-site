@@ -1,0 +1,62 @@
+/* Oylama: sıradaki oyun adayı + ayın klibi */
+.oy-wrap{display:grid;gap:18px}
+.oy-card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.oy-card h3{font-size:22px;margin-bottom:4px}
+.oy-card .oy-s{color:var(--muted);font-size:14px}
+.oy-game{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:16px}
+.oy-cand{position:relative;overflow:hidden;border-radius:16px;padding:24px;background:radial-gradient(500px 240px at 0% 0%,rgba(54,229,211,.22),transparent 70%),linear-gradient(160deg,#16262a,#0f1719);border:1px solid rgba(54,229,211,.4);box-shadow:0 0 34px rgba(54,229,211,.12) inset;display:flex;flex-direction:column;justify-content:space-between;min-height:220px}
+.oy-cand small{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent2)}
+.oy-cand .g{font:800 clamp(28px,4vw,40px) var(--display);line-height:1.05;margin:10px 0 8px;color:#fff;text-shadow:0 0 22px rgba(54,229,211,.55);word-break:break-word}
+.oy-cand .m{color:var(--muted);font-size:14px}
+.oy-cand .v{font:800 46px var(--display);color:var(--accent);text-shadow:0 0 18px rgba(54,229,211,.6);line-height:1}
+.oy-cand .v span{font:500 14px var(--body);color:var(--muted);margin-left:6px;text-shadow:none}
+.oy-list{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:auto;padding-right:4px}
+.oy-list li{position:relative;display:flex;align-items:center;gap:10px;background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:9px 10px 9px 14px;overflow:hidden}
+.oy-list li i{position:absolute;inset:0 auto 0 0;width:var(--w,0%);background:linear-gradient(90deg,rgba(54,229,211,.16),rgba(54,229,211,.04));pointer-events:none;transition:width .5s}
+.oy-list .n{position:relative;flex:1;min-width:0}
+.oy-list .n b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oy-list .n small{color:var(--muted);font-size:12px}
+.oy-list .c{position:relative;font:700 16px var(--display);min-width:2.2em;text-align:right}
+.oy-b{position:relative;flex:none;font:600 12.5px var(--body);border-radius:999px;padding:6px 12px;border:1px solid rgba(54,229,211,.5);background:rgba(54,229,211,.08);color:var(--accent2);cursor:pointer}
+.oy-b:hover{background:rgba(54,229,211,.18)}
+.oy-b.on{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg)}
+.oy-b:disabled{opacity:.5;cursor:default}
+.oy-del{position:relative;flex:none;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;width:30px;height:30px;cursor:pointer}
+.oy-del:hover{color:#ff5c7a;border-color:#ff5c7a}
+.oy-form{display:flex;gap:8px;margin-top:12px}
+.oy-form input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);font:15px var(--body);padding:11px 14px}
+.oy-form input:focus{outline:none;border-color:var(--accent)}
+.oy-form button{flex:none;background:var(--accent-bg);color:var(--on-accent);border:0;border-radius:12px;font:700 14px var(--body);padding:0 18px;cursor:pointer}
+.oy-msg{min-height:20px;margin-top:6px;font-size:13px;color:var(--accent2)}
+.oy-msg.err{color:#ff8a9e}
+.oy-empty{color:var(--muted);font-size:14px;padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.oy-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.oy-tabs button{background:var(--bg3);border:1px solid var(--line);color:var(--muted);font:600 13px var(--body);padding:7px 13px;border-radius:999px;cursor:pointer}
+.oy-tabs button.on{background:var(--accent-bg);border-color:var(--accent-bg);color:var(--on-accent)}
+.oy-clips{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.oy-clip{background:var(--bg3);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.oy-clip.top{border-color:rgba(231,180,90,.6);box-shadow:0 0 22px rgba(231,180,90,.15)}
+.oy-clip a.th{position:relative;display:block;aspect-ratio:16/9;background:#000 center/cover no-repeat}
+.oy-clip a.th::after{content:"▶";position:absolute;inset:auto auto 8px 8px;font-size:12px;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:6px}
+.oy-clip .du{position:absolute;right:8px;bottom:8px;font-size:12px;background:rgba(0,0,0,.65);padding:2px 7px;border-radius:6px}
+.oy-clip .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.oy-clip .tt{font-weight:600;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.oy-clip .mt{font-size:12px;color:var(--muted)}
+.oy-clip .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.oy-clip .ft b{font:700 16px var(--display)}
+.oy-pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;margin-bottom:16px}
+.oy-pod .p{text-align:center}
+.oy-pod .p a.th{display:block;aspect-ratio:16/9;border-radius:12px;background:#000 center/cover no-repeat;border:2px solid var(--line)}
+.oy-pod .p.r1 a.th{border-color:var(--gold);box-shadow:0 0 26px rgba(231,180,90,.35)}
+.oy-pod .p.r2 a.th{border-color:var(--silver,#c9d3d6)}
+.oy-pod .p.r3 a.th{border-color:var(--bronze,#c98a5a)}
+.oy-pod .blk{margin-top:8px;border-radius:12px 12px 0 0;padding:8px 6px;font:800 20px var(--display)}
+.oy-pod .r1 .blk{background:linear-gradient(180deg,rgba(231,180,90,.35),rgba(231,180,90,.08));height:74px;color:var(--gold)}
+.oy-pod .r2 .blk{background:linear-gradient(180deg,rgba(201,211,214,.28),rgba(201,211,214,.06));height:54px}
+.oy-pod .r3 .blk{background:linear-gradient(180deg,rgba(201,138,90,.3),rgba(201,138,90,.06));height:40px;color:#e0a070}
+.oy-pod .pt{font-size:13px;font-weight:600;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oy-pod .pm{font-size:12px;color:var(--muted)}
+.oy-pod-h{font:700 15px var(--display);margin:4px 0 10px;color:var(--gold)}
+@media(max-width:960px){.oy-clips{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.oy-game{grid-template-columns:1fr}.oy-cand{min-height:0}}
+@media(max-width:480px){.oy-card{padding:16px}.oy-clips{gap:8px}.oy-pod{gap:6px}.oy-pod .pt{font-size:11.5px}}

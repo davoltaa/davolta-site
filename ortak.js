@@ -38,21 +38,39 @@
     });
     color();
   }
+  // Rozet simgeleri: aynı aileden en yükseği, en fazla 2 tane
+  function rozetler(n){
+    const Z=window.DAVOLTA_ROZET; if(!Z||!Z.users) return [];
+    const seen=new Set(), out=[];
+    (Z.users[lc(n)]||[]).forEach(b=>{ const d=Z.defs[b.id]; if(!d||seen.has(d.f)) return; seen.add(d.f); out.push({...b,d}); });
+    return out;
+  }
+  const en=()=>document.documentElement.lang==="en";
+  function rz(e){
+    const old=e.querySelector(".rz"); if(old) old.remove();
+    const list=rozetler(e.dataset.u).slice(0,2); if(!list.length) return;
+    const s=document.createElement("span"); s.className="rz"; s.setAttribute("aria-hidden","true");
+    s.title=list.map(b=>(en()?b.d.en:b.d.tr)).join(" · ");
+    s.textContent=list.map(b=>b.d.i).join("");
+    e.appendChild(s);
+  }
   function color(){
     document.querySelectorAll(".pn").forEach(e=>{
+      if(!e.closest("[data-norz]")&&e.dataset.rzl!==document.documentElement.lang){ e.dataset.rzl=document.documentElement.lang; rz(e); }
       const c=RENK[e.dataset.u];
       if(c){ e.style.color=c; e.style.textShadow=`0 0 14px ${c}73`; e.classList.add("pc"); }
       else { e.style.color=""; e.style.textShadow=""; e.classList.remove("pc"); }
     });
   }
-  window.DV_ISIM={API, PALET, renk:n=>RENK[lc(n)]||"", paint,
+  window.DV_ISIM={API, PALET, renk:n=>RENK[lc(n)]||"", paint, rozetler,
     set(n,c){ const k=lc(n); if(c) RENK[k]=c; else if(DEF[k]) RENK[k]=DEF[k]; else delete RENK[k]; color(); }};
   // CSS (isim bağlantıları)
   const st=document.createElement("style");
-  st.textContent=".pn{color:inherit;text-decoration:none;border-radius:4px;transition:text-shadow .2s,opacity .2s}a.pn:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.vip .pn:not(.pc){color:inherit}";
+  st.textContent=".pn{color:inherit;text-decoration:none;border-radius:4px;transition:text-shadow .2s,opacity .2s}a.pn:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.vip .pn:not(.pc){color:inherit}.pn .rz{margin-left:.3em;font-size:.82em;letter-spacing:.05em;text-shadow:none;filter:saturate(1.1);display:inline-block;text-decoration:none;vertical-align:.04em}";
   document.head.appendChild(st);
   const run=()=>{ paint(); new MutationObserver(()=>{ clearTimeout(window.__pnT); window.__pnT=setTimeout(paint,80); }).observe(document.body,{childList:true,subtree:true,characterData:true}); };
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",run); else run();
   document.addEventListener("giris",()=>setTimeout(paint,0));
+  document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setTimeout(color,0)));
   fetch(API+"/renkler").then(r=>r.ok?r.json():{}).then(m=>{ RENK=Object.assign({},DEF,m||{}); color(); document.dispatchEvent(new Event("renkler")); }).catch(()=>{});
 })();
