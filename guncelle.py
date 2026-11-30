@@ -63,7 +63,7 @@ def main():
     # --- dönemler: her çalıştırmada anlık görüntü sakla, geçmiş görüntüyle farkı al ---
     snapdir = HERE / "anlik"; snapdir.mkdir(exist_ok=True)
     today = datetime.date.today()
-    raw = {x["name"]: {"wm": x.get("watchtime", 0), "xp": x.get("xp", 0), "lv": x.get("level", 0)}
+    raw = {x["name"]: {"wm": x.get("watchtime", 0), "xp": x.get("xp", 0), "lv": x.get("level", 0), "since": (x["followage"].get("date", "")[:10] if isinstance(x.get("followage"), dict) else None)}
            for x in botrix if x["name"].lower() not in BOTS}
     for n in raw:
         raw[n]["g"] = gifts.get(n.lower(), 0)
@@ -86,7 +86,7 @@ def main():
         for n, v in raw.items():
             b = (base or {}).get(n, {"wm": 0, "xp": 0, "g": 0}) if base is not None else {"wm": 0, "xp": 0, "g": 0}
             wm = max(0, v["wm"] - b["wm"]); xp = max(0, v["xp"] - b["xp"]); g = max(0, v["g"] - b["g"])
-            rows.append({"name": n, "level": v["lv"], "hours": round(wm / 60, 1), "xp": xp, "gifts": g,
+            rows.append({"name": n, "level": v["lv"], "since": v.get("since"), "hours": round(wm / 60, 1), "xp": xp, "gifts": g,
                          "score": round(wm / 60 + xp / 200 + g * 20, 1)})
         rows.sort(key=lambda r: r["score"], reverse=True)
         if base is not None:
@@ -103,7 +103,7 @@ def main():
         "periods": periods,
         "updated": datetime.date.today().isoformat(),
         "kick_followers": followers,
-        "loyal": people[:10],
+        "loyal": people[:20],
         "gifters": [{"name": g["username"], "n": g["quantity"]} for g in kick_lb.get("gifts", []) if g["username"].lower() not in BOTS][:6],
         "gifters_month": [{"name": g["username"], "n": g["quantity"]} for g in kick_lb.get("gifts_month", []) if g["username"].lower() not in BOTS][:3],
     }

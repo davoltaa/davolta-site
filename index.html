@@ -69,24 +69,32 @@ section h2{text-shadow:0 0 30px rgba(54,229,211,.12);font-size:clamp(30px,4.2vw,
 .more:hover{color:#fff}
 
 /* live */
-.livebox{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.livebox{display:grid;grid-template-columns:1.75fr 1fr;gap:16px;align-items:stretch}
+.lv-main{display:flex;flex-direction:column;gap:16px}
+.chatbox{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-height:520px}
+.chatbox iframe{flex:1;width:100%;border:0;background:#0b0f10}
+.chat-h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.ldot{width:8px;height:8px;border-radius:50%;background:var(--kick)}
 .player{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000}
 .player iframe{width:100%;height:100%;border:0}
-.side{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:18px}
+.side{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.clock{display:flex;align-items:center;gap:16px}
 .side .big{font:800 44px var(--display);line-height:1}
 .side .sub{color:var(--muted);font-size:15px}
-.side .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.side .row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:960px){.livebox{grid-template-columns:1fr}.chatbox{min-height:460px}}
 @media(max-width:860px){.livebox{grid-template-columns:1fr}}
 
 /* platforms */
-.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.plat .hd{margin-top:6px;font-size:13px;color:var(--accent2);word-break:break-all}
 .plat{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:border-color .2s,transform .15s}
 .plat:hover{transform:translateY(-3px);border-color:#3a3546}
 .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
 .plat .ic{margin-bottom:18px}
 .plat .n{font:800 34px var(--display)}
 .plat .l{color:var(--muted);font-size:14px}
-@media(max-width:860px){.plats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1000px){.plats{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){.plats{grid-template-columns:repeat(2,1fr)}}
 
 /* video grids */
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
@@ -169,6 +177,7 @@ section h2{text-shadow:0 0 30px rgba(54,229,211,.12);font-size:clamp(30px,4.2vw,
 .rest li{counter-increment:r;display:grid;grid-template-columns:34px 1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
 .rest li::before{content:counter(r);color:var(--muted);font-weight:600}
 .rest li b{font-weight:600}
+.rest .lvl{font:600 11px var(--body);color:var(--accent2);background:rgba(54,229,211,.1);padding:2px 6px;border-radius:6px;margin-left:6px}
 .rest li span{color:var(--muted);font-variant-numeric:tabular-nums}
 .rest li em{font-style:normal;font-weight:700;color:var(--accent2);font-variant-numeric:tabular-nums}
 @media(max-width:560px){.rest li{grid-template-columns:28px 1fr auto}.rest li span{display:none}}
@@ -213,6 +222,11 @@ section h2{text-shadow:0 0 30px rgba(54,229,211,.12);font-size:clamp(30px,4.2vw,
 @media(max-width:860px){.sy{grid-template-columns:1fr}}
 
 /* community */
+.sumstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.sumstrip div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.sumstrip b{display:block;font:800 26px var(--display)}
+.sumstrip span{color:var(--muted);font-size:13px}
+@media(max-width:860px){.sumstrip{grid-template-columns:repeat(2,1fr)}}
 .podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
 .pod{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
 .pod.first{background:linear-gradient(160deg,rgba(54,229,211,.18),var(--bg2) 60%);border-color:rgba(54,229,211,.45)}
@@ -230,7 +244,7 @@ section h2{text-shadow:0 0 30px rgba(54,229,211,.12);font-size:clamp(30px,4.2vw,
 .tbl tr:last-child td{border-bottom:0}
 .tbl td.r{color:var(--muted);width:40px}
 .tbl td.n{font-weight:600}
-.tbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gift{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .gift h3{font-size:20px;margin-bottom:14px}
 .gift ol{list-style:none;display:flex;flex-direction:column;gap:10px}
@@ -316,23 +330,27 @@ footer a:hover{color:var(--text)}
 
 <section id="kanallar">
   <div class="wrap">
-    <div class="head"><h2 data-i18n="ch_h">Her yerde aynı adam.</h2></div>
+    <div class="head"><h2 data-i18n="ch_h">Sosyal medya hesaplarım.</h2></div>
     <div class="plats">
       <a class="plat" href="https://kick.com/davoltaa" target="_blank" rel="noopener">
         <div class="ic" style="background:rgba(83,252,24,.12);color:var(--kick)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h6v5h2V6h2V4h2V3h6v6h-2v2h-2v2h2v2h2v6h-6v-1h-2v-2h-2v-2H9v5H3z"/></svg></div>
-        <div class="n">516</div><div class="l">Kick</div>
+        <div class="n">516</div><div class="l">Kick</div><div class="hd">kick.com/davoltaa</div>
       </a>
       <a class="plat" href="https://www.youtube.com/@davoltaa" target="_blank" rel="noopener">
         <div class="ic" style="background:rgba(255,43,74,.12);color:var(--yt)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></svg></div>
-        <div class="n">1.530</div><div class="l">YouTube</div>
+        <div class="n">1.530</div><div class="l">YouTube</div><div class="hd">@davoltaa</div>
       </a>
       <a class="plat" href="https://www.instagram.com/da.volta" target="_blank" rel="noopener">
         <div class="ic" style="background:rgba(225,48,108,.12);color:#ff5c8a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
-        <div class="n">1.375</div><div class="l">Instagram</div>
+        <div class="n">1.375</div><div class="l">Instagram</div><div class="hd">@da.volta</div>
       </a>
       <a class="plat" href="https://www.tiktok.com/@davoltaaa" target="_blank" rel="noopener">
         <div class="ic" style="background:rgba(37,244,238,.1);color:#25f4ee"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.3 1.9 3.9 4.2 4.1v3.2a7.6 7.6 0 0 1-4.1-1.3v6.3a5.8 5.8 0 1 1-5.8-5.8c.3 0 .6 0 .9.1v3.3a2.6 2.6 0 1 0 1.7 2.4V3z"/></svg></div>
-        <div class="n">259</div><div class="l">TikTok</div>
+        <div class="n">259</div><div class="l">TikTok</div><div class="hd">@davoltaaa</div>
+      </a>
+      <a class="plat" href="https://discord.gg/ePPK7vJ6" target="_blank" rel="noopener">
+        <div class="ic" style="background:rgba(88,101,242,.16);color:#8b96ff"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 5.3A17 17 0 0 0 15.8 4l-.5 1.1a16 16 0 0 0-6.6 0L8.2 4A17 17 0 0 0 4 5.3C1.3 9.3.6 13.2 1 17a17 17 0 0 0 5.2 2.6l1.1-1.8-1.8-.9.4-.3a12 12 0 0 0 12.2 0l.4.3-1.8.9 1.1 1.8A17 17 0 0 0 23 17c.4-4.4-.7-8.3-3-11.7zM8.7 14.6c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg></div>
+        <div class="n" data-i18n="dc_n">Katıl</div><div class="l">Discord</div><div class="hd" data-i18n="dc_h">Topluluk sunucusu</div>
       </a>
     </div>
   </div>
@@ -342,15 +360,18 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <div class="head"><h2 data-i18n="live_h">Yayın burada.</h2><a class="more" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="live_more">Kick'te aç →</a></div>
     <div class="livebox">
-      <div class="player"><iframe src="https://player.kick.com/davoltaa?muted=true&autoplay=false" title="Davolta Kick" allowfullscreen loading="lazy"></iframe></div>
-      <div class="side">
-        <div><div class="big">22:00</div><div class="sub" data-i18n="live_sub">Her gün, Türkiye saatiyle. Sohbet, korku, saçmalık. Yayın kapalıysa yukarıda son yayın görünür.</div></div>
-        <div class="row">
-          <a class="btn kick" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="follow">Takip et</a>
-          <a class="btn ghost" href="https://discord.gg/ePPK7vJ6" target="_blank" rel="noopener">Discord</a>
-          <a class="btn ghost" href="https://donate.bynogame.com/davolta" target="_blank" rel="noopener" data-i18n="donate">Bağış</a>
+      <div class="lv-main">
+        <div class="player"><iframe src="https://player.kick.com/davoltaa?muted=true&autoplay=false" title="Davolta Kick" allowfullscreen loading="lazy"></iframe></div>
+        <div class="side">
+          <div class="clock"><div class="big">22:00</div><div class="sub" data-i18n="live_sub">Her gün, Türkiye saatiyle. Yayın kapalıysa son yayın görünür.</div></div>
+          <div class="row">
+            <a class="btn kick" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="follow">Takip et</a>
+            <a class="btn ghost" href="https://discord.gg/ePPK7vJ6" target="_blank" rel="noopener">Discord</a>
+            <a class="btn ghost" href="https://donate.bynogame.com/davolta" target="_blank" rel="noopener" data-i18n="donate">Bağış</a>
+          </div>
         </div>
       </div>
+      <div class="chatbox"><div class="chat-h"><span class="ldot"></span><span data-i18n="chat_h">Canlı sohbet</span></div><iframe src="https://kick.com/popout/davoltaa/chat" title="Davolta Kick sohbet" loading="lazy"></iframe></div>
     </div>
   </div>
 </section>
@@ -428,10 +449,11 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <div class="head"><h2 data-i18n="cm_h">En sıkı izleyiciler.</h2></div>
     <div class="podium" id="podium"></div>
+    <div class="sumstrip" id="sumstrip"></div>
     <div class="comm">
       <div class="tbl">
         <table>
-          <thead><tr><th>#</th><th data-i18n="th_user">Kullanıcı</th><th class="num" data-i18n="th_lvl">Seviye</th><th class="num" data-i18n="th_hrs">İzleme</th><th class="num hide-s" data-i18n="th_gift">Hediye abone</th><th class="num" data-i18n="th_score">Puan</th></tr></thead>
+          <thead><tr><th>#</th><th data-i18n="th_user">Kullanıcı</th><th class="num" data-i18n="th_lvl">Seviye</th><th class="num" data-i18n="th_hrs">İzleme</th><th class="num hide-s">XP</th><th class="num hide-s" data-i18n="th_msg">Mesaj</th><th class="num hide-s" data-i18n="th_gift">Hediye abone</th><th class="num hide-s" data-i18n="th_since">Takipte</th><th class="num" data-i18n="th_score">Puan</th></tr></thead>
           <tbody id="loyal"></tbody>
         </table>
       </div>
@@ -479,6 +501,7 @@ footer a:hover{color:var(--text)}
 </footer>
 
 <script src="data.js"></script>
+<script src="mesajlar.js"></script>
 <script src="yildizlar.js" onerror="void 0"></script>
 <script>
 // Son yayının yıldızları: veri yildizlar.js (kick-oyun yayın bitince yazar ve GitHub'a yollar)
@@ -519,7 +542,14 @@ renderSY();
   const fmt=n=>Number(n).toLocaleString("tr-TR");
   const p=D.loyal.slice(0,3), labels=["1.","2.","3."];
   document.getElementById("podium").innerHTML=p.map((x,i)=>`<div class="pod${i===0?" first":""}"><div class="rank">${labels[i]} <span data-i18n="${i===0?"crown":"r"+i}">${i===0?"Bir numara":"sıra"}</span></div><div class="nm">${esc(x.name)}</div><div class="lv"><span data-i18n="lvl">Seviye</span> ${x.level}</div><div class="stats"><div><b>${fmt(x.hours)}</b><span data-i18n="hrs">saat izleme</span></div><div><b>${fmt(x.xp)}</b><span>XP</span></div>${x.gifts?`<div><b>${x.gifts}</b><span data-i18n="gft">hediye abone</span></div>`:""}</div></div>`).join("");
-  document.getElementById("loyal").innerHTML=D.loyal.map((x,i)=>`<tr><td class="r">${i+1}</td><td class="n">${esc(x.name)}</td><td class="num">${x.level}</td><td class="num">${fmt(x.hours)} <span data-i18n="h_s">sa</span></td><td class="num hide-s">${x.gifts||"–"}</td><td class="num"><b>${fmt(x.score)}</b></td></tr>`).join("");
+  const DAY=86400000, today=new Date(D.updated+"T12:00:00");
+  const days=d=>d?Math.max(0,Math.round((today-new Date(d+"T12:00:00"))/DAY)):null;
+  const MSG=(window.DAVOLTA_MSG&&window.DAVOLTA_MSG.users)||{};
+  const msg=n=>{const v=MSG[n]??MSG[(n||"").toLowerCase()]; return v==null?"–":fmt(v);};
+  document.getElementById("loyal").innerHTML=D.loyal.map((x,i)=>`<tr><td class="r">${i+1}</td><td class="n">${esc(x.name)}</td><td class="num">${x.level}</td><td class="num">${fmt(x.hours)} <span data-i18n="h_s">sa</span></td><td class="num hide-s">${fmt(x.xp)}</td><td class="num hide-s">${msg(x.name)}</td><td class="num hide-s">${x.gifts||"–"}</td><td class="num hide-s">${days(x.since)!=null?days(x.since)+" <span data-i18n=\"d_s\">gün</span>":"–"}</td><td class="num"><b>${fmt(x.score)}</b></td></tr>`).join("");
+  const L20=D.loyal||[], sum=k=>L20.reduce((a,x)=>a+(+x[k]||0),0), msgTot=Object.values(MSG).reduce((a,v)=>a+(+v||0),0);
+  const ST=document.documentElement.lang==="en"?["hours watched (top 20)","XP earned","gifted subs","Kick followers","chat messages"]:["saat izlendi (ilk 20)","XP kazanıldı","hediye abonelik","Kick takipçisi","sohbet mesajı"];
+  document.getElementById("sumstrip").innerHTML=[[fmt(Math.round(sum("hours"))),ST[0]],[fmt(sum("xp")),ST[1]],[fmt((D.gifters||[]).reduce((a,g)=>a+g.n,0)),ST[2]],[fmt(D.kick_followers||0),ST[3]],[msgTot?fmt(msgTot):"–",ST[4]]].map(([b,sp])=>`<div><b>${b}</b><span>${sp}</span></div>`).join("");
   document.getElementById("gifters").innerHTML=D.gifters.map(g=>`<li><b>${esc(g.name)}</b><span>${g.n} <span data-i18n="sub_s">abone</span></span></li>`).join("");
   const m=D.gifters_month[0];
   document.getElementById("gmonth").innerHTML=m?`<small data-i18n="gm">Bu ayın hediyecisi</small><b>${esc(m.name)}</b> · ${m.n} <span data-i18n="sub_s">abone</span>`:`<small data-i18n="gm">Bu ayın hediyecisi</small><span data-i18n="gm_none">Henüz yok, ilk sen ol</span>`;
@@ -528,10 +558,10 @@ renderSY();
   const fig=(hue)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g${hue}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue} 70% 62%)"/><stop offset="1" stop-color="hsl(${hue} 60% 38%)"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="#0f1a1c" stroke="rgba(54,229,211,.5)" stroke-width="2"/><path d="M22 112c4-22 20-34 38-34s34 12 38 34" fill="url(#g${hue})"/><circle cx="60" cy="48" r="22" fill="url(#g${hue})"/><path d="M36 48a24 24 0 0 1 48 0" fill="none" stroke="#36e5d3" stroke-width="5" stroke-linecap="round"/><rect x="30" y="44" width="9" height="16" rx="4" fill="#36e5d3"/><rect x="81" y="44" width="9" height="16" rx="4" fill="#36e5d3"/><rect x="50" y="44" width="20" height="7" rx="3" fill="#0f1a1c"/></svg>`;
   const T={tr:{day:"Bugünün en aktifleri.",week:"Bu haftanın en aktifleri.",month:"Bu ayın en aktifleri.",tday:"Bugün",tweek:"Bu hafta",tmonth:"Bu ay",sub:"İzleme + sohbet + hediye abonelik, hepsi tek puanda.",
       wait:{day:"Günlük sayım her sabah 06:00'da yenilenir. İlk sayım hazır olana kadar tüm zamanların sıralaması görünüyor.",week:"Haftalık sayım birkaç gün içinde dolacak. Şimdilik tüm zamanların sıralaması.",month:"Aylık sayım 1 Aralık'ta başlıyor. Şimdilik tüm zamanların sıralaması."},
-      h:"sa",pts:"puan",rest:"Diğerleri (4–20)",none:"Bu dönemde henüz kimse yok. Yayına gel, ilk sen ol!"},
+      h:"sa",pts:"puan",d:"gündür takipte",m:"mesaj",rest:"Diğerleri (4–20)",none:"Bu dönemde henüz kimse yok. Yayına gel, ilk sen ol!"},
     en:{day:"Most active today.",week:"Most active this week.",month:"Most active this month.",tday:"Today",tweek:"This week",tmonth:"This month",sub:"Watch time + chat + gifted subs, all in one score.",
       wait:{day:"Daily ranking refreshes every morning at 06:00 (TRT). All-time ranking until the first count is ready.",week:"Weekly ranking fills up in a few days. All-time ranking for now.",month:"Monthly counting starts on December 1. All-time ranking for now."},
-      h:"h",pts:"pts",rest:"Everyone else (4–20)",none:"Nobody yet for this period. Join the stream and be first!"}};
+      h:"h",pts:"pts",d:"days following",m:"msgs",rest:"Everyone else (4–20)",none:"Nobody yet for this period. Join the stream and be first!"}};
   const hues=[42,195,22], order=[1,0,2]; let cur="month";
   const L=()=>T[document.documentElement.lang==="en"?"en":"tr"];
   window.renderAyin=function(p){ cur=p||cur; const t=L(), P=(D.periods||{})[cur]||{ok:false,top:D.loyal||[]}, rows=P.top||[];
@@ -544,7 +574,8 @@ renderSY();
     const rest=rows.slice(3,20);
     document.getElementById("rest").style.display=rest.length?"":"none";
     document.getElementById("rest_s").textContent=t.rest;
-    document.getElementById("rest_l").innerHTML=rest.map(x=>`<li><b>${esc(x.name)}</b><span>${fmt(x.hours)} ${t.h} · ${fmt(x.xp)} XP</span><em>${fmt(x.score)} ${t.pts}</em></li>`).join("");
+    const dd=x=>{const n=days(x.since); return n!=null?` · ${n} ${t.d}`:"";};
+    document.getElementById("rest_l").innerHTML=rest.map(x=>`<li><b>${esc(x.name)} <small class="lvl">Lv ${x.level}</small></b><span>${fmt(x.hours)} ${t.h} · ${fmt(x.xp)} XP${msg(x.name)!=="–"?` · ${msg(x.name)} ${t.m}`:""}${x.gifts?` · ${x.gifts} 🎁`:""}${dd(x)}</span><em>${fmt(x.score)} ${t.pts}</em></li>`).join("");
     const sec=document.getElementById("ayin"); if(sec.classList.contains("in")){ sec.classList.remove("in"); void sec.offsetWidth; sec.classList.add("in"); if(window.countAyin) countAyin(); }
   };
   // sayma animasyonu: basamak yükselirken XP ve saat sıfırdan artar, isim en son çıkar
@@ -565,15 +596,15 @@ renderSY();
 </script>
 <script>
 const EN={
- nav_cm:"Community",ay_h:"Most active this month.",ay_sub:"Watch time + chat + gifted subs, all in one score.",ay_sub0:"Monthly counting starts on December 1. All-time ranking for now.",cm_h:"Most loyal viewers.",th_user:"User",th_lvl:"Level",th_hrs:"Watched",th_gift:"Gifted subs",th_score:"Score",gift_h:"Top sub gifters",
+ nav_cm:"Community",ay_h:"Most active this month.",ay_sub:"Watch time + chat + gifted subs, all in one score.",ay_sub0:"Monthly counting starts on December 1. All-time ranking for now.",cm_h:"Most loyal viewers.",th_user:"User",th_lvl:"Level",th_hrs:"Watched",th_gift:"Gifted subs",th_score:"Score",th_msg:"Messages",th_since:"Following",d_s:"days",gift_h:"Top sub gifters",
  crown:"Most loyal",r1:"place",r2:"place",lvl:"Level",hrs:"hours watched",gft:"gifted subs",h_s:"h",sub_s:"subs",gm:"Gifter of the month",gm_none:"Nobody yet, be the first",
  cm_note:"Score = watch hours + chat XP + gifted subs. Data from Botrix and Kick.",
  nav_live:"Live",nav_ct:"Videos",nav_cl:"Clips",nav_br:"For brands",nav_links:"Links",
  live:"Live every day at 22:00 (TRT) · Kick",
  lead:"Turkish streamer jumping into games he knows nothing about. Let's see what happens.",
  cta_watch:"Watch the stream",cta_brand:"Work with me",tag:"followers, 4 platforms",
- ch_h:"Same guy, everywhere.",
- live_h:"The stream lives here.",live_more:"Open on Kick →",live_sub:"Every day, Turkey time. Chatting, horror, chaos. When offline, the last stream shows above.",follow:"Follow",donate:"Donate",
+ ch_h:"All my socials.",
+ live_h:"The stream lives here.",live_more:"Open on Kick →",live_sub:"Every day, Turkey time. When offline, the last stream shows.",chat_h:"Live chat",dc_n:"Join",dc_h:"Community server",follow:"Follow",donate:"Donate",
  top_h:"Most watched.",all_shorts:"All Shorts →",
  v1:"NFS 2 online in the browser",v2:"Phasmophobia ghost guide: Jinn",v3:"Phasmophobia ghost guide: Spirit",v4:"Havit GK65 microphone review",review:"Review",
  long_h:"Fresh uploads.",all_videos:"All videos →",
