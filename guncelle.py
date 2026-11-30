@@ -60,26 +60,47 @@ def main():
                        "gifts": g, "score": score, "since": since})
     people.sort(key=lambda p: p["score"], reverse=True)
 
-    # --- aylık: her çalıştırmada anlık görüntü sakla, ayın ilk görüntüsüyle farkı al ---
+    # --- dönemler: her çalıştırmada anlık görüntü sakla, geçmiş görüntüyle farkı al ---
     snapdir = HERE / "anlik"; snapdir.mkdir(exist_ok=True)
     today = datetime.date.today()
-    (snapdir / f"{today.isoformat()}.json").write_text(json.dumps(
-        {p["name"]: {"hours": p["hours"], "xp": p["xp"]} for p in people}, ensure_ascii=False), encoding="utf-8")
-    month_snaps = sorted(f for f in snapdir.glob(f"{today.strftime('%Y-%m')}-*.json"))
-    base = json.loads(month_snaps[0].read_text(encoding="utf-8")) if month_snaps else {}
-    monthly_ok = bool(month_snaps) and month_snaps[0].stem != today.isoformat()
-    gm = {g["username"].lower(): g["quantity"] for g in kick_lb.get("gifts_month", [])}
-    month = []
-    for p in people:
-        b = base.get(p["name"], {"hours": 0, "xp": 0}) if monthly_ok else {"hours": 0, "xp": 0}
-        h = max(0, p["hours"] - b["hours"]); x = max(0, p["xp"] - b["xp"]); g = gm.get(p["name"].lower(), 0)
-        month.append({"name": p["name"], "level": p["level"], "hours": h, "xp": x, "gifts": g,
-                      "score": round(h + x / 200 + g * 20)})
-    month.sort(key=lambda p: p["score"], reverse=True)
+    raw = {x["name"]: {"wm": x.get("watchtime", 0), "xp": x.get("xp", 0), "lv": x.get("level", 0)}
+           for x in botrix if x["name"].lower() not in BOTS}
+    for n in raw:
+        raw[n]["g"] = gifts.get(n.lower(), 0)
+    (snapdir / f"{today.isoformat()}.json").write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+
+    def load(f):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        # eski biçim (hours/xp) uyumluluğu
+        return {n: {"wm": v.get("wm", v.get("hours", 0) * 60), "xp": v.get("xp", 0), "g": v.get("g", 0)} for n, v in d.items()}
+
+    snaps = {datetime.date.fromisoformat(f.stem): f for f in snapdir.glob("????-??-??.json")}
+    def base_for(start):
+        # dönem başlangıcına en yakın (o gün ya da sonrası, bugünden önce) görüntü
+        cands = sorted(d for d in snaps if start <= d < today)
+        return (load(snaps[cands[0]]), cands[0]) if cands else (None, None)
+
+    def period(start):
+        base, bdate = base_for(start)
+        rows = []
+        for n, v in raw.items():
+            b = (base or {}).get(n, {"wm": 0, "xp": 0, "g": 0}) if base is not None else {"wm": 0, "xp": 0, "g": 0}
+            wm = max(0, v["wm"] - b["wm"]); xp = max(0, v["xp"] - b["xp"]); g = max(0, v["g"] - b["g"])
+            rows.append({"name": n, "level": v["lv"], "hours": round(wm / 60, 1), "xp": xp, "gifts": g,
+                         "score": round(wm / 60 + xp / 200 + g * 20, 1)})
+        rows.sort(key=lambda r: r["score"], reverse=True)
+        if base is not None:
+            rows = [r for r in rows if r["score"] > 0]
+        return {"ok": base is not None, "since": bdate.isoformat() if bdate else None, "top": rows[:20]}
+
+    periods = {
+        "day": period(today - datetime.timedelta(days=1)),
+        "week": period(today - datetime.timedelta(days=7)),
+        "month": period(today.replace(day=1)),
+    }
 
     data = {
-        "monthly_ok": monthly_ok,
-        "month_top": month[:3],
+        "periods": periods,
         "updated": datetime.date.today().isoformat(),
         "kick_followers": followers,
         "loyal": people[:10],
