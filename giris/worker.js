@@ -89,7 +89,7 @@ export default {
     if (url.pathname === "/callback") {
       const tx = await verify(cookie(req, TX), env.SESSION_SECRET);
       const back = tx ? tx.r : ORIGINS[0];
-      const fail = (why) => redirect(`${back}/#kick_err=${why}`, { "Set-Cookie": clearTx });
+      const fail = (why, info = "") => (console.log("giris hata:", why, info), redirect)(`${back}/#kick_err=${why}`, { "Set-Cookie": clearTx });
       if (!tx) return fail("sure");
       if (url.searchParams.get("error")) return fail("iptal");
       const code = url.searchParams.get("code");
@@ -103,7 +103,7 @@ export default {
           client_secret: env.KICK_CLIENT_SECRET, redirect_uri: callback, code_verifier: tx.v,
         }),
       });
-      if (!tr.ok) return fail("token");
+      if (!tr.ok) return fail("token", tr.status + " " + (await tr.text()).slice(0, 200));
       const tok = await tr.json();
 
       const ur = await fetch("https://api.kick.com/public/v1/users", { headers: { Authorization: "Bearer " + tok.access_token } });
@@ -115,7 +115,7 @@ export default {
       }).catch(() => {});
       await Promise.all([revoke(tok.access_token, "access_token"), tok.refresh_token && revoke(tok.refresh_token, "refresh_token")]);
 
-      if (!u || !u.name) return fail("kullanici");
+      if (!u || !u.name) return fail("kullanici", ur.status);
       // Sadece ad + avatar + Kick kimlik no. E-posta alınmaz.
       const session = await sign({
         id: u.user_id, n: u.name, a: u.profile_picture || "",
