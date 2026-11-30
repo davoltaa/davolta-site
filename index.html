@@ -25,9 +25,28 @@
 <meta name="twitter:description" content="Davolta: her gün 22:00'de Kick'te canlı yayın yapan Türk oyun yayıncısı. Klipler, videolar, en aktif izleyiciler ve iş birliği: business@davoltamedia.com">
 <meta name="twitter:image" content="https://davoltamedia.com/og-cover.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Davolta", "alternateName": "Davoltaa", "url": "https://davoltamedia.com/", "image": "https://davoltamedia.com/og-cover.jpg", "jobTitle": "Oyun yayıncısı ve içerik üreticisi", "worksFor": {"@type": "Organization", "name": "Davolta Media", "url": "https://davoltamedia.com/"}, "email": "mailto:business@davoltamedia.com", "sameAs": ["https://kick.com/davoltaa", "https://www.youtube.com/@davoltaa", "https://www.instagram.com/da.volta", "https://www.tiktok.com/@davoltaaa"]}</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" type="image/webp" imagesrcset="davolta-320.webp 320w, davolta.webp 520w" imagesizes="(max-width:860px) 200px, 260px" fetchpriority="high">
+<script>
+// Hız: küçük resimler (data-bg) ve Kick iframe'leri (data-src) ekrana yaklaşınca yüklenir
+window.lazyBg=function(root){
+  const els=(root||document).querySelectorAll("[data-bg],iframe[data-src]");
+  const load=e=>{ if(e.dataset.bg){ e.style.backgroundImage="url("+JSON.stringify(e.dataset.bg)+")"; delete e.dataset.bg; } else if(e.dataset.src){ e.src=e.dataset.src; delete e.dataset.src; } };
+  if(!("IntersectionObserver" in window)){ els.forEach(load); return; }
+  const io=window.__lazyIO||(window.__lazyIO=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ load(x.target); window.__lazyIO.unobserve(x.target); } }),{rootMargin:"600px 0px"}));
+  els.forEach(e=>io.observe(e));
+};
+// Veri gelmezse bölümde gösterilen kutu
+window.veriYok=function(kind){ const en=document.documentElement.lang==="en";
+  const h=en?"No data right now":"Şu an veri yok", p=en?"This part couldn't be loaded. It'll be back shortly.":"Bu bölüm şu an yüklenemedi, birazdan geri gelir.";
+  return `<div class="nodata"><b>${h}</b><span>${p}</span></div>`; };
+</script>
 <style>
 :root{
   --bg:#0d1214; --bg2:#141b1e; --bg3:#1a2427; --line:#24373a; --text:#eaf3f3; --muted:#9db1b1; --gold:#e7b45a; --silver:#c9d3d6; --bronze:#c98a5a;
@@ -313,6 +332,8 @@ section h2{text-shadow:0 0 30px rgba(54,229,211,.12);font-size:clamp(30px,4.2vw,
 .gift .month small{display:block;color:var(--kick);font:600 12px var(--body);margin-bottom:4px}
 .gift .month b{font:700 20px var(--display)}
 .note{margin-top:14px;color:var(--muted);font-size:13px}
+.nodata{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;padding:34px 20px;background:var(--bg2);border:1px dashed var(--line);border-radius:var(--r);color:var(--muted);font-size:14px}
+.nodata b{color:var(--text);font:700 18px var(--display)}
 @media(max-width:860px){.podium,.comm{grid-template-columns:1fr}.tbl .hide-s{display:none}}
 
 /* brands */
@@ -442,7 +463,7 @@ section:not(.ayin)::before{content:"";position:absolute;left:10%;right:10%;top:0
       </div>
     </div>
     <div class="photo">
-      <img src="davolta.jpg" alt="Davolta" width="800" height="800">
+      <picture><source type="image/webp" srcset="davolta-320.webp 320w, davolta.webp 520w" sizes="(max-width:860px) 200px, 260px"><img src="davolta.jpg" alt="Davolta" width="800" height="800" fetchpriority="high" decoding="async"></picture>
       <div class="tag"><b>3.600+</b><span data-i18n="tag">takipçi, 4 platform</span></div>
     </div>
   </div>
@@ -490,7 +511,7 @@ section:not(.ayin)::before{content:"";position:absolute;left:10%;right:10%;top:0
     <div class="head"><h2 data-i18n="live_h">Yayın burada.</h2><a class="more" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="live_more">Kick'te aç →</a></div>
     <div class="livebox">
       <div class="lv-main">
-        <div class="player"><iframe src="https://player.kick.com/davoltaa?muted=true&autoplay=false" title="Davolta Kick" allowfullscreen loading="lazy"></iframe></div>
+        <div class="player"><iframe data-src="https://player.kick.com/davoltaa?muted=true&autoplay=false" title="Davolta Kick" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><!-- sandbox Kick oynatıcısını bozuyor (sonsuz yükleme), bu yüzden yok --></div>
         <div class="side">
           <div class="clock" id="liveClock"><div class="big" id="liveBig">22:00</div><div><div class="sub" data-i18n="live_sub">Her gün, Türkiye saatiyle. Yayın kapalıysa son yayın görünür.</div><div class="cdl" id="liveInfo"></div></div></div>
           <div class="row">
@@ -500,27 +521,27 @@ section:not(.ayin)::before{content:"";position:absolute;left:10%;right:10%;top:0
           </div>
         </div>
       </div>
-      <div class="chatbox"><div class="chat-h"><span class="ldot"></span><span data-i18n="chat_h">Canlı sohbet</span></div><iframe src="https://kick.com/popout/davoltaa/chat" title="Davolta Kick sohbet" loading="lazy"></iframe></div>
+      <div class="chatbox"><div class="chat-h"><span class="ldot"></span><span data-i18n="chat_h">Canlı sohbet</span></div><iframe data-src="https://kick.com/popout/davoltaa/chat" title="Davolta Kick sohbet" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-storage-access-by-user-activation"></iframe></div>
     </div>
   </div>
 </section>
 
 <section id="videolar">
   <div class="wrap">
-    <div class="head"><h2 data-i18n="long_h">Yeni çıkanlar.</h2><a class="more" href="https://www.youtube.com/@davoltaa/videos" target="_blank" rel="noopener" data-i18n="all_videos">Tüm videolar →</a></div>
+    <div class="head"><h2 data-i18n="long_h">Yeni çıkanlar.</h2><a class="more" href="videolar.html" data-i18n="all_videos">Tüm videolar →</a></div>
     <div class="grid4">
-      <a class="vid" href="https://www.youtube.com/watch?v=Fvrknf_1sls" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://i.ytimg.com/vi/Fvrknf_1sls/hqdefault.jpg)"><span class="badge br">6:58</span></div><div class="t">Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme</div><div class="m" data-i18n="d1">143 izlenme · 2 gün önce</div></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=m4BNMGFhgVM" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://i.ytimg.com/vi/m4BNMGFhgVM/hqdefault.jpg)"><span class="badge br">44:40</span></div><div class="t" data-i18n="l2">GTA 6 Türkçe altyazılı · Bölüm 1</div><div class="m" data-i18n="d2">37 izlenme · 11 gün önce</div></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=M5R8bby6OHw" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://i.ytimg.com/vi/M5R8bby6OHw/hqdefault.jpg)"><span class="badge br">39:21</span></div><div class="t">Bu Dedeye Bulaşmayın! | Scary Game 2</div><div class="m" data-i18n="d3">56 izlenme · 13 gün önce</div></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=7eLVHSiftqI" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://i.ytimg.com/vi/7eLVHSiftqI/hqdefault.jpg)"><span class="badge br">11:43:46</span></div><div class="t" data-i18n="l4">Escape The Backrooms · tüm sonlar, tek oturuş</div><div class="m" data-i18n="d4">234 izlenme · 2 ay önce</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=Fvrknf_1sls" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/Fvrknf_1sls/hqdefault.jpg"><span class="badge br">6:58</span></div><div class="t">Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme</div><div class="m" data-i18n="d1">143 izlenme · 2 gün önce</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=m4BNMGFhgVM" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/m4BNMGFhgVM/hqdefault.jpg"><span class="badge br">44:40</span></div><div class="t" data-i18n="l2">GTA 6 Türkçe altyazılı · Bölüm 1</div><div class="m" data-i18n="d2">37 izlenme · 11 gün önce</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=M5R8bby6OHw" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/M5R8bby6OHw/hqdefault.jpg"><span class="badge br">39:21</span></div><div class="t">Bu Dedeye Bulaşmayın! | Scary Game 2</div><div class="m" data-i18n="d3">56 izlenme · 13 gün önce</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=7eLVHSiftqI" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/7eLVHSiftqI/hqdefault.jpg"><span class="badge br">11:43:46</span></div><div class="t" data-i18n="l4">Escape The Backrooms · tüm sonlar, tek oturuş</div><div class="m" data-i18n="d4">234 izlenme · 2 ay önce</div></a>
     </div>
 
-    <div class="head" style="margin-top:56px"><h2 data-i18n="top_h">En çok izlenenler.</h2><a class="more" href="https://www.youtube.com/@davoltaa/shorts" target="_blank" rel="noopener" data-i18n="all_shorts">Tüm Shorts →</a></div>
+    <div class="head" style="margin-top:56px"><h2 data-i18n="top_h">En çok izlenenler.</h2><a class="more" href="videolar.html?tur=short" data-i18n="all_shorts">Tüm Shorts →</a></div>
     <div class="grid4">
-      <a class="vid" href="https://www.youtube.com/shorts/fjsgs1Hrkkg" target="_blank" rel="noopener"><div class="th tall" style="background-image:url(https://i.ytimg.com/vi/fjsgs1Hrkkg/hqdefault.jpg)"><span class="views" data-n>53B</span></div><div class="t" data-i18n="v1">Tarayıcıda NFS 2 online</div><div class="m">Short</div></a>
-      <a class="vid" href="https://www.youtube.com/shorts/fLkiIBm-2ao" target="_blank" rel="noopener"><div class="th tall" style="background-image:url(https://i.ytimg.com/vi/fLkiIBm-2ao/hqdefault.jpg)"><span class="views" data-n>5B</span></div><div class="t" data-i18n="v2">Phasmophobia hayalet rehberi: Jinn</div><div class="m">Short</div></a>
-      <a class="vid" href="https://www.youtube.com/shorts/KHwq7imT6mM" target="_blank" rel="noopener"><div class="th tall" style="background-image:url(https://i.ytimg.com/vi/KHwq7imT6mM/hqdefault.jpg)"><span class="views" data-n>4,5B</span></div><div class="t" data-i18n="v3">Phasmophobia hayalet rehberi: Spirit</div><div class="m">Short</div></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=HwyoyySY8xw" target="_blank" rel="noopener"><div class="th tall" style="background-image:url(https://i.ytimg.com/vi/HwyoyySY8xw/hqdefault.jpg)"><span class="views" data-n>3,3B</span></div><div class="t" data-i18n="v4">Havit GK65 mikrofon incelemesi</div><div class="m" data-i18n="review">İnceleme</div></a>
+      <a class="vid" href="https://www.youtube.com/shorts/fjsgs1Hrkkg" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/fjsgs1Hrkkg/hqdefault.jpg"><span class="views" data-n>53B</span></div><div class="t" data-i18n="v1">Tarayıcıda NFS 2 online</div><div class="m">Short</div></a>
+      <a class="vid" href="https://www.youtube.com/shorts/fLkiIBm-2ao" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/fLkiIBm-2ao/hqdefault.jpg"><span class="views" data-n>5B</span></div><div class="t" data-i18n="v2">Phasmophobia hayalet rehberi: Jinn</div><div class="m">Short</div></a>
+      <a class="vid" href="https://www.youtube.com/shorts/KHwq7imT6mM" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/KHwq7imT6mM/hqdefault.jpg"><span class="views" data-n>4,5B</span></div><div class="t" data-i18n="v3">Phasmophobia hayalet rehberi: Spirit</div><div class="m">Short</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=HwyoyySY8xw" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/HwyoyySY8xw/hqdefault.jpg"><span class="views" data-n>3,3B</span></div><div class="t" data-i18n="v4">Havit GK65 mikrofon incelemesi</div><div class="m" data-i18n="review">İnceleme</div></a>
     </div>
   </div>
 </section>
@@ -529,6 +550,7 @@ section:not(.ayin)::before{content:"";position:absolute;left:10%;right:10%;top:0
   <div class="wrap">
     <div class="head"><h2 data-i18n="vod_h">Son yayınlar.</h2><a class="more" href="https://kick.com/davoltaa/videos" target="_blank" rel="noopener" data-i18n="all_vods">Tüm yayın tekrarları →</a></div>
     <div class="grid4" id="vods"></div>
+    <a class="more" style="display:inline-block;margin-top:14px" href="videolar.html?tur=yayin" data-i18n="all_site_vods">Sitede tüm yayınlar ve klipler →</a>
   </div>
 </section>
 
@@ -549,14 +571,15 @@ section:not(.ayin)::before{content:"";position:absolute;left:10%;right:10%;top:0
       <div>
         <h3><span class="ic" style="width:28px;height:28px;background:rgba(83,252,24,.12);color:var(--kick)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h6v5h2V6h2V4h2V3h6v6h-2v2h-2v2h2v2h2v6h-6v-1h-2v-2h-2v-2H9v5H3z"/></svg></span><span data-i18n="kick_clips">Kick'te en son alınanlar</span></h3>
         <div class="grid2" id="kclips"></div>
+        <a class="more" style="display:inline-block;margin-top:14px" href="videolar.html?tur=klip" data-i18n="all_kclips">Tüm Kick klipleri →</a>
       </div>
       <div>
         <h3><span class="ic" style="width:28px;height:28px;background:rgba(54,229,211,.14);color:var(--accent2)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg></span><span data-i18n="kb_clips">KickBot'ta son klipler</span></h3>
         <div class="grid2">
-          <a class="vid" href="https://kickbot.com/clip/y2v2xf7leack" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kickbot.com/kickbot-hls/y2v2xf7leack/first_frame.jpg)"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb1">chrisjericho46 kırptı</div><div class="m" data-i18n="kbd1">2 gün önce</div></a>
-          <a class="vid" href="https://kickbot.com/clip/maqphz7m2izd" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kickbot.com/kickbot-hls/maqphz7m2izd/first_frame.jpg)"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb2">Nerisssaa kırptı</div><div class="m" data-i18n="kbd2">3 gün önce</div></a>
-          <a class="vid" href="https://kickbot.com/clip/pzbedxaltakp" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kickbot.com/kickbot-hls/pzbedxaltakp/first_frame.jpg)"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb2">Nerisssaa kırptı</div><div class="m" data-i18n="kbd3">12 gün önce</div></a>
-          <a class="vid" href="https://kickbot.com/clip/rinuf2fnuk6u" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(https://clips.kickbot.com/kickbot-hls/rinuf2fnuk6u/first_frame.jpg)"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb4">SoniK0002 kırptı</div><div class="m" data-i18n="kbd4">14 gün önce</div></a>
+          <a class="vid" href="https://kickbot.com/clip/y2v2xf7leack" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/y2v2xf7leack/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb1">chrisjericho46 kırptı</div><div class="m" data-i18n="kbd1">2 gün önce</div></a>
+          <a class="vid" href="https://kickbot.com/clip/maqphz7m2izd" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/maqphz7m2izd/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb2">Nerisssaa kırptı</div><div class="m" data-i18n="kbd2">3 gün önce</div></a>
+          <a class="vid" href="https://kickbot.com/clip/pzbedxaltakp" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/pzbedxaltakp/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb2">Nerisssaa kırptı</div><div class="m" data-i18n="kbd3">12 gün önce</div></a>
+          <a class="vid" href="https://kickbot.com/clip/rinuf2fnuk6u" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/rinuf2fnuk6u/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb4">SoniK0002 kırptı</div><div class="m" data-i18n="kbd4">14 gün önce</div></a>
         </div>
         <a class="more" style="display:inline-block;margin-top:14px" href="https://kickbot.com/clips/Davoltaa" target="_blank" rel="noopener" data-i18n="all_clips">93 klibin hepsi →</a>
       </div>
@@ -617,7 +640,7 @@ section:not(.ayin)::before{content:"";position:absolute;left:10%;right:10%;top:0
 <footer>
   <div class="wrap">
     <span>© 2026 Davolta Media</span>
-    <span><a href="links.html" data-i18n="all_links">Tüm linkler</a> · <a href="https://kick.com/davoltaa" target="_blank" rel="noopener">Kick</a> · <a href="https://www.youtube.com/@davoltaa" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/da.volta" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@davoltaaa" target="_blank" rel="noopener">TikTok</a></span>
+    <span><a href="videolar.html" data-i18n="all_videos2">Tüm videolar</a> · <a href="links.html" data-i18n="all_links">Tüm linkler</a> · <a href="https://kick.com/davoltaa" target="_blank" rel="noopener">Kick</a> · <a href="https://www.youtube.com/@davoltaa" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/da.volta" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@davoltaaa" target="_blank" rel="noopener">TikTok</a></span>
   </div>
 </footer>
 
@@ -628,9 +651,12 @@ section:not(.ayin)::before{content:"";position:absolute;left:10%;right:10%;top:0
 <script src="yildizlar.js" onerror="void 0"></script>
 <script>
 // Son yayının yıldızları: veri yildizlar.js (kick-oyun yayın bitince yazar ve GitHub'a yollar)
-window.renderSY=function(){
+window.renderSY=function(){ const sec=document.getElementById("yildizlar"); try{ renderSY0(); }catch(e){ sec.hidden=true; console.warn("yildizlar.js okunamadı",e); } };
+function renderSY0(){
   const S=window.SON_YAYIN, sec=document.getElementById("yildizlar");
-  if(!S||!S.basladi||!(S.toplam_mesaj||S.aboneler.length||S.kicks.length||S.yeni_takipciler.length)){ sec.hidden=true; return; }
+  if(!S||typeof S!=="object"||!S.basladi){ sec.hidden=true; return; }
+  ["aboneler","kicks","yeni_takipciler","en_cok_yazanlar","abonelik_hediye_edenler","bynogame","tiktok_hediye"].forEach(k=>{ if(!Array.isArray(S[k])) S[k]=[]; });
+  if(!(S.toplam_mesaj||S.aboneler.length||S.kicks.length||S.yeni_takipciler.length)){ sec.hidden=true; return; }
   sec.hidden=false;
   const en=document.documentElement.lang==="en", loc=en?"en-GB":"tr-TR";
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -654,22 +680,33 @@ window.renderSY=function(){
   const fl=S.yeni_takipciler||[];
   if(fl.length) side.push(box(T.fol,`<div class="chips2">${fl.slice(0,12).map(u=>`<span>${esc(u)}</span>`).join("")}${fl.length>12?`<span>+${fl.length-12} ${T.more}</span>`:""}</div>`,`${fl.length} ${T.people}`));
   document.getElementById("sy_side").innerHTML=side.join("");
-};
+}
 renderSY();
 (function(){const s=document.getElementById("yildizlar"); if(!s.hidden) new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){s.classList.add("in");o.disconnect();}}),{threshold:.25}).observe(s);})();
 </script>
 <script>
 (function(){
-  const D=window.DAVOLTA; if(!D) return;
-  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const fmt=n=>Number(n).toLocaleString("tr-TR");
+  const D0=window.DAVOLTA, DOK=!!(D0&&Array.isArray(D0.loyal)&&D0.loyal.length);
+  if(!DOK){ // Botrix/Kick verisi yok: bölümler boş kalmasın
+    document.getElementById("podium").innerHTML=veriYok(); ["sumstrip","loyal","gifters","gmonth","rest_l"].forEach(id=>{const e=document.getElementById(id); if(e) e.innerHTML="";});
+    const comm=document.querySelector("#topluluk .comm"); if(comm) comm.style.display="none";
+    document.getElementById("stage").innerHTML=veriYok(); document.getElementById("rest").style.display="none"; document.getElementById("ay_sub").textContent="";
+    window.renderAyin=function(){ document.getElementById("stage").innerHTML=veriYok(); };
+  }
+  const D=DOK?D0:{loyal:[],gifters:[],gifters_month:[],periods:{}};
+  if(!Array.isArray(D.gifters)) D.gifters=[]; if(!Array.isArray(D.gifters_month)) D.gifters_month=[];
+  const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt=n=>Number(n||0).toLocaleString("tr-TR");
+  try{ if(DOK){
   const p=D.loyal.slice(0,3), labels=["1.","2.","3."];
   document.getElementById("podium").innerHTML=p.map((x,i)=>`<div class="pod${i===0?" first":""}"><div class="rank">${labels[i]} <span data-i18n="${i===0?"crown":"r"+i}">${i===0?"Bir numara":"sıra"}</span></div><div class="nm">${esc(x.name)}</div><div class="lv"><span data-i18n="lvl">Seviye</span> ${x.level}</div><div class="stats"><div><b>${fmt(x.hours)}</b><span data-i18n="hrs">saat izleme</span></div><div><b>${fmt(x.xp)}</b><span>XP</span></div>${x.gifts?`<div><b>${x.gifts}</b><span data-i18n="gft">hediye abone</span></div>`:""}</div></div>`).join("");
-  const DAY=86400000, today=new Date(D.updated+"T12:00:00");
+  } }catch(e){ console.warn("data.js okunamadı",e); document.getElementById("podium").innerHTML=veriYok(); }
+  const DAY=86400000, today=new Date((D.updated||new Date().toISOString().slice(0,10))+"T12:00:00");
   const days=d=>d?Math.max(0,Math.round((today-new Date(d+"T12:00:00"))/DAY)):null;
   const thisMonth=new Date().toISOString().slice(0,7);
   const MSG=(window.DAVOLTA_MSG&&window.DAVOLTA_MSG.month===thisMonth&&window.DAVOLTA_MSG.users)||{};
   const msg=n=>{const v=MSG[n]??MSG[(n||"").toLowerCase()]; return v==null?"–":fmt(v);};
+  try{ if(DOK){
   document.getElementById("loyal").innerHTML=D.loyal.map((x,i)=>`<tr><td class="r">${i+1}</td><td class="n">${esc(x.name)}</td><td class="num">${x.level}</td><td class="num">${fmt(x.hours)} <span data-i18n="h_s">sa</span></td><td class="num hide-s">${fmt(x.xp)}</td><td class="num hide-s">${msg(x.name)}</td><td class="num hide-s">${x.gifts||"–"}</td><td class="num hide-s">${days(x.since)!=null?days(x.since)+" <span data-i18n=\"d_s\">gün</span>":"–"}</td><td class="num"><b>${fmt(x.score)}</b></td></tr>`).join("");
   const L20=D.loyal||[], sum=k=>L20.reduce((a,x)=>a+(+x[k]||0),0), msgTot=Object.values(MSG).reduce((a,v)=>a+(+v||0),0);
   const ST=document.documentElement.lang==="en"?["hours watched (top 20)","XP earned","gifted subs","Kick followers","chat messages"]:["saat izlendi (ilk 20)","XP kazanıldı","hediye abonelik","Kick takipçisi","sohbet mesajı"];
@@ -677,6 +714,7 @@ renderSY();
   document.getElementById("gifters").innerHTML=D.gifters.map(g=>`<li><b>${esc(g.name)}</b><span>${g.n} <span data-i18n="sub_s">abone</span></span></li>`).join("");
   const m=D.gifters_month[0];
   document.getElementById("gmonth").innerHTML=m?`<small data-i18n="gm">Bu ayın hediyecisi</small><b>${esc(m.name)}</b> · ${m.n} <span data-i18n="sub_s">abone</span>`:`<small data-i18n="gm">Bu ayın hediyecisi</small><span data-i18n="gm_none">Henüz yok, ilk sen ol</span>`;
+  } }catch(e){ console.warn("topluluk tablosu",e); const comm=document.querySelector("#topluluk .comm"); if(comm) comm.innerHTML=veriYok(); }
 
   // dönem kürsüsü (bugün / hafta / ay)
   const fig=(hue)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g${hue}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue} 70% 62%)"/><stop offset="1" stop-color="hsl(${hue} 60% 38%)"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="#0f1a1c" stroke="rgba(54,229,211,.5)" stroke-width="2"/><path d="M22 112c4-22 20-34 38-34s34 12 38 34" fill="url(#g${hue})"/><circle cx="60" cy="48" r="22" fill="url(#g${hue})"/><path d="M36 48a24 24 0 0 1 48 0" fill="none" stroke="#36e5d3" stroke-width="5" stroke-linecap="round"/><rect x="30" y="44" width="9" height="16" rx="4" fill="#36e5d3"/><rect x="81" y="44" width="9" height="16" rx="4" fill="#36e5d3"/><rect x="50" y="44" width="20" height="7" rx="3" fill="#0f1a1c"/></svg>`;
@@ -688,7 +726,7 @@ renderSY();
       h:"h",pts:"pts",d:"days following",m:"msgs",rest:"Everyone else (4–20)",none:"Nobody yet for this period. Join the stream and be first!"}};
   const hues=[42,195,22], order=[1,0,2]; let cur="month";
   const L=()=>T[document.documentElement.lang==="en"?"en":"tr"];
-  window.renderAyin=function(p){ cur=p||cur; const t=L(), P=(D.periods||{})[cur]||{ok:false,top:D.loyal||[]}, rows=P.top||[];
+  if(DOK) window.renderAyin=function(p){ cur=p||cur; const t=L(), P=(D.periods||{})[cur]||{ok:false,top:D.loyal||[]}, rows=P.top||[];
     document.getElementById("ay_h").textContent=t[cur];
     document.getElementById("ay_sub").textContent=P.ok?t.sub:t.wait[cur];
     const st=document.getElementById("stage");
@@ -713,19 +751,20 @@ renderSY();
         requestAnimationFrame(step); });
       setTimeout(()=>sp.classList.add("done"), reduce?0:DELAY[r]+DUR); }); };
   const sec0=document.getElementById("ayin");
-  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ countAyin(); o.disconnect(); } }),{threshold:.3}).observe(sec0);
-  renderAyin("month");
+  if(DOK){ new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ countAyin(); o.disconnect(); } }),{threshold:.3}).observe(sec0);
+    try{ renderAyin("month"); }catch(e){ console.warn("kürsü",e); document.getElementById("stage").innerHTML=veriYok(); } }
 
   // son yayınlar (vods.js)
-  (function(){ const V=window.DAVOLTA_VODS||[]; const el=document.getElementById("vods"); if(!el) return;
+  (function(){ const V=(Array.isArray(window.DAVOLTA_VODS)?window.DAVOLTA_VODS:[]).filter(v=>v&&/^[\w-]+$/.test(v.uuid||"")); const el=document.getElementById("vods"); if(!el) return;
     const en=()=>document.documentElement.lang==="en";
     const mon=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"], monE=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     window.renderVods=function(){ const E=en();
-      el.innerHTML=V.map(v=>{ const [y,m,d]=v.start.split("-"); const h=Math.floor(v.dur/3600), mi=Math.round(v.dur%3600/60);
+      if(!V.length){ el.innerHTML=veriYok(); return; }
+      el.innerHTML=V.map(v=>{ const [y,m,d]=String(v.start||"").split("-"); v.dur=+v.dur||0; v.views=+v.views||0; const h=Math.floor(v.dur/3600), mi=Math.round(v.dur%3600/60);
         const date=E?`${monE[+m-1]} ${+d}`:`${+d} ${mon[+m-1]}`, dur=E?`${h}h ${mi}m`:`${h} sa ${mi} dk`, w=E?`${v.views} views`:`${v.views} izlenme`;
-        return `<a class="vid vodc" href="https://kick.com/davoltaa/videos/${v.uuid}" target="_blank" rel="noopener"><div class="th wide"${v.img?` style="background-image:url(${v.img})"`:""}><span class="badge bl">${esc(v.game)}</span><span class="badge br">${dur}</span></div><div class="t">${esc(v.title)||"—"}</div><div class="m">${date} · ${w}</div></a>`; }).join(""); };
-    renderVods(); })();
-  const d=D.updated.split("-"); document.getElementById("cnote").insertAdjacentHTML("afterend",`<p class="note" style="margin-top:4px">⟳ ${d[2]}.${d[1]}.${d[0]}</p>`);
+        return `<a class="vid vodc" href="https://kick.com/davoltaa/videos/${v.uuid}" target="_blank" rel="noopener"><div class="th wide"${/^vod\/[\w-]+\.(jpg|webp)$/.test(v.img||"")?` data-bg="${v.img}"`:""}><span class="badge bl">${esc(v.game)}</span><span class="badge br">${dur}</span></div><div class="t">${esc(v.title)||"—"}</div><div class="m">${m?date+" · ":""}${w}</div></a>`; }).join(""); if(window.lazyBg) lazyBg(el); };
+    try{ renderVods(); }catch(e){ console.warn("vods.js",e); el.innerHTML=veriYok(); } })();
+  if(typeof D.updated==="string"){ const d=D.updated.split("-"); document.getElementById("cnote").insertAdjacentHTML("afterend",`<p class="note" style="margin-top:4px">⟳ ${esc(d[2])}.${esc(d[1])}.${esc(d[0])}</p>`); }
 })();
 </script>
 <script>
@@ -741,13 +780,13 @@ const EN={
  live_h:"The stream lives here.",live_more:"Open on Kick →",live_sub:"Every day, Turkey time. When offline, the last stream shows.",chat_h:"Live chat",dc_n:"Join",dc_h:"Community server",follow:"Follow",donate:"Donate",
  top_h:"Most watched.",all_shorts:"All Shorts →",
  v1:"NFS 2 online in the browser",v2:"Phasmophobia ghost guide: Jinn",v3:"Phasmophobia ghost guide: Spirit",v4:"Havit GK65 microphone review",review:"Review",
- long_h:"Fresh uploads.",all_videos:"All videos →",
+ long_h:"Fresh uploads.",all_videos:"All videos →",all_videos2:"All videos",all_site_vods:"All streams and clips on the site →",
  d1:"143 views · 2 days ago",l2:"GTA 6 with Turkish subtitles · Episode 1",d2:"37 views · 11 days ago",d3:"56 views · 13 days ago",l4:"Escape The Backrooms · all endings, one sitting",d4:"234 views · 2 months ago",
  sy_h:"Stars of the last stream.",sy_chat:"Most active in chat",
  vod_h:"Latest streams.",all_vods:"All past streams →",
  vd1:"Nov 29",vd2:"Nov 28",vd3:"Nov 27",vd4:"Nov 26",h754:"7h 54m",h745:"7h 45m",h456:"4h 56m",h335:"3h 35m",w72:"72 views",w68:"68 views",w92:"92 views",w56:"56 views",
  clip_h:"Clips.",kick_clips:"Latest on Kick",kb_clips:"Latest on KickBot",
- kb1:"Clipped by chrisjericho46",kb2:"Clipped by Nerisssaa",kb4:"Clipped by SoniK0002",kbd1:"2 days ago",kbd2:"3 days ago",kbd3:"12 days ago",kbd4:"14 days ago",all_clips:"All 93 clips →",
+ kb1:"Clipped by chrisjericho46",kb2:"Clipped by Nerisssaa",kb4:"Clipped by SoniK0002",kbd1:"2 days ago",kbd2:"3 days ago",kbd3:"12 days ago",kbd4:"14 days ago",all_clips:"All 93 clips →",all_kclips:"All Kick clips →",
  br_h:"Someone who actually uses your product.",
  o1h:"Product review",o1p:"An honest, simple review video plus 2–3 Shorts. Headsets, microphones, keyboards, streaming gear.",
  o2h:"Live integration",o2p:"Using the product on Kick streams, talking about it in chat, sharing the link via panel and chat command.",
@@ -841,10 +880,11 @@ setLang(saved || ((navigator.language||"tr").toLowerCase().startsWith("tr") ? "t
 (function(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   // son Kick klipleri
-  const C=window.DAVOLTA_CLIPS||[], box=document.getElementById("kclips");
+  const C=(Array.isArray(window.DAVOLTA_CLIPS)?window.DAVOLTA_CLIPS:[]).filter(c=>c&&/^clip_\w+$/.test(c.id||"")), box=document.getElementById("kclips");
   if(box){ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const fd=s=>{const m=Math.floor(s/60),x=s%60;return m+":"+String(x).padStart(2,"0")};
-    box.innerHTML=C.slice(0,4).map(c=>`<a class="vid" href="https://kick.com/davoltaa/clips/${c.id}" target="_blank" rel="noopener"><div class="th wide" style="background-image:url(${c.thumb})"><span class="badge br">${fd(c.dur)}</span></div><div class="t">${esc(c.title)||"—"}</div><div class="m">${esc(c.game)} · ${esc(c.by)}</div></a>`).join(""); }
+    const safe=u=>/^https:\/\/[^\s"'<>()]+$/.test(u||"")?u:"";
+    box.innerHTML=!C.length?veriYok():C.slice(0,4).map(c=>`<a class="vid" href="https://kick.com/davoltaa/clips/${c.id}" target="_blank" rel="noopener"><div class="th wide"${safe(c.thumb)?` data-bg="${safe(c.thumb)}"`:""}><span class="badge br">${fd(+c.dur||0)}</span></div><div class="t">${esc(c.title)||"—"}</div><div class="m">${esc(c.game)} · ${esc(c.by)}</div></a>`).join(""); }
   // bölüm görününce başlık parıltısı
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in-view"); io.unobserve(e.target);} }),{threshold:.25});
   document.querySelectorAll("section").forEach(s=>io.observe(s));
@@ -867,5 +907,6 @@ setLang(saved || ((navigator.language||"tr").toLowerCase().startsWith("tr") ? "t
     requestAnimationFrame(loop); })(0);
 })();
 </script>
+<script>if(window.lazyBg) lazyBg();</script>
 </body>
 </html>
