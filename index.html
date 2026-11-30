@@ -367,6 +367,25 @@ footer a:hover{color:var(--text)}
 .kg-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--line);color:var(--text);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40}
 @media(max-width:820px){.kg-btn .kg-nm{display:none}.kg-btn.in{padding:3px}.kg-pan{right:12px}}
 @media(max-width:420px){.kg-btn:not(.in) .kg-tx{font-size:12px}.top .wrap{padding:0 14px}}
+
+/* Canlı durum + geri sayım */
+.live .cd{color:var(--muted);font-weight:500}
+.live .lx{display:none}
+.live.on{color:#eaffdf;background:rgba(83,252,24,.14);border-color:rgba(83,252,24,.6);box-shadow:0 0 22px rgba(83,252,24,.22);cursor:pointer}
+.live.on .lx{display:inline}.live.on [data-i18n="live"],.live.on .cd{display:none}
+.live.on .lx b{color:var(--kick);letter-spacing:.06em}
+.live.on .dot,.cdl .dot{animation:lpulse 1.4s ease-out infinite}
+@keyframes lpulse{0%{box-shadow:0 0 0 0 rgba(83,252,24,.7)}100%{box-shadow:0 0 0 9px rgba(83,252,24,0)}}
+.livet{margin-top:16px;font-size:14px;color:var(--muted);max-width:46ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.livet b{color:var(--text);font-weight:600}
+.cdl{margin-top:6px;font-size:14px;color:var(--accent2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cdl:empty{display:none}
+.cdl .t{font:700 15px var(--display);color:var(--accent);text-shadow:0 0 12px rgba(54,229,211,.45);font-variant-numeric:tabular-nums}
+.cdl .dot{flex:none}
+.cdl .ttl{flex-basis:100%;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clock.on .sub[data-i18n]{display:none}
+.side .big.on{color:var(--kick);text-shadow:0 0 18px rgba(83,252,24,.55);font-size:36px;letter-spacing:.04em}
+@media(max-width:600px){.livet{max-width:100%}.live.on .lx .g{display:none}}
 </style>
 </head>
 <body>
@@ -399,7 +418,7 @@ footer a:hover{color:var(--text)}
 <div class="hero">
   <div class="wrap">
     <div>
-      <span class="live"><span class="dot"></span><span data-i18n="live">Her gün 22:00 · Kick'te canlı</span></span>
+      <span class="live" id="heroLive"><span class="dot"></span><span data-i18n="live">Her gün 22:00 · Kick'te canlı</span></span>
       <h1>Davol<em>ta</em></h1>
       <p class="lead" data-i18n="lead">Hiç bilmediğim oyunlara dalıyorum, bakalım ne çıkacak.</p>
       <div class="cta">
@@ -458,7 +477,7 @@ footer a:hover{color:var(--text)}
       <div class="lv-main">
         <div class="player"><iframe src="https://player.kick.com/davoltaa?muted=true&autoplay=false" title="Davolta Kick" allowfullscreen loading="lazy"></iframe></div>
         <div class="side">
-          <div class="clock"><div class="big">22:00</div><div class="sub" data-i18n="live_sub">Her gün, Türkiye saatiyle. Yayın kapalıysa son yayın görünür.</div></div>
+          <div class="clock" id="liveClock"><div class="big" id="liveBig">22:00</div><div><div class="sub" data-i18n="live_sub">Her gün, Türkiye saatiyle. Yayın kapalıysa son yayın görünür.</div><div class="cdl" id="liveInfo"></div></div></div>
           <div class="row">
             <a class="btn kick" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="follow">Takip et</a>
             <a class="btn ghost" href="https://discord.gg/ePPK7vJ6" target="_blank" rel="noopener">Discord</a>
@@ -816,6 +835,47 @@ setLang(saved || ((navigator.language||"tr").toLowerCase().startsWith("tr") ? "t
   if(fresh&&me()) pan.hidden=false; // ilk girişte paneli aç
   // Oturum belgesini arka uçta doğrulat (sahteyse çıkış yap)
   if(tok()) fetch(API+"/me",{headers:{Authorization:"Bearer "+tok()}}).then(r=>{ if(r.status===401){ put(null); renderGiris(); } }).catch(()=>{});
+})();
+</script>
+<script>
+// Canlı yayın durumu + sonraki yayına geri sayım. Veri: Worker /canli (Kick API, 45 sn önbellek).
+(function(){
+  const API="https://davolta-giris.davolta.workers.dev/canli";
+  const badge=document.getElementById("heroLive"), big=document.getElementById("liveBig"), info=document.getElementById("liveInfo");
+  if(!badge||!big||!info) return;
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const lx=document.createElement("span"); lx.className="lx"; badge.appendChild(lx);
+  const cd=document.createElement("span"); cd.className="cd"; badge.appendChild(cd);
+  const ttl=document.createElement("p"); ttl.className="livet"; ttl.hidden=true; badge.insertAdjacentElement("afterend",ttl);
+  badge.addEventListener("click",()=>{ if(badge.classList.contains("on")) document.getElementById("canli").scrollIntoView({behavior:"smooth"}); });
+  let S={live:false};
+  const en=()=>document.documentElement.lang==="en";
+  // Sonraki 22:00 (Türkiye, UTC+3 = 19:00 UTC); ziyaretçinin saat diliminden bağımsız
+  function next(){ const n=new Date(), t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),19,0,0)); if(n>=t) t.setUTCDate(t.getUTCDate()+1); return t-n; }
+  const soon=()=>{ const ms=next(); return ms>=86400000-30*60000; }; // 22:00–22:30 arası, yayın henüz açılmadıysa
+  function fmt(ms,sec){ const s=Math.floor(ms/1000), h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60, p=n=>String(n).padStart(2,"0");
+    if(en()) return h?`${h}h ${p(m)}m${sec?` ${p(x)}s`:""}`:`${m}m${sec?` ${p(x)}s`:""}`;
+    return h?`${h} sa ${p(m)} dk${sec?` ${p(x)} sn`:""}`:`${m} dk${sec?` ${p(x)} sn`:""}`; }
+  function render(){
+    const E=en(), f=n=>Number(n||0).toLocaleString(E?"en-GB":"tr-TR");
+    if(S.live){
+      badge.classList.add("on"); badge.title=S.title||"";
+      lx.innerHTML=`<b>${E?"LIVE NOW":"ŞU AN CANLI"}</b>${S.game?`<span class="g"> · ${esc(S.game)}</span>`:""} · 👁 ${f(S.viewers)}`;
+      ttl.hidden=!S.title; ttl.innerHTML=S.title?`<b>${E?"Now":"Şimdi"}:</b> ${esc(S.title)}`:"";
+      big.classList.add("on"); big.textContent=E?"LIVE":"CANLI"; big.parentNode.classList.add("on");
+      info.innerHTML=`<span class="dot"></span><span>${S.game?esc(S.game)+" · ":""}<b class="t">${f(S.viewers)}</b> ${E?"watching":"izleyici"}</span>${S.title?`<span class="ttl">${esc(S.title)}</span>`:""}`;
+      return;
+    }
+    badge.classList.remove("on"); badge.title=""; ttl.hidden=true; big.classList.remove("on"); big.textContent="22:00"; big.parentNode.classList.remove("on");
+    if(soon()){ cd.textContent=E?" · starting soon":" · birazdan başlıyor"; info.innerHTML=`<span>${E?"Starting soon":"Yayın birazdan başlıyor"}</span>`; return; }
+    const ms=next();
+    cd.textContent=E?` · in ${fmt(ms)}`:` · ${fmt(ms)} sonra`;
+    info.innerHTML=`<span>${E?"Next stream in":"Sonraki yayına"}</span><span class="t">${fmt(ms,true)}</span>`;
+  }
+  async function poll(){ try{ const r=await fetch(API,{cache:"no-store"}); if(r.ok){ const j=await r.json(); S=j&&j.live?j:{live:false}; } }catch(e){ S={live:false}; } render(); }
+  window.renderCanli=o=>{ if(o) S=o; render(); };
+  render(); poll(); setInterval(poll,60000); setInterval(()=>{ if(!S.live) render(); },1000);
+  document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",render));
 })();
 </script>
 </body>

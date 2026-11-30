@@ -70,6 +70,19 @@ export default {
 
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
 
+    // 0) Canlı yayın durumu (sitedeki rozet için), 45 sn önbellekli
+    if (url.pathname === "/canli") {
+      const h = { "Content-Type": "application/json", "Cache-Control": "public, max-age=30", ...cors(req) };
+      const cache = caches.default, key = new Request("https://cache.davolta/canli");
+      let hit = await cache.match(key);
+      if (!hit) {
+        const data = await canliDurum(env).catch(() => ({ live: false, err: true }));
+        hit = new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=45" } });
+        await cache.put(key, hit.clone());
+      }
+      return new Response(hit.body, { headers: h });
+    }
+
     // 1) Girişi başlat
     if (url.pathname === "/login") {
       const back = pickOrigin(url.searchParams.get("r"));
@@ -136,3 +149,39 @@ export default {
     return new Response("yok", { status: 404 });
   },
 };
+
+// ---- Canlı yayın durumu ----
+// Önce Kick'in resmi API'si (uygulama token'ı ile, sadece okuma), olmazsa eski v2 ucu.
+async function appToken(env) {
+  const cache = caches.default, key = new Request("https://cache.davolta/apptoken");
+  const hit = await cache.match(key);
+  if (hit) return hit.text();
+  const r = await fetch("https://id.kick.com/oauth/token", {
+    method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type: "client_credentials", client_id: env.KICK_CLIENT_ID, client_secret: env.KICK_CLIENT_SECRET }),
+  });
+  if (!r.ok) throw new Error("apptoken " + r.status);
+  const j = await r.json();
+  const ttl = Math.max(60, Math.min(+j.expires_in || 3600, 86400) - 300);
+  await cache.put(key, new Response(j.access_token, { headers: { "Cache-Control": "max-age=" + ttl } }));
+  return j.access_token;
+}
+
+async function canliDurum(env) {
+  try {
+    const tok = await appToken(env);
+    const r = await fetch("https://api.kick.com/public/v1/channels?slug=davoltaa", { headers: { Authorization: "Bearer " + tok } });
+    if (r.ok) {
+      const c = ((await r.json()).data || [])[0];
+      if (c) {
+        const s = c.stream || {};
+        return { live: !!s.is_live, title: c.stream_title || "", game: (c.category || {}).name || "", viewers: +s.viewer_count || 0, started: s.start_time || null, src: "v1" };
+      }
+    }
+  } catch (e) { console.log("canli v1:", String(e)); }
+  const r2 = await fetch("https://kick.com/api/v2/channels/davoltaa", { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" } });
+  if (!r2.ok) return { live: false, err: true };
+  const ls = (await r2.json()).livestream;
+  if (!ls) return { live: false, src: "v2" };
+  return { live: !!ls.is_live, title: ls.session_title || "", game: ((ls.categories || [])[0] || {}).name || "", viewers: +ls.viewer_count || 0, started: ls.start_time || ls.created_at || null, src: "v2" };
+}
