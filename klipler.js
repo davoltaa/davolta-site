@@ -1,0 +1,82 @@
+window.DAVOLTA_CLIPS=[
+ {
+  "id": "clip_01M8JK6BGAMR503YJSJ9AB7WVX",
+  "title": "Pervane adam",
+  "thumb": "https://clips.kick.com/clips/95/clip_01M8JK6BGAMR503YJSJ9AB7WVX/thumbnail.webp",
+  "dur": 57,
+  "views": 1,
+  "game": "Just Chatting",
+  "by": "Davoltaa",
+  "at": "2026-11-29"
+ },
+ {
+  "id": "clip_01M8CG4XSZA8DA0V5CQXGNKRXJ",
+  "title": "Maniac",
+  "thumb": "https://clips.kick.com/clips/53/clip_01M8CG4XSZA8DA0V5CQXGNKRXJ/thumbnail.webp",
+  "dur": 39,
+  "views": 1,
+  "game": "Just Chatting",
+  "by": "Davoltaa",
+  "at": "2026-11-26"
+ },
+ {
+  "id": "clip_01M7P6F68NMPTZE0XWMARFQMBP",
+  "title": "Mahşer yerinden nasıl kurtulduk ak ",
+  "thumb": "https://clips.kick.com/clips/17/clip_01M7P6F68NMPTZE0XWMARFQMBP/thumbnail.webp",
+  "dur": 42,
+  "views": 9,
+  "game": "Just Chatting",
+  "by": "Davoltaa",
+  "at": "2026-11-18"
+ },
+ {
+  "id": "clip_01M7NC3R56JKY2JSF9DGEHPB8H",
+  "title": "deneme",
+  "thumb": "https://clips.kick.com/clips/8a/clip_01M7NC3R56JKY2JSF9DGEHPB8H/thumbnail.webp",
+  "dur": 30,
+  "views": 3,
+  "game": "Just Chatting",
+  "by": "ZeynePUlaan",
+  "at": "2026-11-17"
+ },
+ {
+  "id": "clip_01M7N5A6SWE6XG1PFW9VZNRY3H",
+  "title": "La ibo çok kötü düşen ha",
+  "thumb": "https://clips.kick.com/clips/9f/clip_01M7N5A6SWE6XG1PFW9VZNRY3H/thumbnail.webp",
+  "dur": 41,
+  "views": 2,
+  "game": "Just Chatting",
+  "by": "Davoltaa",
+  "at": "2026-11-17"
+ },
+ {
+  "id": "clip_01M7AFYKZDXEW200RDR48KRT32",
+  "title": "Problem",
+  "thumb": "https://clips.kick.com/clips/0a/clip_01M7AFYKZDXEW200RDR48KRT32/thumbnail.webp",
+  "dur": 180,
+  "views": 2,
+  "game": "Wardogs",
+  "by": "Davoltaa",
+  "at": "2026-11-13"
+ },
+ {
+  "id": "clip_01M7391JHK3P8KKRTW3QFAV3R4",
+  "title": "taklacı helikopoterci",
+  "thumb": "https://clips.kick.com/clips/28/clip_01M7391JHK3P8KKRTW3QFAV3R4/thumbnail.webp",
+  "dur": 26,
+  "views": 7,
+  "game": "Wardogs",
+  "by": "Davoltaa",
+  "at": "2026-11-10"
+ },
+ {
+  "id": "clip_01M71GJYANPYET49YRTDCN3JNX",
+  "title": "epic scene",
+  "thumb": "https://clips.kick.com/clips/af/clip_01M71GJYANPYET49YRTDCN3JNX/thumbnail.webp",
+  "dur": 20,
+  "views": 6,
+  "game": "Wardogs",
+  "by": "Davoltaa",
+  "at": "2026-11-10"
+ }
+];
