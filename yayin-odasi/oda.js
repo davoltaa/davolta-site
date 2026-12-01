@@ -70,7 +70,12 @@
     // Kamp sayfası: tema fabrikası (?tema=v2 ve dunya_v2.js yüklüyse v2, değilse v1). Ana sayfa küçük sahne.
     sahne = TAM && window.KampDunyasi && typeof window.KampDunyasi.yeni === "function" ? window.KampDunyasi.yeni(document.getElementById("yoSahne"), sec) : new Sinif(document.getElementById("yoSahne"), sec);
     // Ambiyans sesi (WebAudio, dosya yok; varsayılan kapalı): sadece kamp sayfasında
-    if (TAM && window.KampSes) { try { new window.KampSes().arayuz(kap.querySelector(".yo-dugmeler")); } catch (e) {} }
+    if (TAM && window.KampSes) { try {
+      const ses = new window.KampSes(); ses.arayuz(kap.querySelector(".yo-dugmeler"));
+      // Gitar: ambiyans açıksa ve sahnede biri gitar başındaysa, ortak saatle çalar
+      if (typeof ses.saatKaynagi === "function" && typeof sahne.ortakZaman === "function") ses.saatKaynagi(() => sahne.ortakZaman());
+      if (typeof ses.gitarKaynagi === "function" && typeof sahne.gitarCaliyor === "function") ses.gitarKaynagi(() => sahne.gitarCaliyor());
+    } catch (e) {} }
     window.YO_SAHNE = sahne;
     // Bütün karakterler (çadır şeridi için): son 60
     try { const r = await fetch(API + "/karakterler?son=60"); if (r.ok) ((await r.json()).items || []).forEach((k) => kar.set(lc(k.ad), { ad: k.ad, g: k.g })); } catch (e) {}
