@@ -210,7 +210,7 @@
       const parmak = new Map(); let surukle = null, sikistir = null;
       const nokta = e => { const r = c.getBoundingClientRect(), d = this.dpr || 1; return { x: (e.clientX - r.left) * d, y: (e.clientY - r.top) * d }; };
       c.addEventListener('wheel', e => {
-        if (!this.kameraAcik) return; e.preventDefault(); this.takip = 'elle';
+        if (!this.kameraAcik) return; e.preventDefault(); this.kamTakip = 'elle';
         const p = nokta(e); this._yakinlas(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0015)), p.x, p.y);
       }, { passive: false });
       c.addEventListener('pointerdown', e => {
@@ -226,9 +226,9 @@
         if (!this.kameraAcik) return;
         if (sikistir && parmak.size >= 2) {
           const [a, b] = [...parmak.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
-          this.takip = 'elle'; const hedef = sikistir.z * d / Math.max(10, sikistir.d); this._yakinlas(hedef / this.kam.z, (a.x + b.x) / 2, (a.y + b.y) / 2);
+          this.kamTakip = 'elle'; const hedef = sikistir.z * d / Math.max(10, sikistir.d); this._yakinlas(hedef / this.kam.z, (a.x + b.x) / 2, (a.y + b.y) / 2);
         } else if (surukle) {
-          surukle.hareket = Math.max(surukle.hareket, Math.hypot(p.x - surukle.x, p.y - surukle.y)); if (surukle.hareket >= 6 * (this.dpr || 1)) this.takip = 'elle';
+          surukle.hareket = Math.max(surukle.hareket, Math.hypot(p.x - surukle.x, p.y - surukle.y)); if (surukle.hareket >= 6 * (this.dpr || 1)) this.kamTakip = 'elle';
           this.kam.x = surukle.kx - (p.x - surukle.x) / this.kam.z; this.kam.y = surukle.ky - (p.y - surukle.y) / this.kam.z; this._kameraSinirla();
         }
       });
@@ -240,14 +240,14 @@
         else if (parmak.size === 1) { const q = [...parmak.values()][0]; surukle = { x: q.x, y: q.y, kx: this.kam.x, ky: this.kam.y, t: 0, hareket: 99 }; }
       };
       c.addEventListener('pointerup', birak); c.addEventListener('pointercancel', birak);
-      c.addEventListener('dblclick', e => { if (!this.kameraAcik) return; this.takip = 'elle'; const p = nokta(e); this._yakinlas(1.6, p.x, p.y); });
+      c.addEventListener('dblclick', e => { if (!this.kameraAcik) return; this.kamTakip = 'elle'; const p = nokta(e); this._yakinlas(1.6, p.x, p.y); });
     }
     _tikla(x, y) {
       for (const b of this._dugmeler || []) if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) { b.f(); return; }
       // iskelenin kendisine tıklayınca iskele ekranı; iskele ekranında giriş tabelası / alt yol başı → kamp
       const k = this.kam, wx = k.x + x / k.z, wy = k.y + y / k.z;
-      if (k.bolge === 'kamp' && Math.abs(wx - ISK.x) < 18 && wy > ISK.y0 - 26 && wy < DH) { if (this.kameraAcik) this.takip = 'elle'; this.gorunum('iskele'); }
-      else if (k.bolge === 'iskele' && Math.abs(wx - GIRIS.x) < 22 && wy > ALT - 34) { if (this.kameraAcik) this.takip = 'elle'; this.gorunum('kamp'); }
+      if (k.bolge === 'kamp' && Math.abs(wx - ISK.x) < 18 && wy > ISK.y0 - 26 && wy < DH) { if (this.kameraAcik) this.kamTakip = 'elle'; this.gorunum('iskele'); }
+      else if (k.bolge === 'iskele' && Math.abs(wx - GIRIS.x) < 22 && wy > ALT - 34) { if (this.kameraAcik) this.kamTakip = 'elle'; this.gorunum('kamp'); }
     }
     // ================================================================ kamera takibi
     // giriş yapanın karakteri varsa onu yumuşakça izler (iskeleye giderse kamera da geçer);
@@ -266,12 +266,12 @@
     }
     _kameraTakip(now) {
       const k = this.kam, dt = this._takipSon ? Math.min(100, Math.max(0, now - this._takipSon)) : 16; this._takipSon = now;
-      if (!this.kameraAcik || this.takip === 'elle' || this.takip === 'sabit' || !k.z) return;
+      if (!this.kameraAcik || this.kamTakip === 'elle' || this.kamTakip === 'sabit' || !k.z) return;
       const ben = this._benBul();
       let hx, hy, tau;
-      if (ben) { hx = ben.x; hy = ben.serit - 12; tau = 450; this.takip = 'ben'; }
+      if (ben) { hx = ben.x; hy = ben.serit - 12; tau = 450; this.kamTakip = 'ben'; }
       else {
-        this.takip = 'kalabalik';
+        this.kamTakip = 'kalabalik';
         if (!this._kal) this._kal = { ad: 'ates', x: ATES.x, y: ATES.y - 4, t: now - 2000 };
         if (now - this._kal.t > 8000) this._kal = this._kalabalik(now);
         hx = this._kal.x; hy = this._kal.y; tau = 3500;
@@ -1558,19 +1558,19 @@
       const [wx, wy] = k.bolge === 'kamp' ? [ISK.x, ISK.y0 - 30] : [GIRIS.x, ALT - 40];   // iskelenin / giriş tabelasının hemen üstü
       const ust = pad * 2 + sh, bx = sinir((wx - k.x) * k.z - bw / 2, pad, this.c.width - bw - pad - (this.kameraAcik ? sh + pad : 0)), by = sinir((wy - k.y) * k.z - sh, ust, this.c.height - sh - pad);
       kutu(bx, by, bw, sh, '#ffc83d'); c.fillStyle = '#ffe7b0'; c.fillText(bt, bx + pad, by + sh / 2 + d);
-      this._dugmeler.push({ x: bx, y: by, w: bw, h: sh, f: () => { if (this.kameraAcik) this.takip = 'elle'; this.gorunum(this.kam.bolge === 'kamp' ? 'iskele' : 'kamp'); } });
+      this._dugmeler.push({ x: bx, y: by, w: bw, h: sh, f: () => { if (this.kameraAcik) this.kamTakip = 'elle'; this.gorunum(this.kam.bolge === 'kamp' ? 'iskele' : 'kamp'); } });
       // takip durduysa: karakterime dön / otomatik kamera
-      if (this.kameraAcik && this.takip === 'elle') {
+      if (this.kameraAcik && this.kamTakip === 'elle') {
         const ben = this._benBul(), yt = ben ? '◎ Karakterime dön' : '◎ Otomatik kamera', tw2 = Math.ceil(c.measureText(yt).width) + pad * 2;
         kutu(pad, pad, tw2, sh, '#36e5d3'); c.fillStyle = '#d8fffa'; c.fillText(yt, pad + pad, pad + sh / 2 + d);
-        this._dugmeler.push({ x: pad, y: pad, w: tw2, h: sh, f: () => { this.takip = null; this._kal = null; this._takipSon = 0; } });
+        this._dugmeler.push({ x: pad, y: pad, w: tw2, h: sh, f: () => { this.kamTakip = null; this._kal = null; this._takipSon = 0; } });
       }
       if (!this.kameraAcik) return;   // kamera kapalıysa +/− yok
       // + / −
       const z = Math.round(sh), zx = this.c.width - z - pad, zy = this.c.height - z * 2 - pad - d * 4;
       kutu(zx, zy, z, z); kutu(zx, zy + z + d * 4, z, z);
       c.fillStyle = '#f2fbfa'; c.textAlign = 'center'; c.fillText('+', zx + z / 2, zy + z / 2 + d); c.fillText('−', zx + z / 2, zy + z * 1.5 + d * 4 + d); c.textAlign = 'left';
-      this._dugmeler.push({ x: zx, y: zy, w: z, h: z, f: () => { this.takip = 'elle'; this._yakinlas(1.35, this.c.width / 2, this.c.height / 2); } }, { x: zx, y: zy + z + d * 4, w: z, h: z, f: () => { this.takip = 'elle'; this._yakinlas(1 / 1.35, this.c.width / 2, this.c.height / 2); } });
+      this._dugmeler.push({ x: zx, y: zy, w: z, h: z, f: () => { this.kamTakip = 'elle'; this._yakinlas(1.35, this.c.width / 2, this.c.height / 2); } }, { x: zx, y: zy + z + d * 4, w: z, h: z, f: () => { this.kamTakip = 'elle'; this._yakinlas(1 / 1.35, this.c.width / 2, this.c.height / 2); } });
     }
   }
 
