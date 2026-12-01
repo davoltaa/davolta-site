@@ -720,8 +720,24 @@
       { sol: [1, 0], sag: [1, 0], dx: -1, kolA: 'bukuk', kolO: 'bukuk' }, { bob: 1, kolA: 'normal', kolO: 'one', ...M },
       { sol: [-1, 0], sag: [-1, 0], dx: 1, kolA: 'bukuk', kolO: 'bukuk' }, { bob: 1, kolA: 'one', kolO: 'normal', ...M }] },
   };
-  Object.values(DANS).forEach(d => { d.n = d.kare.length; d.dy = d.dy || d.kare.map(() => 0); });
+  // 128 BPM: her dans karesi yarım vuruş (≈234 ms). Döngü = n/2 vuruş, yani hep vuruşa oturur.
+  const BPM = 128, VURUS_MS = 60000 / BPM;
+  Object.values(DANS).forEach(d => { d.n = d.kare.length; d.dy = d.dy || d.kare.map(() => 0); d.vurus = d.n / 2; d.ms = VURUS_MS / 2; });
   const DANSLAR = Object.keys(DANS);
+
+  const yumusak = x => 0.5 - 0.5 * Math.cos(Math.PI * x);   // ease-in-out
+  /** Yumuşak dans durumu: t (ms, tercihen ortak saat) → { i: kare, dy: yumuşatılmış dikey kayma (piksel, ondalıklı),
+   *  vurus: vuruş içindeki faz 0..1 }. Kareler vuruşa oturur; dy kareler arasında yumuşak geçer ve her vuruşta
+   *  hafif bir "groove" esneme eklenir. Çizerken: drawImage(sheet, i*32, 0, 32, 32, x, y + dy*olcek, ...) */
+  function dansAt(ad, t, bpm = BPM) {
+    const d = DANS[ad]; if (!d) return null;
+    const vms = 60000 / bpm, dongu = vms * d.vurus;
+    const p = (((t % dongu) + dongu) % dongu) / dongu * d.n;
+    const i = Math.floor(p) % d.n, fr = p - Math.floor(p), j = (i + 1) % d.n;
+    const vf = (((t % vms) + vms) % vms) / vms;
+    const groove = d.dy.some(v => v) ? 0 : -Math.sin(Math.PI * vf) * 0.8;   // zıplamayan danslarda vuruşta hafif esneme
+    return { i, dy: d.dy[i] + (d.dy[j] - d.dy[i]) * yumusak(fr) + groove, vurus: vf };
+  }
 
   const dansOnbellek = new Map();
   /** Tek dans: n×32 genişliğinde, 32 yüksekliğinde şerit canvas (önbellekli). Kare i: drawImage(c, i*32, 0, 32, 32, ...) + DANS[ad].dy[i] */
@@ -790,7 +806,7 @@
   window.YOKarakter = {
     SECENEK, PALET, VARSAYILAN, SABLON, SET, ANIM, SIRA, SEVIN_DY: [0, -5, -8, -1], dogrula, rastgele, kullanicidan, sheet,
     mahkumSheet: g => sheet(g, { mahkum: true }),
-    DANS, DANSLAR, dansSheet,
+    DANS, DANSLAR, dansSheet, dansAt, BPM,
     dansKare: (g, ad, i) => { const d = DANS[ad]; return d ? kare(hazirla(g), d.kare[((i % d.n) + d.n) % d.n]) : null; },
     kare: (g, poz, mahkum = false) => kare(hazirla(g, mahkum), poz),
   };

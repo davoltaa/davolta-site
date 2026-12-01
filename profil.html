@@ -82,7 +82,7 @@ main{padding:40px 0 70px}
 .kol{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .ko{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;display:flex;flex-direction:column;gap:2px;font-size:12px}
 .ko span{font-size:24px}.ko b{font:700 12.5px var(--body)}.ko small{color:var(--muted)}
-.ko.n1{border-color:rgba(91,139,214,.6)}.ko.n2{border-color:rgba(231,180,90,.7);background:rgba(231,180,90,.08)}.ko.yok{opacity:.45}
+.ko.n1{border-color:rgba(78,168,255,.65)}.ko.n2{border-color:rgba(178,107,255,.7);background:rgba(178,107,255,.08)}.ko.n3{border-color:rgba(255,200,61,.75);background:rgba(255,200,61,.09)}.ko.yok{opacity:.45}
 .rzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .rzc{display:flex;align-items:center;gap:12px;background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
 .rzc .ri{font-size:26px;line-height:1;filter:drop-shadow(0 0 8px rgba(54,229,211,.35))}
@@ -127,6 +127,8 @@ main{padding:40px 0 70px}
 <script src="ortak.js"></script>
 <script src="yayin-odasi/karakter.js"></script>
 <script src="yayin-odasi/avatar.js"></script>
+<script src="yayin-odasi/ganimet.js"></script>
+<script src="yayin-odasi/ganimet_site.js"></script>
 <script>
 (function(){
   const API="https://davolta-giris.davolta.workers.dev";
@@ -261,14 +263,15 @@ main{padding:40px 0 70px}
     koleksiyonGoster(shown);
   }
   // Kamp işleri koleksiyonu (Worker /koleksiyon): bulunanlar sayısıyla, bulunmayanlar "?" (sürpriz kalsın)
-  const KEMO={hamsi:"🐟",levrek:"🐟",cipura:"🐠",lufer:"🐟",eski_bot:"👢",kalkan:"🐡",altin_balik:"🐠",ay_baligi:"🌙",komur:"⚫",demir:"🔩",gumus:"🥈",altin:"🥇",elmas:"💎"};
+  const KEMO={hamsi:"🐟",istavrit:"🐟",uskumru:"🐟",levrek:"🐟",cupra:"🐠",altin_balik:"🐠",neon_balik:"✨",komur:"⚫",demir:"🔩",gumus:"🥈",altin:"🥇",elmas:"💎"};
+  const kIkon=(tur,id)=>{ try{ if(window.YOGanimet){ const c=window.YOGanimet.ikon(tur,id,3); if(c) return `<img src="${c.toDataURL()}" alt="" width="36" height="36" style="image-rendering:pixelated;margin:0 auto">`; } }catch(e){} return `<span>${KEMO[id]||"❔"}</span>`; };
   async function koleksiyonGoster(name){
     let k; try{ const r=await fetch(API+"/koleksiyon?u="+encodeURIComponent(lc(name))); if(!r.ok) return; k=await r.json(); }catch(e){ return; }
     if(!k||!k.tablo||document.getElementById("kolsec")) return;
     const x=t(), E=document.documentElement.lang==="en", loc=E?"en-GB":"tr-TR";
     const blok=(tur,baslik)=>{ const l=k.tablo[tur]||[], v=k[tur]||{}, bul=l.filter(e=>v[e.id]).length; if(!bul) return "";
       return `<h3 style="margin:14px 0 8px;font:700 15px var(--display)">${baslik} <small style="font:500 12px var(--body);color:var(--muted)">· ${bul}/${l.length} ${x.kbul}</small></h3><div class="kol">${l.map(e=>v[e.id]
-        ?`<div class="ko n${e.nadir}" title="${esc(E?e.en:e.ad)}"><span>${KEMO[e.id]||"❔"}</span><b>${esc(E?e.en:e.ad)}</b><small>× ${Number(v[e.id]).toLocaleString(loc)}</small></div>`
+        ?`<div class="ko n${e.nadir}" title="${esc(E?e.en:e.ad)}">${kIkon(tur,e.id)}<b>${esc(E?e.en:e.ad)}</b><small>× ${Number(v[e.id]).toLocaleString(loc)}</small></div>`
         :`<div class="ko yok"><span>❔</span><b>???</b></div>`).join("")}</div>`; };
     const html=blok("balik",x.kb)+blok("maden",x.km); if(!html) return;
     const sec=document.createElement("div"); sec.className="sec"; sec.id="kolsec"; sec.setAttribute("data-nopn",""); sec.innerHTML=html;

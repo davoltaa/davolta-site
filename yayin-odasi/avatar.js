@@ -47,11 +47,16 @@
     const sira = Math.max(1, Math.min(3, parseInt((spot.className.match(/\br(\d)\b/) || [])[1] || "1", 10)));
     const ad = DANS3[sira - 1] || DANS3[0], d = YK.DANS[ad], sheet = YK.dansSheet(g, ad);
     const c = document.createElement("canvas"); c.width = 32; c.height = 42; c.className = "yo-boy yo-dans"; c.title = d.ad; c.setAttribute("aria-hidden", "true");
-    const o = { c, sheet, d, ctx: c.getContext("2d") }; dansEden.push(o); dansCiz(o, 0);
+    const o = { c, sheet, d, ad, ctx: c.getContext("2d") }; dansEden.push(o); dansCiz(o, 0);
     if (dansEden.length === 1 && !azHareket) requestAnimationFrame(dansDongu);
     return c;
   }
   function dansCiz(o, t) {
+    // 128 BPM, ortak saat (herkesin kürsüsü aynı vuruşta); dansAt yoksa eski kare kare çizim
+    if (!azHareket && typeof YK.dansAt === "function" && o.ad) {
+      const d = YK.dansAt(o.ad, Date.now() + (window.YO_SAAT_FARK || 0));
+      o.ctx.clearRect(0, 0, 32, 42); o.ctx.drawImage(o.sheet, d.i * 32, 0, 32, 32, 0, 10 + d.dy, 32, 32); return;
+    }
     const f = azHareket ? 0 : Math.floor(t / o.d.ms) % o.d.n;
     o.ctx.clearRect(0, 0, 32, 42); o.ctx.drawImage(o.sheet, f * 32, 0, 32, 32, 0, 10 + (o.d.dy[f] || 0), 32, 32);
   }

@@ -15,25 +15,25 @@ export const IS = {
   bosluk: 120,         // sn: daha uzun boşluk (sekme gizli/kapalı) sayılmaz
   satisTavan: 100,     // coin: günde NPC'ye satıştan en fazla
 };
-// Ganimet tabloları: agirlik toplamı 1000. deger = NPC satış fiyatı (coin). nadir: 0 sıradan, 1 nadir, 2 çok nadir (efsanevi)
-// Beklenen değer: balık ~1,5 coin/zar (saatte ~18), maden ~1,8 (saatte ~21) → sitede yayın izleme (saatte 30) her zaman önde.
+// Ganimet tabloları (eşya id'leri ve nadirlik piksel oturumunun ganimet.js'i ile aynı, ikonlar oradan).
+// agirlik toplamı 1000 (oranlar ganimet.js'e yakın). deger = NPC satış fiyatı (coin). nadir: 0 sıradan, 1 nadir, 2 çok nadir, 3 efsanevi.
+// Beklenen değer: balık ~1,9 coin/zar (saatte ~22), maden ~1,8 (saatte ~22) → sitede yayın izleme (saatte 30) her zaman önde.
 export const GANIMET = {
   balik: [
-    { id: "hamsi", ad: "Hamsi", en: "Anchovy", agirlik: 400, deger: 1, nadir: 0 },
-    { id: "levrek", ad: "Levrek", en: "Sea bass", agirlik: 250, deger: 1, nadir: 0 },
-    { id: "cipura", ad: "Çipura", en: "Sea bream", agirlik: 180, deger: 1, nadir: 0 },
-    { id: "lufer", ad: "Lüfer", en: "Bluefish", agirlik: 100, deger: 2, nadir: 0 },
-    { id: "eski_bot", ad: "Eski bot", en: "Old boot", agirlik: 7, deger: 0, nadir: 1 },
-    { id: "kalkan", ad: "Kalkan", en: "Turbot", agirlik: 40, deger: 4, nadir: 1 },
-    { id: "altin_balik", ad: "Altın balık", en: "Goldfish", agirlik: 20, deger: 10, nadir: 1 },
-    { id: "ay_baligi", ad: "Efsanevi Ay balığı", en: "Legendary moonfish", agirlik: 3, deger: 40, nadir: 2 },
+    { id: "hamsi", ad: "Hamsi", en: "Anchovy", agirlik: 309, deger: 1, nadir: 0 },
+    { id: "istavrit", ad: "İstavrit", en: "Horse mackerel", agirlik: 260, deger: 1, nadir: 0 },
+    { id: "uskumru", ad: "Uskumru", en: "Mackerel", agirlik: 200, deger: 1, nadir: 0 },
+    { id: "levrek", ad: "Levrek", en: "Sea bass", agirlik: 120, deger: 2, nadir: 0 },
+    { id: "cupra", ad: "Çipura", en: "Sea bream", agirlik: 70, deger: 4, nadir: 1 },
+    { id: "altin_balik", ad: "Altın balık", en: "Goldfish", agirlik: 35, deger: 10, nadir: 2 },
+    { id: "neon_balik", ad: "Efsane neon balık", en: "Legendary neon fish", agirlik: 6, deger: 40, nadir: 3 },
   ],
   maden: [
-    { id: "komur", ad: "Kömür", en: "Coal", agirlik: 480, deger: 1, nadir: 0 },
+    { id: "komur", ad: "Kömür", en: "Coal", agirlik: 458, deger: 1, nadir: 0 },
     { id: "demir", ad: "Demir", en: "Iron", agirlik: 300, deger: 1, nadir: 0 },
-    { id: "gumus", ad: "Gümüş", en: "Silver", agirlik: 150, deger: 2, nadir: 0 },
-    { id: "altin", ad: "Altın", en: "Gold", agirlik: 55, deger: 6, nadir: 1 },
-    { id: "elmas", ad: "Elmas", en: "Diamond", agirlik: 15, deger: 25, nadir: 2 },
+    { id: "gumus", ad: "Gümüş", en: "Silver", agirlik: 160, deger: 2, nadir: 1 },
+    { id: "altin", ad: "Altın", en: "Gold", agirlik: 70, deger: 6, nadir: 2 },
+    { id: "elmas", ad: "Elmas", en: "Diamond", agirlik: 12, deger: 25, nadir: 3 },
   ],
 };
 const TURLER = Object.keys(GANIMET);

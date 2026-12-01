@@ -44,6 +44,7 @@
       den.addColorStop(0, '#1d3f6e'); den.addColorStop(1, '#0b1838');
       g.fillStyle = den; g.fillRect(0, b.denizY, W, H - b.denizY);
       g.fillStyle = 'rgba(255,200,230,.18)'; g.fillRect(0, b.denizY, W, 2);
+      this._alanlarCiz(g);   // iskele denizin üstünde kalsın
       // yumuşak pastel renk geçişi (bütün sahneye)
       g.globalCompositeOperation = 'soft-light';
       const ton = g.createLinearGradient(0, 0, 0, H);

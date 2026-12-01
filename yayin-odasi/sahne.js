@@ -586,11 +586,14 @@
         }
         const sallar = k.elSalla && now - k.elSalla < 1600 && anim === 'bekle' && !az;
         if (sallar) anim = 'sevin';
+        const ozel = this._animSec ? this._animSec(k, now, anim) : null;   // KampDunyasi: olta/kazma pozları
+        if (ozel) anim = ozel.anim;
         const a = M.anim[anim];
         const hizBol = k.durum === 'giris' ? 0.6 : 1;
         let f = az ? 0 : Math.floor((anim === 'sevin' ? now - k.anBas : now + k.faz) / (a.ms * hizBol)) % a.n;
         if (sallar) f = 1 + (Math.floor((now - k.elSalla) / 220) % 2);
-        let dy = anim === 'sevin' && !az && !sallar ? M.sevin_dy[f] : 0;
+        if (ozel) f = ozel.f % a.n;
+        let dy = anim === 'sevin' && !az && !sallar && !ozel ? M.sevin_dy[f] : 0;
         const kol = k.koltuk != null && (k.durum === 'izle' || k.durum === 'otur' || k.durum === 'uyu') ? this.koltuklar[k.koltuk] : null;
         if (kol) dy -= kol.yuk;
         if (k.hop && !az) { const t = now - k.hop; if (t < 320) dy -= Math.round(Math.sin(t / 320 * Math.PI) * 3); else k.hop = 0; }

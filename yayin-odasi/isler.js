@@ -15,16 +15,16 @@
 .ki-durum{font-size:12.5px;color:var(--soluk);min-height:18px}
 .ki-canta{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin-top:12px}
 .ki-e{background:#0e1330;box-shadow:inset 0 0 0 2px #222b57;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-size:12.5px}
-.ki-e.n1{box-shadow:inset 0 0 0 2px #5b8bd6}.ki-e.n2{box-shadow:inset 0 0 0 2px #e7b45a;background:linear-gradient(180deg,#2a2210,#0e1330)}
-.ki-e .ik{font-size:26px;line-height:32px;height:32px}.ki-e canvas{width:32px;height:32px;image-rendering:pixelated}
+.ki-e.n1{box-shadow:inset 0 0 0 2px #4ea8ff}.ki-e.n2{box-shadow:inset 0 0 0 2px #b26bff;background:linear-gradient(180deg,#22143a,#0e1330)}.ki-e.n3{box-shadow:inset 0 0 0 2px #ffc83d;background:linear-gradient(180deg,#2a2210,#0e1330)}
+.ki-e .ik{font-size:26px;line-height:36px;height:36px}.ki-e canvas{width:36px;height:36px;image-rendering:pixelated}
 .ki-e b{font-family:var(--piksel);font-size:13px}.ki-e small{color:var(--soluk)}.ki-e .sat{display:flex;gap:4px}.ki-e .sat button{font-size:11px;padding:3px 7px}
 .ki-not{font-size:12px;color:var(--soluk);margin-top:10px}.ki-bos{color:var(--soluk);font-size:13px;margin-top:10px}
 .ki-pop{position:fixed;right:18px;bottom:18px;z-index:9998;background:#0f1a1c;border:1px solid #36e5d3;padding:10px 14px;font:600 14px var(--piksel);color:#f2f6f7;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;transform:translateY(12px);transition:.3s}
-.ki-pop.on{opacity:1;transform:none}.ki-pop.n2{border-color:#e7b45a;color:#ffd25a}
+.ki-pop.on{opacity:1;transform:none}.ki-pop.n2{border-color:#b26bff;color:#d4b0ff}.ki-pop.n3{border-color:#ffc83d;color:#ffd25a}
 @media(max-width:700px){.ki{padding:14px 12px}.ki-pop{left:12px;right:12px}}`;
   document.head.appendChild(st);
 
-  const EMO = { hamsi: "🐟", levrek: "🐟", cipura: "🐠", lufer: "🐟", eski_bot: "👢", kalkan: "🐡", altin_balik: "🐠", ay_baligi: "🌙",
+  const EMO = { hamsi: "🐟", istavrit: "🐟", uskumru: "🐟", levrek: "🐟", cupra: "🐠", altin_balik: "🐠", neon_balik: "✨",
     komur: "⚫", demir: "🔩", gumus: "🥈", altin: "🥇", elmas: "💎" };
   const T = {
     tr: { h: "Kamp işleri", alt: "Karakterini bir işe gönder. Sekme açıkken çalışır, her 5 dakikada bir ne çıkacağı belli olmaz. Yayın açıkken izleme alanı her zaman daha çok kazandırır.",
@@ -96,7 +96,7 @@
   }
   let popZ = 0;
   function pop(metin, nadir) {
-    const p = document.createElement("div"); p.className = "ki-pop" + (nadir === 2 ? " n2" : ""); p.textContent = metin; p.style.bottom = (18 + (popZ++ % 3) * 52) + "px";
+    const p = document.createElement("div"); p.className = "ki-pop" + (nadir >= 2 ? " n" + nadir : ""); p.textContent = metin; p.style.bottom = (18 + (popZ++ % 3) * 52) + "px";
     document.body.append(p); requestAnimationFrame(() => p.classList.add("on")); setTimeout(() => { p.classList.remove("on"); setTimeout(() => p.remove(), 350); }, nadir ? 5000 : 3200);
   }
   // Nabız cevabı: sunucunun saydığı süre ve çıkan ganimet
@@ -104,7 +104,7 @@
     const j = e.detail || {}; if (!V || !j.is) return;
     sayac = j.is.birikim; sonNabiz = Date.now();
     (j.is.ganimet || []).forEach((g, i) => setTimeout(() => {
-      pop(`${t().cikti} ${EMO[g.id] || ""} ${en() ? g.en : g.ad}${g.nadir === 2 ? " ✨" : g.nadir === 1 ? " ⭐" : ""}`, g.nadir);
+      pop(`${t().cikti} ${EMO[g.id] || ""} ${en() ? g.en : g.ad}${g.nadir === 3 ? " 🌟" : g.nadir === 2 ? " ✨" : g.nadir === 1 ? " ⭐" : ""}`, g.nadir);
     }, i * 900));
     if ((j.is.ganimet || []).length) yukle();
   });

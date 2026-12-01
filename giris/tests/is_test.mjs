@@ -74,11 +74,13 @@ for (const tur of ["balik", "maden"]) {
   const saat = (t / N) * (3600 / IS.dilim), izle = (KAZANC.izle10dk * 6);
   ok(saat < izle, tur + ": saatte ~" + saat.toFixed(1) + " coin < yayın izleme " + izle);
   ok(GANIMET[tur].reduce((a, x) => a + x.agirlik, 0) === 1000, tur + " ağırlıkları 1000");
+  await import(pathToFileURL(path.resolve(KOK, "../yayin-odasi/ganimet.js")).href).catch(() => null); const PG = globalThis.GANIMET;
+  if (PG) ok(GANIMET[tur].every((x) => PG.ESYA.some((e) => e.id === x.id && e.tur === tur)), tur + ": eşya id'leri ganimet.js ile aynı (ikonlar)");
 }
 
 console.log("\n7) NPC satışı: tavan, fazla satış, paralel satış, değersiz eşya");
 { const { db, env } = ortam();
-  db.exec("INSERT INTO koleksiyon VALUES ('111','balikci','maden:elmas',10,10,'x'),('111','balikci','balik:eski_bot',2,2,'x'),('111','balikci','balik:hamsi',300,300,'x')");
+  db.exec("INSERT INTO koleksiyon VALUES ('111','balikci','maden:elmas',10,10,'x'),('111','balikci','balik:hamsi',300,300,'x')");
   let j = await isYap(env, "/sat", "POST", { esya: "maden:elmas", adet: 11 }); ok(!j.ok && j.err === "adet", "elindekinden fazla satılamaz");
   j = await isYap(env, "/sat", "POST", { esya: "maden:elmas", adet: 2 }); ok(j.ok && j.coin === 50 && j.satis_kalan === 50, "2 elmas = 50 coin, kalan hak 50");
   const p = await Promise.all([0, 1, 2, 3].map(() => isYap(env, "/sat", "POST", { esya: "maden:elmas", adet: 2 })));
@@ -86,7 +88,6 @@ console.log("\n7) NPC satışı: tavan, fazla satış, paralel satış, değersi
   ok(top <= IS.satisTavan, "paralel satışlarda bile günlük toplam ≤ " + IS.satisTavan, "toplam=" + top + " · " + p.map((x) => x.ok ? x.coin : x.err).join(","));
   const kalanElmas = db.prepare("SELECT adet FROM koleksiyon WHERE esya='maden:elmas'").get().adet;
   ok(kalanElmas === 10 - top / 25, "satılmayan elmas geri döndü / düşmedi", "kalan=" + kalanElmas);
-  j = await isYap(env, "/sat", "POST", { esya: "balik:eski_bot", adet: "hepsi" }); ok(j.ok && j.coin === 0, "eski bot satılır, coin vermez");
   j = await isYap(env, "/sat", "POST", { esya: "balik:hamsi", adet: 5 }); ok(!j.ok && j.err === "tavan", "tavan dolunca satış durur");
   SIMDI += 86400000; j = await isYap(env, "/sat", "POST", { esya: "balik:hamsi", adet: "hepsi" });
   ok(j.ok && j.coin === 100 && j.satilan === 100, "ertesi gün yeni hak: 100 hamsi = 100 coin");
