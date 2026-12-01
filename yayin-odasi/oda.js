@@ -138,8 +138,11 @@
     akisIlk = false;
   }
   async function aktifler() {
-    let adlar = [], isler = {}, akis = [];
-    try { const r = await fetch(API + "/aktifler"); if (r.ok) { const j = await r.json(); adlar = j.items || []; isler = j.isler || {}; akis = j.akis || []; } } catch (e) { return; }
+    let adlar = [], isler = {}, akis = [], sira = [], olaylar = [];
+    try { const r = await fetch(API + "/aktifler"); if (r.ok) { const j = await r.json(); adlar = j.items || []; isler = j.isler || {}; akis = j.akis || []; sira = j.sira || []; olaylar = j.olaylar || []; } } catch (e) { return; }
+    // Takipçi sırası (sadece kamp sayfasında) ve yayın olayları (ortak saatle, herkeste aynı anda)
+    if (sahne && TAM && typeof sahne.sira === "function") sahne.sira(sira);
+    if (sahne && typeof sahne.olaylar === "function") sahne.olaylar(olaylar);
     akisGoster(akis);
     // Kendi işim sunucu önbelleğinden önce görünsün (isler.js anında yazar)
     if (window.YO_BENIM_IS !== undefined && G() && G().me()) isler[G().me().n] = window.YO_BENIM_IS;
@@ -148,16 +151,16 @@
     await karakterGetir([...yeni]);
     if (sahne) {
       for (const k of yeni) if (!sahne.kisiler.has("u:" + k) && kar.has(k)) { const x = kar.get(k); sahne.ekle({ id: "u:" + k, ad: x.ad, gorunum: x.g, kenardan: true, ben: k === benK }); if (typeof sahne.aktif === "function") sahne.aktif("u:" + k, true); }
-      for (const id of [...sahne.kisiler.keys()]) { const k = id.slice(2); if (!yeni.has(k)) sahne.cikar(id); }
+      for (const id of [...sahne.kisiler.keys()]) { if (!id.startsWith("u:")) continue; const k = id.slice(2); if (!yeni.has(k)) sahne.cikar(id); }   // sıra/olay karakterleri motorda yönetilir
       // Kamp işleri: iskelede balık / mağarada maden (motor destekliyorsa)
-      if (typeof sahne.isAta === "function") { const il = {}; Object.entries(isler).forEach(([a, tur]) => { il[lc(a)] = tur; }); for (const id of sahne.kisiler.keys()) sahne.isAta(id, il[id.slice(2)] || null); }
+      if (typeof sahne.isAta === "function") { const il = {}; Object.entries(isler).forEach(([a, tur]) => { il[lc(a)] = tur; }); for (const id of sahne.kisiler.keys()) if (id.startsWith("u:")) sahne.isAta(id, il[id.slice(2)] || null); }
       // Ayın ilk 3'ü taç takar (sahnedeyse)
       const D = window.DAVOLTA || {}, M = (D.periods || {}).month || {};
       const ilk = ((M.ok ? M.top : D.loyal) || []).slice(0, 3).map((x) => "u:" + lc(x.name)).filter((id) => sahne.kisiler.has(id));
       if (ilk.length) sahne.ilkUc(ilk);
     }
     aktifSet = yeni;
-    yazilar(sahne ? sahne.kisiler.size : 0);
+    yazilar(sahne ? [...sahne.kisiler.keys()].filter((i) => i.startsWith("u:")).length : 0);
     cadir();
   }
   // Çadır şeridi: karakteri olup şu an sitede olmayanlar (uyuyan kafalar, tıklayınca profil)

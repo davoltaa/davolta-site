@@ -35,6 +35,7 @@
   const GIRIS = { x: IX + 380, y: 744 };              // iskele sahnesine giriş noktası
   const KOLLAR = [{ x: IX + 220, ty: 250 }, { x: IX + 540, ty: 250 }];   // iskele kolları (dikey) + üstte T
   const ETKINLIK_MS = 60000, YURUYUS_MS = 9000, SOSYAL_MS = 60000, KEDI_MS = 24000, KEDI_HIZ = 11, KEDI_KOS = 24, KEDI_ALAN = 230;   // kedi: sakin yürüyüş / sevilmeye koşu (px/sn; insan ~29), dolaşma yarıçapı
+  const SIRA = { x0: 1114, x1: 1190, y0: 268, y1: 378, kapi: { x: 1152, y: 390 }, n: 12 };   // takipçi sırası alanı (ip ile çevrili)
   const KOPEK = { x: 96, y: 540 }, KOPEK_MS = 3000;   // köpek grubu yuvası (sol alt köşe, kamp önü), kovalama kontrol aralığı
 
   // ---------------------------------------------------------------- yardımcılar (dunya.js ile aynı hash)
@@ -362,8 +363,8 @@
 
       // ---- ağaçlar ve çalılar (kenarlar ferah)
       const agac = (x, y, tur) => nesne({ tip: 'agac', x, y, serit: y, tur });
-      [[18, 276, 0], [36, 330, 1], [14, 420, 0], [30, 500, 1], [420, 268, 1], [442, 470, 0], [790, 268, 0], [812, 520, 1], [1180, 280, 0], [1168, 360, 1], [1186, 450, 0], [1176, 530, 1], [380, 540, 0], [860, 300, 1], [16, 560, 1], [1188, 566, 0]].forEach(([x, y, t]) => agac(x, y, t));
-      [[350, 290], [455, 380], [780, 400], [840, 540], [70, 520], [540, 548], [130, 262], [700, 262], [1110, 262]].forEach(([x, y]) => nesne({ tip: 'cali', x, y, serit: y }));
+      [[18, 276, 0], [36, 330, 1], [14, 420, 0], [30, 500, 1], [420, 268, 1], [442, 470, 0], [790, 268, 0], [812, 520, 1], [1186, 450, 0], [1176, 530, 1], [380, 540, 0], [860, 300, 1], [16, 560, 1], [1188, 566, 0]].forEach(([x, y, t]) => agac(x, y, t));
+      [[350, 290], [455, 380], [780, 400], [840, 540], [70, 520], [540, 548], [130, 262], [700, 262], [1104, 420]].forEach(([x, y]) => nesne({ tip: 'cali', x, y, serit: y }));
       [[96, 300], [404, 316], [760, 470], [900, 520], [160, 548], [1140, 498], [70, 410], [520, 560]].forEach(([x, y], i) => nesne({ tip: 'kaya', x, y, serit: y, b: 4 + (i % 3) * 2 }));
       [[500, 262, 0], [730, 262, 1], [470, 556, 2], [760, 556, 0]].forEach(([x, y, t]) => nesne({ tip: 'tarh', x, y, serit: y, t }));
       nesne({ tip: 'odun', x: 300, y: 446, serit: 446 }); nesne({ tip: 'tabela', x: 584, y: 250, serit: 250 }); nesne({ tip: 'cop', x: 770, y: 430, serit: 430 });
@@ -410,6 +411,7 @@
 
     // ================================================================ plan (ortak saat)
     _plan(k, T) {
+      if (k._komut && T < k._komut.bit) return { tur: k._komut.plan, dukkan: k._komut.dukkan, bas: k._komut.bas, tercih: tohum(k.id + ':km'), dilim: 0 };
       if (k.is === 'balik' || k.is === 'dertli') return { tur: k.is, bas: -Infinity, tercih: tohum(k.id + ':is'), dilim: 0 };
       const faz = hashSayi(k.id + ':faz') % ETKINLIK_MS;
       const dilim = Math.floor((T + faz) / ETKINLIK_MS), bas = dilim * ETKINLIK_MS - faz;
@@ -464,7 +466,7 @@
         } else if (p.tur !== 'yuru') {
           const turler = p.tur === 'dinle' ? ['ates', 'dinle'] : [p.tur];
           for (const tur of turler) {
-            const adaylar = []; this.koltuklar.forEach((s, i) => { if (s.tur === tur) adaylar.push(i); });
+            const adaylar = []; this.koltuklar.forEach((s, i) => { if (s.tur === tur && (!p.dukkan || s.dukkan === p.dukkan)) adaylar.push(i); });
             const i0 = Math.floor(p.tercih * adaylar.length);
             for (let j = 0; j < adaylar.length; j++) { const idx = adaylar[(i0 + j) % adaylar.length]; if (!dolu.has(idx)) { hedef = idx; break; } }
             if (hedef == null && (tur === 'balik' || tur === 'dertli') && adaylar.length) hedef = adaylar[i0 % adaylar.length];   // paylaşımlı yer
@@ -553,6 +555,105 @@
     }
     gitarCaliyor() { for (const k of this.kisiler.values()) if (k.durum === 'izle' && this._koltukTur(k) === 'gitar') return true; return false; }
     kediDinle(fn) { this._kediDinleyici.push(fn); }
+
+    // ================================================================ takipçi sırası + yayın olayları
+    _otoGorunum(uid) {   // uid'den herkeste aynı basit otomatik karakter
+      const R = tohumUret('oto:' + uid), eski = Math.random; let g = null;
+      Math.random = R; try { g = window.YOKarakter && window.YOKarakter.rastgele(); } finally { Math.random = eski; }
+      return g;
+    }
+    _adla(ad) { const a = String(ad || '').toLowerCase(); for (const k of this.kisiler.values()) if (!k._gecici && !k._sira && String(k.ad || '').toLowerCase() === a) return k; return null; }
+    /** Takipçi sırası: [{ad, uid, t}] (en yeni başta). Karakterini kaydeden listeden çıkar → sıradan çıkıp kampa yürür. */
+    sira(liste) { this._siraListe = (liste || []).filter(s => s && s.uid != null).slice().sort((a, b) => (a.t || 0) - (b.t || 0)); }
+    /** Yayın olayları: [{id, t, oyna, tur, ad, ...}]. Ortak saatle oyna anında oynar (60 sn'den eskiler atlanır). */
+    olaylar(liste) {
+      this._olayGoruldu = this._olayGoruldu || new Set(); this._olayBekleyen = this._olayBekleyen || [];
+      for (const o of liste || []) if (o && o.id != null && !this._olayGoruldu.has(o.id)) { this._olayGoruldu.add(o.id); this._olayBekleyen.push(o); }
+      this._olayBekleyen.sort((a, b) => (a.oyna || a.t || 0) - (b.oyna || b.t || 0));
+    }
+    _gecici(id, ad, tohumAd, sureMs, ek = {}) {   // olay için geçici karakter (kenardan girer, süre sonunda ayrılır)
+      if (this.kisiler.has(id)) return this.kisiler.get(id);
+      const k = this.ekle({ id, ad, gorunum: this._otoGorunum(tohumAd), kenardan: !this.azHareket, ...ek }); k._gecici = true;
+      setTimeout(() => { if (this.kisiler.has(id)) this.cikar(id); }, sureMs);
+      return k;
+    }
+    _olayOyna(o, now, T) {
+      const ad = o.ad || '?', k = this._adla(ad), sn = Math.max(0, T - (o.oyna || o.t || T));
+      switch (o.tur) {
+        case 'takip': if (!k && !(this._siraListe || []).some(s => String(s.ad).toLowerCase() === String(ad).toLowerCase())) { const g = this._gecici('takip:' + o.id, ad, ad, 60000); g.etiket = { yazi: ad + ' aramıza katıldı!', bit: now + 6000 }; } break;
+        case 'abone': case 'hediye': {
+          this._fisekBas = now;
+          const h = k || this._gecici('abone:' + o.id, ad, ad, 75000);
+          if (typeof this.abone === 'function') this.abone(h.id);
+          h.tacBit = now + 60000; h._komut = { plan: 'dinle', bas: T, bit: T + 60000 }; this.izleKontrol = 0;
+          h.etiket = { yazi: o.tur === 'abone' ? `${ad} abone oldu!${o.ay > 1 ? ' (' + o.ay + '. ay)' : ''}` : `${ad} ${o.n || 1} abonelik hediye etti!`, bit: now + 7000 };
+          break;
+        }
+        case 'ban': { const h = k || this._gecici('ban:' + o.id, ad, ad, 30000); setTimeout(() => { if (this.kisiler.has(h.id)) { this.banGecikme = 0; this.ban(h.id, { ad }); } }, k ? 0 : 2500); break; }
+        case 'timeout': if (k) this.timeout(k.id, Math.min(600, +o.sn || 60)); break;
+        case 'komut': if (!k) break;
+          if (o.komut === 'cay') { k._komut = { plan: 'kafe', dukkan: 'cay', bas: T, bit: T + 60000 }; this.izleKontrol = 0; }
+          else if (o.komut === 'balik') { k._komut = { plan: 'balik', bas: T, bit: T + 90000 }; this.izleKontrol = 0; }
+          else if (o.komut === 'dans') k._dansBit = now + 8000;
+          else if (o.komut === 'selam') { this.mesaj(k.id, 'selam! 👋'); k.elSalla = now; }
+          break;
+        case 'raid': { const n = Math.max(1, Math.min(12, +o.n || 6));
+          for (let i = 0; i < n; i++) setTimeout(() => { const h = this._gecici('raid:' + o.id + ':' + i, i ? ad + ' ekibi' : ad, ad + ':' + i, 55000); h._komut = { plan: 'dinle', bas: T, bit: T + 50000 }; this.izleKontrol = 0; if (!i) h.etiket = { yazi: `${ad} baskın yaptı! (${n})`, bit: now + 7000 }; }, i * 260);
+          break; }
+      }
+    }
+    _guncelle(dt, now) {
+      super._guncelle(dt, now);
+      const T = this.ortakZaman();
+      // bekleyen olaylar
+      if (this._olayBekleyen && this._olayBekleyen.length) {
+        while (this._olayBekleyen.length && T >= (this._olayBekleyen[0].oyna || this._olayBekleyen[0].t || 0)) {
+          const o = this._olayBekleyen.shift(); if (T - (o.oyna || o.t || 0) <= 60000) { try { this._olayOyna(o, now, T); } catch (e) {} }
+        }
+      }
+      // !dans
+      for (const k of this.kisiler.values()) if (k._dansBit && now < k._dansBit && !['olay', 'ucus', 'cikis', 'mola', 'mola_git'].includes(k.durum) && now - (k._dansSon || 0) > 1000) {
+        if (['otur', 'uyu', 'koltuga_git', 'izle'].includes(k.durum)) this._koltukBirak(k);
+        k.durum = 'sevin'; k.anBas = now; k._dansSon = now;
+      }
+      this._siraGuncelle(dt, now);
+    }
+    _siraGuncelle(dt, now) {
+      const liste = this._siraListe || [], ids = new Set();
+      liste.slice(-SIRA.n).forEach((s, i) => {
+        const id = 's:' + s.uid; ids.add(id);
+        let k = this.kisiler.get(id);
+        if (!k) { k = this.ekle({ id, ad: s.ad, gorunum: this._otoGorunum(s.uid) }); k._sira = true; k.x = DW + 14; k.serit = SIRA.kapi.y + 6; this._koltukBirak(k); }
+        const sat = Math.floor(i / 3), sut = i % 3; k._siraYer = { x: SIRA.x0 + 14 + sut * 24 + (sat % 2) * 6, y: SIRA.y0 + 20 + sat * 26 };
+      });
+      this._siraFazla = Math.max(0, liste.length - SIRA.n);
+      for (const k of [...this.kisiler.values()]) {
+        if (!k._sira) continue;
+        if (!ids.has(k.id) && !k._siraCik) { k._siraCik = 1; k.etiket = { yazi: k.ad + ' kampa giriyor!', bit: now + 5000 }; }
+        k.durum = 'olay';
+        const icerde = k.serit < SIRA.y1 - 2 && k.x > SIRA.x0 && k.x < SIRA.x1;
+        let h;
+        if (k._siraCik) h = icerde ? SIRA.kapi : k._siraCik === 1 && Math.abs(k.x - SIRA.kapi.x) < 3 && Math.abs(k.serit - SIRA.kapi.y) < 3 ? (k._siraCik = 2, { x: 1040, y: 420 }) : k._siraCik === 2 ? { x: 1040, y: 420 } : SIRA.kapi;
+        else h = icerde || (Math.abs(k.x - SIRA.kapi.x) < 3 && Math.abs(k.serit - SIRA.kapi.y) < 3) ? k._siraYer : SIRA.kapi;
+        if (!k._siraCik && !icerde && Math.abs(k.x - SIRA.kapi.x) < 3 && Math.abs(k.serit - SIRA.kapi.y) < 3) k.serit = SIRA.y1 - 3;   // kapıdan içeri
+        const dx = h.x - k.x, dy = h.y - k.serit, uz = Math.hypot(dx, dy), adim = 26 * dt / 1000;
+        if (uz > adim) { k.x += dx / uz * adim; k.serit += dy / uz * adim; k.yon = dx >= 0 ? 1 : -1; k.kos = true; }
+        else { k.x = h.x; k.serit = h.y; k.kos = false; if (!k._siraCik) k.yon = -1; else if (k._siraCik === 2) this.cikar(k.id); }
+      }
+    }
+    _fisekCiz(now) {   // abone/hediye: gökyüzünde kısa havai fişek (ekran uzayı, ~4 sn)
+      const t0 = this._fisekBas; if (!t0 || this.azHareket) return; const t = now - t0; if (t > 4200) { this._fisekBas = 0; return; }
+      const c = this.ctx, W = this.c.width, H = this.c.height, d = this.dpr || 1, renk = ['#ffd23f', '#ff7fb6', '#36e5d3', '#7bf04a', '#ff6a4a', '#b48cff'];
+      for (let i = 0; i < 6; i++) {
+        const tt = t - i * 420; if (tt < 0) continue;
+        const x = W * (0.15 + 0.7 * ((i * 0.37 + 0.11) % 1)), yT = H * (0.12 + 0.18 * ((i * 0.53) % 1)), col = renk[i % renk.length];
+        if (tt < 650) { const p = tt / 650, y = H * 0.75 + (yT - H * 0.75) * p; c.fillStyle = '#fff3c0'; c.fillRect(Math.round(x), Math.round(y), 3 * d, 5 * d); c.globalAlpha = 0.5; c.fillRect(Math.round(x), Math.round(y + 7 * d), 3 * d, 4 * d); c.globalAlpha = 1; continue; }
+        const p = (tt - 650) / 1300; if (p > 1) continue;
+        c.globalAlpha = 1 - p; c.fillStyle = col;
+        for (let j = 0; j < 22; j++) { const a = j / 22 * Math.PI * 2, r = (12 + 70 * Math.sqrt(p)) * d, yy = yT + Math.sin(a) * r + p * p * 30 * d; c.fillStyle = col; c.fillRect(Math.round(x + Math.cos(a) * r), Math.round(yy), 4 * d, 4 * d); c.fillStyle = '#fff8e0'; c.fillRect(Math.round(x + Math.cos(a) * r * 0.6), Math.round(yT + Math.sin(a) * r * 0.6 + p * p * 22 * d), 2 * d, 2 * d); }
+        c.globalAlpha = 1;
+      }
+    }
     /** Ses yakınlığı (0..1): kameranın baktığı yere ve zoom'a göre. Yakın ses net, uzak ses kısık.
      *  tur: 'ates' | 'gitar' | 'cay' | 'dalga' | 'marti' | 'cir' | 'miyav' (o = kedi {x,y}) */
     sesYakinlik(tur, o) {
@@ -705,6 +806,13 @@
       // tabela
       R(GIRIS.x - 2, ALT - 16, 3, 8, '#1e140e'); R(GIRIS.x - 16, ALT - 30, 32, 14, '#0a0f1c'); R(GIRIS.x - 15, ALT - 29, 30, 12, '#1a1230'); R(GIRIS.x - 8, ALT - 25, 11, 4, '#36e5d3'); R(GIRIS.x - 7, ALT - 26, 8, 6, '#36e5d3'); R(GIRIS.x + 3, ALT - 27, 2, 8, '#36e5d3'); R(GIRIS.x + 5, ALT - 28, 2, 2, '#36e5d3'); R(GIRIS.x + 5, ALT - 20, 2, 2, '#36e5d3'); R(GIRIS.x - 5, ALT - 25, 1, 1, '#1a1230');   // balık simgesi
 
+      // ---- takipçi sırası alanı: pirinç direkler arasında kırmızı ip + SIRA tabelası
+      { const { x0, x1, y0, y1 } = SIRA, dir = (x, y) => { R(x - 1, y - 12, 3, 12, '#b8923a'); R(x - 1, y - 12, 1, 12, '#e8c870'); R(x - 2, y - 14, 5, 2, '#e8c870'); R(x - 3, y, 7, 2, '#5a4a2a'); };
+        const ip = (ax, ay, bx, by) => { for (let i = 0; i <= 40; i++) { const p = i / 40, x = ax + (bx - ax) * p, y = ay + (by - ay) * p + Math.sin(p * Math.PI) * 3; R(x, y - 9, 1, 1, '#b8283c'); R(x, y - 8, 1, 1, '#7a1a28'); } };
+        const kose = [[x0, y0], [x1, y0], [x1, y1], [SIRA.kapi.x + 12, y1], [SIRA.kapi.x - 12, y1], [x0, y1]];
+        ip(x0, y0, x1, y0); ip(x1, y0, x1, y1); ip(x1, y1, SIRA.kapi.x + 12, y1); ip(SIRA.kapi.x - 12, y1, x0, y1); ip(x0, y1, x0, y0);
+        for (const [x, y] of kose) dir(x, y);
+        R(x0 + 18, y0 - 30, 2, 18, '#5e3c22'); R(x0 + 2, y0 - 42, 34, 14, '#0a0f1c'); R(x0 + 3, y0 - 41, 32, 12, '#1a1230'); yaz(g, 'SIRA', x0 + 11, y0 - 38, '#ffd23f'); }
       if (this.kar) this._karOrtusu(g);
       this.arka = a;
     }
@@ -975,6 +1083,7 @@
         c.fillStyle = 'rgba(240,252,255,.75)';
         for (let x = Math.max(0, Math.floor(ga.x0)); x < Math.min(DW, ga.x1); x += 2) { const yy = DENIZ + Math.round(Math.sin(t * 0.9 + x / 22) * 1.6 + Math.sin(t * 1.7 + x / 9) * 0.6); c.fillRect(x, yy, 2, 1); }
       }
+      if (this._siraFazla && ga.x1 > SIRA.x0 && ga.x0 < SIRA.x1 + 40) yaz(c, '+' + this._siraFazla, SIRA.x0 + 38, SIRA.y0 - 38, '#ffd23f');   // sırada 12'den fazla kişi
       // iskeleler suyun üstünde kalsın: dalga ve köpük çizgilerinin üstüne arka plandan yeniden bas
       if (this._iskeleAlan && this.arka) for (const [x, y, w, h] of this._iskeleAlan) {
         if (x > ga.x1 || x + w < ga.x0 || y > ga.y1 || y + h < ga.y0) continue;
@@ -1457,7 +1566,7 @@
       if (this._kopekDilim !== dilim) {
         this._kopekDilim = dilim;
         if (!this._kovala || T - this._kovala.bas > 7000) {
-          const adaylar = [...this.kisiler.values()].filter(k => k.durum !== 'izle' && k.x < IX && Math.hypot(k.x - KOPEK.x, (k.serit - KOPEK.y) * 1.3) < 95).sort((a, b) => a.id < b.id ? -1 : 1);
+          const adaylar = [...this.kisiler.values()].filter(k => k.durum !== 'izle' && k.durum !== 'olay' && k.x < IX && Math.hypot(k.x - KOPEK.x, (k.serit - KOPEK.y) * 1.3) < 95).sort((a, b) => a.id < b.id ? -1 : 1);
           const k = adaylar.find(k => tohum(k.id + ':kopek:' + dilim) < 0.1);
           if (k) { this._kovala = { id: k.id, bas: dilim * KOPEK_MS }; const g = this._ga; if (g && KOPEK.x > g.x0 - 40 && KOPEK.x < g.x1 + 40 && KOPEK.y > g.y0 - 40 && KOPEK.y < g.y1 + 40) (this._kopekDinleyici || []).forEach(f => { try { f(KOPEK); } catch (x) {} }); }
         }
@@ -1612,6 +1721,7 @@
       if (!this.hud) { this._dugmeler = []; return; }
       const c = this.ctx, d = this.dpr || 1, gd = this._gd, fs = Math.round(13 * d), pad = Math.round(7 * d);
       c.setTransform(1, 0, 0, 1, 0, 0);
+      this._fisekCiz(now);
       // yağan kar (ekran uzayında, kamera ile hafif paralaks); tane sayısı cihaza göre sınırlı
       if (this.kar) {
         const W = this.c.width, H = this.c.height, hafif = this._dar() || (navigator.hardwareConcurrency || 8) <= 4 || (this.fpsMax && this.fpsMax <= 15);
