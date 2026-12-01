@@ -59,10 +59,14 @@
       eksik.forEach((k) => { const g = (j.items || {})[k]; if (g) kar.set(k, { ad: k, g }); });
     } catch (e) {}
   }
+  // Ortak sahne saati: sunucu saati ile bu bilgisayarın farkı (ms). Motor deterministik sahne için kullanır.
+  let SAAT_FARK = 0;
+  async function saatAl() { try { const t0 = Date.now(), r = await fetch(API + "/saat", { cache: "no-store" }), j = await r.json(), t1 = Date.now(); SAAT_FARK = j.t + (t1 - t0) / 2 - t1; window.YO_SAAT_FARK = SAAT_FARK; if (sahne && typeof sahne.saatAyarla === "function") sahne.saatAyarla(SAAT_FARK); } catch (e) {} }
   async function kur() {
+    await saatAl();
     const [atlas, efekt] = await Promise.all([resim("yayin-odasi/sprites/karakterler.png"), resim("yayin-odasi/sprites/efektler.png")]);
     const Sinif = (TAM && window.KampDunyasi) || window.YayinSahnesi;
-    sahne = new Sinif(document.getElementById("yoSahne"), { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false });
+    sahne = new Sinif(document.getElementById("yoSahne"), { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false, tema: new URLSearchParams(location.search).get("tema") || null, saatFarki: SAAT_FARK });
     window.YO_SAHNE = sahne;
     // Bütün karakterler (çadır şeridi için): son 60
     try { const r = await fetch(API + "/karakterler?son=60"); if (r.ok) ((await r.json()).items || []).forEach((k) => kar.set(lc(k.ad), { ad: k.ad, g: k.g })); } catch (e) {}
@@ -77,7 +81,7 @@
     }
     await aktifler();
     ekran(); setInterval(ekran, 60000);
-    setInterval(aktifler, 30000);
+    setInterval(aktifler, 12000);
   }
   async function aktifler() {
     let adlar = [];

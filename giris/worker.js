@@ -226,7 +226,7 @@ async function handle(req, env) {
     if (url.pathname === "/cuzdan" || url.pathname === "/satin-al") return ekonomi(req, env, url, helpers);
 
     // 11) Sitede aktiflik (nabız) ve aktifler listesi
-    if (url.pathname === "/nabiz" || url.pathname === "/aktifler") return aktif(req, env, url, { ...helpers, canliDurum });
+    if (["/nabiz", "/aktifler", "/saat", "/ayril"].includes(url.pathname)) return aktif(req, env, url, { ...helpers, canliDurum });
 
     // 10) Yayın Odası karakterleri
     if (url.pathname === "/karakter" || url.pathname === "/karakterler") return karakterApi(req, env, url, helpers);
