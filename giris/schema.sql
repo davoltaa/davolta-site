@@ -19,3 +19,13 @@ CREATE TABLE IF NOT EXISTS kot (     -- ayın klibi oyu: kişi başı ayda tek
 CREATE TABLE IF NOT EXISTS lim (uid TEXT PRIMARY KEY, until INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS goy_oyun ON goy(oyun);
 CREATE INDEX IF NOT EXISTS kot_ay ON kot(ay, klip);
+-- Yayın Odası karakterleri (Kick ID başına bir tane)
+CREATE TABLE IF NOT EXISTS karakter (
+  uid TEXT PRIMARY KEY,       -- Kick kullanıcı ID'si
+  ad TEXT NOT NULL,           -- Kick adı (görünen)
+  ad_lc TEXT NOT NULL,        -- küçük harf ad (sıralamada eşleşme)
+  json TEXT NOT NULL,         -- doğrulanmış karakter (≤1 KB)
+  at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS karakter_ad ON karakter(ad_lc);
+CREATE INDEX IF NOT EXISTS karakter_at ON karakter(at);

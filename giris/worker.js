@@ -1,6 +1,7 @@
 import { oylama } from "./oylama.js";
 import { bildirim, bildirimCron } from "./bildirim.js";
 import { yonetim, takipciCron } from "./yonetim.js";
+import { karakterApi } from "./karakter_api.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -14,6 +15,8 @@ import { yonetim, takipciCron } from "./yonetim.js";
 const ORIGINS = ["https://davoltamedia.com"];
 const okOrigin = (o) => ORIGINS.includes(o);
 const SCOPE = "user:read";
+// Kick canlı küçük resmi (Yayın Odası sahnesindeki piksel ekran); kanal ID 83595058 = davoltaa
+const KARE = "https://web.kick.com/api/v1/channels/83595058/thumbnail.jpeg?height=360";
 const SESSION_DAYS = 14;
 // İsim renkleri: okunur neon palet (serbest renk yok)
 const PALET = ["#36e5d3", "#9af5ec", "#53fc18", "#b6ff5c", "#ffd25a", "#ff9a4d", "#ff5c7a", "#ff7ad9", "#c38bff", "#7aa8ff", "#5cd2ff", "#f2f6f7"];
@@ -67,7 +70,7 @@ const clearTx = `${TX}=; Path=/callback; Max-Age=0; HttpOnly; Secure; SameSite=L
 function cors(req) {
   const o = req.headers.get("Origin");
   return okOrigin(o)
-    ? { "Access-Control-Allow-Origin": o, "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Allow-Methods": "GET, POST", Vary: "Origin" }
+    ? { "Access-Control-Allow-Origin": o, "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE", Vary: "Origin" }
     : {};
 }
 
@@ -119,7 +122,7 @@ async function handle(req, env) {
       kick: async (path) => fetch("https://api.kick.com" + path, { headers: { Authorization: "Bearer " + (await appToken(env)), Accept: "application/json" } }) };
     // Hız sınırları: giriş uçları ve tüm yazma (POST) istekleri IP başına
     if ((url.pathname === "/login" || url.pathname === "/callback") && !(await izin(env, "RL_GIRIS", ip(req)))) return new Response("Çok fazla deneme, 1 dakika sonra tekrar dene.", { status: 429, headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" } });
-    if (req.method === "POST" && !(await izin(env, "RL_YAZ", ip(req)))) return cok(req);
+    if (!["GET", "HEAD", "OPTIONS"].includes(req.method) && !(await izin(env, "RL_YAZ", ip(req)))) return cok(req);
     const callback = url.origin + "/callback";
 
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
@@ -217,6 +220,9 @@ async function handle(req, env) {
     // 9) Yönetim paneli + site içeriği (takvim, yazılar)
     if (url.pathname === "/icerik" || url.pathname === "/takipci" || url.pathname.startsWith("/yonetim/")) return yonetim(req, env, url, helpers);
 
+    // 10) Yayın Odası karakterleri
+    if (url.pathname === "/karakter" || url.pathname === "/karakterler") return karakterApi(req, env, url, helpers);
+
     // 8) Web Push abonelikleri
     if (url.pathname.startsWith("/bildirim/")) return bildirim(req, env, url, { cors, okOrigin, izin });
 
@@ -300,7 +306,7 @@ async function canliDurum(env) {
       const c = ((await r.json()).data || [])[0];
       if (c) {
         const s = c.stream || {};
-        return { live: !!s.is_live, title: c.stream_title || "", game: (c.category || {}).name || "", viewers: +s.viewer_count || 0, started: s.start_time || null, src: "v1" };
+        return { live: !!s.is_live, title: c.stream_title || "", game: (c.category || {}).name || "", viewers: +s.viewer_count || 0, started: s.start_time || null, kare: s.is_live ? KARE : null, src: "v1" };
       }
     }
   } catch (e) { console.log("canli v1:", String(e)); }
@@ -308,7 +314,7 @@ async function canliDurum(env) {
   if (!r2.ok) return { live: false, err: true };
   const ls = (await r2.json()).livestream;
   if (!ls) return { live: false, src: "v2" };
-  return { live: !!ls.is_live, title: ls.session_title || "", game: ((ls.categories || [])[0] || {}).name || "", viewers: +ls.viewer_count || 0, started: ls.start_time || ls.created_at || null, src: "v2" };
+  return { kare: ls.is_live ? KARE : null, live: !!ls.is_live, title: ls.session_title || "", game: ((ls.categories || [])[0] || {}).name || "", viewers: +ls.viewer_count || 0, started: ls.start_time || ls.created_at || null, src: "v2" };
 }
 
 async function kanalAvatar(n) {

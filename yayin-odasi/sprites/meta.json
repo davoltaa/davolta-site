@@ -1,0 +1,228 @@
+{
+ "kare": 32,
+ "sheet": {
+  "w": 128,
+  "h": 192
+ },
+ "anim": {
+  "bekle": {
+   "satir": 0,
+   "n": 4,
+   "ms": 450
+  },
+  "yuru": {
+   "satir": 1,
+   "n": 4,
+   "ms": 140
+  },
+  "sevin": {
+   "satir": 2,
+   "n": 4,
+   "ms": 110
+  },
+  "otur": {
+   "satir": 3,
+   "n": 2,
+   "ms": 1600
+  },
+  "uyu": {
+   "satir": 4,
+   "n": 2,
+   "ms": 900
+  },
+  "tekayak": {
+   "satir": 5,
+   "n": 2,
+   "ms": 520
+  }
+ },
+ "karakterler": [
+  {
+   "id": "neon",
+   "ad": "Neon"
+  },
+  {
+   "id": "pixel",
+   "ad": "Piksel"
+  },
+  {
+   "id": "bere",
+   "ad": "Bereli"
+  },
+  {
+   "id": "kepci",
+   "ad": "Kepçi"
+  },
+  {
+   "id": "buyucu",
+   "ad": "Büyücü"
+  },
+  {
+   "id": "robo",
+   "ad": "Robo-7"
+  },
+  {
+   "id": "kedi",
+   "ad": "Mırmır"
+  },
+  {
+   "id": "punk",
+   "ad": "Punk"
+  },
+  {
+   "id": "kitap",
+   "ad": "Kitapkurdu"
+  },
+  {
+   "id": "ninja",
+   "ad": "Gölge"
+  },
+  {
+   "id": "seytan",
+   "ad": "Kıvılcım"
+  },
+  {
+   "id": "kis",
+   "ad": "Kartopu"
+  },
+  {
+   "id": "sovalye",
+   "ad": "Şövalye"
+  },
+  {
+   "id": "tilki",
+   "ad": "Tilki"
+  },
+  {
+   "id": "hiz",
+   "ad": "Turbo"
+  },
+  {
+   "id": "korsan",
+   "ad": "Kaptan"
+  },
+  {
+   "id": "asci",
+   "ad": "Şef"
+  },
+  {
+   "id": "kasif",
+   "ad": "Kaşif"
+  }
+ ],
+ "efekt": {
+  "ates": {
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "n": 4
+  },
+  "zzz": {
+   "x": 0,
+   "y": 33,
+   "w": 18,
+   "h": 18,
+   "n": 3
+  },
+  "balon": {
+   "x": 55,
+   "y": 33,
+   "w": 12,
+   "h": 12,
+   "n": 1,
+   "dilim": 4
+  },
+  "balon_kuyruk": {
+   "x": 68,
+   "y": 33,
+   "w": 6,
+   "h": 5,
+   "n": 1
+  },
+  "tac": {
+   "x": 75,
+   "y": 33,
+   "w": 13,
+   "h": 9,
+   "n": 1
+  },
+  "tac_kucuk": {
+   "x": 89,
+   "y": 33,
+   "w": 9,
+   "h": 7,
+   "n": 1
+  },
+  "parilti": {
+   "x": 99,
+   "y": 33,
+   "w": 7,
+   "h": 7,
+   "n": 4
+  },
+  "konfeti0": {
+   "x": 128,
+   "y": 33,
+   "w": 4,
+   "h": 4,
+   "n": 2
+  },
+  "konfeti1": {
+   "x": 137,
+   "y": 33,
+   "w": 4,
+   "h": 4,
+   "n": 2
+  },
+  "konfeti2": {
+   "x": 146,
+   "y": 33,
+   "w": 4,
+   "h": 4,
+   "n": 2
+  },
+  "konfeti3": {
+   "x": 0,
+   "y": 52,
+   "w": 4,
+   "h": 4,
+   "n": 2
+  },
+  "konfeti4": {
+   "x": 9,
+   "y": 52,
+   "w": 4,
+   "h": 4,
+   "n": 2
+  },
+  "konfeti5": {
+   "x": 18,
+   "y": 52,
+   "w": 4,
+   "h": 4,
+   "n": 2
+  },
+  "altin": {
+   "x": 27,
+   "y": 52,
+   "w": 10,
+   "h": 10,
+   "n": 4
+  }
+ },
+ "konfeti_renk": [
+  "#36e5d3",
+  "#ff4a6a",
+  "#ffd23f",
+  "#7b5cff",
+  "#7bf04a",
+  "#ffffff"
+ ],
+ "sevin_dy": [
+  0,
+  -5,
+  -8,
+  -1
+ ]
+}

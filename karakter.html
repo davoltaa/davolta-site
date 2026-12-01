@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karakter Atölyesi · Davolta</title>
+<meta name="description" content="Kick hesabınla bağlan, kendi piksel karakterini oluştur; Davolta'nın Yayın Odası'nda ve sıralamada seni temsil etsin.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#0a0d1a">
+<link rel="stylesheet" href="yayin-odasi/tema.css">
+<link rel="stylesheet" href="yayin-odasi/olusturucu.css">
+<link rel="stylesheet" href="giris.css">
+<link rel="stylesheet" href="yayin-odasi/site.css">
+</head>
+<body>
+<header class="ka-top">
+  <a href="index.html" class="ka-logo">DAV<span>O</span>LTA</a>
+  <div class="ka-baslik"><b>KARAKTER ATÖLYESİ</b><span>// davolta kampı</span></div>
+  <nav class="ka-nav"><a class="btn" href="index.html#yayin-odasi">Sahnede gör →</a>
+    <button type="button" class="kg-btn" id="kgBtn"><span class="kg-k">K</span><span class="kg-tx">Kick ile giriş</span></button></nav>
+  <div class="kg-pan" id="kgPan" hidden></div>
+</header>
+<div class="ka-bant" id="kaBant" hidden></div>
+<p class="alt-yazi">Saçından pabucuna kendin seç. Karakterin yayın odasında gezer, konuşunca zıplar, sessiz kalınca ateşin başında uyur.</p>
+
+<div class="duzen">
+  <aside class="sol">
+    <div class="pix neon sahne-kart">
+      <div style="position:relative">
+        <canvas id="sahne" width="120" height="90"></canvas>
+        <div class="isim-plaka">SEN</div>
+      </div>
+      <div class="anim" id="animDugme"></div>
+    </div>
+    <div class="pix eylem">
+      <button class="btn ates" id="bRastgele"><span class="zar">🎲</span> Zar at</button>
+      <button class="btn" id="bUcretsiz" title="Sadece ücretsiz parçalardan">🎲 Ücretsizden</button>
+      <button class="btn" id="bGeri" title="Bir önceki hale dön">↶ Geri</button>
+      <button class="btn ana" id="bKaydet">Kaydet</button>
+    </div>
+    <details class="pix json">
+      <summary>Kayıt (JSON) <span id="boyut" style="color:var(--soluk)"></span></summary>
+      <pre id="json"></pre>
+      <button class="btn" id="bKopya">Kopyala</button>
+    </details>
+  </aside>
+
+  <main>
+    <div class="lejant"><span class="etiket">🔒 DavCoin</span> ileride kilitli olabilir · kilitsiz = ücretsiz · renkler hep serbest, istediğin kodu yaz</div>
+    <nav class="sekmeler" role="tablist" id="sekmeler"></nav>
+    <section class="pix panel" id="panel" role="tabpanel"></section>
+  </main>
+</div>
+<div class="bildirim" id="bildirim"></div>
+
+<script src="giris.js"></script>
+<script src="yayin-odasi/sprites/meta.js"></script>
+<script src="yayin-odasi/karakter.js"></script>
+<script src="yayin-odasi/olusturucu.js"></script>
+<script src="yayin-odasi/kayit.js"></script>
+</body>
+</html>
