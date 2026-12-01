@@ -21,7 +21,7 @@
   const st = document.createElement("style");
   st.textContent = `.gb-b{position:fixed;right:14px;bottom:14px;z-index:45;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(20,27,30,.88);color:#eaf3f3;font:600 13px Onest,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35);opacity:.85;transition:opacity .2s,transform .2s}
 .gb-b:hover,.gb-b:focus-visible{opacity:1;transform:translateY(-1px)}
-@media (max-width:600px){.gb-b{padding:9px 11px;right:10px;bottom:10px}.gb-b span{display:none}}
+@media (max-width:600px){.gb-b{padding:9px 11px;right:10px;bottom:10px}.gb-b span{display:none}body{padding-bottom:56px}}
 .gb-o{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px}
 .gb-k{width:min(460px,100%);max-height:calc(100vh - 28px);overflow:auto;background:#141b1e;color:#eaf3f3;border:1px solid #24373a;border-radius:16px;padding:18px;font:14px/1.45 Onest,system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .gb-k h3{margin:0 0 4px;font:700 18px "Bricolage Grotesque",Onest,system-ui,sans-serif}.gb-k p{margin:0 0 12px;color:#9db1b1;font-size:13px}
