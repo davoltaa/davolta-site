@@ -63,13 +63,30 @@
   // Ortak sahne saati: sunucu saati ile bu bilgisayarın farkı (ms). Motor deterministik sahne için kullanır.
   let SAAT_FARK = 0;
   async function saatAl() { try { const t0 = Date.now(), r = await fetch(API + "/saat", { cache: "no-store" }), j = await r.json(), t1 = Date.now(); SAAT_FARK = j.t + (t1 - t0) / 2 - t1; window.YO_SAAT_FARK = SAAT_FARK; if (sahne && typeof sahne.saatAyarla === "function") sahne.saatAyarla(SAAT_FARK); } catch (e) {} }
+  // Ana sayfa: büyük kamp (v3) görünümü, ama sadece bölüm ekrana yaklaşınca yüklenir (Lighthouse / telefon hızı).
+  // Zoom ve sürükleme kapalı (kamera:false), dokunma sayfayı kaydırır; zoom yalnız kamp.html'de. Telefonda kare hızı düşük.
+  const yakinda = () => new Promise((ok) => {
+    if (!("IntersectionObserver" in window)) return ok();
+    const io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { io.disconnect(); ok(); } }, { rootMargin: "200px 0px" });
+    io.observe(kap);
+  });
+  const betik = (src) => new Promise((ok) => { const s = document.createElement("script"); s.src = src; s.async = false; s.onload = s.onerror = ok; document.body.appendChild(s); });
+  async function v3Yukle() {
+    if (window.KampDunyasiV3) return true;
+    for (const f of ["yayin-odasi/ganimet.js", "yayin-odasi/dunya.js", "yayin-odasi/dunya_v3.js"]) await betik(f);
+    return !!(window.KampDunyasi && window.KampDunyasi.yeni && window.KampDunyasiV3);
+  }
+  const TEMA = new URLSearchParams(location.search).get("tema");
+  const HAFIF = matchMedia("(max-width: 700px)").matches || (navigator.hardwareConcurrency || 8) <= 4;
   async function kur() {
+    let anaV3 = false;
+    if (!TAM && TEMA !== "v1") { await yakinda(); anaV3 = await v3Yukle(); }
     await saatAl();
     const [atlas, efekt] = await Promise.all([resim("yayin-odasi/sprites/karakterler.png"), resim("yayin-odasi/sprites/efektler.png")]);
-    const Sinif = (TAM && window.KampDunyasi) || window.YayinSahnesi;
-    const sec = { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false, tema: new URLSearchParams(location.search).get("tema") || (TAM ? "v3" : null), saatFarki: SAAT_FARK };
+    const Sinif = ((TAM || anaV3) && window.KampDunyasi) || window.YayinSahnesi;
+    const sec = { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false, tema: TEMA || (TAM || anaV3 ? "v3" : null), ...(anaV3 ? { kamera: false, fpsMax: HAFIF ? 15 : 24 } : {}), saatFarki: SAAT_FARK };
     // Kamp sayfası varsayılanı büyük kamp v3 (eskisi: ?tema=v1 / ?tema=v2). Tema fabrikası (?tema=v2 ve dunya_v2.js yüklüyse v2, değilse v1). Ana sayfa küçük sahne.
-    sahne = TAM && window.KampDunyasi && typeof window.KampDunyasi.yeni === "function" ? window.KampDunyasi.yeni(document.getElementById("yoSahne"), sec) : new Sinif(document.getElementById("yoSahne"), sec);
+    sahne = (TAM || anaV3) && window.KampDunyasi && typeof window.KampDunyasi.yeni === "function" ? window.KampDunyasi.yeni(document.getElementById("yoSahne"), sec) : new Sinif(document.getElementById("yoSahne"), sec);
     // Ambiyans sesi (WebAudio, dosya yok; varsayılan kapalı): sadece kamp sayfasında
     if (TAM && window.KampSes) { try {
       const ses = new window.KampSes(); ses.arayuz(kap.querySelector(".yo-dugmeler"));
@@ -80,6 +97,7 @@
       if (typeof sahne.kediDinle === "function" && typeof ses.miyav === "function") sahne.kediDinle(() => ses.miyav());
     } catch (e) {} }
     window.YO_SAHNE = sahne;
+    if (anaV3) { const cv = document.getElementById("yoSahne"); cv.style.touchAction = "pan-y"; cv.style.cursor = "default"; }   // ana sayfa: kaydırma sayfaya
     // Bütün karakterler (çadır şeridi için): son 60
     try { const r = await fetch(API + "/karakterler?son=60"); if (r.ok) ((await r.json()).items || []).forEach((k) => kar.set(lc(k.ad), { ad: k.ad, g: k.g })); } catch (e) {}
     // Giriş yaptıysan sen hemen sahnedesin (nabzın birkaç saniye içinde gelir)
