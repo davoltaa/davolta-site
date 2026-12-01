@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamp kamerası · OBS</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev wss://davolta-giris.davolta.workers.dev; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+<style>
+  /* OBS tarayıcı kaynağı (ör. 640x360, yayının sağ üst köşesi). Yönetmen kamera: olaylara gider, boşta gezer.
+     Ayarlar: ?serit=0 (sinema şeritleri yok) · ?etiket=0 (CANLI + alt yazı yok) · ?ses=1 · ?gz=1 (gerçek zamanlı oda) · ?kar=0 */
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a0d1a;font-family:"Pixelify Sans",monospace}
+  #obsKamp{display:block;width:100vw;height:100vh;image-rendering:pixelated;cursor:none}
+  .serit{position:fixed;left:0;right:0;height:0;background:#000;transition:height .7s cubic-bezier(.2,.7,.2,1);z-index:2}
+  .serit.ust{top:0}.serit.alt{bottom:0}
+  body.sinema .serit{height:7.5vh}
+  #canli{position:fixed;top:2.4vh;left:2vw;z-index:3;color:#fff;font-weight:600;font-size:max(11px,3.2vh);letter-spacing:.06em;padding:.25em .55em;background:rgba(10,12,26,.72);border-left:3px solid #ff4a5e;display:flex;gap:.45em;align-items:center}
+  #canli i{width:.55em;height:.55em;border-radius:50%;background:#ff4a5e;animation:yanson 1.4s steps(2) infinite}
+  @keyframes yanson{50%{opacity:.25}}
+  #alt{position:fixed;left:3vw;bottom:9vh;z-index:3;color:#fff;font-weight:600;font-size:max(12px,4.4vh);padding:.3em .7em;background:rgba(10,12,26,.82);border-left:4px solid #ffd23f;transform:translateX(-120%);transition:transform .55s cubic-bezier(.2,.7,.2,1);max-width:86vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #alt.acik{transform:none}
+  body:not(.sinema) #alt{bottom:3.5vh}
+  #flas{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4;transition:opacity .35s}
+  body.etiketsiz #canli,body.etiketsiz #alt{display:none}
+</style>
+</head>
+<body>
+<canvas id="obsKamp" aria-label="Davolta kampı (yönetmen kamera)"></canvas>
+<div class="serit ust"></div><div class="serit alt"></div>
+<div id="canli"><i></i>CANLI KAMP</div>
+<div id="alt"></div>
+<div id="flas"></div>
+<script src="data.js"></script>
+<script src="yayin-odasi/karakter.js"></script>
+<script src="yayin-odasi/sprites/meta.js"></script>
+<script src="yayin-odasi/ganimet.js"></script>
+<script src="yayin-odasi/sahne.js?v=yb13"></script>
+<script src="yayin-odasi/dunya.js"></script>
+<script src="yayin-odasi/dunya_v3.js?v=yb13"></script>
+<script src="yayin-odasi/kamp_ses.js?v=yb13d"></script>
+<script src="js/obs-kamp.js?v=yb13"></script>
+<script src="js/obs-kamera.js?v=1"></script>
+</body>
+</html>
