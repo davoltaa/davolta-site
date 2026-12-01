@@ -11,6 +11,8 @@ import { kampOlay, kickAbonelik } from "./kamp_olay.js";
 import { arena, yayinCron } from "./arena.js";
 import { odulHttp, tokSakla } from "./odul.js";
 import { ziyaret, ziyaretTemizle } from "./ziyaret.js";
+import { KampOda, kampOdaHttp } from "./kamp_oda.js";
+export { KampOda };   // Durable Object sınıfı (wrangler.toml: KAMP_ODA)
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -111,6 +113,7 @@ export default {
       console.log("hata:", e && e.name, e && String(e.message).slice(0, 120)); // iç ayrıntı istemciye gitmez
       res = new Response('{"ok":false,"err":"sunucu"}', { status: 500, headers: { "Content-Type": "application/json", ...cors(req) } });
     }
+    if (res.status === 101 || res.webSocket) return res;   // WebSocket yanıtı yeniden kurulamaz (kamp odası)
     const h = new Headers(res.headers);
     for (const [k, v] of Object.entries(SEC)) if (!h.has(k)) h.set(k, v);
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
@@ -131,6 +134,12 @@ async function handle(req, env, ctx) {
       kick: async (path) => fetch("https://api.kick.com" + path, { headers: { Authorization: "Bearer " + (await appToken(env)), Accept: "application/json" } }) };
     // Kick webhook'u: imzayla doğrulanır; Kick'in IP'leri genel yazma sınırına takılmasın diye sınırdan önce
     if (url.pathname === "/kick/webhook" || url.pathname === "/kick/tunel") return kampOlay(req, env, url, helpers, ctx);
+    // Gerçek zamanlı kamp odası (deneme, ?gz=1): WebSocket. Sadece sitemizden; IP başına dakikada 20 bağlantı.
+    if (url.pathname === "/kamp/ws") {
+      if (!okOrigin(req.headers.get("Origin"))) return new Response("izin yok", { status: 403 });
+      if (!(await izin(env, "RL_YAZ", "ws:" + ip(req)))) return new Response("yavaş", { status: 429 });
+      return kampOdaHttp(req, env);
+    }
     // Ziyaret sayacı: kendi sınırı var (ayrı anahtar), kullanıcının yazma hakkını yemesin diye genel sınırdan önce
     if (url.pathname === "/z" || url.pathname === "/z/durum") return ziyaret(req, env, url, { ...helpers, izin, ip });
     // Hız sınırları: giriş uçları ve tüm yazma (POST) istekleri IP başına

@@ -39,3 +39,12 @@ simple = { limit = 20, period = 60 }
 name = "RL_DENE"
 namespace_id = "1003"
 simple = { limit = 2, period = 60 }
+
+# Gerçek zamanlı kamp odası (giris/kamp_oda.js): SQLite tabanlı Durable Object, WebSocket Hibernation
+[[durable_objects.bindings]]
+name = "KAMP_ODA"
+class_name = "KampOda"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["KampOda"]
