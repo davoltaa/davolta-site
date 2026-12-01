@@ -1,7 +1,7 @@
 // Kamp odası (Durable Object, SQLite tabanlı, WebSocket Hibernation): kampın tek doğrusu sunucuda.
 //   GET /kamp/ws  (WebSocket) → bağlanan her izleyiciye aynı durum gider:
 //     {tip:"durum", T, items, isler, akis, sira, olaylar, plan:{ad_lc:[tur, slot]}}
-//   İstemci → {tip:"kap", k:{ates:n, kafe:n, sahil:n, gitar:1, izle:n}}  (koltuk sayıları; ilk gelen saklanır)
+//   Koltuk sayıları sunucuda sabittir (KAP); istemcinin "kap" mesajı yok sayılır (sahte istemci planı bozamasın).
 //
 // Neden: her sayfa koltukları kendi başına dağıtıyordu; kimin göründüğü sayfadan sayfaya ve saniyeden saniyeye
 // değişince herkes kayıyor, herkes farklı görüyordu. Burada her kişinin etkinliği (istemciyle aynı hash) ve koltuk
@@ -17,7 +17,8 @@ const PENCERE = 90 * 1000;          // aktif.js ile aynı: son 90 sn nabız
 const TIK = 2000;                   // durum tazeleme aralığı (yalnız bağlı izleyici varken)
 const SOHBET_TIK = 15000;           // yayın chat'çilerini (karakteri olan) bu sıklıkla oku (D1 satır okuma tasarrufu)
 const ETKINLIK_MS = 60000;          // dunya_v3.js ile aynı
-const KAP0 = { ates: 10, kafe: 12, sahil: 12, gitar: 1, izle: 42 };   // istemci "kap" gönderene kadar varsayılan
+const KAP = Object.freeze({ ates: 8, kafe: 20, sahil: 13, gitar: 1, izle: 42 });   // dunya_v3.js yerleşimindeki koltuk sayıları (gzKap() ile ölçüldü); dünya değişirse güncelle
+const MESAJ_MAX = 2048;
 
 // dunya_v3.js ile birebir aynı hash (istemci de aynı etkinliği hesaplar)
 function hashSayi(metin) {
@@ -66,12 +67,12 @@ export class KampOda extends DurableObject {
     super(ctx, env);
     this.giris = new Map();   // ad_lc → ilk görülme (sıra sabit kalsın)
     this.onceki = {};
-    this.kap = null;
     this.sonGonderilen = "";
     this.sohbet = []; this.sohbetT = 0;
     ctx.blockConcurrencyWhile(async () => {
       const s = (await ctx.storage.get(["kap", "onceki", "giris"])) || new Map();
-      this.kap = s.get("kap") || null; this.onceki = s.get("onceki") || {}; this.giris = new Map(Object.entries(s.get("giris") || {}));
+      if (s.get("kap")) await ctx.storage.delete("kap");   // eski sürümde istemciden alınmış değer: artık kullanılmıyor
+      this.onceki = s.get("onceki") || {}; this.giris = new Map(Object.entries(s.get("giris") || {}));
     });
   }
 
@@ -85,11 +86,9 @@ export class KampOda extends DurableObject {
   }
 
   async webSocketMessage(ws, mesaj) {
-    let m; try { m = JSON.parse(typeof mesaj === "string" ? mesaj : new TextDecoder().decode(mesaj)); } catch (e) { return; }
-    if (m && m.tip === "kap" && m.k && typeof m.k === "object" && !this.kap) {
-      const k = {}; for (const t of ["ates", "kafe", "sahil", "gitar", "izle"]) k[t] = Math.max(0, Math.min(200, Math.floor(+m.k[t] || 0)));
-      this.kap = k; await this.ctx.storage.put("kap", k);
-    }
+    // İstemciden okunacak bir şey yok (koltuk sayıları sabit). Büyük mesaj gönderen bağlantı kapatılır.
+    const boy = typeof mesaj === "string" ? mesaj.length : (mesaj && mesaj.byteLength) || 0;
+    if (boy > MESAJ_MAX) { try { ws.close(1009, "mesaj çok büyük"); } catch (e) {} }
   }
   async webSocketClose(ws, code) { try { ws.close(code, "kapandı"); } catch (e) {} }
   async webSocketError() {}
@@ -123,7 +122,7 @@ export class KampOda extends DurableObject {
     // ayrılan kişi 10 dk boyunca giriş sırasını korur (geri dönerse yeri/sırası aynı); sonra unutulur
     for (const k of [...this.giris.keys()]) if (!simdi.has(k) && T - (this.sonGorulme.get(k) || 0) > 600000) { this.giris.delete(k); this.sonGorulme.delete(k); }
     const uyeler = items.map((ad) => ({ id: "u:" + String(ad).toLowerCase(), ad, g: this.giris.get(String(ad).toLowerCase()) })).sort((a, b) => a.g - b.g || (a.id < b.id ? -1 : 1));
-    const plan = planla(uyeler, this.onceki, this.kap || KAP0, T, canli, isler);
+    const plan = planla(uyeler, this.onceki, KAP, T, canli, isler);
     this.onceki = plan;
 
     const kalici = JSON.stringify([plan, [...this.giris.keys()]]);
