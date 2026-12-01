@@ -88,7 +88,7 @@ export class KampOda extends DurableObject {
   async webSocketMessage(ws, mesaj) {
     // İstemciden okunacak bir şey yok (koltuk sayıları sabit). Büyük mesaj gönderen bağlantı kapatılır.
     const boy = typeof mesaj === "string" ? mesaj.length : (mesaj && mesaj.byteLength) || 0;
-    if (boy > MESAJ_MAX) { try { ws.close(1009, "mesaj çok büyük"); } catch (e) {} }
+    if (boy > MESAJ_MAX) { try { ws.close(4009, "mesaj cok buyuk"); } catch (e) {} }
   }
   async webSocketClose(ws, code) { try { ws.close(code, "kapandı"); } catch (e) {} }
   async webSocketError() {}
