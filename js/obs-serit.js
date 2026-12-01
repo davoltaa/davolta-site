@@ -75,6 +75,31 @@
     olaylar(j.olaylar);
   }
 
+  // ---- yerel yarış: ?yerel=1 → kick-oyun WebSocket'i (ws://127.0.0.1:8780/ws). "!" ile başlayan chat → o kişi zıplar/sevinir.
+  function zipla(ad, ms = 2600, yazi) {
+    const a = lc(ad).replace(/^@/, "").trim(); if (!a) return;
+    let k = adla(a);
+    if (!k || k.cikis) { k = gecici("yaris:" + a, a, 30000); k.x = Math.max(40, Math.min(SAG - 40, k.yon > 0 ? 30 + R() * 200 : SAG - 30 - R() * 200)); }   // kenara yakın girsin, hemen görünsün
+    const now = performance.now(); k.ziplaBas = now; k.ziplaBit = now + ms; k.hal = "bekle"; k.hedef = k.x; k.bekleBit = Math.max(k.bekleBit, now + ms + 500);
+    if (yazi) balon(k, yazi, ms + 1500);
+  }
+  if (q.get("yerel") === "1") {
+    const adres = q.get("ws") || "ws://127.0.0.1:8780/ws";
+    const baglan = () => {
+      let ws; try { ws = new WebSocket(adres); } catch (e) { setTimeout(baglan, 5000); return; }
+      ws.onmessage = (e) => {
+        let m; try { m = JSON.parse(e.data); } catch (_) { return; }
+        if (!m || typeof m !== "object") return;
+        if (m.type === "chat" && m.user && /^\s*!/.test(String(m.text || ""))) zipla(m.user, 2600);
+        else if (m.type === "yaris_bitti" && Array.isArray(m.kazananlar)) m.kazananlar.slice(0, 20).forEach((a, i) => setTimeout(() => zipla(a, 5000, "🏆 kazandı!"), i * 150));
+      };
+      ws.onopen = () => { document.documentElement.dataset.ws = "acik"; };
+      ws.onclose = () => { document.documentElement.dataset.ws = "kapali"; setTimeout(baglan, 5000); };
+      ws.onerror = () => { try { ws.close(); } catch (_) {} };
+    };
+    baglan();
+  }
+
   // ---- hareket + çizim
   let son = performance.now();
   function guncelle(now, dt) {
@@ -117,7 +142,11 @@
     guncelle(now, dt);
     x.clearRect(0, 0, W, H); x.imageSmoothingEnabled = false;
     const liste = [...kisiler.values()].sort((a, b) => a.x - b.x);
-    for (const k of liste) YK.jenerikCiz(x, k.g, k.x, ZEMIN, { olcek: O, hal: k.hal, t: now + k.faz, yon: k.yon });
+    for (const k of liste) {
+      const zp = k.ziplaBit && now < k.ziplaBit, h = zp ? Math.abs(Math.sin((now - k.ziplaBas) / 260 * Math.PI)) * 9 * O : 0;
+      k.zh = h;
+      YK.jenerikCiz(x, k.g, k.x, ZEMIN - h, { olcek: O, hal: zp ? "sevin" : k.hal, t: now + k.faz, yon: k.yon });
+    }
     const fs = Math.max(11, Math.round(O * 4.2)), tepe = ZEMIN - 31 * O;
     for (const k of liste) {
       const ly = yaziKutu(k.ad, k.x, tepe, fs, k.gecici ? "#ffd23f" : "#ffffff", "rgba(10,12,26,.6)");

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamp şeridi · OBS</title>
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev ws://127.0.0.1:8780 ws://localhost:8780; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
   /* OBS tarayıcı kaynağı 1920x1080, arka plan tamamen saydam. Karakterler alttaki ince şeritte gezer.
-     Ayarlar: ?olcek=3 (karakter boyu), ?alt=24 (alttan boşluk px), ?cagri=0 (köşe yazısını gizle), ?test=1 (örnek karakterler) */
+     Ayarlar: ?olcek=3 (karakter boyu), ?alt=24 (alttan boşluk px), ?cagri=0 (köşe yazısını gizle), ?test=1 (örnek karakterler), ?yerel=1 (kick-oyun ws://127.0.0.1:8780 → "!" yazan zıplar) */
   html,body{margin:0;height:100%;overflow:hidden;background:transparent}
   #serit{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
 </style>
