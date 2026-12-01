@@ -229,6 +229,20 @@
       o.connect(f).connect(gg).connect(this.g.ana); o.start(t); o.stop(t + 0.65);
     }
 
+    /** köpek havlaması (kısık; o = köpek yuvası, yakınlığa göre) */
+    havla(o) {
+      const c = this.ctx; if (!c || !this.acik || c.state !== 'running') return;
+      const yk = this._yakin('kopek', o) * 0.6; if (yk < 0.03) return;
+      const n = 2 + Math.floor(Math.random() * 2);
+      for (let i = 0; i < n; i++) {
+        const t = c.currentTime + 0.02 + i * (0.2 + Math.random() * 0.06), o2 = c.createOscillator(), f = c.createBiquadFilter(), gg = c.createGain();
+        o2.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = 3;
+        o2.frequency.setValueAtTime(210, t); o2.frequency.exponentialRampToValueAtTime(120, t + 0.12);
+        gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(0.06 * yk, t + 0.015); gg.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+        o2.connect(f).connect(gg).connect(this.g.ana); o2.start(t); o2.stop(t + 0.16);
+      }
+    }
+
     _kaydet() { try { localStorage.setItem(ANAHTAR, JSON.stringify({ acik: this.acik, seviye: this.sev })); } catch (e) {} this.dinleyiciler.forEach(f => f()); }
 
     _kur() {

@@ -97,6 +97,7 @@
       if (typeof ses.gunKaynagi === "function" && typeof sahne.gunDurumu === "function") ses.gunKaynagi(() => sahne.gunDurumu());
       if (typeof sahne.kediDinle === "function" && typeof ses.miyav === "function") sahne.kediDinle((kd) => ses.miyav(kd));
       // Yakındaki sesler öne çıkar: kameranın baktığı yere ve zoom'a göre (ateş, gitar, çaycı, dalga, martı, miyav)
+      if (typeof sahne.kopekDinle === "function" && typeof ses.havla === "function") sahne.kopekDinle((o) => ses.havla(o));
       if (typeof sahne.sesYakinlik === "function" && typeof ses.konumKaynagi === "function") ses.konumKaynagi((t, o) => sahne.sesYakinlik(t, o));
     } catch (e) {} }
     window.YO_SAHNE = sahne;
