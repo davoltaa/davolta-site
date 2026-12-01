@@ -34,7 +34,13 @@
     const kz = String(o.kazanan || o.ad || "").toLowerCase() === String(o.rakip || "").toLowerCase() ? 1 : 0;
     if (vur[vur.length - 1] !== kz) vur.push(kz);
     const cx = Math.max(30 * O, Math.min(SAG - 30 * O, (a.x + b.x) / 2 || SAG / 2));
-    const d = { a, b, vur, kz, coin: +(o.coin != null ? o.coin : o.bahis) || 0, t0: performance.now(), cx, ad: [o.ad || a.ad, o.rakip || b.ad] };
+    // ara hareketler (kamptakiyle aynı aile): kaçınma, blok, takla; her vuruştan önce bir tane
+    let tohum = 0; for (const ch of String(o.id || "") + String(o.tohum || "")) tohum = (tohum * 31 + ch.charCodeAt(0)) >>> 0;
+    const rr = () => ((tohum = (tohum * 1103515245 + 12345) >>> 0) / 4294967296), adim = [];
+    vur.forEach((v, i) => { adim.push({ tur: ["kacin", "blok", "takla"][Math.floor(rr() * 3)], s: rr() < 0.5 ? 0 : 1 }); adim.push({ tur: i === vur.length - 1 ? "kritik" : "vur", s: v }); });
+    const izleyen = [...kisiler.values()].filter((k) => k !== a && k !== b && !k.duel && !k.dayak && !k.cikis && !k.sohbet).sort((p, q) => Math.abs(p.x - cx) - Math.abs(q.x - cx)).slice(0, 4);
+    const d = { a, b, vur, adim, kz, izleyen, coin: +(o.coin != null ? o.coin : o.bahis) || 0, t0: performance.now(), cx, ad: [o.ad || a.ad, o.rakip || b.ad] };
+    izleyen.forEach((k, i) => { k.duelIzle = d; if (!k.sabit) { k.hedef = Math.max(20, Math.min(SAG - 20, cx + (i % 2 ? 1 : -1) * (34 + Math.floor(i / 2) * 16) * O)); k.hal = "yuru"; } });
     for (const [i, k] of [a, b].entries()) { k.duel = d; k.cikis = false; k.duelX = cx + (i ? 1 : -1) * 15 * O; }
     balon(a, `⚔ ${d.ad[0]} vs ${d.ad[1]}!`, 3500);
     duellolar.push(d);
@@ -54,7 +60,7 @@
     }
     if (now - sohbetSon < 5000 || sohbetler.length >= Math.max(1, Math.floor(kisiler.size / 6))) return;
     sohbetSon = now;
-    const bos = [...kisiler.values()].filter((k) => !k.sohbet && !k.duel && !k.dayak && !k.cikis && !(k.ziplaBit > now) && k.x > 20 && k.x < SAG - 20);
+    const bos = [...kisiler.values()].filter((k) => !k.sohbet && !k.duel && !k.dayak && !k.duelIzle && !k.cikis && !(k.ziplaBit > now) && k.x > 20 && k.x < SAG - 20);
     if (bos.length < 2) return;
     const a = bos[Math.floor(R() * bos.length)];
     const b = bos.filter((k) => k !== a && Math.abs(k.x - a.x) < 260 * O / 3).sort((p, q) => Math.abs(p.x - a.x) - Math.abs(q.x - a.x))[0];
@@ -103,18 +109,26 @@
   }
   function duelloGuncelle(now, dt) {
     for (let i = duellolar.length - 1; i >= 0; i--) {
-      const d = duellolar[i], t = now - d.t0, ks = [d.a, d.b], HAZIR = 2600, VUR = 900, son = HAZIR + d.vur.length * VUR;
+      const d = duellolar[i], t = now - d.t0, ks = [d.a, d.b], HAZIR = 2600, VUR = 1100, son = HAZIR + d.adim.length * VUR;
       ks.forEach((k, j) => {
         const hiz = 70 * O / 3 * dt / 1000 * 3, f = k.duelX - k.x;
         if (Math.abs(f) > hiz) { k.x += Math.sign(f) * hiz; k.yon = Math.sign(f); k.hal = "yuru"; } else { k.x = k.duelX; k.yon = j ? -1 : 1; k.hal = "bekle"; }
       });
+      d.izleyen.forEach((k) => { if (k.sabit || !kisiler.has([...kisiler.entries()].find(([, v]) => v === k)?.[0])) return; const hiz = 80 * O / 3 * dt / 1000, f = k.hedef - k.x; if (Math.abs(f) > hiz) { k.x += Math.sign(f) * hiz; k.yon = Math.sign(f); k.hal = "yuru"; } else { k.hal = "bekle"; k.yon = d.cx > k.x ? 1 : -1; } });
       if (t >= HAZIR && t < son) {
-        const n = Math.floor((t - HAZIR) / VUR);
+        const n = Math.floor((t - HAZIR) / VUR), at = d.adim[n];
         if (d.son !== n) {
-          d.son = n; const at = ks[d.vur[n]], yer = ks[1 - d.vur[n]];
-          at.vurBas = now; yer.sarsBas = now;
-          const KEL = ["POW!", "BAM!", "PAT!", "ÇAT!", "BONK!", "ŞAK!"];
-          yazilar.push({ yazi: KEL[(n * 7 + d.vur.length) % KEL.length], x: (at.x + yer.x) / 2, y: ZEMIN - 26 * O, t0: now, renk: "#ffd23f" });
+          d.son = n; const sv = ks[at.s], df = ks[1 - at.s];
+          if (at.tur === "takla") { sv.ziplaBas = now; sv.ziplaBit = now + 520; yazilar.push({ yazi: "TAKLA!", x: sv.x, y: ZEMIN - 30 * O, t0: now, renk: "#b8f28a" }); }
+          else if (at.tur === "kacin") { sv.vurBas = now; df.ziplaBas = now + 120; df.ziplaBit = now + 420; yazilar.push({ yazi: "KAÇTI!", x: df.x, y: ZEMIN - 30 * O, t0: now, renk: "#b8f28a" }); }
+          else if (at.tur === "blok") { sv.vurBas = now; yazilar.push({ yazi: "BLOK!", x: (sv.x + df.x) / 2, y: ZEMIN - 26 * O, t0: now, renk: "#9fd8ff" }); }
+          else {
+            sv.vurBas = now; df.sarsBas = now;
+            const KEL = ["POW!", "BAM!", "PAT!", "ÇAT!", "BONK!", "ŞAK!"];
+            yazilar.push({ yazi: at.tur === "kritik" ? "KRİTİK!" : KEL[(n * 7 + d.adim.length) % KEL.length], x: (sv.x + df.x) / 2, y: ZEMIN - 26 * O, t0: now, renk: at.tur === "kritik" ? "#ff6a4a" : "#ffd23f" });
+            d.izleyen.forEach((k, j) => { if (R() < 0.6) { k.ziplaBas = now + j * 60; k.ziplaBit = now + 500 + j * 60; } });
+          }
+          d.izleyen.forEach((k, j) => { k.emoji = (n + j) % 3 === 0 ? ["📣", "🔥", "👏", "😱"][(n + j) % 4] : null; });
         }
       }
       if (t >= son && !d.bitti) {
@@ -124,7 +138,7 @@
         balon(kaz, `🏆 ${kaz.ad} kazandı!${d.coin ? " +" + d.coin + " DavCoin" : ""}`, 6000);
         yazilar.push({ yazi: "KO!", x: kay.x, y: ZEMIN - 30 * O, t0: now, renk: "#ff6a8a" });
       }
-      if (t >= son + 4000) { ks.forEach((k) => { k.duel = null; k.hal = "bekle"; k.bekleBit = now + 1500; }); duellolar.splice(i, 1); }
+      if (t >= son + 4000) { ks.forEach((k) => { k.duel = null; k.hal = "bekle"; k.bekleBit = now + 1500; }); d.izleyen.forEach((k) => { k.duelIzle = null; k.emoji = null; k.hal = "bekle"; k.bekleBit = now + 800; }); duellolar.splice(i, 1); }
     }
   }
   const adla = (ad) => kisiler.get("u:" + lc(ad)) || kisiler.get("c:" + lc(ad));
@@ -221,7 +235,7 @@
     dayakGuncelle(now, dt);
     sohbetGuncelle(now);
     for (const [id, k] of kisiler) {
-      if (k.duel || k.dayak || (k.sabit && !k.cikis)) continue;
+      if (k.duel || k.dayak || k.duelIzle || (k.sabit && !k.cikis)) continue;
       if (k.sohbet && k.sohbet.vardi) continue;
       if (k.sohbet) { const d = k.hedef - k.x, hiz = 72 * O / 3 * (dt / 1000); if (Math.abs(d) <= hiz) k.x = k.hedef; else { k.yon = Math.sign(d); k.x += k.yon * hiz; k.hal = "yuru"; } continue; }
       if (k.hal === "bekle" || k.hal === "salla") {

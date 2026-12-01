@@ -241,6 +241,8 @@
       else if (tur === 'yumruk') { gur(0.12, 'lowpass', 700, 1, 0.08); const os = c.createOscillator(), g2 = c.createGain(); os.type = 'sine'; os.frequency.setValueAtTime(140, t); os.frequency.exponentialRampToValueAtTime(48, t + 0.14);
         g2.gain.setValueAtTime(0.09 * yk, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.16); os.connect(g2).connect(gg); os.start(t); os.stop(t + 0.18); }
       else if (tur === 'kos') gur(0.05, 'bandpass', 420, 1.2, 0.04);
+      else if (tur === 'alkis') { for (let i = 0; i < 9; i++) { const s2 = c.createBufferSource(), f = c.createBiquadFilter(), g2 = c.createGain(), tt = t + i * 0.09 + Math.random() * 0.04; s2.buffer = this._gurultu; f.type = 'bandpass'; f.frequency.value = 1400 + Math.random() * 900; f.Q.value = 1.4;
+        g2.gain.setValueAtTime(0.035 * yk, tt); g2.gain.exponentialRampToValueAtTime(0.0001, tt + 0.05); s2.connect(f).connect(g2).connect(gg); s2.start(tt, Math.random() * 0.3); s2.stop(tt + 0.07); } }
       else if (tur === 'ciglik') { const os = c.createOscillator(), f = c.createBiquadFilter(), g2 = c.createGain(); os.type = 'square'; f.type = 'lowpass'; f.frequency.value = 2200;
         os.frequency.setValueAtTime(620, t); os.frequency.linearRampToValueAtTime(980, t + 0.18); os.frequency.linearRampToValueAtTime(720, t + 0.45);
         g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(0.025 * yk, t + 0.03); g2.gain.linearRampToValueAtTime(0, t + 0.48); os.connect(f).connect(g2).connect(gg); os.start(t); os.stop(t + 0.5); }
