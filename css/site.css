@@ -338,3 +338,7 @@ img,svg,iframe,video{max-width:100%}
 .who,.spot{min-width:0}
 @media(max-width:560px){.tbl th,.tbl td{padding:10px 8px}.tbl table{font-size:13px}.tbl td.r{width:24px}}
 #yayin-odasi:empty{display:none}
+
+/* DavCoin (ortak.js DV_COIN): skor tablosu sütunu ve kürsü rozeti */
+.tbl td.cn{color:var(--gold,#e7b45a);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cn-rz{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font:600 11.5px var(--body);color:#e7b45a;background:rgba(231,180,90,.1);border:1px solid rgba(231,180,90,.35);white-space:nowrap}

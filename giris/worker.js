@@ -223,7 +223,7 @@ async function handle(req, env) {
     if (url.pathname === "/icerik" || url.pathname === "/takipci" || url.pathname.startsWith("/yonetim/")) return yonetim(req, env, url, helpers);
 
     // 12) DavCoin: cüzdan ve dükkân
-    if (url.pathname === "/cuzdan" || url.pathname === "/satin-al") return ekonomi(req, env, url, helpers);
+    if (url.pathname === "/cuzdan" || url.pathname === "/satin-al" || url.pathname === "/coinler") return ekonomi(req, env, url, helpers);
 
     // 11) Sitede aktiflik (nabız) ve aktifler listesi
     if (["/nabiz", "/aktifler", "/saat", "/ayril"].includes(url.pathname)) return aktif(req, env, url, { ...helpers, canliDurum });

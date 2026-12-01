@@ -33,7 +33,7 @@
       const c=document.querySelector("#topluluk .comm"); if(c) c.style.display="none"; return; }
     $("podium").innerHTML=LOYAL.slice(0,3).map((x,i)=>`<div class="pod${i===0?" first":""}"><div class="rank">${i+1}. <span>${i===0?t.crown:t.place}</span></div><div class="nm">${esc(name(x))}</div><div class="lv">${t.lvl} ${int(x.level)}</div><div class="stats"><div><b>${fmt(x.hours)}</b><span>${t.hrs}</span></div><div><b>${fmt(int(x.xp))}</b><span>XP</span></div>${int(x.gifts)?`<div><b>${int(x.gifts)}</b><span>${t.gft}</span></div>`:""}</div></div>`).join("");
     $("loyal").innerHTML=LOYAL.map((x,i)=>{ const dd=days(x.since);
-      return `<tr><td class="r">${i+1}</td><td class="n">${esc(name(x))}</td><td class="num">${int(x.level)}</td><td class="num">${fmt(x.hours)} ${t.h}</td><td class="num hide-s">${fmt(int(x.xp))}</td><td class="num hide-s">${msg(x.name)}</td><td class="num hide-s">${int(x.gifts)||"–"}</td><td class="num hide-s">${dd!=null?`${dd} ${t.d}`:"–"}</td><td class="num"><b>${fmt(x.score)}</b></td></tr>`; }).join("");
+      return `<tr><td class="r">${i+1}</td><td class="n">${esc(name(x))}</td><td class="num">${int(x.level)}</td><td class="num">${fmt(x.hours)} ${t.h}</td><td class="num hide-s">${fmt(int(x.xp))}</td><td class="num hide-s">${msg(x.name)}</td><td class="num hide-s">${int(x.gifts)||"–"}</td><td class="num hide-s">${dd!=null?`${dd} ${t.d}`:"–"}</td><td class="num cn" data-cn="${esc(name(x))}">—</td><td class="num"><b>${fmt(x.score)}</b></td></tr>`; }).join("");
     const sum=k=>LOYAL.reduce((a,x)=>a+num(x[k]),0), msgTot=Object.keys(MSG).reduce((a,k)=>a+int(MSG[k]),0);
     $("sumstrip").innerHTML=[[fmt(Math.round(sum("hours"))),t.st[0]],[fmt(int(sum("xp"))),t.st[1]],[fmt(GIFT.reduce((a,g)=>a+int(g.n),0)),t.st[2]],[fmt(int(D.kick_followers)),t.st[3]],[msgTot?fmt(msgTot):"–",t.st[4]]]
       .map(([b,sp])=>`<div><b>${b}</b><span>${sp}</span></div>`).join("");
@@ -42,6 +42,7 @@
     $("gmonth").innerHTML=`<small>${t.gm}</small>`+(m?`<b>${esc(name(m))}</b> · ${int(m.n)} ${t.sub}`:`<span>${t.gmNone}</span>`);
     H.durumNotu("data",$("topluluk").querySelector(".wrap"));
     H.durumNotu("mesajlar",$("topluluk").querySelector(".wrap"));
+    if(window.DV_COIN) DV_COIN.doldur($("topluluk"));
     const n=$("cnoteUpd"); if(n) n.textContent=H.isDate(D.updated)?`⟳ ${t.upd}: ${date(D.updated,{day:"numeric",month:"long",year:"numeric"})}`:"";
   }
 
@@ -55,12 +56,13 @@
     $("ay_sub").textContent=ok?t.subT:t.wait;
     $("stage").innerHTML='<span class="spark" style="left:8%;top:30%"></span><span class="spark" style="left:92%;top:18%"></span><span class="spark" style="left:70%;top:6%"></span><span class="spark" style="left:24%;top:4%"></span>'+
       (rows.length?order.map(i=>{ const x=rows[i]; if(!x) return "<div></div>";
-        return `<div class="spot r${i+1}"><div class="who">${i===0?'<span class="crown" aria-hidden="true">👑</span>':""}${fig(hues[i])}<div class="nm">${esc(name(x))}</div></div><div class="block"><span class="rk">${i+1}</span><span class="cnt"><b data-to="${int(x.xp)}">0</b> XP</span><span class="cnt sm"><b data-to="${int(x.hours)}">0</b> ${t.h}${int(x.gifts)?` · ${int(x.gifts)} 🎁`:""}</span></div></div>`; }).join("")
+        return `<div class="spot r${i+1}"><div class="who">${i===0?'<span class="crown" aria-hidden="true">👑</span>':""}${fig(hues[i])}<div class="nm">${esc(name(x))}</div><span class="cn-rz" data-cn="${esc(name(x))}" data-cn-s>—</span></div><div class="block"><span class="rk">${i+1}</span><span class="cnt"><b data-to="${int(x.xp)}">0</b> XP</span><span class="cnt sm"><b data-to="${int(x.hours)}">0</b> ${t.h}${int(x.gifts)?` · ${int(x.gifts)} 🎁`:""}</span></div></div>`; }).join("")
       :`<div class="empty">${t.none}</div>`);
     const rest=rows.slice(3,20);
     $("rest").style.display=rest.length?"":"none"; $("rest_s").textContent=t.rest;
     $("rest_l").innerHTML=rest.map(x=>{ const dd=days(x.since), mm=msgN(x.name);
-      return `<li><b>${esc(name(x))} <small class="lvl">Lv ${int(x.level)}</small></b><span>${fmt(x.hours)} ${t.h} · ${fmt(int(x.xp))} XP${mm!=null?` · ${fmt(mm)} ${t.m}`:""}${int(x.gifts)?` · ${int(x.gifts)} 🎁`:""}${dd!=null?` · ${dd} ${t.dF}`:""}</span><em>${fmt(x.score)} ${t.pts}</em></li>`; }).join("");
+      return `<li><b>${esc(name(x))} <small class="lvl">Lv ${int(x.level)}</small></b><span>${fmt(x.hours)} ${t.h} · ${fmt(int(x.xp))} XP${mm!=null?` · ${fmt(mm)} ${t.m}`:""}${int(x.gifts)?` · ${int(x.gifts)} 🎁`:""}${dd!=null?` · ${dd} ${t.dF}`:""} · 🪙 <span data-cn="${esc(name(x))}">—</span></span><em>${fmt(x.score)} ${t.pts}</em></li>`; }).join("");
+    if(window.DV_COIN) DV_COIN.doldur($("ayin"));
     const sec=$("ayin"); if(sec.classList.contains("in")) countAyin(true);
   }
   // Sayma animasyonu: basamak yükselirken XP ve saat sıfırdan artar

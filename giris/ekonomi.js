@@ -1,5 +1,6 @@
 // DavCoin ekonomisi. Kural: SADECE 2 Aralık 2026 06:00 (TR) sonrası kazanılır; geçmişe coin/parça yok.
 // Cüzdan Kick adına (küçük harf) tutulur: kazanç kaynakları (sohbet, abonelik, sıralama) adla gelir.
+//   GET  /coinler      (herkes) → kazanılan coin tablosu (toplam + bu ay), 5 dk önbellek
 //   GET  /cuzdan       (giriş) → bakiye, son hareketler, dükkân (fiyatlar, setler, sahip olunanlar)
 //   POST /satin-al     (giriş) → {parca:"alan:id"} ya da {set:"Aşçı"}; bakiye yeterliyse düşer, parçalar açılır
 //   ekonomiCron(env)   (her sabah) → siteden günlük verileri okuyup coin yazar. Her kazanç "ref" ile bir kez yazılır.
@@ -121,6 +122,20 @@ export async function ekonomiCron(env) {
 
 export async function ekonomi(req, env, url, { verify, cors, okOrigin, secret, adminId }) {
   const c = cors(req);
+  // Herkese açık kazanç tablosu (profil ve skor tablosu için): sadece KAZANILAN coin (harcama/bakiye yok). 5 dk önbellek.
+  //   GET /coinler → { basladi, ay:"YYYY-MM" (TR), items: { ad_lc: [toplam_kazanilan, bu_ay_kazanilan] } }
+  if (url.pathname === "/coinler" && req.method === "GET") {
+    const key = new Request("https://cache.davolta/coinler"), hit = await caches.default.match(key);
+    const cev = (body) => new Response(body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=120", ...c } });
+    if (hit) return cev(hit.body);
+    const tr = new Date(Date.now() + 3 * 3600e3), ay = tr.toISOString().slice(0, 7);
+    const ayBas = new Date(Date.UTC(tr.getUTCFullYear(), tr.getUTCMonth(), 1) - 3 * 3600e3).toISOString();
+    const rows = (await env.DB.prepare("SELECT ad_lc, SUM(miktar) AS t, SUM(CASE WHEN at >= ? THEN miktar ELSE 0 END) AS a FROM hareket WHERE miktar > 0 GROUP BY ad_lc").bind(ayBas).all()).results || [];
+    const items = {}; rows.forEach((r) => { items[r.ad_lc] = [r.t | 0, r.a | 0]; });
+    const res = new Response(JSON.stringify({ basladi: Date.now() >= BASLANGIC, baslangic: BASLANGIC, ay, items }), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=300" } });
+    await caches.default.put(key, res.clone());
+    return cev(res.body);
+  }
   const s = await verify((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), secret);
   if (!s || !s.id) return json({ ok: false, err: "giris" }, c, 401);
   const uid = String(s.id), ad = String(s.n).toLowerCase(), hepsi = !!adminId && uid === adminId;

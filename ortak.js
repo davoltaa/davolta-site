@@ -74,3 +74,23 @@
   document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setTimeout(color,0)));
   fetch(API+"/renkler").then(r=>r.ok?r.json():{}).then(m=>{ RENK=Object.assign({},DEF,m||{}); color(); document.dispatchEvent(new Event("renkler")); }).catch(()=>{});
 })();
+
+// DavCoin kazanç tablosu (herkese açık, Worker /coinler, 5 dk önbellek). Tek istek, sayfa başına bir kez.
+// Sayfada data-cn="kickadi" taşıyan her öğeye bu ay kazanılan coin yazılır (data-cn-t="top" → toplam).
+// Sayım 2 Aralık 2026 sabahı başlar; o zamana kadar ve veri gelmezse "—" kalır (asla uydurma 0 yok).
+(function(){
+  const API="https://davolta-giris.davolta.workers.dev", lc=s=>String(s||"").trim().toLowerCase();
+  let V=null, P=null;
+  const al=()=>P||(P=fetch(API+"/coinler").then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ V=j&&j.items?j:null; doldur(); return V; }));
+  const deger=(ad,top)=>{ if(!V||!V.basladi) return null; const x=V.items[lc(ad)]; return x?x[top?0:1]:0; };
+  function doldur(kok){
+    const en=document.documentElement.lang==="en", loc=en?"en-US":"tr-TR";
+    (kok||document).querySelectorAll("[data-cn]").forEach(el=>{
+      const top=el.dataset.cnT==="top", v=deger(el.dataset.cn,top);
+      el.textContent=v==null?"—":v.toLocaleString(loc)+(el.dataset.cnS!=null?" 🪙":"");
+      el.title=v==null?(en?"DavCoin counting starts 2 Dec 2026":"DavCoin sayımı 2 Aralık 2026'da başlıyor"):(top?(en?"DavCoin earned in total":"Toplam kazanılan DavCoin"):(en?"DavCoin earned this month":"Bu ay kazanılan DavCoin"));
+    });
+  }
+  window.DV_COIN={al,doldur,deger,veri:()=>V};
+  al();
+})();
