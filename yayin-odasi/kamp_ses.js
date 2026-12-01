@@ -116,10 +116,26 @@
       const t = ci.sonraki, darbe = 3 + (Math.random() < 0.3 ? 1 : 0);
       const o = c.createOscillator(), gg = c.createGain(), p = c.createStereoPanner ? c.createStereoPanner() : null;
       o.type = 'sine'; o.frequency.value = ci.f; gg.gain.value = 0;
-      for (let i = 0; i < darbe; i++) { const b = t + i * 0.055; gg.gain.setValueAtTime(0, b); gg.gain.linearRampToValueAtTime(0.03, b + 0.008); gg.gain.linearRampToValueAtTime(0, b + 0.032); }
+      for (let i = 0; i < darbe; i++) { const b = t + i * 0.055; gg.gain.setValueAtTime(0, b); gg.gain.linearRampToValueAtTime(0.03 * (durum.cirCarpan ?? 1), b + 0.008); gg.gain.linearRampToValueAtTime(0, b + 0.032); }
       if (p) { p.pan.value = ci.pan; o.connect(gg).connect(p).connect(g.ana); } else o.connect(gg).connect(g.ana);
       o.start(t); o.stop(t + darbe * 0.055 + 0.05);
       ci.sonraki = t + 0.75 + Math.random() * 0.7 + (Math.random() < 0.12 ? 2.5 : 0);
+    }
+  }
+  // gündüz martı: kısa "kii-yuu" çağrısı (sentez)
+  function martiPlanla(c, g, bit, durum) {
+    const gun = durum.gunCarpan ?? 0;
+    if (durum.sonrakiMarti == null) durum.sonrakiMarti = c.currentTime + 2;
+    while (durum.sonrakiMarti < bit) {
+      const t = durum.sonrakiMarti;
+      if (gun > 0.15) for (let i = 0, n = 2 + Math.floor(Math.random() * 2); i < n; i++) {
+        const b = t + i * 0.42, o = c.createOscillator(), gg = c.createGain(), f = c.createBiquadFilter();
+        o.type = 'triangle'; f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 1.5;
+        o.frequency.setValueAtTime(1650, b); o.frequency.exponentialRampToValueAtTime(980, b + 0.32);
+        gg.gain.setValueAtTime(0, b); gg.gain.linearRampToValueAtTime(0.035 * gun, b + 0.04); gg.gain.linearRampToValueAtTime(0, b + 0.34);
+        o.connect(f).connect(gg).connect(g.ana); o.start(b); o.stop(b + 0.36);
+      }
+      durum.sonrakiMarti = t + 6 + Math.random() * 9;
     }
   }
   // ortak saatte [T0,T1) (sn) aralığına düşen notaları bağlam zamanına çevirip çal
@@ -140,7 +156,7 @@
       try { a = JSON.parse(localStorage.getItem(ANAHTAR) || '{}'); } catch (e) {}
       this.acik = !!a.acik; this.sev = a.seviye ?? 0.5;
       this.ctx = null; this.dinleyiciler = [];
-      this._saat = () => Date.now(); this._gitar = () => false;
+      this._saat = () => Date.now(); this._gitar = () => false; this._gun = () => null;
       document.addEventListener('visibilitychange', () => {
         if (!this.ctx) return;
         if (document.hidden) this.ctx.suspend(); else if (this.acik) { this.ctx.resume(); this._gitarSon = null; }
@@ -152,6 +168,17 @@
     }
     saatKaynagi(f) { this._saat = f; }
     gitarKaynagi(f) { this._gitar = f; }
+    /** d.gunDurumu() bağlanır: gece cırcır, gündüz martı */
+    gunKaynagi(f) { this._gun = f; }
+    /** kedi miyavı (ambiyans açıksa) */
+    miyav() {
+      const c = this.ctx; if (!c || !this.acik || c.state !== 'running') return;
+      const t = c.currentTime + 0.02, o = c.createOscillator(), f = c.createBiquadFilter(), gg = c.createGain();
+      o.type = 'sawtooth'; f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = 2.5;
+      o.frequency.setValueAtTime(480, t); o.frequency.linearRampToValueAtTime(760, t + 0.22); o.frequency.linearRampToValueAtTime(430, t + 0.6);
+      gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(0.05, t + 0.06); gg.gain.linearRampToValueAtTime(0, t + 0.62);
+      o.connect(f).connect(gg).connect(this.g.ana); o.start(t); o.stop(t + 0.65);
+    }
 
     _kaydet() { try { localStorage.setItem(ANAHTAR, JSON.stringify({ acik: this.acik, seviye: this.sev })); } catch (e) {} this.dinleyiciler.forEach(f => f()); }
 
@@ -167,7 +194,11 @@
       const c = this.ctx; if (!c || c.state !== 'running') return;
       const bit = c.currentTime + 1;
       dalgaPlanla(c, this.g, c.currentTime, bit, this.durum);
+      let gd = null; try { gd = this._gun(); } catch (e) {}
+      this.durum.cirCarpan = gd ? Math.min(1, gd.gece * 1.3) : 1;   // cırcır geceleri
+      this.durum.gunCarpan = gd ? gd.isik : 0;                      // martı gündüzleri
       cirPlanla(c, this.g, bit, this.durum);
+      martiPlanla(c, this.g, bit, this.durum);
       // gitar: sahnede çalan varsa ortak saate kilitli çal, yoksa yavaşça sus
       let calar = false; try { calar = !!this._gitar(); } catch (e) {}
       this.g.gitar.gain.setTargetAtTime(calar ? 0.55 : 0, c.currentTime, calar ? 0.6 : 1.2);

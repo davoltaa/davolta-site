@@ -66,8 +66,8 @@
     await saatAl();
     const [atlas, efekt] = await Promise.all([resim("yayin-odasi/sprites/karakterler.png"), resim("yayin-odasi/sprites/efektler.png")]);
     const Sinif = (TAM && window.KampDunyasi) || window.YayinSahnesi;
-    const sec = { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false, tema: new URLSearchParams(location.search).get("tema") || null, saatFarki: SAAT_FARK };
-    // Kamp sayfası: tema fabrikası (?tema=v2 ve dunya_v2.js yüklüyse v2, değilse v1). Ana sayfa küçük sahne.
+    const sec = { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false, tema: new URLSearchParams(location.search).get("tema") || (TAM ? "v3" : null), saatFarki: SAAT_FARK };
+    // Kamp sayfası varsayılanı büyük kamp v3 (eskisi: ?tema=v1 / ?tema=v2). Tema fabrikası (?tema=v2 ve dunya_v2.js yüklüyse v2, değilse v1). Ana sayfa küçük sahne.
     sahne = TAM && window.KampDunyasi && typeof window.KampDunyasi.yeni === "function" ? window.KampDunyasi.yeni(document.getElementById("yoSahne"), sec) : new Sinif(document.getElementById("yoSahne"), sec);
     // Ambiyans sesi (WebAudio, dosya yok; varsayılan kapalı): sadece kamp sayfasında
     if (TAM && window.KampSes) { try {
@@ -75,6 +75,8 @@
       // Gitar: ambiyans açıksa ve sahnede biri gitar başındaysa, ortak saatle çalar
       if (typeof ses.saatKaynagi === "function" && typeof sahne.ortakZaman === "function") ses.saatKaynagi(() => sahne.ortakZaman());
       if (typeof ses.gitarKaynagi === "function" && typeof sahne.gitarCaliyor === "function") ses.gitarKaynagi(() => sahne.gitarCaliyor());
+      if (typeof ses.gunKaynagi === "function" && typeof sahne.gunDurumu === "function") ses.gunKaynagi(() => sahne.gunDurumu());
+      if (typeof sahne.kediDinle === "function" && typeof ses.miyav === "function") sahne.kediDinle(() => ses.miyav());
     } catch (e) {} }
     window.YO_SAHNE = sahne;
     // Bütün karakterler (çadır şeridi için): son 60

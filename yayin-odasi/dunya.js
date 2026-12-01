@@ -59,7 +59,7 @@
 
     /** Temaya göre doğru sınıfı kurar: KampDunyasi.yeni(canvas, { tema:'v2', ... }) */
     static yeni(canvas, o = {}) {
-      const S = o.tema === 'v2' && window.KampDunyasiV2 ? window.KampDunyasiV2 : KampDunyasi;
+      const S = o.tema === 'v3' && window.KampDunyasiV3 ? window.KampDunyasiV3 : o.tema === 'v2' && window.KampDunyasiV2 ? window.KampDunyasiV2 : KampDunyasi;
       return new S(canvas, o);
     }
 

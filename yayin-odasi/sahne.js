@@ -560,7 +560,7 @@
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.imageSmoothingEnabled = false;
       c.fillStyle = '#070b12'; c.fillRect(0, 0, this.c.width, this.c.height);
-      c.setTransform(s, 0, 0, s, 0, this.oy);
+      c.setTransform(s, 0, 0, s, this.ox || 0, this.oy);
       c.imageSmoothingEnabled = false;
       c.drawImage(this.arka, 0, 0);
       if (this._canliZemin) this._canliZemin(now);   // KampDunyasi: deniz dalgaları vb.
@@ -574,6 +574,7 @@
       for (const k of liste) {
         while (ni < this.nesneler.length && this.nesneler[ni].serit <= k.serit) this._nesneCiz(this.nesneler[ni++], now);
         if (k.gizli) continue;                       // toz bulutunun içinde
+        if (this._gorunmez && this._gorunmez(k)) continue;   // dunya_v3: kameranın dışında
         if (k.durum === 'ucus') { this._ucanCiz(k, now); if (k.etiket) ustler.push({ k, x: Math.round(k.x), y: Math.round(this.Z + k.serit + k.ucusY) - 34 }); continue; }
         let anim;
         switch (k.durum) {
@@ -630,8 +631,9 @@
         c.drawImage(this.ef, e.x + f * e.w, e.y, e.w, e.h, Math.round(p.x), Math.round(p.y), e.w, e.h);
       }
 
+      if (this._ustKatman) this._ustKatman(now);   // dunya_v3: gün/gece tonu + ışıklar
       // yazılar ekran çözünürlüğünde (net okunsun)
-      c.setTransform(1, 0, 0, 1, 0, this.oy);
+      c.setTransform(1, 0, 0, 1, this.ox || 0, this.oy);
       if (adEtiketleri.length) this._adlarCiz(adEtiketleri);
       for (const u of ustler) this._balon(u.k, u.x * s, u.y * s);
       for (const yz of this.yazilar) {
@@ -648,7 +650,7 @@
 
     // ------------------------------------------------------------ ad etiketleri
     _adlarCiz(liste) {
-      const c = this.ctx, s = this.s;
+      const c = this.ctx, s = this.yaziS || this.s, ox0 = this.ox || 0;
       const fs = Math.max(Math.round(10 * (this.dpr || 1)), Math.round(s * 3.4));
       const font = `600 ${fs}px "Pixelify Sans", ui-monospace, "Courier New", monospace`;
       c.font = font; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
@@ -664,15 +666,15 @@
         }
         const nokta = k.aktif && this.aktifIsaret ? fs * 0.5 + padX * 0.6 : 0;   // aktifse adın solunda yeşil nokta
         const w = k._adW + Math.round(nokta);
-        let x = Math.round(e.x * s - w / 2), y = Math.round(e.y * s - h);
-        x = Math.max(2, Math.min(this.c.width - w - 2, x));
+        let x = Math.round(e.x * this.s - w / 2), y = Math.round(e.y * this.s - h);
+        x = Math.max(2 - ox0, Math.min(this.c.width - w - 2 - ox0, x));
         // çakışma: üst üste binen etiketi biraz yukarı kaydır (en fazla 3 kez)
         for (let deneme = 0; deneme < 3; deneme++) {
           const cak = yerlesen.find(r => x < r.x + r.w + 2 && x + w + 2 > r.x && y < r.y + r.h && y + h > r.y);
           if (!cak) break;
           y = cak.y - h - 1;
         }
-        y = Math.max(2, y);
+        y = Math.max(2 - (this.oy || 0), y);
         yerlesen.push({ x, y, w, h });
         c.fillStyle = k.ben ? 'rgba(48,32,0,.78)' : 'rgba(7,11,18,.62)';
         c.fillRect(x, y, w, h);
@@ -773,13 +775,13 @@
     }
 
     _balon(k, cx, alt) {
-      const c = this.ctx, s = this.s;
+      const c = this.ctx, s = this.yaziS || this.s, ox0 = this.ox || 0;
       const fs = Math.max(Math.round(11 * (this.dpr || 1)), Math.round(s * 4.2));
       if (k.etiket && !k.balon) {
         alt = Math.max(alt, fs + 12);   // uçarken ekranın üstünden çıksa da ad görünür kalsın
         c.font = `700 ${fs}px system-ui, "Segoe UI", sans-serif`;
         const w = c.measureText(k.etiket.yazi).width;
-        const x = Math.round(Math.max(4, Math.min(this.c.width - w - 4, cx - w / 2)));
+        const x = Math.round(Math.max(4 - ox0, Math.min(this.c.width - w - 4 - ox0, cx - w / 2)));
         c.fillStyle = 'rgba(7,11,18,.8)'; c.fillRect(x - 6, alt - fs - 8, w + 12, fs + 8);
         c.fillStyle = k.etiket.renk || '#36e5d3'; c.fillText(k.etiket.yazi, x, alt - 8);
         return;
@@ -792,7 +794,7 @@
       const maks = Math.min(260, this.c.width * 0.45);
       while (wa + wy > maks && yazi.length > 4) { yazi = yazi.slice(0, -2); wy = c.measureText(yazi + '…').width; if (wa + wy <= maks) yazi += '…'; }
       const pad = Math.round(s * 2.5), bw = Math.round(wa + wy + pad * 2), bh = fs + pad * 2;
-      let bx = Math.round(cx - bw / 2); bx = Math.max(2, Math.min(this.c.width - bw - 2, bx));
+      let bx = Math.round(cx - bw / 2); bx = Math.max(2 - ox0, Math.min(this.c.width - bw - 2 - ox0, bx));
       const by = Math.max(2 - this.oy, Math.round(alt - bh - s * 4));
       this._dokuzDilim(bx, by, bw, bh);
       const e = this.M.efekt.balon_kuyruk;
