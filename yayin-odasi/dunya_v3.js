@@ -537,7 +537,7 @@
 
     _senkronYonet(now, az) {
       const T = this.ortakZaman();
-      const ozel = ['olay', 'ucus', 'cikis', 'mola', 'mola_git', 'giris', 'sevin', 'otur', 'uyu'];
+      const ozel = ['olay', 'ucus', 'cikis', 'mola', 'mola_git', 'giris', 'sevin', 'otur', 'uyu', 'dans'];
       const liste = [...this.kisiler.values()].filter(k => !ozel.includes(k.durum));
       const planli = new Set(liste.map(k => k.id));
       const dolu = new Set();
@@ -725,10 +725,11 @@
         }
         case 'ban': { if (!k && this._siraBan(ad, now)) break; const h = k || this._gecici('ban:' + o.id, ad, ad, 30000); setTimeout(() => { if (this.kisiler.has(h.id)) { this.banGecikme = 0; this.ban(h.id, { ad }); } }, k ? 0 : 2500); break; }
         case 'timeout': if (k) this.timeout(k.id, Math.min(600, +o.sn || 60)); break;
-        case 'komut': if (!k) break;
+        case 'komut':
+          if (o.komut === 'dans') { this._dansKomut(o, ad, k, now); break; }
+          if (!k) break;
           if (o.komut === 'cay') { k._komut = { plan: 'kafe', dukkan: 'cay', bas: T, bit: T + 60000 }; this.izleKontrol = 0; }
           else if (o.komut === 'balik') { k._komut = { plan: 'balik', bas: T, bit: T + 90000 }; this.izleKontrol = 0; }
-          else if (o.komut === 'dans') k._dansBit = now + 8000;
           else if (o.komut === 'selam') { this.mesaj(k.id, 'selam! 👋'); k.elSalla = now; }
           break;
         case 'duello': this._duelloKur(o, now, T); break;
@@ -786,14 +787,86 @@
           const o = this._olayBekleyen.shift(); if (T - (o.oyna || o.t || 0) <= 60000) { try { this._olayOyna(o, now, T); } catch (e) {} }
         }
       }
-      // !dans
-      for (const k of this.kisiler.values()) if (k._dansBit && now < k._dansBit && !['olay', 'ucus', 'cikis', 'mola', 'mola_git'].includes(k.durum) && now - (k._dansSon || 0) > 1000) {
-        if (['otur', 'uyu', 'koltuga_git', 'izle'].includes(k.durum)) this._koltukBirak(k);
-        k.durum = 'sevin'; k.anBas = now; k._dansSon = now;
-      }
+      this._dansGuncelle(now, T);
       this._siraGuncelle(dt, now);
       this._duelloGuncelle(dt, now, T);
       if (this._ense) this._enseGuncelle(dt, now);
+    }
+    // ================================================================ !dans: chat'te yazan (karakteri olan ya da banktaki chat'çi) 7 sn dans eder.
+    // Figürler karakter.js DANS kütüphanesinden (sallanma, zıp zıp, kol sallama, dönme, disko, robot…), ~2 sn'de bir değişir; vuruş
+    // ortak saatten (herkes aynı ritimde). Yakındakiler bazen eşlik eder (dans zinciri). Yayıncı !dans → kamptaki herkes 10 sn.
+    _dansUygun(k) {
+      if (!k || k._duel || ['ucus', 'cikis', 'mola', 'mola_git', 'ban', 'giris'].includes(k.durum)) return false;
+      if (this.olay && this.olay.id === k.id) return false;
+      if (this._ense && this._ense.k === k.id) return false;
+      return k.durum !== 'olay' || !!(k._bankta || k._sira || k._chat);
+    }
+    _dansKur(k, ms, gecikme, zincir) {
+      if (!k) return;
+      if (k._dans && k._dans.bas) { k._dans.bit = Math.max(k._dans.bit, performance.now() + ms); return; }   // zaten dans ediyor: uzat
+      k._dans = { ms, gecikme, zincir: !!zincir, bas: 0, bit: 0, z: false };
+    }
+    _dansKomut(o, ad, k, now) {
+      const lc = String(ad).toLowerCase();
+      if (o.herkes) {   // yayıncı: herkes 10 sn
+        let i = 0;
+        for (const x of this.kisiler.values()) if (this._dansUygun(x)) this._dansKur(x, 10000, now + (i++ % 8) * 120, true);
+        const h = k || [...this.kisiler.values()].find(x => String(x.ad || '').toLowerCase() === lc);
+        if (h) h.etiket = { yazi: `🕺 ${ad} herkesi dansa kaldırdı! 💃`, bit: now + 6000, renk: '#ff7ad9' };
+        return;
+      }
+      let h = k || [...this.kisiler.values()].find(x => String(x.ad || '').toLowerCase() === lc && !['ucus', 'cikis'].includes(x.durum));
+      let gec = now;
+      if (!h) { h = this._gecici('dans:' + o.id, ad, ad, 20000); gec = now + 2600; }   // sahnede yoksa kenardan gelip dans eder
+      this._dansKur(h, 7000, gec, false);
+    }
+    _dansGuncelle(now, T) {
+      for (const k of this.kisiler.values()) {
+        const d = k._dans; if (!d) continue;
+        if (!d.bas) {   // başlamayı bekliyor
+          if (now < d.gecikme) continue;
+          if (k.durum === 'giris' && now - d.gecikme < 8000) continue;   // kenardan giriyor: varınca başlar
+          if (!this._dansUygun(k)) { k._dans = null; continue; }
+          if (k.durum !== 'olay') { if (k.koltuk != null) this._koltukBirak(k); k.durum = 'dans'; k.hedef = k.x; }
+          d.bas = now; d.bit = now + d.ms; continue;
+        }
+        if (now >= d.bit || !this._dansUygun(k)) {
+          k._dans = null;
+          if (k.durum === 'dans') { k.durum = 'bekle'; k.bekleBit = now + 400 + Math.random() * 1500; }
+          continue;
+        }
+        // dans zinciri: yakındakilerden birkaçı eşlik eder (aynı dakikada herkeste aynı seçim)
+        if (!d.zincir && !d.z && now - d.bas > 1400) {
+          d.z = true; let n = 0;
+          for (const x of this.kisiler.values()) {
+            if (n >= 3 || x === k || x._dans || !this._dansUygun(x)) continue;
+            if ((x.x < IX) !== (k.x < IX) || Math.abs(x.x - k.x) > 70 || Math.abs(x.serit - k.serit) > 24) continue;
+            if (tohum(k.id + '|' + x.id + ':' + Math.floor(T / 60000)) < 0.55) { this._dansKur(x, Math.max(2500, d.bit - now - 400 - n * 500), now + 350 + n * 450, true); n++; }
+          }
+        }
+      }
+    }
+    _dansPoz(k, now) {   // {c, sx, w, dy} (sahne.js _kisiOzel çizimi)
+      const d = k._dans, YK = window.YOKarakter;
+      if (!d || !d.bas || now < d.bas || !YK || !YK.dansSheet || !YK.DANSLAR) return null;
+      const L = YK.DANSLAR, t = now - d.bas, seg = Math.floor(t / 1875);   // 4 vuruş (128 BPM) bir figür
+      const ad = L[(hashSayi(k.id + ':dans') + seg * 3) % L.length];
+      const g = k.gorunum || (k._otoG = k._otoG || this._otoGorunum(k.id)), sh = YK.dansSheet(g, ad); if (!sh) return null;
+      if (this.azHareket) return { c: sh, sx: 0, w: 32, dy: 0 };
+      const a = YK.dansAt(ad, this.ortakZaman()); if (!a) return null;
+      if (ad === 'don' || (seg % 4 === 3 && Math.floor(t / 470) % 2)) k.yon = Math.floor(t / 235) % 2 ? 1 : -1;   // dönüşler
+      return { c: sh, sx: a.i * 32, w: 32, dy: Math.round(a.dy) };
+    }
+    _dansEk(c, k, x, y, now) {   // yükselen notalar + ara sıra 🕺💃 balonu
+      const d = k._dans; if (!d || !d.bas || now < d.bas || this.azHareket) return;
+      const t = now - d.bas, R = ['#ffd23f', '#ff7ad9', '#36e5d3', '#7bf04a'];
+      for (let i = 0; i < 3; i++) {
+        const p = ((t / 1500) + i / 3) % 1, nx = Math.round(x + 16 + (i - 1) * 9 + Math.sin(p * 7 + i) * 2), ny = Math.round(y + 4 - p * 18);
+        c.globalAlpha = p < 0.8 ? 1 : (1 - p) * 5; c.fillStyle = '#0a0f1c'; c.fillRect(nx - 1, ny + 2, 4, 4); c.fillRect(nx + 1, ny - 2, 2, 6);
+        c.fillStyle = R[(i + Math.floor(t / 1500)) % R.length]; c.fillRect(nx, ny + 3, 2, 2); c.fillRect(nx + 1, ny - 1, 1, 5); c.fillRect(nx + 2, ny - 1, 1, 1);
+      }
+      c.globalAlpha = 1;
+      if (!k.balon && !k.etiket && (t % 3000) < 1300) this._emoji(c, x + 16, y - 10, ['🕺', '💃', '🎵', '🎶'][(Math.floor(t / 3000) + hashSayi(k.id)) % 4]);
     }
     // ================================================================ sıradaki biri banlanınca: biri ensesinden tutar, meydandaki çeşmeye
     // fırlatır, çeşmede meydan dayağı (sahne.js ban akışı) ve aynı şekilde uçurulur
@@ -1064,6 +1137,7 @@
       }
     }
     _kisiOzel(k, now) {   // sahne.js çizim kancası: düellodaki savaşçı silahlı 56 geniş kareyle çizilir
+      if (k._dans && !k._duel) { const p = this._dansPoz(k, now); if (p) return p; }
       if (!k._duel || !k._duelKare || !window.YOKarakter || !window.YOKarakter.duelloSheet) return null;
       const YK = window.YOKarakter, i = YK.DUELLO_SIRA.indexOf(k._duelKare); if (i < 0) return null;
       const g = k.gorunum || (k._otoG = k._otoG || this._otoGorunum(k.id));
@@ -2301,6 +2375,7 @@
     _ekCiz(k, x, y, now, anim) {
       const c = this.ctx, az = this.azHareket, T = this.ortakZaman(), fx = px => (k.yon > 0 ? x + px : x + 31 - px);
       this._aksesuar(k, x, y, now, anim, fx);
+      if (k._dans) { this._dansEk(c, k, x, y, now); if (k._dans.bas) return; }
       if (k._sevT && now - k._sevT < 400 && !az) { c.fillStyle = '#ff4a7d'; const by = y - 2 - Math.floor((now / 120) % 4); c.fillRect(x + 22, by, 2, 2); c.fillRect(x + 25, by, 2, 2); c.fillRect(x + 23, by + 2, 3, 1); }
       // sohbet çifti
       if (k._cift && k._cift.faz === 'bulus' && !k.balon) {

@@ -173,6 +173,7 @@
         }
         case "ban": { const h = k || gecici("ban:" + o.id, ad, 20000); dayakBasla(h, false); break; }
         case "timeout": if (k) dayakBasla(k, true); break;
+        case "komut": if (o.komut === "dans") dansKomut(ad, !!o.herkes); break;
         case "duello_teklif": { const kalan = Math.max(3000, (+o.sn || 30) * 1000 - Math.max(0, Date.now() - (o.t || Date.now()))); balon(kim(kalan + 3000), `⚔ ${ad} → ${o.rakip || "?"} düello! (!kabul)`, kalan); break; }
         case "cekilis": balon(kim(45000), `🎉 ${ad} çekilişi kazandı!${o.odul ? " " + String(o.odul).slice(0, 30) : ""}`, 10000); break;
         case "raid": { const n = Math.max(1, Math.min(8, +o.n || 5)); for (let i = 0; i < n; i++) setTimeout(() => { const h = gecici("raid:" + o.id + ":" + i, i ? ad + " ekibi" : ad, 40000); if (!i) balon(h, `🚀 ${ad} raid getirdi!`, 9000); }, i * 500); break; }
@@ -203,6 +204,43 @@
     olaylar(j.olaylar);
   }
 
+  // ---- !dans: 7 sn dans (karakter.js DANS figürleri, 2 sn'de bir değişir), yakındakiler bazen eşlik eder; yayıncı → herkes 10 sn
+  const YAYINCI = "davoltaa";
+  function dansEt(k, ms, zincir) {
+    if (!k || k.cikis || k.duel || k.dayak || k.ucBas) return;
+    const now = performance.now();
+    if (k.dansBit > now) { k.dansBit = Math.max(k.dansBit, now + ms); return; }
+    k.dansBas = now; k.dansBit = now + ms; k.dansSira = Math.floor(R() * 10); k.hal = "bekle"; k.hedef = k.x; k.bekleBit = Math.max(k.bekleBit, k.dansBit + 600);
+    if (k.sohbet) { k.sohbet = null; }
+    if (zincir) return;
+    let n = 0;
+    for (const o of kisiler.values()) {
+      if (n >= 2 || o === k || o.dansBit > now || o.cikis || o.duel || o.dayak || Math.abs(o.x - k.x) > 70 * O) continue;
+      if (R() < 0.55) { const j = n++; setTimeout(() => dansEt(o, Math.max(2500, ms - 1500 - j * 500), true), 900 + j * 500); }
+    }
+  }
+  function dansKomut(ad, herkes) {
+    if (herkes) { let i = 0; for (const k of kisiler.values()) { const j = i++; setTimeout(() => dansEt(k, 10000, true), (j % 8) * 120); } const h = adla(ad); if (h) balon(h, "🕺 herkes dansa! 💃", 5000); return; }
+    let k = adla(ad); const now = performance.now();
+    if (k && k.dansBas && now - k.dansBas < 20000) return;   // yerelden zaten oynadı (sunucudaki aynı komut tekrar ettirmesin)
+    if (!k || k.cikis) { k = gecici("dans:" + lc(ad), lc(ad), 20000); k.x = Math.max(40, Math.min(SAG - 40, k.yon > 0 ? 30 + R() * 200 : SAG - 30 - R() * 200)); }
+    dansEt(k, 7000);
+  }
+  function dansCiz(k, now) {   // true: dans karesi çizildi
+    if (!(k.dansBit > now) || !YK.dansSheet || !YK.DANSLAR) return false;
+    const t = now - k.dansBas, seg = Math.floor(t / 1875), L = YK.DANSLAR, ad = L[(k.dansSira + seg * 3) % L.length];
+    const sh = YK.dansSheet(k.g, ad), a = YK.dansAt(ad, Date.now()); if (!sh || !a) return false;
+    let yon = k.yon; if (ad === "don" || (seg % 4 === 3 && Math.floor(t / 470) % 2)) yon = Math.floor(t / 235) % 2 ? 1 : -1;
+    const px = Math.round(k.x - 16 * O), py = Math.round(ZEMIN - 31 * O + a.dy * O);
+    x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(Math.round(k.x - 7 * O), Math.round(ZEMIN), 14 * O, Math.max(2, O));
+    x.save(); if (yon < 0) { x.translate(px + 32 * O, py); x.scale(-1, 1); x.drawImage(sh, a.i * 32, 0, 32, 32, 0, 0, 32 * O, 32 * O); } else x.drawImage(sh, a.i * 32, 0, 32, 32, px, py, 32 * O, 32 * O); x.restore();
+    // yükselen notalar
+    const fs = Math.round(O * 7), RN = ["#ffd23f", "#ff7ad9", "#36e5d3", "#7bf04a"]; x.font = `600 ${fs}px "Segoe UI Symbol","Pixelify Sans",sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.lineWidth = Math.max(3, O * 1.2); x.strokeStyle = "#1a1236";
+    for (let i = 0; i < 3; i++) { const p = ((t / 1500) + i / 3) % 1, nx = k.x + (i - 1) * 11 * O + Math.sin(p * 7 + i) * 2 * O, ny = ZEMIN - 34 * O - p * 20 * O, ch = i === 1 ? "♫" : "♪"; x.globalAlpha = p < 0.8 ? 1 : (1 - p) * 5; x.strokeText(ch, nx, ny); x.fillStyle = RN[(i + k.dansSira + Math.floor(t / 1500)) % 4]; x.fillText(ch, nx, ny); }
+    x.globalAlpha = 1;
+    return true;
+  }
+
   // ---- yerel yarış: ?yerel=1 → kick-oyun WebSocket'i (ws://127.0.0.1:8780/ws). "!" ile başlayan chat → o kişi zıplar/sevinir.
   function zipla(ad, ms = 2600, yazi) {
     const a = lc(ad).replace(/^@/, "").trim(); if (!a) return;
@@ -218,7 +256,8 @@
       ws.onmessage = (e) => {
         let m; try { m = JSON.parse(e.data); } catch (_) { return; }
         if (!m || typeof m !== "object") return;
-        if (m.type === "chat" && m.user && /^\s*!/.test(String(m.text || ""))) zipla(m.user, 2600);
+        if (m.type === "chat" && m.user && /^\s*!dans(\s|$)/i.test(String(m.text || ""))) { const a = lc(m.user).replace(/^@/, "").trim(); dansKomut(a, a === YAYINCI); }
+        else if (m.type === "chat" && m.user && /^\s*!/.test(String(m.text || ""))) zipla(m.user, 2600);
         else if (m.type === "yaris_bitti" && Array.isArray(m.kazananlar)) m.kazananlar.slice(0, 20).forEach((a, i) => setTimeout(() => zipla(a, 5000, "🏆 kazandı!"), i * 150));
       };
       ws.onopen = () => { document.documentElement.dataset.ws = "acik"; };
@@ -235,7 +274,7 @@
     dayakGuncelle(now, dt);
     sohbetGuncelle(now);
     for (const [id, k] of kisiler) {
-      if (k.duel || k.dayak || k.duelIzle || (k.sabit && !k.cikis)) continue;
+      if (k.duel || k.dayak || k.duelIzle || (k.sabit && !k.cikis) || (k.dansBit > now && !k.cikis)) continue;
       if (k.sohbet && k.sohbet.vardi) continue;
       if (k.sohbet) { const d = k.hedef - k.x, hiz = 72 * O / 3 * (dt / 1000); if (Math.abs(d) <= hiz) k.x = k.hedef; else { k.yon = Math.sign(d); k.x += k.yon * hiz; k.hal = "yuru"; } continue; }
       if (k.hal === "bekle" || k.hal === "salla") {
@@ -285,6 +324,7 @@
       if (k.sarsBas && now - k.sarsBas < 420) dx += Math.sin((now - k.sarsBas) / 40) * 2 * O;                          // darbe alınca sarsılır
       if (k.ucBas) { const u = Math.min(1, (now - k.ucBas) / 1600); dx += k.ucYon * u * W * 0.55; k.zh = (4 * u * (1 - u)) * H * 0.35 + u * 40 * O; }
       const sersem = k.sersemBit && now < k.sersemBit;
+      if (!k.ucBas && !k.duel && !k.dayak && dansCiz(k, now)) continue;
       YK.jenerikCiz(x, k.g, k.x + dx, ZEMIN - (k.ucBas ? k.zh : h), { olcek: O, hal: zp ? "sevin" : k.hal, t: now + k.faz, yon: sersem ? (Math.floor(now / 250) % 2 ? 1 : -1) : k.yon });
       if (sersem) { x.fillStyle = "#ffd23f"; for (let s = 0; s < 3; s++) { const a = now / 300 + s * 2.1; x.fillRect(Math.round(k.x + Math.cos(a) * 7 * O), Math.round(ZEMIN - 33 * O + Math.sin(a) * 2 * O), O, O); } }
     }
@@ -310,6 +350,7 @@
     if (q.get("ad")) for (const ms of (q.get("ms") || "8000,11000").split(",").map(Number)) setTimeout(() => fetch("http://127.0.0.1:8096/", { method: "POST", body: q.get("ad") + "_" + ms + "|" + c.toDataURL("image/png") }), ms);
     ["kanki", "davoltafan", "zeyno", "mert41", "pikselci", "gececi", "kahveci", "elifx", "neonkedi", "tuna"].forEach((a, i) => { const k = ekle("t:" + a, a, null); k.x = 60 + i * (SAG - 120) / 9; k.hal = "bekle"; k.bekleBit = performance.now() + R() * 4000; });
     setTimeout(() => balon([...kisiler.values()][2], "🎉 zeyno abone oldu!", 30000), 500);
+    if (q.get("dans") === "1") setTimeout(() => { const v = [...kisiler.values()]; dansKomut(v[4].ad); setTimeout(() => dansKomut("davoltaa", true), 9000); }, 300);
     if (q.get("ban") === "1") setTimeout(() => { const v = [...kisiler.values()]; dayakBasla(v[5], false); dayakBasla(v[1], true); }, 300);
     if (q.get("duello") === "1") setTimeout(() => { const v = [...kisiler.values()]; duelloBasla({ ad: v[3].ad, rakip: v[4].ad, kazanan: v[4].ad, vurus: ["a", "r", "a", "r", "r"], coin: 48 }, v[3], v[4]); }, 300);
   } else { aktifler(); setInterval(aktifler, 4000); }

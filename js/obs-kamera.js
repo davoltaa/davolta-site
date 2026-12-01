@@ -44,6 +44,11 @@
     let en = null;
     for (const k of d.kisiler.values()) if (k.etiket && k.etiket.bit > now && k.etiket.bit !== Infinity && k.etiket.yazi && (!en || k.etiket.bit > en.etiket.bit)) en = k;
     if (en) return { anahtar: "etiket:" + en.id + ":" + en.etiket.yazi, oncelik: 60, z: 3, ad: en.etiket.yazi, takip: () => ({ x: en.x, y: en.serit - 14 }) };
+    // dans edenler (!dans): en kalabalık dans grubunun ortası
+    let dn = null, dnN = 0;
+    const dansci = [...d.kisiler.values()].filter((k) => k._dans && k._dans.bas && now < k._dans.bit);
+    for (const k of dansci) { const n = dansci.filter((o) => Math.abs(o.x - k.x) < 90 && Math.abs(o.serit - k.serit) < 40).length; if (n > dnN) { dn = k; dnN = n; } }
+    if (dn) return { anahtar: "dans:" + dn.id, oncelik: 35, z: dnN > 3 ? 2 : 3, ad: dnN > 1 ? `🕺 Dans partisi! (${dnN} kişi)` : `🕺 ${dn.ad} dans ediyor`, takip: () => ({ x: dn.x, y: dn.serit - 14 }), sure: 7000 };
     // sohbet eden çift (yan yana gelmiş)
     const C = (d._ciftler || []).find((c) => c.faz === "bulus" && c.a && c.b && Math.abs(c.a.x - c.b.x) < 20 && Math.abs(c.a.serit - c.b.serit) < 5 && c.tip !== "selam");
     if (C) return { anahtar: "cift:" + C.anahtar, oncelik: 30, z: 3, ad: `💬 ${C.a.ad} ve ${C.b.ad} sohbette`, takip: () => ({ x: (C.a.x + C.b.x) / 2, y: C.a.serit - 14 }), sure: 9000 };

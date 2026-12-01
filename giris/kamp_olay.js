@@ -7,9 +7,10 @@
 //   oyna = t + 15 sn: herkes ortak sunucu saatiyle aynı anda oynatsın (istemci 12 sn'de bir çekiyor).
 // Olay türleri: takip · abone {ay} · hediye {n} · ban · timeout {sn} · komut {komut: cay|dans|balik|selam} · raid {n} (ayrılmış)
 // Ban/timeout hiçbir kazanç vermez (coin, rozet yok); sadece Kick'in moderasyon olayı tetikler.
-export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 100, siraPay: 10 * 60000, siraKapali: 3 * 3600e3, komutBekle: 60000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
+export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 100, siraPay: 10 * 60000, siraKapali: 3 * 3600e3, komutBekle: 60000, dansBekle: 20000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
 import { arenaChat, yayinKisi, yayinKayit } from "./arena.js";
 import { odulIsle } from "./odul.js";
+const YAYINCI = "davoltaa";   // yayıncının !dans'ı kamptaki herkesi dans ettirir
 const BOTLAR = new Set(["botrix", "kickbot", "fossabot", "nightbot", "streamelements", "sery_bot"]);
 const KOMUT = { "!çay": "cay", "!cay": "cay", "!dans": "dans", "!balık": "balik", "!balik": "balik", "!selam": "selam" };
 const AKT = "https://cache.davolta/aktifler";
@@ -93,10 +94,13 @@ export async function olayIsle(env, tip, d, mid) {
     if (sk.uid && sk.ad && (await arenaChat(env, sk, d.content))) return;   // !düello, !kabul, !katıl
     const ilk = String(d.content || "").trim().split(/\s+/)[0].toLocaleLowerCase("tr");
     const komut = KOMUT[ilk]; if (!komut) return;
-    const s = kul(d.sender); if (!s.uid || !s.ad || !(await karakterVar(env, s.uid))) return;   // sadece kamp karakteri olanlar
+    const s = kul(d.sender); if (!s.uid || !s.ad) return;
+    const yayinci = s.ad.toLowerCase() === YAYINCI;
+    // sadece kamp karakteri olanlar; !dans'ı chat'ten gelen (bekleme sırasındaki) kişiler ve yayıncı da yapabilir
+    if (!(await karakterVar(env, s.uid)) && !(komut === "dans" && (yayinci || (await env.DB.prepare("SELECT 1 x FROM sira WHERE uid=?").bind(s.uid).first("x"))))) return;
     const now = Date.now();
     // Kişi başı bekleme (koşullu yazım: aynı anda gelen iki mesajdan biri geçer)
-    const r = await env.DB.prepare("INSERT INTO komut_son(uid, t) VALUES (?,?) ON CONFLICT(uid) DO UPDATE SET t=excluded.t WHERE komut_son.t < ?").bind(s.uid, now, now - OLAY.komutBekle).run();
+    const r = await env.DB.prepare("INSERT INTO komut_son(uid, t) VALUES (?,?) ON CONFLICT(uid) DO UPDATE SET t=excluded.t WHERE komut_son.t < ?").bind(s.uid, now, now - (komut === "dans" ? OLAY.dansBekle : OLAY.komutBekle)).run();
     if (!r.meta || !r.meta.changes) return;
     const dk = await env.DB.prepare("SELECT COUNT(*) n FROM kamp_olay WHERE tur='komut' AND t > ?").bind(now - 60000).first("n");
     if (dk >= OLAY.komutDakika) return;   // genel tavan: kamp dolup taşmasın
@@ -107,7 +111,7 @@ export async function olayIsle(env, tip, d, mid) {
       const h = await env.DB.prepare("INSERT OR IGNORE INTO hareket(ref, ad_lc, miktar, sebep, at) VALUES (?,?,?,?,?)").bind("cay:" + mid, ad, -F, "cay", new Date().toISOString()).run();
       if (!h.meta || !h.meta.changes) { await env.DB.prepare("UPDATE cuzdan SET bakiye = bakiye + ? WHERE ad_lc=?").bind(F, ad).run(); return; }
     }
-    return olayYaz(env, "komut", s.ad, { komut });
+    return olayYaz(env, "komut", s.ad, komut === "dans" && yayinci ? { komut, herkes: true } : { komut });
   }
 }
 
@@ -158,6 +162,7 @@ export async function kampOlay(req, env, url, H, ctx) {
     if (!(b.tur in TUR)) return json({ ok: false, err: "tur" }, c, 400);
     const ek = { ...TUR[b.tur], deneme: true };
     if (b.tur === "komut" && ["cay", "dans", "balik", "selam"].includes(b.komut)) ek.komut = b.komut;
+    if (b.tur === "komut" && ek.komut === "dans" && b.herkes) ek.herkes = true;   // yayıncı !dans denemesi
     if (+b.n > 0) ek.n = Math.min(50, Math.floor(+b.n));
     if (b.tur === "duello") {   // {ad, rakip, kazanan, coin}: sonuç denemede elle verilir
       ek.rakip = String(b.rakip || "rakip").slice(0, 40); ek.kazanan = b.kazanan === ek.rakip ? ek.rakip : ad;
