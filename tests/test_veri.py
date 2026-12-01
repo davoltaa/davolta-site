@@ -242,6 +242,40 @@ class Rozet(unittest.TestCase):
         self.assertEqual(list(out["users"]), ["nerisssaa"])  # sadece VIP
 
 
+class RozetBirikim(unittest.TestCase):
+    def _calistir(self, t, sy, msg, today):
+        t = pathlib.Path(t)
+        (t / "anlik").mkdir(exist_ok=True)
+        (t / "anlik" / "2026-12-01.json").write_text(json.dumps({"Ali": {"wm": 6000, "xp": 0, "g": 0, "lv": 21, "since": "2026-08-15"}}), encoding="utf-8")
+        V.yaz(t / "data.js", "DAVOLTA", {"gifters": [], "gifters_month": []}, "data")
+        V.yaz(t / "yildizlar.js", "SON_YAYIN", sy, "yildizlar")
+        V.yaz(t / "mesajlar.js", "DAVOLTA_MSG", msg, "mesajlar")
+        with mock.patch.object(R, "HERE", t), mock.patch.object(V, "bugun", lambda: today),                 mock.patch.object(R.urllib.request, "urlopen", side_effect=OSError("yok")):
+            R.main()
+        return V.oku(t / "rozetler.js")
+
+    def test_takip_saat_seviye_basamaklari(self):
+        with tempfile.TemporaryDirectory() as t:
+            out = self._calistir(t, None, None, D(2026, 12, 20))
+            ids = [r["id"] for r in out["users"]["ali"]]
+            for x in ("takip1", "takip2", "takip3", "saat10", "saat50", "saat100", "seviye10", "seviye20"):
+                self.assertIn(x, ids)
+            self.assertNotIn("takip6", ids)
+            self.assertEqual((out["stats"]["ali"]["takip_ay"], out["stats"]["ali"]["saat"]), (4, 100))
+
+    def test_abone_ve_mesaj_birikir_ayni_yayin_iki_kez_sayilmaz(self):
+        with tempfile.TemporaryDirectory() as t:
+            sy = {"basladi": 1, "aboneler": [{"kullanici": "Ali", "ay": 3}]}
+            self._calistir(t, sy, {"month": "2026-11", "users": {"Ali": 400}}, D(2026, 12, 1))
+            out = self._calistir(t, sy, {"month": "2026-12", "users": {"ali": 150}}, D(2026, 12, 2))
+            st = out["stats"]["ali"]
+            self.assertEqual((st["abone_ay"], st["mesaj"]), (3, 550))
+            ids = [r["id"] for r in out["users"]["ali"]]
+            self.assertIn("abone3", ids); self.assertIn("mesaj500", ids); self.assertNotIn("abone6", ids)
+            out = self._calistir(t, {"basladi": 2, "aboneler": [{"kullanici": "ALI", "ay": 1}]}, {"month": "2026-12", "users": {"ali": 160}}, D(2026, 12, 3))
+            self.assertEqual((out["stats"]["ali"]["abone_ay"], out["stats"]["ali"]["mesaj"]), (3, 560))
+
+
 class Istatistik(unittest.TestCase):
     def test_elle_yeni_deger_tohumu_ezer_oto_ayni_gun_kazanir(self):
         data = {"kick_followers": 520, "updated": "2026-12-01"}

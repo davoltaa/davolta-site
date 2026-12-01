@@ -10,7 +10,7 @@ Not: Botrix sadece ilk 20'yi verdiği için izleme/seri rozetleri ilk 20 izleyic
 "Üst üste yayın" ve "Ayın 1.'si" rozetleri görüntüler biriktikçe kazanılır (görüntüler 2026-11-30'da başladı).
 Çalıştır:  uv run --python 3.12 python rozetler.py
 """
-import json, datetime, pathlib, urllib.request
+import json, datetime, pathlib, re, urllib.request
 
 import veri_ortak as V
 
@@ -25,23 +25,43 @@ DEFS = {
     "aykursu":  ("🏅", "Ayın kürsüsü", "Monthly podium", "Bir ayı ilk 3'te bitirdi", "Finished a month in the top 3"),
     "klip":     ("🎬", "Ayın klibi", "Clip of the month", "Aldığı klip ayın klibi seçildi", "Their clip won clip of the month"),
     "vip":      ("💖", "VIP", "VIP", "Kanalın VIP'si", "Channel VIP"),
+    "abone24":  ("👑", "2 yıllık abone", "2-year subscriber", "En az 24 aydır abone", "Subscribed for 24+ months"),
+    "abone12":  ("🌟", "1 yıllık abone", "1-year subscriber", "En az 12 aydır abone", "Subscribed for 12+ months"),
+    "abone6":   ("✨", "6 aylık abone", "6-month subscriber", "En az 6 aydır abone", "Subscribed for 6+ months"),
+    "abone3":   ("⭐", "3 aylık abone", "3-month subscriber", "En az 3 aydır abone", "Subscribed for 3+ months"),
+    "abone1":   ("🔰", "Abone", "Subscriber", "Kanala abone", "Channel subscriber"),
     "seri30":   ("🔱", "30 yayın üst üste", "30 streams in a row", "30 yayını hiç kaçırmadan izledi", "Watched 30 streams in a row"),
+    "saat1000": ("🏆", "1000 saat izledi", "1000 hours watched", "Toplam 1000 saat izleme", "1000 hours watched in total"),
+    "saat500":  ("🛡️", "500 saat izledi", "500 hours watched", "Toplam 500 saat izleme", "500 hours watched in total"),
     "saat250":  ("💎", "250 saat izledi", "250 hours watched", "Toplam 250 saat izleme", "250 hours watched in total"),
     "ayhediye": ("🎀", "Ayın hediyecisi", "Gifter of the month", "Bu ay en çok hediye abonelik veren", "Most gifted subs this month"),
     "hediye10": ("💝", "10+ hediye abonelik", "10+ gifted subs", "10 ve üzeri abonelik hediye etti", "Gifted 10+ subs"),
+    "mesaj5000": ("📣", "5000 mesaj", "5000 messages", "Sohbete 5000+ mesaj yazdı", "Wrote 5000+ chat messages"),
+    "mesaj1000": ("🗨️", "1000 mesaj", "1000 messages", "Sohbete 1000+ mesaj yazdı", "Wrote 1000+ chat messages"),
     "saat100":  ("💯", "100 saat izledi", "100 hours watched", "Toplam 100 saat izleme", "100 hours watched in total"),
+    "seviye30": ("🚀", "Seviye 30", "Level 30", "Botrix seviyesi 30 ve üstü", "Botrix level 30+"),
+    "takip24":  ("🏰", "2 yıllık takipçi", "2-year follower", "24 aydır takipte", "Following for 24 months"),
+    "takip12":  ("🏛️", "1 yıllık takipçi", "1-year follower", "12 aydır takipte", "Following for 12 months"),
     "seri7":    ("⚡", "7 yayın üst üste", "7 streams in a row", "7 yayını hiç kaçırmadan izledi", "Watched 7 streams in a row"),
-    "takip365": ("🏛️", "1 yıllık takipçi", "1-year follower", "1 yıldır takipte", "Following for a year"),
     "sohbet":   ("💬", "Sohbetin yıldızı", "Chat star", "Son yayında en çok yazan", "Top chatter of the last stream"),
+    "mesaj500": ("✉️", "500 mesaj", "500 messages", "Sohbete 500+ mesaj yazdı", "Wrote 500+ chat messages"),
+    "seviye20": ("🎯", "Seviye 20", "Level 20", "Botrix seviyesi 20 ve üstü", "Botrix level 20+"),
+    "takip9":   ("🗓️", "9 aylık takipçi", "9-month follower", "9 aydır takipte", "Following for 9 months"),
+    "takip6":   ("📅", "6 aylık takipçi", "6-month follower", "6 aydır takipte", "Following for 6 months"),
     "hediye1":  ("🎁", "İlk hediye abonelik", "First gifted sub", "İlk kez abonelik hediye etti", "Gifted their first sub"),
     "saat50":   ("🔥", "50 saat izledi", "50 hours watched", "Toplam 50 saat izleme", "50 hours watched in total"),
-    "takip180": ("📅", "6 aylık takipçi", "6-month follower", "6 aydır takipte", "Following for 6 months"),
+    "klipci":   ("✂️", "Klipçi", "Clipper", "Yayından klip aldı", "Clipped a moment from the stream"),
+    "fikir":    ("💡", "Fikir babası", "Idea maker", "Sıradaki oyun için öneri yaptı", "Suggested a game to play next"),
+    "takip3":   ("📆", "3 aylık takipçi", "3-month follower", "3 aydır takipte", "Following for 3 months"),
+    "mesaj100": ("💭", "100 mesaj", "100 messages", "Sohbete 100+ mesaj yazdı", "Wrote 100+ chat messages"),
+    "seviye10": ("🎮", "Seviye 10", "Level 10", "Botrix seviyesi 10 ve üstü", "Botrix level 10+"),
+    "takip2":   ("🌱", "2 aylık takipçi", "2-month follower", "2 aydır takipte", "Following for 2 months"),
     "saat10":   ("🎧", "10 saat izledi", "10 hours watched", "Toplam 10 saat izleme", "10 hours watched in total"),
+    "takip1":   ("🌿", "1 aylık takipçi", "1-month follower", "1 aydır takipte", "Following for 1 month"),
 }
-# Aynı ailenin yalnız en yükseği isim yanında görünsün
-FAMILY = {"saat250": "saat", "saat100": "saat", "saat50": "saat", "saat10": "saat",
-          "hediye10": "hediye", "hediye1": "hediye", "seri30": "seri", "seri7": "seri",
-          "takip365": "takip", "takip180": "takip", "ay1": "ay", "aykursu": "ay"}
+# Aynı ailenin yalnız en yükseği isim yanında görünür; profilde hepsi sergilenir
+FAMILY = {k: re.sub(r"\d+$", "", k) for k in DEFS}
+FAMILY.update({"ay1": "ay", "aykursu": "ay", "hediye10": "hediye", "hediye1": "hediye", "ayhediye": "ayhediye"})
 
 
 def js_obj(path, var=None):
@@ -54,9 +74,43 @@ def load_snaps():
         d = json.loads(f.read_text(encoding="utf-8"))
         # anahtar küçük harf (Botrix'te adın büyük/küçük harfi değişirse seri/ay hesabı kopmasın)
         snaps[datetime.date.fromisoformat(f.stem)] = {
-            n.lower(): {"name": n, "wm": v.get("wm", v.get("hours", 0) * 60), "xp": v.get("xp", 0), "g": v.get("g", 0), "since": v.get("since")}
+            n.lower(): {"name": n, "wm": v.get("wm", v.get("hours", 0) * 60), "xp": v.get("xp", 0), "g": v.get("g", 0), "since": v.get("since"), "lv": v.get("lv", 0)}
             for n, v in d.items() if n.lower() not in BOTS}
     return snaps
+
+
+def birikim_guncelle(sy, msg, today):
+    """birikim.json: yayın özetleri geldikçe büyür (geçmiş uydurulmaz).
+    abone: kişi -> en yüksek görülen abonelik ayı (yayında abone/yeniden abone olunca Kick bildirir)
+    mesaj_ay: ay -> {kişi: o ayın toplam mesajı} (mesajlar.js ay içinde birikimli; son değer yazılır)"""
+    f = HERE / "birikim.json"
+    try:
+        b = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        b = {}
+    b.setdefault("yayinlar", []); b.setdefault("abone", {}); b.setdefault("mesaj_ay", {}); b.setdefault("names", {})
+    degisti = False
+    if sy and sy.get("basladi") and sy["basladi"] not in b["yayinlar"]:
+        for a in sy.get("aboneler") or []:
+            n = a.get("kullanici"); ay = int(a.get("ay") or 1)
+            if not n or n.lower() in BOTS:
+                continue
+            k = n.lower(); cur = b["abone"].get(k, {})
+            if ay >= cur.get("ay", 0):
+                b["abone"][k] = {"ay": ay, "name": n, "t": today.isoformat()}
+        b["yayinlar"] = (b["yayinlar"] + [sy["basladi"]])[-400:]
+        degisti = True
+    if msg and msg.get("month") and isinstance(msg.get("users"), dict):
+        us = {}
+        for n, c in msg["users"].items():
+            if n.lower() in BOTS:
+                continue
+            us[n.lower()] = int(c or 0); b["names"][n.lower()] = n
+        if b["mesaj_ay"].get(msg["month"]) != us:
+            b["mesaj_ay"][msg["month"]] = us; degisti = True
+    if degisti:
+        f.write_text(json.dumps(b, ensure_ascii=False, indent=1), encoding="utf-8")
+    return b
 
 
 def score(a, b):
@@ -67,6 +121,13 @@ def score(a, b):
 def main():
     users = {}  # küçük harf ad -> {id: ek_bilgi}
     names = {}  # küçük harf -> görünen ad
+    stats = {}  # küçük harf ad -> {takip_ay, saat, seviye, abone_ay, mesaj, ...}
+    def stat(name, key, val):
+        k = name.lower()
+        if k in BOTS or val is None:
+            return
+        names.setdefault(k, name)
+        stats.setdefault(k, {})[key] = val
     def give(name, rid, extra=None):
         k = name.lower()
         if k in BOTS:
@@ -88,14 +149,23 @@ def main():
         for k, v in last.items():
             n = v["name"]
             h = v["wm"] / 60
-            for lim, rid in ((250, "saat250"), (100, "saat100"), (50, "saat50"), (10, "saat10")):
+            stat(n, "saat", round(h))
+            for lim in (10, 50, 100, 250, 500, 1000):
                 if h >= lim:
-                    give(n, rid); break
+                    give(n, f"saat{lim}")
+            if v.get("lv"):
+                stat(n, "seviye", v["lv"])
+                for lim in (10, 20, 30):
+                    if v["lv"] >= lim:
+                        give(n, f"seviye{lim}")
             if v.get("since"):
                 try:
-                    days = (today - datetime.date.fromisoformat(v["since"])).days
-                    if days >= 365: give(n, "takip365")
-                    elif days >= 180: give(n, "takip180")
+                    since = datetime.date.fromisoformat(v["since"])
+                    ay = (today.year - since.year) * 12 + today.month - since.month - (1 if today.day < since.day else 0)
+                    stat(n, "takip_ay", max(0, ay)); stat(n, "takip_tarih", v["since"])
+                    for lim in (1, 2, 3, 6, 9, 12, 24):
+                        if ay >= lim:
+                            give(n, f"takip{lim}")
                 except ValueError:
                     pass
 
@@ -173,7 +243,41 @@ def main():
         print("Klip sonucu alınamadı:", e)
         kaynaklar["klip"] = "hata"
 
-    # 7) VIP
+    # 7) Birikim: yayın özetlerinden abonelik ayı ve toplam mesaj (bugünden itibaren birikir)
+    b = birikim_guncelle(js_obj("yildizlar.js", "SON_YAYIN"), js_obj("mesajlar.js", "DAVOLTA_MSG"), today)
+    for k, a in b.get("abone", {}).items():
+        stat(a.get("name", k), "abone_ay", a["ay"])
+        for lim in (1, 3, 6, 12, 24):
+            if a["ay"] >= lim:
+                give(a.get("name", k), f"abone{lim}")
+    toplam = {}
+    for ay, us in b.get("mesaj_ay", {}).items():
+        for k, n in us.items():
+            toplam[k] = toplam.get(k, 0) + n
+    for k, n in toplam.items():
+        nm = b.get("names", {}).get(k, k)
+        stat(nm, "mesaj", n)
+        for lim in (100, 500, 1000, 5000):
+            if n >= lim:
+                give(nm, f"mesaj{lim}")
+    if b.get("mesaj_ay"):
+        out_meta_mesaj = min(b["mesaj_ay"])
+    else:
+        out_meta_mesaj = None
+
+    # 8) Klipçi (son iki ayda klip aldı) ve fikir babası (oyun önerdi): Worker'dan, hata olursa atlanır
+    for path, fn in (("/klipler", lambda j: {c.get("by") for r in j.get("rounds", []) for c in r.get("clips", []) if c.get("by")}),
+                     ("/oyunlar", lambda j: {i.get("by") for i in j.get("items", []) if i.get("by")})):
+        try:
+            req = urllib.request.Request(WORKER + path, headers={"User-Agent": "davolta-site rozetler"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                kim = fn(json.loads(r.read().decode("utf-8")))
+            for n in kim:
+                give(n, "klipci" if path == "/klipler" else "fikir")
+        except Exception:
+            pass
+
+    # 9) VIP
     for n in VIP:
         give(names.get(n, "Nerisssaa" if n == "nerisssaa" else n), "vip")
 
@@ -187,6 +291,8 @@ def main():
         "snapshots": len(dates),
         "defs": {k: {"i": v[0], "tr": v[1], "en": v[2], "dtr": v[3], "den": v[4], "f": FAMILY.get(k, k)} for k, v in DEFS.items()},
         "users": out_users,
+        "stats": stats,
+        "mesaj_baslangic": out_meta_mesaj,  # mesaj sayımının başladığı ay
     }
     # Rozetler her seferinde baştan hesaplanır; girdilerden biri eski/hatalıysa "eski" işaretlenir
     durum = "ok" if all(v == "ok" for v in kaynaklar.values()) else "eski"

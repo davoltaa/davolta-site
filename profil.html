@@ -72,6 +72,11 @@ main{padding:40px 0 70px}
 .btn.kick{background:var(--kick);color:#0b0b0b;border-color:var(--kick)}
 .ok{font-size:13px;color:var(--accent2)}
 .prev{font:800 22px var(--display);color:var(--me);text-shadow:0 0 16px color-mix(in srgb,var(--me) 50%,transparent)}
+.rzst{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.rzs{background:linear-gradient(160deg,rgba(54,229,211,.12),rgba(54,229,211,.03));border:1px solid rgba(54,229,211,.35);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
+.rzs span{grid-row:span 2;font-size:22px}
+.rzs b{font:800 18px var(--display);line-height:1.15}
+.rzs small{font-size:11.5px;color:var(--muted)}
 .rzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .rzc{display:flex;align-items:center;gap:12px;background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
 .rzc .ri{font-size:26px;line-height:1;filter:drop-shadow(0 0 8px rgba(54,229,211,.35))}
@@ -122,14 +127,14 @@ main{padding:40px 0 70px}
   const lc=s=>String(s||"").trim().toLowerCase();
   const T={
     tr:{back:"← Sıralamaya dön",mrank:"Bu ay",arank:"Genel sıra",follow:"gündür takipte",since:"Takip başlangıcı",lvl:"Seviye",xp:"XP",hrs:"Saat izleme",msg:"Mesaj (bu ay)",gift:"Hediye abonelik",score:"Toplam puan",vip:"VIP",gm:"Ayın hediyecisi",
-        sy_h:"Son yayında",rz_h:"Rozetler",streak:"yayın",sy_chat:"sohbette sıra",sy_msgs:"mesaj",sy_sub:"Abone oldu",sy_resub:". ay aboneliği",sy_gift:"hediye abone",sy_kicks:"KICKs gönderdi",sy_fol:"Yeni takipçi oldu",
+        sy_h:"Son yayında",rz_h:"Rozetler",streak:"yayın",st_ay:"ay",st_yeni:"Yeni",st_takip:"takipte",st_enaz:"en az",st_abone:"abone (yayında görülen)",st_saat:"izleme",st_mesaj:"sohbet mesajı",st_den:"'dan beri",st_not:"Takip ve izleme Botrix'ten (ilk 20). Abonelik ve mesaj, yayın özetlerinden yayın yayın birikir.",sy_chat:"sohbette sıra",sy_msgs:"mesaj",sy_sub:"Abone oldu",sy_resub:". ay aboneliği",sy_gift:"hediye abone",sy_kicks:"KICKs gönderdi",sy_fol:"Yeni takipçi oldu",
         col_h:"İsmimin rengi",col_p:"Seçtiğin renk sitedeki her yerde isminde görünür.",def:"Varsayılan",saved:"Kaydedildi ✓",saving:"Kaydediliyor…",err:"Kaydedilmedi, tekrar dene.",preview:"Önizleme",
         mine_h:"Bu senin profilin mi?",mine_p:"Kick ile giriş yap, isminin rengini kendin seç.",
         none_h:"Henüz veri yok",none_p:"{n} henüz sıralamaya girmemiş. Yayına gel, sohbete katıl; ilk 20'ye girince istatistiklerin burada görünür.",go:"Yayına git",lb:"Sıralamaya bak",
         nou_h:"Kimin profili?",nou_p:"Bir izleyicinin profilini görmek için sitedeki ismine tıkla ya da Kick ile giriş yapıp kendi sayfana bak.",
         login:"Kick ile giriş",upd:"Veriler Botrix ve Kick'ten, her gün 06:00'da güncellenir.",h:"sa",d:"gün",title:"Profil"},
     en:{back:"← Back to ranking",mrank:"This month",arank:"All-time",follow:"days following",since:"Following since",lvl:"Level",xp:"XP",hrs:"Hours watched",msg:"Messages (month)",gift:"Gifted subs",score:"Total score",vip:"VIP",gm:"Gifter of the month",
-        sy_h:"Last stream",rz_h:"Badges",streak:"streams",sy_chat:"chat rank",sy_msgs:"messages",sy_sub:"Subscribed",sy_resub:" month sub",sy_gift:"gifted subs",sy_kicks:"KICKs sent",sy_fol:"New follower",
+        sy_h:"Last stream",rz_h:"Badges",streak:"streams",st_ay:"months",st_yeni:"New",st_takip:"following",st_enaz:"at least",st_abone:"subscribed (seen on stream)",st_saat:"watched",st_mesaj:"chat messages",st_den:" onward",st_not:"Follow and watch time from Botrix (top 20). Subs and messages add up stream by stream.",sy_chat:"chat rank",sy_msgs:"messages",sy_sub:"Subscribed",sy_resub:" month sub",sy_gift:"gifted subs",sy_kicks:"KICKs sent",sy_fol:"New follower",
         col_h:"My name color",col_p:"The color you pick shows on your name everywhere on the site.",def:"Default",saved:"Saved ✓",saving:"Saving…",err:"Not saved, try again.",preview:"Preview",
         mine_h:"Is this your profile?",mine_p:"Log in with Kick and pick your own name color.",
         none_h:"No data yet",none_p:"{n} isn't in the ranking yet. Come to the stream and chat; once you're in the top 20 your stats show up here.",go:"Go to stream",lb:"See the ranking",
@@ -162,9 +167,21 @@ main{padding:40px 0 70px}
   const avImg=(n)=>avatar||("data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#1a2427"/><text x="20" y="27" font-family="sans-serif" font-size="19" font-weight="700" fill="#36e5d3" text-anchor="middle">${esc(String(n||"?")[0].toUpperCase())}</text></svg>`));
   function rozetHtml(name,loc){
     const Z=window.DAVOLTA_ROZET, x=t(), E=document.documentElement.lang==="en"; if(!Z||!Z.users) return "";
-    const list=Z.users[lc(name)]||[]; if(!list.length) return "";
-    const ex=b=>{ if(!b.x) return ""; if(/^d{4}-d{2}$/.test(b.x)) return new Date(b.x+"-15").toLocaleDateString(loc,{month:"long",year:"numeric"}); return b.x+" "+x.streak; };
-    return `<div class="sec" data-nopn><h2>${x.rz_h} <small style="font:500 13px var(--body);color:var(--muted)">· ${list.length}</small></h2><div class="rzg">${list.map(b=>{ const d=Z.defs[b.id]; if(!d) return ""; return `<div class="rzc" title="${esc(E?d.den:d.dtr)}"><span class="ri">${d.i}</span><div><b>${esc(E?d.en:d.tr)}</b><span>${esc(ex(b)||(E?d.den:d.dtr))}</span></div></div>`; }).join("")}</div></div>`;
+    const list=Z.users[lc(name)]||[], st=(Z.stats||{})[lc(name)]||{};
+    const fN=n=>Number(n).toLocaleString(loc);
+    // Kick istatistikleri: veri varsa yazılır, yoksa hiç gösterilmez (uydurma yok)
+    const chips=[];
+    if(st.takip_ay!=null) chips.push(`<div class="rzs"><span>📅</span><b>${st.takip_ay<1?x.st_yeni:fN(st.takip_ay)+" "+x.st_ay}</b><small>${x.st_takip}${st.takip_tarih?" · "+new Date(st.takip_tarih+"T12:00:00").toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"}):""}</small></div>`);
+    if(st.abone_ay!=null) chips.push(`<div class="rzs"><span>⭐</span><b>${x.st_enaz} ${fN(st.abone_ay)} ${x.st_ay}</b><small>${x.st_abone}</small></div>`);
+    if(st.saat!=null) chips.push(`<div class="rzs"><span>⏱️</span><b>${fN(st.saat)} ${x.h}</b><small>${x.st_saat}</small></div>`);
+    if(st.mesaj!=null) chips.push(`<div class="rzs"><span>💬</span><b>${fN(st.mesaj)}</b><small>${x.st_mesaj}${Z.mesaj_baslangic?" · "+new Date(Z.mesaj_baslangic+"-15").toLocaleDateString(loc,{month:"long",year:"numeric"})+x.st_den:""}</small></div>`);
+    if(st.seviye!=null) chips.push(`<div class="rzs"><span>🎮</span><b>${x.lvl} ${fN(st.seviye)}</b><small>Botrix</small></div>`);
+    if(!list.length&&!chips.length) return "";
+    const ex=b=>{ if(!b.x) return ""; if(/^\d{4}-\d{2}$/.test(b.x)) return new Date(b.x+"-15").toLocaleDateString(loc,{month:"long",year:"numeric"}); return b.x+" "+x.streak; };
+    return `<div class="sec" data-nopn><h2>${x.rz_h} <small style="font:500 13px var(--body);color:var(--muted)">· ${list.length}</small></h2>
+      ${chips.length?`<div class="rzst">${chips.join("")}</div>`:""}
+      ${list.length?`<div class="rzg">${list.map(b=>{ const d=Z.defs[b.id]; if(!d) return ""; return `<div class="rzc" title="${esc(E?d.den:d.dtr)}"><span class="ri">${d.i}</span><div><b>${esc(E?d.en:d.tr)}</b><span>${esc(ex(b)||(E?d.den:d.dtr))}</span></div></div>`; }).join("")}</div>`:""}
+      <p class="foot" style="text-align:left;margin-top:10px">${x.st_not}</p></div>`;
   }
   function colorPicker(name){
     const x=t(), cur=window.DV_ISIM.renk(name), P=window.DV_ISIM.PALET;
