@@ -1,6 +1,7 @@
 // DavCoin ekonomisi. Kural: SADECE 1 Aralık 2026 00:00 (TR) sonrası kazanılır; geçmişe coin/parça yok.
 // Cüzdan Kick adına (küçük harf) tutulur: kazanç kaynakları (sohbet, abonelik, sıralama) adla gelir.
 //   GET  /coinler      (herkes) → kazanılan coin tablosu (toplam + bu ay), 5 dk önbellek
+//   POST /gunluk       (giriş) → günlük giriş ödülü + seri (TR günü, günde bir kez)
 //   GET  /cuzdan       (giriş) → bakiye, son hareketler, dükkân (fiyatlar, setler, sahip olunanlar)
 //   POST /satin-al     (giriş) → {parca:"alan:id"} ya da {set:"Aşçı"}; bakiye yeterliyse düşer, parçalar açılır
 //   ekonomiCron(env)   (her sabah) → siteden günlük verileri okuyup coin yazar. Her kazanç "ref" ile bir kez yazılır.
@@ -15,7 +16,10 @@ export const KAZANC = {
   abone: 300, hediye: 150,         // abone / yeniden abone, hediye abonelik başına
   ay: [1000, 600, 400],            // ayın 1., 2., 3.'sü
   hosgeldin: 100,                  // ilk karakter kaydı
+  gunluk: [5, 6, 7, 8, 9, 10, 15], // günlük giriş: serinin 1.–7. günü; 7. gün ve sonrası 15 (haftada ~60, 2 saat izlemeden az)
 };
+const gunlukMiktar = (seri) => KAZANC.gunluk[Math.min(seri, KAZANC.gunluk.length) - 1];
+const trGun = (ms) => new Date(ms + 3 * 3600e3).toISOString().slice(0, 10);   // TR takvim günü (00:00 sınırı)
 // Dükkân: setler sadece komple (5000). Kedi seti küçük olduğu için parçaları tek tek satılır.
 export const FIYAT = {
   "sapka:kedi": 300, "sirt:kuyruk": 300, "sapka:tilki": 300, "sac:ibik": 300,
@@ -138,7 +142,9 @@ export async function ekonomi(req, env, url, { verify, cors, okOrigin, secret, a
     const ayBas = new Date(Date.UTC(tr.getUTCFullYear(), tr.getUTCMonth(), 1) - 3 * 3600e3).toISOString();
     const rows = (await env.DB.prepare("SELECT ad_lc, SUM(miktar) AS t, SUM(CASE WHEN at >= ? THEN miktar ELSE 0 END) AS a FROM hareket WHERE miktar > 0 GROUP BY ad_lc").bind(ayBas).all()).results || [];
     const items = {}; rows.forEach((r) => { items[r.ad_lc] = [r.t | 0, r.a | 0]; });
-    const res = new Response(JSON.stringify({ basladi: Date.now() >= BASLANGIC, baslangic: BASLANGIC, ay, items }), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=300" } });
+    const bugun = trGun(Date.now()), dun = trGun(Date.now() - 864e5), seri = {};
+    ((await env.DB.prepare("SELECT ad_lc, seri FROM gunluk WHERE son_gun IN (?,?)").bind(bugun, dun).all()).results || []).forEach((r) => { if (r.seri > 0) seri[r.ad_lc] = r.seri; });
+    const res = new Response(JSON.stringify({ basladi: Date.now() >= BASLANGIC, baslangic: BASLANGIC, ay, items, seri }), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=300" } });
     await caches.default.put(key, res.clone());
     return cev(res.body);
   }
@@ -148,6 +154,24 @@ export async function ekonomi(req, env, url, { verify, cors, okOrigin, secret, a
   const acik = new Set(((await env.DB.prepare("SELECT parca FROM acik WHERE uid=? UNION SELECT parca FROM acik_ad WHERE ad_lc=?").bind(uid, ad).all()).results || []).map((r) => r.parca));
   const cuz = async () => (await env.DB.prepare("SELECT bakiye, toplam FROM cuzdan WHERE ad_lc=?").bind(ad).first()) || { bakiye: 0, toplam: 0 };
 
+  // Günlük giriş ödülü: istemci tetikler, tutarı ve seriyi sunucu belirler. Günde bir kez (TR 00:00), ref ile ikinci kez yazılamaz.
+  //   POST /gunluk → { ok, alindi:bool, miktar, seri, en_uzun }
+  if (url.pathname === "/gunluk" && req.method === "POST") {
+    if (!okOrigin(req.headers.get("Origin"))) return json({ ok: false }, c, 403);
+    if (Date.now() < BASLANGIC) return json({ ok: true, alindi: false, baslamadi: true }, c);
+    const bugun = trGun(Date.now()), dun = trGun(Date.now() - 864e5);
+    const g = await env.DB.prepare("SELECT son_gun, seri, en_uzun FROM gunluk WHERE uid=?").bind(uid).first();
+    if (g && g.son_gun === bugun) return json({ ok: true, alindi: false, miktar: 0, seri: g.seri, en_uzun: g.en_uzun }, c);
+    const seri = g && g.son_gun === dun ? g.seri + 1 : 1, enUzun = Math.max(seri, (g && g.en_uzun) || 0), miktar = gunlukMiktar(seri);
+    // Önce defter: aynı gün iki sekme aynı anda gelirse yalnız biri yazar
+    if (!(await coinYaz(env, s.n, miktar, "gunluk", `gun:${bugun}:${uid}`))) {
+      const g2 = await env.DB.prepare("SELECT seri, en_uzun FROM gunluk WHERE uid=?").bind(uid).first();
+      return json({ ok: true, alindi: false, miktar: 0, seri: g2 ? g2.seri : seri, en_uzun: g2 ? g2.en_uzun : enUzun }, c);
+    }
+    await env.DB.prepare(`INSERT INTO gunluk(uid, ad_lc, son_gun, seri, en_uzun) VALUES (?,?,?,?,?)
+      ON CONFLICT(uid) DO UPDATE SET ad_lc=excluded.ad_lc, son_gun=excluded.son_gun, seri=excluded.seri, en_uzun=excluded.en_uzun`).bind(uid, ad, bugun, seri, enUzun).run();
+    return json({ ok: true, alindi: true, miktar, seri, en_uzun: enUzun }, c);
+  }
   if (url.pathname === "/cuzdan" && req.method === "GET") {
     const son = (await env.DB.prepare("SELECT miktar, sebep, at FROM hareket WHERE ad_lc=? ORDER BY at DESC LIMIT 15").bind(ad).all()).results || [];
     const setler = SATILIK_SET.map((n) => ({ ad: n, parcalar: KURAL.setler[n] || [], fiyat: SET_FIYAT }));

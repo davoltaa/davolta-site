@@ -46,3 +46,7 @@ CREATE TABLE IF NOT EXISTS eko (anahtar TEXT PRIMARY KEY, deger TEXT);
 CREATE TABLE IF NOT EXISTS izleme (ad_lc TEXT PRIMARY KEY, dk INTEGER NOT NULL DEFAULT 0);
 -- Kick adına açılan parçalar (ödüller; kişi siteye hiç girmemiş olabilir, girince hesabında hazır bulur)
 CREATE TABLE IF NOT EXISTS acik_ad (ad_lc TEXT NOT NULL, parca TEXT NOT NULL, kaynak TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (ad_lc, parca));
+
+-- Günlük giriş ödülü: son alınan TR günü ve seri
+CREATE TABLE IF NOT EXISTS gunluk (uid TEXT PRIMARY KEY, ad_lc TEXT NOT NULL, son_gun TEXT NOT NULL, seri INTEGER NOT NULL DEFAULT 0, en_uzun INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS gunluk_gun ON gunluk(son_gun);
