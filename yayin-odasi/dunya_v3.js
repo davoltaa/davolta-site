@@ -652,6 +652,12 @@
           else if (o.komut === 'selam') { this.mesaj(k.id, 'selam! 👋'); k.elSalla = now; }
           break;
         case 'duello': this._duelloKur(o, now, T); break;
+        case 'duello_teklif': {   // "!düello isim": meydan okuyanın üstünde teklif yazısı (kabul süresi 30 sn)
+          const kalan = Math.max(3000, (+o.sn || 30) * 1000 - sn), lc = String(ad).toLowerCase();
+          const h = k || [...this.kisiler.values()].find(x => x._chat && String(x.ad || '').toLowerCase() === lc) || this._gecici('teklif:' + o.id, ad, ad, kalan + 3000);
+          h.etiket = { yazi: `⚔ ${ad} → ${o.rakip || '?'} düello! (!kabul)`, bit: now + kalan, renk: '#ffd23f' };
+          break;
+        }
         case 'odul': {   // Kick sadakat puanı ödülleri
           const kisa = (x, n = 60) => String(x || '').replace(/\s+/g, ' ').trim().slice(0, n);
           const kim = (ms) => k || this._gecici('odul:' + o.id, ad, ad, ms);
@@ -703,15 +709,16 @@
       const k = [...this.kisiler.values()].find(x => x._sira && !x._siraCik && String(x.ad || '').toLowerCase() === a);
       if (!k) return false;
       (this._siraBanli = this._siraBanli || new Set()).add(a);
+      const bankta = k._chat; if (bankta) { this._koltukBirak(k); k.koltuk = null; }
       k._sira = false; k.durum = 'olay'; k.kos = false; k.etiket = { yazi: `${k.ad} banlandı!`, bit: now + 60000, renk: '#ff6a8a' };
       if (this.azHareket) { this.banGecikme = 0; this.ban(k.id, { ad: k.ad }); return true; }
       // tutan: kapıya en yakın boşta kamp sakini, yoksa güvenlik görevlisi
       const serbest = x => x !== k && !x._sira && !x._duel && !x._gecici && x.x < IX - 40 && !['olay', 'ucus', 'cikis', 'mola', 'mola_git', 'ban', 'giris'].includes(x.durum);
       let b = [...this.kisiler.values()].filter(serbest).sort((p, q) => Math.hypot(p.x - SIRA.kapi.x, p.serit - SIRA.kapi.y) - Math.hypot(q.x - SIRA.kapi.x, q.serit - SIRA.kapi.y))[0];
-      if (!b || Math.hypot(b.x - SIRA.kapi.x, b.serit - SIRA.kapi.y) > 420) { b = this._gecici('guvenlik:' + a, 'Güvenlik', 'guvenlik', 45000); b.x = SIRA.kapi.x - 70; b.serit = SIRA.kapi.y + 10; }
+      if (!b || Math.hypot(b.x - k.x, b.serit - k.serit) > 420) { b = this._gecici('guvenlik:' + a, 'Güvenlik', 'guvenlik', 45000); b.x = SIRA.kapi.x - 70; b.serit = SIRA.kapi.y + 10; }
       if (this._koltukBirak) this._koltukBirak(b); b.durum = 'olay'; b.balon = null; b.hop = 0;
       const yan = MEYDAN.x < SIRA.kapi.x ? 1 : -1;
-      this._ense = { k: k.id, b: b.id, faz: 'git', t0: now, hedef: { x: MEYDAN.x + yan * 44, y: MEYDAN.y + 22 } };
+      this._ense = { k: k.id, b: b.id, faz: 'git', t0: now, yer: bankta ? { x: k.x + 9, y: k.serit + 3 } : null, hedef: { x: MEYDAN.x + yan * 44, y: MEYDAN.y + 22 } };
       return true;
     }
     _enseGuncelle(dt, now) {
@@ -720,8 +727,8 @@
       const yuru = (u, h, hiz) => { const dx = h.x - u.x, dy = h.y - u.serit, uz = Math.hypot(dx, dy), ad = hiz * dt / 1000; if (uz > ad) { u.x += dx / uz * ad; u.serit += dy / uz * ad; u.yon = dx >= 0 ? 1 : -1; u.kos = true; return false; } u.x = h.x; u.serit = h.y; u.kos = false; return true; };
       if (!b) { e.faz = 'at'; e.t1 = e.t1 || now; e.bas = e.bas || { x: k.x, y: k.serit }; }
       if (e.faz === 'git') {   // kurban kapıya çıkar, tutan kapıya gelir
-        const kapi = { x: SIRA.kapi.x, y: SIRA.kapi.y + 4 }, icerde = k.serit < SIRA.y1 - 2 && k.x > SIRA.x0 && k.x < SIRA.x1;
-        const k1 = icerde ? (yuru(k, { x: SIRA.kapi.x, y: SIRA.y1 - 3 }, 40), false) : yuru(k, kapi, 40);
+        const kapi = e.yer || { x: SIRA.kapi.x, y: SIRA.kapi.y + 4 }, icerde = !e.yer && k.serit < SIRA.y1 - 2 && k.x > SIRA.x0 && k.x < SIRA.x1;
+        const k1 = e.yer ? true : icerde ? (yuru(k, { x: SIRA.kapi.x, y: SIRA.y1 - 3 }, 40), false) : yuru(k, kapi, 40);
         const b1 = yuru(b, { x: kapi.x - 9, y: kapi.y + 1 }, 95);
         if ((k1 && b1) || now - e.t0 > 9000) { e.faz = 'tasi'; e.t1 = now; k.etiket = { yazi: `${k.ad} ensesinden tutuldu!`, bit: now + 60000, renk: '#ff6a8a' }; }
       } else if (e.faz === 'tasi') {   // ensesinden tutup meydana sürükler (kurban çırpınır)
@@ -766,7 +773,9 @@
       const savasci = (ad, g, i) => {
         let k = this._adla(ad);
         if (k && ['ban', 'mola', 'mola_git', 'ucus', 'cikis'].includes(k.durum)) k = null;
-        if (!k) { k = this._gecici('duello:' + d.o.id + ':' + i, ad, ad, ek, g && typeof g === 'object' ? { gorunum: g } : {}); k.x = cx + (i ? 190 : -190); k.serit = cy + (i ? -6 : 6); }
+        if (!k) { const lc = String(ad).toLowerCase(), chatte = [...this.kisiler.values()].some(x => x._chat && String(x.ad || '').toLowerCase() === lc);
+          if (!(g && typeof g === 'object') && chatte) g = this._temelGorunum();   // karakteri yoksa bankta oturan temel karakterle aynı görünsün
+          k = this._gecici('duello:' + d.o.id + ':' + i, ad, ad, ek, g && typeof g === 'object' ? { gorunum: g } : {}); k.x = cx + (i ? 190 : -190); k.serit = cy + (i ? -6 : 6); }
         return k;
       };
       d.k = [savasci(d.a, d.o.ga, 0), savasci(d.b, d.o.gb, 1)];
@@ -906,28 +915,37 @@
         }
       }
     }
+    // chat'e yazıp karakter oluşturmamış herkes (sunucunun "sira" listesi): aynı temel karakterle sinema perdesinin
+    // önündeki banklara oturur, hareket etmez, ismi üstünde yazar. Karakter oluşturan siteden gelir ve serbest gezer.
+    _temelGorunum() {
+      if (!this._temelG) { const YK = window.YOKarakter; this._temelG = YK ? YK.dogrula({ ...YK.VARSAYILAN, ust: 'kapson', ustR: '#7d8798', ust2R: '#e9edf2', alt: 'pantolon', altR: '#39415a', sac: 'kisa', sacR: '#3a2a22', ayak: 'spor', ayakR: '#e9eef5', sapka: 'yok', gozluk: 'yok', boyun: 'yok', sirt: 'yok', el: 'yok' }) : null; }
+      return this._temelG;
+    }
+    _chatKoltuklar() {
+      if (!this._chatK || this._chatKRef !== this.koltuklar || this._chatKN !== this.koltuklar.length) this._chatKRef = this.koltuklar, this._chatKN = this.koltuklar.length, this._chatK = this.koltuklar.map((s, i) => ({ s, i })).filter(o => o.s.tur === 'izle' && !o.s.cim && Math.abs(o.s.x - 1024) < 70 && o.s.serit >= 370 && o.s.serit <= 436).sort((a, b) => a.s.serit - b.s.serit || Math.abs(a.s.x - 1024) - Math.abs(b.s.x - 1024) || a.s.x - b.s.x).map(o => o.i);
+      return this._chatK;
+    }
     _siraGuncelle(dt, now) {
       const banli = this._siraBanli, liste = (this._siraListe || []).filter(s => !banli || !banli.has(String(s.ad || '').toLowerCase())), ids = new Set();
-      liste.slice(-SIRA.n).forEach((s, i) => {
+      this._siraFazla = 0;
+      const yerler = this._chatKoltuklar();
+      let fazla = 0;
+      for (const s of liste) {
         const id = 's:' + s.uid; ids.add(id);
         let k = this.kisiler.get(id);
-        if (!k) { k = this.ekle({ id, ad: s.ad, gorunum: this._otoGorunum(s.uid) }); k._sira = true; k.x = DW + 14; k.serit = SIRA.kapi.y + 6; this._koltukBirak(k); }
-        const sat = Math.floor(i / 3), sut = i % 3; k._siraYer = { x: SIRA.x0 + 14 + sut * 24 + (sat % 2) * 6, y: SIRA.y0 + 20 + sat * 26 };
-      });
-      this._siraFazla = Math.max(0, liste.length - SIRA.n);
-      for (const k of [...this.kisiler.values()]) {
-        if (!k._sira) continue;
-        if (!ids.has(k.id) && !k._siraCik) { k._siraCik = 1; k.etiket = { yazi: k.ad + ' kampa giriyor!', bit: now + 5000 }; }
-        k.durum = 'olay';
-        const icerde = k.serit < SIRA.y1 - 2 && k.x > SIRA.x0 && k.x < SIRA.x1;
-        let h;
-        if (k._siraCik) h = icerde ? SIRA.kapi : k._siraCik === 1 && Math.abs(k.x - SIRA.kapi.x) < 3 && Math.abs(k.serit - SIRA.kapi.y) < 3 ? (k._siraCik = 2, { x: 1040, y: 420 }) : k._siraCik === 2 ? { x: 1040, y: 420 } : SIRA.kapi;
-        else h = icerde || (Math.abs(k.x - SIRA.kapi.x) < 3 && Math.abs(k.serit - SIRA.kapi.y) < 3) ? k._siraYer : SIRA.kapi;
-        if (!k._siraCik && !icerde && Math.abs(k.x - SIRA.kapi.x) < 3 && Math.abs(k.serit - SIRA.kapi.y) < 3) k.serit = SIRA.y1 - 3;   // kapıdan içeri
-        const dx = h.x - k.x, dy = h.y - k.serit, uz = Math.hypot(dx, dy), adim = 26 * dt / 1000;
-        if (uz > adim) { k.x += dx / uz * adim; k.serit += dy / uz * adim; k.yon = dx >= 0 ? 1 : -1; k.kos = true; }
-        else { k.x = h.x; k.serit = h.y; k.kos = false; if (!k._siraCik) k.yon = -1; else if (k._siraCik === 2) this.cikar(k.id); }
+        if (k && !k._sira) continue;   // banlandı / olayda
+        if (!k) { k = this.ekle({ id, ad: s.ad, gorunum: this._temelGorunum() }); k._sira = true; k._chat = true; }
+        if (k.koltuk == null || !this.koltuklar[k.koltuk] || this.koltuklar[k.koltuk].dolu !== k.id) {
+          // boş bank yeri bul; kamp sakini oturuyorsa onu kaldır (bank chat'tekilerin)
+          let yer = null;
+          for (const i of yerler) { const st = this.koltuklar[i]; const o = st.dolu && this.kisiler.get(st.dolu); if (!st.dolu || !o) { yer = i; break; } }
+          if (yer == null) for (const i of yerler) { const st = this.koltuklar[i], o = this.kisiler.get(st.dolu); if (o && !o._chat) { this._koltukBirak(o); o.durum = 'bekle'; o.bekleBit = now + 300; yer = i; break; } }
+          if (yer != null) { this._koltukBirak(k); const st = this.koltuklar[yer]; st.dolu = k.id; k.koltuk = yer; k.x = st.x; k.serit = st.serit; k.yon = st.yon; }
+          else { k.koltuk = null; const n = fazla++; k.x = 1024 + ((n % 9) - 4) * 16; k.serit = 492 + Math.floor(n / 9) * 14; k.yon = -1; }   // banklar doluysa arkada ayakta
+        }
+        k.durum = 'olay'; k._bankta = k.koltuk != null; k.kos = false; k.gizli = false;   // 'olay': kampın planlayıcısı dokunmaz
       }
+      for (const k of [...this.kisiler.values()]) if (k._sira && k._chat && !ids.has(k.id)) { this._koltukBirak(k); this.cikar(k.id); }
     }
     _fisekCiz(now) {   // abone/hediye: gökyüzünde kısa havai fişek (ekran uzayı, ~4 sn)
       const t0 = this._fisekBas; if (!t0 || this.azHareket) return; const t = now - t0; if (t > 4200) { this._fisekBas = 0; return; }
@@ -1893,10 +1911,11 @@
       const R = tohumUret('kedi:' + kd.id + ':' + seg), r = R(), x = kd.x, y = kd.y;
       if (kd.iskele) return r < 0.6 ? { x, y, dinlen: true } : { x: KOLLAR[0].x + 2, y: Math.round(sinir(y + (R() - 0.5) * 120, 420, ALT - 14)) };
       const ev = kd.ev || MEYDAN, evde = (a, b) => Math.hypot(a - ev.x, b - ev.y) < KEDI_ALAN;
-      if (r < 0.5) return { x, y, dinlen: true };
-      if (r < 0.64) { const ids = [...this.kisiler.keys()].sort().filter(id => { const k = this.kisiler.get(id); return k && this._kediOturan(k) && Math.hypot(k.x - x, k.serit - y) < 170 && evde(k.x, k.serit); });
+      // oturan biri varsa çoğu zaman sevilmeye gider (mahallesinin biraz dışına da çıkar)
+      if (r < 0.55) { const ids = [...this.kisiler.keys()].sort().filter(id => { const k = this.kisiler.get(id); return k && !k._chat && this._kediOturan(k) && Math.hypot(k.x - x, k.serit - y) < 280 && Math.hypot(k.x - ev.x, k.serit - ev.y) < KEDI_ALAN + 120; });
         if (ids.length) return { kisi: ids[Math.floor(R() * ids.length)] }; }
-      if (r < 0.76) { const ms = this.masalar.filter(m => Math.hypot(m.x - x, m.y - y) < 150 && evde(m.x, m.y)); if (ms.length) { const m = ms[Math.floor(R() * ms.length)], i = R() < 0.5 ? 0 : 1, st = this.koltuklar[m.koltuklar[i]]; return { x: st.x + (i ? 6 : -6), y: st.serit + 3, masa: m.koltuklar[i] }; } }
+      if (r < 0.75) return { x, y, dinlen: true };
+      if (r < 0.85) { const ms = this.masalar.filter(m => Math.hypot(m.x - x, m.y - y) < 150 && evde(m.x, m.y)); if (ms.length) { const m = ms[Math.floor(R() * ms.length)], i = R() < 0.5 ? 0 : 1, st = this.koltuklar[m.koltuklar[i]]; return { x: st.x + (i ? 6 : -6), y: st.serit + 3, masa: m.koltuklar[i] }; } }
       for (let i = 0; i < 12; i++) { const n = this._rastgeleNokta(R); if (Math.hypot(n.x - x, n.y - y) < 90 && evde(n.x, n.y)) return n; }
       return { x, y, dinlen: true };
     }
@@ -2021,6 +2040,7 @@
 
     // ================================================================ kişilere ekler (yemek-içmek, aksesuar, sohbet, sigara)
     _animSec(k, now, anim) {
+      if (k._chat && k._bankta && k.durum === 'olay') return { anim: 'otur', f: 0 };   // chat'teki: bankta oturur (planlayıcı dışında)
       if (k.durum === 'izle' && k.koltuk != null) { const s = this.koltuklar[k.koltuk]; if (s && s.ayakta) return { anim: 'bekle', f: this.azHareket ? 0 : Math.floor((now + k.faz) / 500) % 4 }; }
       return super._animSec(k, now, anim);
     }

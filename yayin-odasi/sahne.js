@@ -89,7 +89,7 @@
       this._durumKontrol();
     }
 
-    get azHareket() { return this.azHareketZorla ?? this.mq.matches; }
+    get azHareket() { return this.azHareketZorla ?? (/[?&]az=1/.test(location.search) && this.mq.matches); }   // işletim sisteminin 'animasyonları kapat' ayarı kampı dondurmasın; yalnız ?az=1 ile
     set azHareketAyar(v) { this.azHareketZorla = v; this._hareketAyarla(); }
     _hareketAyarla() { this.fpsAktif = this.azHareket ? 8 : this.fpsMax; }
 
@@ -597,7 +597,7 @@
         if (sallar) f = 1 + (Math.floor((now - k.elSalla) / 220) % 2);
         if (ozel) f = ozel.f % a.n;
         let dy = anim === 'sevin' && !az && !sallar && !ozel ? M.sevin_dy[f] : 0;
-        const kol = k.koltuk != null && (k.durum === 'izle' || k.durum === 'otur' || k.durum === 'uyu') ? this.koltuklar[k.koltuk] : null;
+        const kol = k.koltuk != null && (k.durum === 'izle' || k.durum === 'otur' || k.durum === 'uyu' || k._bankta) ? this.koltuklar[k.koltuk] : null;
         if (kol) dy -= kol.yuk;
         if (k.hop && !az) { const t = now - k.hop; if (t < 320) dy -= Math.round(Math.sin(t / 320 * Math.PI) * 3); else k.hop = 0; }
         const titre = k.rol === 'sanik' && !az ? Math.round(Math.sin(now / 35)) : 0;

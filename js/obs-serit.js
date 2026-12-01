@@ -65,7 +65,14 @@
       if (t >= son + 4000) { ks.forEach((k) => { k.duel = null; k.hal = "bekle"; k.bekleBit = now + 1500; }); duellolar.splice(i, 1); }
     }
   }
-  const adla = (ad) => kisiler.get("u:" + lc(ad));
+  const adla = (ad) => kisiler.get("u:" + lc(ad)) || kisiler.get("c:" + lc(ad));
+  let TEMEL = null;
+  const temel = () => TEMEL || (TEMEL = YK.dogrula({ ...YK.VARSAYILAN, ust: "kapson", ustR: "#7d8798", ust2R: "#e9edf2", alt: "pantolon", altR: "#39415a", sac: "kisa", sacR: "#3a2a22", ayak: "spor", ayakR: "#e9eef5", sapka: "yok", gozluk: "yok", boyun: "yok", sirt: "yok", el: "yok" }));
+  function bosYer() {   // sabit duranlar için başkasına çok yakın olmayan bir yer
+    let en = null, enU = -1;
+    for (let d = 0; d < 24; d++) { const x = 30 + R() * (SAG - 60); let u = 1e9; for (const k of kisiler.values()) if (k.sabit) u = Math.min(u, Math.abs(k.x - x)); if (u > enU) { enU = u; en = x; } if (u > 26 * O) break; }
+    return en;
+  }
 
   // ---- veri
   const kar = new Map();
@@ -88,6 +95,7 @@
           if (a && b && a !== b) duelloBasla(o, a, b);
           break;
         }
+        case "duello_teklif": { const kalan = Math.max(3000, (+o.sn || 30) * 1000 - Math.max(0, Date.now() - (o.t || Date.now()))); balon(kim(kalan + 3000), `⚔ ${ad} → ${o.rakip || "?"} düello! (!kabul)`, kalan); break; }
         case "cekilis": balon(kim(45000), `🎉 ${ad} çekilişi kazandı!${o.odul ? " " + String(o.odul).slice(0, 30) : ""}`, 10000); break;
         case "raid": { const n = Math.max(1, Math.min(8, +o.n || 5)); for (let i = 0; i < n; i++) setTimeout(() => { const h = gecici("raid:" + o.id + ":" + i, i ? ad + " ekibi" : ad, 40000); if (!i) balon(h, `🚀 ${ad} raid getirdi!`, 9000); }, i * 500); break; }
         case "odul": {
@@ -110,6 +118,10 @@
     const yeni = new Set(adlar);
     for (const a of adlar) if (!kisiler.has("u:" + a)) ekle("u:" + a, a, kar.get(a));
     for (const [id, k] of kisiler) if (id.startsWith("u:") && !yeni.has(id.slice(2)) && !k.cikis) cikar(id);
+    // chat'e yazıp karakteri olmayanlar: herkes aynı temel karakter, yerinde durur (gezmez), ismi üstünde
+    const chat = [...new Set((j.sira || []).map((x) => lc(x && x.ad)).filter((a) => a && !yeni.has(a)))].slice(-30), cs = new Set(chat);
+    for (const a of chat) if (!kisiler.has("c:" + a)) { const k = ekle("c:" + a, a, temel(), { sabit: true, hal: "bekle" }); k.x = bosYer(); k.hedef = k.x; k.yon = R() < 0.5 ? 1 : -1; }
+    for (const [id, k] of kisiler) if (id.startsWith("c:") && !cs.has(id.slice(2)) && !k.cikis) { k.sabit = false; cikar(id); }
     olaylar(j.olaylar);
   }
 
@@ -143,7 +155,7 @@
   function guncelle(now, dt) {
     duelloGuncelle(now, dt);
     for (const [id, k] of kisiler) {
-      if (k.duel) continue;
+      if (k.duel || (k.sabit && !k.cikis)) continue;
       if (k.hal === "bekle" || k.hal === "salla") {
         if (now > k.bekleBit) { k.hedef = Math.max(30, Math.min(SAG - 30, k.x + (R() < 0.5 ? -1 : 1) * (60 + R() * 380))); k.hal = "yuru"; }
         else k.hal = now < k.sallaBit ? "salla" : "bekle";
