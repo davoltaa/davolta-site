@@ -91,10 +91,9 @@ section .head h2::after{content:"";display:block;width:64px;height:6px;margin-to
 /* ---------- Canlı Kamp vurgusu ---------- */
 #yayin-odasi:not(:empty){padding-top:40px}
 #yayin-odasi:not(:empty) > .wrap{position:relative}
-.kamp-ust{position:absolute;right:24px;top:-8px;z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.kamp-ust{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .kamp-etiket{font:700 12px var(--px);letter-spacing:.14em;color:#06150a;background:var(--kick);padding:4px 10px;box-shadow:3px 3px 0 #1f6b06}
 .kamp-saat{font:700 13px var(--px);letter-spacing:.06em;color:#dffaf6;background:rgba(10,20,22,.9);border:1px solid rgba(54,229,211,.45);padding:3px 10px;box-shadow:3px 3px 0 rgba(10,91,83,.8);font-variant-numeric:tabular-nums}
-@media(max-width:820px){.kamp-ust{position:static;justify-content:flex-start;margin-bottom:14px}}
 #yayin-odasi:empty,#gunluk-oyun:empty{display:none}
 
 /* ---------- Kartlarda HUD köşeleri + basma hissi ---------- */
@@ -216,3 +215,4 @@ section .head h2::after{content:"";display:block;width:64px;height:6px;margin-to
 }
 [data-tahmin][hidden]{display:none!important}
 @media(max-width:1000px){.nav{gap:13px}}
+.hafif.js .grup.rv .g-ad{clip-path:none;transition:none}
