@@ -26,7 +26,8 @@
   st.textContent = `.yo-kutu{position:relative;border-radius:var(--r,18px);overflow:hidden;border:1px solid var(--line);box-shadow:0 0 40px rgba(54,229,211,.08)}
 #yoSahne{display:block;width:100%;height:clamp(220px,34vw,360px);image-rendering:pixelated;background:#0b0f1e}
 .yo-ust{position:absolute;left:12px;top:10px;display:flex;gap:8px;pointer-events:none}
-#yayin-odasi[data-mod="tam"] .yo-ust{top:auto;bottom:10px}
+#yayin-odasi[data-mod="tam"] .yo-ust,#yayin-odasi.yo-v3 .yo-ust{top:auto;bottom:10px}
+#yayin-odasi .btn.yo-ana{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg)}
 .yo-sayi{font:600 12.5px var(--body);background:rgba(10,13,26,.75);color:var(--accent2);padding:4px 10px;border-radius:999px;border:1px solid rgba(54,229,211,.35)}
 .yo-sayi:empty{display:none}.yo-cadir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border-radius:12px;background:rgba(10,13,26,.55);border:1px dashed rgba(140,151,196,.35)}.yo-cadir:empty{display:none}.yo-cadir-b{font:600 12.5px var(--body);color:var(--muted)}.yo-cadir-l{display:flex;gap:4px;flex-wrap:wrap}.yo-cadir-l canvas{width:28px;height:28px;image-rendering:pixelated;border-radius:7px;background:#0b1020;opacity:.55;filter:grayscale(.5);transition:opacity .2s}.yo-cadir-l a:hover canvas{opacity:1;filter:none}.yo-alt{color:var(--muted);max-width:60ch}
 .yo-dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -97,7 +98,15 @@
       if (typeof sahne.kediDinle === "function" && typeof ses.miyav === "function") sahne.kediDinle(() => ses.miyav());
     } catch (e) {} }
     window.YO_SAHNE = sahne;
-    if (anaV3) { const cv = document.getElementById("yoSahne"); cv.style.touchAction = "pan-y"; cv.style.cursor = "default"; }   // ana sayfa: kaydırma sayfaya
+    if (anaV3) {
+      kap.classList.add("yo-v3");
+      const cv = document.getElementById("yoSahne"); cv.style.touchAction = "pan-y"; cv.style.cursor = "default";   // ana sayfa: kaydırma sayfaya
+      // Küçük pencerede kamp geniş açıyla görünsün (zoom kapalı olduğu için kullanıcı uzaklaştıramaz)
+      const genis = () => { if (sahne.kam && sahne.kam.bolge !== "iskele") { sahne.kam.z = Math.min(sahne.kam.z, cv.clientWidth < 700 ? 1 : 1.25); if (sahne._kameraSinirla) sahne._kameraSinirla(); } };
+      if (typeof sahne._kameraVarsayilan === "function") { const orj = sahne._kameraVarsayilan.bind(sahne); sahne._kameraVarsayilan = (...a) => { orj(...a); genis(); }; }
+      genis();
+    }
+    if (TAM) kap.classList.add("yo-v3");
     // Bütün karakterler (çadır şeridi için): son 60
     try { const r = await fetch(API + "/karakterler?son=60"); if (r.ok) ((await r.json()).items || []).forEach((k) => kar.set(lc(k.ad), { ad: k.ad, g: k.g })); } catch (e) {}
     // Giriş yaptıysan sen hemen sahnedesin (nabzın birkaç saniye içinde gelir)
