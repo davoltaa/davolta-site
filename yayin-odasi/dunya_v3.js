@@ -684,7 +684,20 @@
           break; }
       }
     }
+    // sekme arka plandayken döngü durur; geri gelince herkes ortak saate göre olması gereken yere anında geçer
+    // (yarım kalan yürüyüş devam etmez, "hâlâ gidiyor" görünmez)
+    _sekmeDondu(now) {
+      for (const k of this.kisiler.values()) {
+        if (k._sira || k._duel || k._gecici || ['olay', 'ucus', 'cikis', 'mola', 'mola_git', 'ban'].includes(k.durum)) continue;
+        if (['otur', 'sevin', 'uyu'].includes(k.durum) && k.koltuk == null) k.durum = 'bekle';
+        k._yeni = true;
+      }
+      if (this.kediler) for (const kd of this.kediler) kd._seg = null;   // kediler de yerine
+      this._takipSon = 0;
+    }
     _guncelle(dt, now) {
+      if (this._sonG && now - this._sonG > 2500) this._sekmeDondu(now);
+      this._sonG = now;
       super._guncelle(dt, now);
       const T = this.ortakZaman();
       // bekleyen olaylar
