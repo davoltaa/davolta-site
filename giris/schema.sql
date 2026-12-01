@@ -66,3 +66,7 @@ CREATE INDEX IF NOT EXISTS tahmin_oyun_gun ON tahmin_oyun(gun, bildi, deneme, at
 CREATE TABLE IF NOT EXISTS tahmin_seri (uid TEXT PRIMARY KEY, ad TEXT NOT NULL, son_gun TEXT NOT NULL, seri INTEGER NOT NULL DEFAULT 0, en_uzun INTEGER NOT NULL DEFAULT 0);
 -- Girişsiz tahmin sınırı (IP'nin tuzlu özeti, ham IP tutulmaz)
 CREATE TABLE IF NOT EXISTS tahmin_ip (gun TEXT NOT NULL, ipk TEXT NOT NULL, tahmin TEXT NOT NULL, PRIMARY KEY (gun, ipk));
+
+-- Son ganimetler akışı (herkese açık, 1 gün tutulur): kampta başkalarının tuttuğu
+CREATE TABLE IF NOT EXISTS ganimet_akis (t INTEGER NOT NULL, ad TEXT NOT NULL, tur TEXT NOT NULL, esya TEXT NOT NULL, nadir INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS ganimet_akis_t ON ganimet_akis(t);

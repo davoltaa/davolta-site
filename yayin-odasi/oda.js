@@ -92,9 +92,21 @@
     if (typeof sahne.ganimet === "function") j.is.ganimet.forEach((x, i) => setTimeout(() => sahne.ganimet("u:" + lc(me.n), x), i * 900));
   });
   window.YO_AKTIF_YENILE = () => aktifler();
+  // Başkalarının ganimeti: SADECE sunucunun yayınladığı akıştan (envantere yazılan gerçek sonuç). Kendi ganimetim nabızdan gelir.
+  const akisGoruldu = new Set(); let akisIlk = true;
+  function akisGoster(akis) {
+    const me = G() && G().me(), benK = me ? lc(me.n) : null;
+    akis.slice().reverse().forEach((x, i) => {
+      const k = x.t + ":" + lc(x.ad); if (akisGoruldu.has(k)) return; akisGoruldu.add(k);
+      if (akisIlk || lc(x.ad) === benK || !sahne || typeof sahne.ganimet !== "function") return;   // açılışta eskileri oynatma
+      const id = "u:" + lc(x.ad); if (sahne.kisiler.has(id)) setTimeout(() => sahne.ganimet(id, { tur: x.tur, id: x.id, nadir: x.nadir }), i * 700);
+    });
+    akisIlk = false;
+  }
   async function aktifler() {
-    let adlar = [], isler = {};
-    try { const r = await fetch(API + "/aktifler"); if (r.ok) { const j = await r.json(); adlar = j.items || []; isler = j.isler || {}; } } catch (e) { return; }
+    let adlar = [], isler = {}, akis = [];
+    try { const r = await fetch(API + "/aktifler"); if (r.ok) { const j = await r.json(); adlar = j.items || []; isler = j.isler || {}; akis = j.akis || []; } } catch (e) { return; }
+    akisGoster(akis);
     // Kendi işim sunucu önbelleğinden önce görünsün (isler.js anında yazar)
     if (window.YO_BENIM_IS !== undefined && G() && G().me()) isler[G().me().n] = window.YO_BENIM_IS;
     const me = G() && G().me(), benK = me ? lc(me.n) : null;

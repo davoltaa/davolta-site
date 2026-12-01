@@ -43,6 +43,15 @@ console.log("\n1) Normal: iskelede 1 saat, nabız 40 sn'de bir");
   const k = await isYap(env, "/koleksiyon?u=balikci", "GET");
   ok(Object.values(k.balik).reduce((a, b) => a + b, 0) === 12 && !Object.keys(k.maden).length, "profil koleksiyonu: 12 balık, 0 maden"); }
 
+console.log("\n1b) Son ganimetler akışı = envantere yazılan");
+{ const { db, env } = ortam(); await nabiz(env); await isYap(env, "/is", "POST", { tur: "maden" });
+  for (let i = 0; i < 9; i++) { SIMDI += 40000; await nabiz(env); }
+  const ak = await (await aktif(istek("/aktifler"), env, new URL("https://w/aktifler"), H)).json();
+  const kol = db.prepare("SELECT esya, toplam FROM koleksiyon").all();
+  const say = {}; (ak.akis || []).forEach((x) => { say[x.tur + ":" + x.id] = (say[x.tur + ":" + x.id] || 0) + 1; });
+  ok(ak.akis && ak.akis.length === 1 && kol.length === 1 && say[kol[0].esya] === kol[0].toplam, "akıştaki ganimet = koleksiyondaki", JSON.stringify(ak.akis));
+  ok(ak.isler && ak.isler.Balikci === "maden", "aktifler: Balikci mağarada"); }
+
 console.log("\n2) Hile: saniyede bir nabız (10 dk)");
 { const { db, env } = ortam(); await nabiz(env); await isYap(env, "/is", "POST", { tur: "maden" });
   for (let i = 0; i < 600; i++) { SIMDI += 1000; await nabiz(env); }

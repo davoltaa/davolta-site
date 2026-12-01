@@ -6,6 +6,7 @@
 //   POST /is  {tur}       (giriş) → "balik" | "maden" | null (izleme alanı / kamp)
 //   POST /sat {esya, adet}(giriş) → NPC'ye sat (adet sayı ya da "hepsi"); günlük tavanı aşmaz
 //   GET  /koleksiyon?u=ad (herkes) → {balik:{id:toplam}, maden:{...}} profil için (60 sn önbellek)
+//   /aktifler içinde "akis": son 3 dakikadaki ganimetler [{ad, tur, id, nadir, t}] (kampta başkalarınınki buradan)
 //   isNabiz(env, uid, ad, now) → nabızdan çağrılır: süre ekler, gerekiyorsa zar atar, çıkan ganimeti döndürür
 import { coinYaz } from "./ekonomi.js";
 
@@ -65,8 +66,13 @@ export async function isNabiz(env, uid, ad, now) {
     await env.DB.prepare(`INSERT INTO koleksiyon(uid, ad_lc, esya, adet, toplam, ilk) VALUES (?,?,?,1,1,?)
       ON CONFLICT(uid, esya) DO UPDATE SET adet=adet+1, toplam=toplam+1, ad_lc=excluded.ad_lc`).bind(uid, ad.toLowerCase(), esya, new Date(now).toISOString()).run();
     ganimet.push({ tur: d.tur, id: x.id, esya, ad: x.ad, en: x.en, nadir: x.nadir, deger: x.deger });
+    // Herkese açık "son ganimetler" akışı (kampta başkalarının ne tuttuğu sadece buradan gösterilir)
+    await env.DB.prepare("INSERT INTO ganimet_akis(t, ad, tur, esya, nadir) VALUES (?,?,?,?,?)").bind(now + i, ad, d.tur, x.id, x.nadir).run();
   }
-  if (ganimet.length) await caches.default.delete(new Request("https://cache.davolta/koleksiyon/" + ad.toLowerCase()));
+  if (ganimet.length) {
+    await caches.default.delete(new Request("https://cache.davolta/koleksiyon/" + ad.toLowerCase()));
+    if ((now / 1000 | 0) % 50 === 0) await env.DB.prepare("DELETE FROM ganimet_akis WHERE t < ?").bind(now - 86400e3).run();   // ara sıra temizlik
+  }
   return { tur: d.tur, birikim, dilim: IS.dilim, ganimet };
 }
 

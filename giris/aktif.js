@@ -26,7 +26,9 @@ export async function aktif(req, env, url, { verify, cors, okOrigin, secret, can
     const rows = (await env.DB.prepare("SELECT a.ad, i.tur FROM aktif a LEFT JOIN is_durum i ON i.uid = a.uid WHERE a.son > ?").bind(Date.now() - PENCERE).all()).results || [];
     // isler: kim iskelede (balik) / mağarada (maden); listede olmayan izleme alanında/kampta
     const isler = {}; rows.forEach((r) => { if (r.tur) isler[r.ad] = r.tur; });
-    const res = new Response(JSON.stringify({ items: rows.map((r) => r.ad), isler }), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=8" } });
+    let akis = [];
+    try { akis = ((await env.DB.prepare("SELECT t, ad, tur, esya, nadir FROM ganimet_akis WHERE t > ? ORDER BY t DESC LIMIT 30").bind(Date.now() - 180000).all()).results || []).map((r) => ({ t: r.t, ad: r.ad, tur: r.tur, id: r.esya, nadir: r.nadir })); } catch (e) {}
+    const res = new Response(JSON.stringify({ items: rows.map((r) => r.ad), isler, akis }), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=8" } });
     await caches.default.put(key, res.clone());
     return new Response(res.body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=5", ...c } });
   }
