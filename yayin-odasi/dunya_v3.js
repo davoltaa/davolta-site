@@ -1435,6 +1435,47 @@
       }
     }
 
+    // yılbaşı ampul dizileri: kafe çatı kenarı, pub beşik çatısı, çaycı saçağı (sadece ampul pikselleri; hale/ışık lekesi yok)
+    _yilbasiDiziKur() {
+      const diziler = [], RENK = ['#ff4d5e', '#ffd23f', '#5be37a', '#4fb4ff', '#ffffff', '#ff8fd0'];
+      const sarkik = (x0, x1, y, aralik, sark) => {   // direkler arası sarkan tel
+        const n = Math.max(1, Math.round((x1 - x0) / aralik)), p = [];
+        for (let i = 0; i < n; i++) { const a = x0 + (x1 - x0) * i / n, b = x0 + (x1 - x0) * (i + 1) / n; for (let s = 0; s < 8; s++) { const u = s / 8; p.push([a + (b - a) * u, y + Math.sin(u * Math.PI) * sark]); } }
+        p.push([x1, y]); return p;
+      };
+      for (const d of this.dukkanlar || []) {
+        const w = d.x1 - d.x0;
+        if (d.tur === 'kafe') diziler.push(sarkik(d.x0 - 2, d.x1 + 2, d.ust - 5, 39, 4));
+        else if (d.tur === 'pub') { const cat = d.ust - 26; diziler.push([[d.x0 - 5, d.ust + 1], [d.x0 + w / 2, cat + 1], [d.x1 + 5, d.ust + 1]]); diziler.push(sarkik(d.x0 + 4, d.x1 - 4, d.ust + 4, 48, 3)); }
+        else if (d.tur === 'cay') diziler.push(sarkik(d.x0 - 11, d.x1 + 11, d.ust + 8, 41, 3));
+      }
+      const tel = [], amp = []; let k = 0;
+      for (const p of diziler) {
+        let kalan = 0;
+        for (let i = 0; i < p.length - 1; i++) {
+          const [ax, ay] = p[i], [bx, by] = p[i + 1], L = Math.hypot(bx - ax, by - ay);
+          for (let s = 0; s < L; s += 1) tel.push([Math.round(ax + (bx - ax) * s / L), Math.round(ay + (by - ay) * s / L)]);
+          for (let s = kalan; s < L; s += 7) { amp.push({ x: Math.round(ax + (bx - ax) * s / L), y: Math.round(ay + (by - ay) * s / L) + 1, col: RENK[k % RENK.length], i: k }); k++; kalan = s + 7 - L; }
+          if (kalan < 0) kalan = 0;
+        }
+      }
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of tel) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      this._yDizi = { tel: [...new Set(tel.map(t => t.join(',')))].map(s => s.split(',').map(Number)), amp, kutu: [x0, y0 - 2, x1, y1 + 4] };
+    }
+    _yilbasiDiziCiz(c, ga, T, az, gece) {
+      if (!this._yDizi) this._yilbasiDiziKur();
+      const Y = this._yDizi, [kx0, ky0, kx1, ky1] = Y.kutu;
+      if (ga.x1 < kx0 || ga.x0 > kx1 || ga.y1 < ky0 || ga.y0 > ky1) return;
+      c.fillStyle = 'rgba(20,16,18,.75)'; for (const [x, y] of Y.tel) if (x >= ga.x0 - 1 && x <= ga.x1 + 1) c.fillRect(x, y, 1, 1);
+      const adim = Math.floor(T / 650), yan = gece > 0.15;
+      for (const a of Y.amp) {
+        if (a.x < ga.x0 - 2 || a.x > ga.x1 + 2) continue;
+        const on = az || (adim + a.i) % 3 !== 0;   // sırayla kayan yanıp sönme (ortak saat → herkeste aynı)
+        c.fillStyle = a.col; c.globalAlpha = on ? 1 : (yan ? 0.25 : 0.55); c.fillRect(a.x, a.y, 2, 2);
+        if (on && yan) { c.fillStyle = '#ffffff'; c.fillRect(a.x, a.y, 1, 1); }
+      }
+      c.globalAlpha = 1;
+    }
     _ustKatman(now) {
       if (this._duello) this._duelloEfekt(now);
       const c = this.ctx, ga = this._ga, gd = this._gd, ton = this._ton, az = this.azHareket, t = az ? 0 : now / 1000, T = this.ortakZaman();
@@ -1449,6 +1490,7 @@
           const ys = this._yilbasiYildiz; if (ys) { c.fillStyle = '#ffd23f'; c.fillRect(ys.x - 1, ys.y - 3, 3, 7); c.fillRect(ys.x - 3, ys.y - 1, 7, 3); c.fillStyle = '#fff1b0'; c.fillRect(ys.x, ys.y, 1, 1); }
         }
       }
+      this._yilbasiDiziCiz(c, ga, T, az, gd.gece);
       const gece = gd.gece;
       // yıldızlar + ay (gece), güneş (gündüz)
       if (gece > 0.3) {
