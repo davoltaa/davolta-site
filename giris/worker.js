@@ -1,5 +1,6 @@
 import { oylama } from "./oylama.js";
 import { bildirim, bildirimCron } from "./bildirim.js";
+import { yonetim, takipciCron } from "./yonetim.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -73,7 +74,8 @@ function cors(req) {
 export default {
   // Dakikada bir: yayın açıldıysa abonelere bildirim
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(bildirimCron(env, canliDurum));
+    if (event.cron === "0 4 * * *") ctx.waitUntil(takipciCron(env));
+    else ctx.waitUntil(bildirimCron(env, canliDurum));
   },
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -159,6 +161,9 @@ export default {
       if (!s) return new Response('{"ok":false}', { status: 401, headers: h });
       return new Response(JSON.stringify({ ok: true, id: s.id, name: s.n, avatar: s.a }), { headers: h });
     }
+
+    // 9) Yönetim paneli + site içeriği (takvim, yazılar)
+    if (url.pathname === "/icerik" || url.pathname.startsWith("/yonetim/")) return yonetim(req, env, url, { verify, cors, okOrigin, secret: env.SESSION_SECRET });
 
     // 8) Web Push abonelikleri
     if (url.pathname.startsWith("/bildirim/")) return bildirim(req, env, url, { cors, okOrigin });
