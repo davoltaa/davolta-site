@@ -74,7 +74,7 @@
   const betik = (src) => new Promise((ok) => { const s = document.createElement("script"); s.src = src; s.async = false; s.onload = s.onerror = ok; document.body.appendChild(s); });
   async function v3Yukle() {
     if (window.KampDunyasiV3) return true;
-    for (const f of ["yayin-odasi/ganimet.js", "yayin-odasi/dunya.js", "yayin-odasi/dunya_v3.js?v=yb8"]) await betik(f);
+    for (const f of ["yayin-odasi/ganimet.js", "yayin-odasi/dunya.js", "yayin-odasi/dunya_v3.js?v=yb9"]) await betik(f);
     return !!(window.KampDunyasi && window.KampDunyasi.yeni && window.KampDunyasiV3);
   }
   const TEMA = new URLSearchParams(location.search).get("tema");

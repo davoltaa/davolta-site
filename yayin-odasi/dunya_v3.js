@@ -113,6 +113,57 @@
     for (let i = 0; i < w; i++) { const dy = Math.round(Math.sin(t * 4 - i * 0.55) * guc * (i / w) * 1.6); c.drawImage(b, i, 0, 1, h, x + i, y + dy, 1, h); }
     c.fillStyle = 'rgba(0,0,0,.15)'; c.fillRect(x, y + h - 1, w, 1);
   }
+  // Atatürk portresi: resmî, sepya, koyu takım, altın çerçeve. 14x17 dünya pikseline 4 kat ayrıntıyla (56x68) çizilir:
+  // uzaktan küçük bir çerçeveli resim, yakınlaştıkça yüz hatları görünür.
+  function portreUret() {
+    const K = 4, W = 14 * K, H = 17 * K, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+    // çerçeve: altın, iç kenar koyu
+    R(0, 0, W, H, '#7a5a1a'); R(2, 2, W - 4, H - 4, '#d4aa3c'); R(4, 4, W - 8, H - 8, '#9c7a26'); R(5, 5, W - 10, H - 10, '#3a2a12');
+    // sepya zemin (hafif degrade)
+    const ix = 6, iy = 6, iw = W - 12, ih = H - 12;
+    const zg = g.createLinearGradient(0, iy, 0, iy + ih); zg.addColorStop(0, '#d8c49a'); zg.addColorStop(1, '#b89c6c'); g.fillStyle = zg; g.fillRect(ix, iy, iw, ih);
+    // 22x28 piksel portre haritası (iç alana 2x ölçekle)
+    const P = {
+      h: '#4a3a28', H: '#6b553a', s: '#e6d0a8', S: '#c4a67a', d: '#a88a5e', b: '#3a2a1a', e: '#6f8a9a', E: '#f2ead8',
+      n: '#b0916a', m: '#7a5a40', c: '#f3ead8', C: '#d9ccb2', k: '#2a221c', K: '#40362c', t: '#1c1612', T: '#5a4a3c'
+    };
+    const L = [
+      '......................',
+      '.......HHhhhhhH.......',
+      '.....HhhhhhhhhhhH.....',
+      '....Hhhhhhhhhhhhhh....',
+      '....hhhhhhhhhhhhhhh...',
+      '....hhsssssssssssshh..',
+      '....hssssssssssssssh..',
+      '....Sssssssssssssss...',
+      '....Sbbbbsssssbbbbs...',
+      '....SsbbsssssssbbsS...',
+      '....SsEesssnssEesSS...',
+      '....SssssssnsssssS....',
+      '.....Sssssnnnssssd....',
+      '.....SssssnnnsssS.....',
+      '.....SsssssssssS......',
+      '......SssmmmmssS......',
+      '......Sssssssssd......',
+      '.......SsssssSd.......',
+      '........dSSSSd........',
+      '.......cCssssCc.......',
+      '.....kKccCttCccKk.....',
+      '...kkkKKcCtTtCcKKkk...',
+      '..kkkkkKKcCtTCcKKkkk..',
+      '.kkkkkkkKKcttcKKkkkkk.',
+      '.kkkkkkkkKKttKKkkkkkk.',
+      'kkkkkkkkkkKttKkkkkkkkk',
+      'kkkkkkkkkkkKKkkkkkkkkk',
+      'kkkkkkkkkkkkkkkkkkkkkk',
+    ];
+    const pw = iw / 22, ph = ih / 28;
+    L.forEach((row, y) => { for (let x = 0; x < 22; x++) { const ch = row[x] || '.'; if (P[ch]) R(ix + Math.floor(x * pw), iy + Math.floor(y * ph), Math.ceil(pw), Math.ceil(ph), P[ch]); } });
+    // cam parlaklığı yok, efekt yok; alt çerçevede küçük künye
+    R(Math.round(W / 2 - 6), H - 5, 12, 2, '#e8c860');
+    return c;
+  }
   // direk tepesindeki altın alem (hilal + yıldız + küçük top), 4x5 dünya pikseli, r kat çözünürlük
   const alemOnbellek = new Map();
   function alem(r) {
@@ -1332,7 +1383,9 @@
         // tezgâh açıklığı
         const ax = x0 + 20, ay = ust + 22, aw = w - 40, ah = 36;
         R(ax - 2, ay - 2, aw + 4, ah + 4, '#0a0f1c'); R(ax, ay, aw, ah, '#2a1e16');
-        pencereKaydet(ax, ay, aw, ah);
+        this.pencereler.push({ x: ax, y: ay, w: aw, h: ah, acik: true });   // açık tezgâh: düz ışık kutusu basılmaz, gece tonu uygulanmaz
+        this._cayAcik = { x: ax, y: ay, w: aw, h: ah };
+        this._portreYer = { x: Math.round(ax + aw / 2 + 13), y: ay + 3 };   // çaycı dayının hemen sağ arkasındaki duvar
         for (let y = ay + 3; y < ay + ah - 8; y += 5) R(ax, y, aw, 1, '#251a12');   // arka duvar tahtası
         R(ax + 10, ay + 6, 16, 11, '#0a0f1c'); R(ax + 11, ay + 7, 14, 9, '#e8dcc0'); R(ax + 13, ay + 9, 10, 1, '#6b4a2b'); R(ax + 13, ay + 12, 7, 1, '#6b4a2b');   // duvarda eski fotoğraf
         this._cayciDayi(g, Math.round(ax + aw / 2 - 6), ay + ah - 8);
@@ -1441,7 +1494,14 @@
       this._hudCiz(now);
     }
 
+    _portreCiz(c) {
+      const p = this._portreYer, ga = this._ga; if (!p || !ga || p.x > ga.x1 || p.x + 14 < ga.x0 || p.y > ga.y1 || p.y + 17 < ga.y0) return;
+      if (!this._portreC) this._portreC = portreUret();
+      c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(p.x + 1, p.y + 1, 14, 17);   // duvara düşen gölge
+      c.drawImage(this._portreC, p.x, p.y, 14, 17);
+    }
     _canliZemin(now) {
+      this._portreCiz(this.ctx);
       const c = this.ctx, az = this.azHareket, t = az ? 0 : now / 1000, T = this.ortakZaman(), ga = this._ga, gd = this._gd, ton = this._ton;
       // gökyüzü (tonla çarpılacağı için telafili renk)
       const gun = this.kar ? { u: [118, 146, 176], a: [200, 212, 224] } : { u: [78, 132, 178], a: [168, 200, 214] }, gece = { u: [6, 9, 26], a: [26, 36, 78] }, alt = { u: [74, 92, 170], a: [255, 156, 110] };
@@ -1604,7 +1664,10 @@
         const w = d.x1 - d.x0;
         if (d.tur === 'kafe') diziler.push(sarkik(d.x0 - 2, d.x1 + 2, d.ust - 5, 39, 4));
         else if (d.tur === 'pub') { const cat = d.ust - 26; diziler.push([[d.x0 - 5, d.ust + 1], [d.x0 + w / 2, cat + 1], [d.x1 + 5, d.ust + 1]]); diziler.push(sarkik(d.x0 + 4, d.x1 - 4, d.ust + 4, 48, 3)); }
-        else if (d.tur === 'cay') diziler.push(sarkik(d.x0 - 11, d.x1 + 11, d.ust + 8, 41, 3));
+        else if (d.tur === 'cay') {   // saçak altı, tabelanın iki yanında ayrı dizi (tabelanın üstünden geçmesin)
+          const tw = yaziW(d.ad) * 2 + 18, tx = Math.round(d.x0 + w / 2 - tw / 2);
+          diziler.push(sarkik(d.x0 - 10, tx - 5, d.ust + 9, 26, 3)); diziler.push(sarkik(tx + tw + 5, d.x1 + 10, d.ust + 9, 26, 3));
+        }
       }
       for (const d of diziler) d.b = 2, d.ara = 6;   // çatılar: 2x2 ampul, 6 px aralık
       // tahta gezinti yolundaki fenerlerin arası (açılış kamerasında görünen sıra): 3x3 ampul, sarkık tel
@@ -1612,12 +1675,13 @@
       for (let i = 0; i < PL.length - 1; i++) { const p = sarkik(PL[i] + 2, PL[i + 1] - 2, PROM0 - 25, 300, 9); p.b = 3; p.ara = 9; diziler.push(p); }
       const tel = [], amp = []; let k = 0;
       for (const p of diziler) {
-        let kalan = 0; const B = p.b, ARA = p.ara;
+        let kalan = 0; const B = p.b, ARA = p.ara;   // kalan: bir sonraki ampule kalan tel uzunluğu (parçalar arası taşınır)
         for (let i = 0; i < p.length - 1; i++) {
           const [ax, ay] = p[i], [bx, by] = p[i + 1], L = Math.hypot(bx - ax, by - ay);
           for (let s = 0; s < L; s += 1) tel.push([Math.round(ax + (bx - ax) * s / L), Math.round(ay + (by - ay) * s / L)]);
-          for (let s = kalan; s < L; s += ARA) { amp.push({ x: Math.round(ax + (bx - ax) * s / L) - (B >> 1), y: Math.round(ay + (by - ay) * s / L) + 1, b: B, col: RENK[k % RENK.length], i: k }); k++; kalan = s + ARA - L; }
-          if (kalan < 0) kalan = 0;
+          let s = kalan;
+          for (; s < L; s += ARA) { amp.push({ x: Math.round(ax + (bx - ax) * s / L) - (B >> 1), y: Math.round(ay + (by - ay) * s / L) + 1, b: B, col: RENK[k % RENK.length], i: k }); k++; }
+          kalan = s - L;
         }
       }
       let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of tel) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
@@ -1657,7 +1721,11 @@
       // gün/gece tonu (çarparak)
       if (gd.gece > 0.02 || gd.altin > 0.02) {
         c.globalCompositeOperation = 'multiply'; c.fillStyle = rgb(ton);
-        c.fillRect(ga.x0 - 2, ga.y0 - 2, ga.x1 - ga.x0 + 4, ga.y1 - ga.y0 + 4);
+        const aa = this._cayAcik;
+        if (aa && aa.x < ga.x1 && aa.x + aa.w > ga.x0 && aa.y < ga.y1 && aa.y + aa.h > ga.y0) {   // çaycının açık tezgâhı aydınlık kalsın (lamba yanıyor)
+          c.beginPath(); c.rect(ga.x0 - 2, ga.y0 - 2, ga.x1 - ga.x0 + 4, ga.y1 - ga.y0 + 4); c.rect(aa.x, aa.y, aa.w, aa.h - 8); c.fill('evenodd');
+          c.globalAlpha = 0.25; c.fillRect(aa.x, aa.y, aa.w, aa.h - 8); c.globalAlpha = 1;   // biraz loş
+        } else c.fillRect(ga.x0 - 2, ga.y0 - 2, ga.x1 - ga.x0 + 4, ga.y1 - ga.y0 + 4);
         c.globalCompositeOperation = 'source-over';
         // yılbaşı ağacının ampulleri ve yıldızı akşam/gece kararmasın (sadece kendi pikselleri, etrafa ışık yok)
         if (this._yilbasiAmp && gd.gece > 0.15) {
@@ -1695,11 +1763,11 @@
       // pencere ışıkları
       c.globalCompositeOperation = 'source-over';
       for (const p of this.pencereler) {
-        if (p.x > ga.x1 || p.x + p.w < ga.x0 || p.y > ga.y1 || p.y + p.h < ga.y0) continue;
+        if (p.acik || p.x > ga.x1 || p.x + p.w < ga.x0 || p.y > ga.y1 || p.y + p.h < ga.y0) continue;
         c.globalAlpha = 0.55 * isikG; c.fillStyle = '#ffcf7a'; c.fillRect(p.x, p.y, p.w, p.h);
       }
       c.globalCompositeOperation = 'lighter';
-      for (const p of this.pencereler) { if (p.x > ga.x1 + 30 || p.x + p.w < ga.x0 - 30) continue; c.globalAlpha = 0.35 * isikG; c.drawImage(this._parlak.sicak, p.x - 10, p.y - 8, p.w + 20, p.h + 26); }
+      for (const p of this.pencereler) { if (p.x > ga.x1 + 30 || p.x + p.w < ga.x0 - 30) continue; if (p.acik) { c.globalAlpha = 0.12 * isikG; c.fillStyle = '#ffcf7a'; c.fillRect(p.x, p.y, p.w, p.h - 8); continue; } c.globalAlpha = 0.35 * isikG; c.drawImage(this._parlak.sicak, p.x - 10, p.y - 8, p.w + 20, p.h + 26); }
       for (const l of this.isiklar) {
         if (l.x + l.r < ga.x0 || l.x - l.r > ga.x1 || l.y + l.r < ga.y0 || l.y - l.r > ga.y1) continue;
         let a = 0.6, r = l.r;
