@@ -27,6 +27,8 @@
 .yo-dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .yo-ana{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg)}`;
   document.head.appendChild(st);
+  // Ad etiketleri için piksel yazı tipi (yüklenemezse monospace kullanılır)
+  if (!document.querySelector("link[data-pixelify]")) { const l = document.createElement("link"); l.rel = "stylesheet"; l.dataset.pixelify = "1"; l.href = "https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap"; document.head.appendChild(l); }
 
   let sahne = null, kendim = null;
   function yazilar(n) {
@@ -42,7 +44,7 @@
   const resim = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   async function kur() {
     const [atlas, efekt] = await Promise.all([resim("yayin-odasi/sprites/karakterler.png"), resim("yayin-odasi/sprites/efektler.png")]);
-    sahne = new window.YayinSahnesi(document.getElementById("yoSahne"), { meta: window.YO_META, atlas, efekt });
+    sahne = new window.YayinSahnesi(document.getElementById("yoSahne"), { meta: window.YO_META, atlas, efekt, adlar: true });
     window.YO_SAHNE = sahne;
     let liste = [];
     try { const r = await fetch(API + "/karakterler?son=40"); if (r.ok) liste = (await r.json()).items || []; } catch (e) {}
@@ -53,7 +55,7 @@
       try {
         const r = await fetch(API + "/karakter", { headers: { Authorization: "Bearer " + G().tok() } });
         const j = r.ok ? await r.json() : {};
-        if (j.g) { kendim = j.g; sahne.cikar("u:" + lc(me.n)); sahne.ekle({ id: "u:" + lc(me.n), ad: me.n, gorunum: j.g, kenardan: true }); }
+        if (j.g) { kendim = j.g; sahne.cikar("u:" + lc(me.n)); sahne.ekle({ id: "u:" + lc(me.n), ad: me.n, gorunum: j.g, kenardan: true, ben: true }); }
       } catch (e) {}
     }
     // Ayın ilk 3'ü taç takar (sıralama verisi varsa)

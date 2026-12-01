@@ -16,6 +16,9 @@
  *   s.timeout('123', 300)          // Kick timeout: kenarda tek ayak üstünde, yanında "MOLA" levhası + geri sayım
  *   s.timeoutKaldir('123')
  *
+ * Seçenek: new YayinSahnesi(canvas, { adlar: true }) → her karakterin üstünde ad etiketi
+ *   (balon/etiket varken gizlenir, çakışan etiketler yukarı kayar). ekle({..., ben: true}) → kendi adı altın renkte.
+ *
  * Bilgisayar yormasın diye:
  *   - en fazla 30 fps (fpsMax), kare zamanlayıcıyla (her ekran yenilemesinde uyanmaz)
  *   - sekme gizliyse ya da sahne ekranda değilse tamamen durur
@@ -60,7 +63,9 @@
       this.izleHedef = 6; this.hedefYenile = 0; this.izleKontrol = 0;
       this.banGecikme = o.banGecikme ?? 8000;   // mod yanlışlıkla banlayıp hemen kaldırırsa iptal edilebilsin
       this.banKiyafet = o.banKiyafet ?? 'mahkum';   // 'mahkum': banlanan çizgili takım + top-zincir giyer · 'kendi': olduğu gibi
-      this.isimGoster = o.isimGoster ?? true;   // kullanıcı kararı (2026-12-01): ad herkese görünsün. false: "Biri banlandı!" + gri gölge
+      this.isimGoster = o.isimGoster ?? true;
+      this.adlar = !!o.adlar;              // her karakterin üstünde sürekli ad etiketi
+      document.fonts?.addEventListener?.('loadingdone', () => this.kisiler.forEach(k => { k._adFont = null; }));   // yazı tipi gelince genişlikleri yeniden ölç   // kullanıcı kararı (2026-12-01): ad herkese görünsün. false: "Biri banlandı!" + gri gölge
       this.banKuyruk = []; this.olay = null; this.yazilar = [];
       this.ekranDurum = { canli: false, kare: null };
       this.ekranC = document.createElement('canvas'); this.ekranC.width = KAYNAK_W; this.ekranC.height = KAYNAK_H;
@@ -98,7 +103,9 @@
       const h = Math.max(1, Math.round(this.c.clientHeight * dpr));
       if (w === this.c.width && h === this.c.height && this.arka) return;
       this.c.width = w; this.c.height = h;
-      this.s = Math.max(1, Math.min(Math.floor(h / H_MANTIK), Math.floor(w / 300)));
+      this.dpr = dpr;
+      // ölçek: yüksekliğe sığsın; genişlik ≥300 mantıksal pikseli tercih et ama dar ekranda 180'in altına inme
+      this.s = Math.max(1, Math.min(Math.floor(h / H_MANTIK), Math.max(Math.floor(w / 300), Math.floor(w / 180))));
       this.W = Math.floor(w / this.s);
       this.H = Math.floor(h / this.s);
       this.Z = this.H - ZEMIN_ALT;     // ayak hizası
@@ -189,7 +196,7 @@
     }
 
     // ------------------------------------------------------------ API
-    ekle({ id, ad, karakter, gorunum, kenardan = false }) {
+    ekle({ id, ad, karakter, gorunum, kenardan = false, ben = false }) {
       if (this.kisiler.has(id)) return this.kisiler.get(id);
       const ki = this.kimlik.get(karakter) ?? (Math.abs(hash(id)) % this.M.karakterler.length);
       // gorunum: oluşturucudan gelen kişisel karakter JSON'u (karakter.js gerekli)
@@ -199,7 +206,7 @@
         id, ad, ki, sheet, gorunum: gorunum || null, serit: Math.floor(Math.random() * SERIT), yon: 1, durum: 'bekle', hedef: 0,
         x: kenardan ? -20 : 10 + Math.random() * (this.W - 20), bekleBit: now + Math.random() * 3000,
         sonMesaj: now, balon: null, tacBit: 0, kalici: false, etiket: null, koltuk: null, anBas: now,
-        faz: Math.random() * 1000, sonIzle: 0, hop: 0,
+        faz: Math.random() * 1000, sonIzle: 0, hop: 0, ben: !!ben,
       };
       if (kenardan) { k.durum = 'giris'; k.hedef = 30 + Math.random() * (this.W * 0.4); k.yon = 1; }
       this.kisiler.set(id, k);
@@ -533,7 +540,7 @@
       // nesneler (ateş, banklar) + kişiler derinliğe göre sıralı
       const liste = [...this.kisiler.values()].sort((a, b) => a.serit - b.serit);
       let ni = 0;
-      const ustler = [];
+      const ustler = [], adEtiketleri = [];
       for (const k of liste) {
         while (ni < this.nesneler.length && this.nesneler[ni].serit <= k.serit) this._nesneCiz(this.nesneler[ni++], now);
         if (k.gizli) continue;                       // toz bulutunun içinde
@@ -570,6 +577,7 @@
         else if (k.kalici) { this._efekt('tac_kucuk', 0, x + 12, basY - 5); if (!az) this._efekt('parilti', Math.floor((now + k.faz) / 160), x + 20 + (Math.floor((now + k.faz) / 640) % 2) * -14, basY - 4); }
         if (anim === 'uyu') this._efekt('zzz', az ? 2 : Math.floor((now + k.faz) / 600) % 3, x + 18, y - 2);
         if (k.balon || k.etiket) ustler.push({ k, x: x + 16, y: basY - 4 });
+        else if (this.adlar) adEtiketleri.push({ k, x: x + 16, y: basY - 1 - (k.tacBit > now ? 7 : k.kalici ? 6 : 0) });
       }
       while (ni < this.nesneler.length) this._nesneCiz(this.nesneler[ni++], now);
       if (this.olay && this.olay.faz === 'kavga') {
@@ -585,6 +593,7 @@
 
       // yazılar ekran çözünürlüğünde (net okunsun)
       c.setTransform(1, 0, 0, 1, 0, this.oy);
+      if (adEtiketleri.length) this._adlarCiz(adEtiketleri);
       for (const u of ustler) this._balon(u.k, u.x * s, u.y * s);
       for (const yz of this.yazilar) {
         const t = (now - yz.t0) / 650, buy = t < 0.25 ? 0.6 + t / 0.25 * 0.6 : 1.2 - (t - 0.25) * 0.3;
@@ -595,6 +604,41 @@
         c.lineWidth = Math.max(3, s * 1.6); c.strokeStyle = '#0a0f1c'; c.strokeText(yz.yazi, 0, 0);
         c.fillStyle = ['#ffd23f', '#ff4a6a', '#36e5d3'][Math.floor(yz.t0 / 7) % 3]; c.fillText(yz.yazi, 0, 0);
         c.restore();
+      }
+    }
+
+    // ------------------------------------------------------------ ad etiketleri
+    _adlarCiz(liste) {
+      const c = this.ctx, s = this.s;
+      const fs = Math.max(Math.round(10 * (this.dpr || 1)), Math.round(s * 3.4));
+      const font = `600 ${fs}px "Pixelify Sans", ui-monospace, "Courier New", monospace`;
+      c.font = font; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+      const h = fs + Math.round(4 * (this.dpr || 1)), padX = Math.round(4 * (this.dpr || 1));
+      const yerlesen = [];
+      // önce arkadakiler (yukarıdakiler), sonra öndekiler; kendi adı en sona (hep üstte kalsın)
+      liste.sort((a, b) => (a.k.ben - b.k.ben) || (a.y - b.y));
+      for (const e of liste) {
+        const k = e.k;
+        if (k._adFont !== font) {
+          const ad = k.ad.length > 12 ? k.ad.slice(0, 12) + '…' : k.ad;
+          k._adYazi = ad; k._adW = Math.ceil(c.measureText(ad).width) + padX * 2; k._adFont = font;
+        }
+        const w = k._adW;
+        let x = Math.round(e.x * s - w / 2), y = Math.round(e.y * s - h);
+        x = Math.max(2, Math.min(this.c.width - w - 2, x));
+        // çakışma: üst üste binen etiketi biraz yukarı kaydır (en fazla 3 kez)
+        for (let deneme = 0; deneme < 3; deneme++) {
+          const cak = yerlesen.find(r => x < r.x + r.w + 2 && x + w + 2 > r.x && y < r.y + r.h && y + h > r.y);
+          if (!cak) break;
+          y = cak.y - h - 1;
+        }
+        y = Math.max(2, y);
+        yerlesen.push({ x, y, w, h });
+        c.fillStyle = k.ben ? 'rgba(48,32,0,.78)' : 'rgba(7,11,18,.62)';
+        c.fillRect(x, y, w, h);
+        if (k.ben) { c.fillStyle = '#ffc83d'; c.fillRect(x, y + h - 1, w, 1); }
+        c.fillStyle = k.ben ? '#ffc83d' : '#d7e6ee';
+        c.fillText(k._adYazi, x + padX, y + h - 4);
       }
     }
 
@@ -685,7 +729,7 @@
 
     _balon(k, cx, alt) {
       const c = this.ctx, s = this.s;
-      const fs = Math.max(11, Math.round(s * 4.2));
+      const fs = Math.max(Math.round(11 * (this.dpr || 1)), Math.round(s * 4.2));
       if (k.etiket && !k.balon) {
         alt = Math.max(alt, fs + 12);   // uçarken ekranın üstünden çıksa da ad görünür kalsın
         c.font = `700 ${fs}px system-ui, "Segoe UI", sans-serif`;
