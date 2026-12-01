@@ -10,12 +10,12 @@
   const T={tr:{crown:"Bir numara",place:"sıra",lvl:"Seviye",hrs:"saat izleme",gft:"hediye abone",h:"sa",d:"gün",sub:"abone",gm:"Bu ayın hediyecisi",gmNone:"Henüz yok, ilk sen ol",
       st:["saat izlendi (ilk 20)","XP kazanıldı","hediye abonelik","Kick takipçisi","sohbet mesajı"],
       month:"Bu ayın en aktifleri.",subT:"İzleme + sohbet + hediye abonelik, hepsi tek puanda.",wait:"Bu ayın sayımı {g} 06:00'da başlıyor. O zamana kadar tüm zamanların sıralaması görünüyor.",
-      pts:"puan",dF:"gündür takipte",m:"mesaj",rest:"Diğerleri (4–20)",none:"Bu ay henüz kimse yok. Yayına gel, ilk sen ol!",
+      live:" Yayın sırasında dakikada bir güncellenir.",hS:"saat",pts:"puan",dF:"gündür takipte",m:"mesaj",rest:"Diğerleri (4–20)",none:"Bu ay henüz kimse yok. Yayına gel, ilk sen ol!",
       views:"izlenme",dur:(h,m)=>`${h} sa ${m} dk`,upd:"Güncellendi"},
     en:{crown:"Most loyal",place:"place",lvl:"Level",hrs:"hours watched",gft:"gifted subs",h:"h",d:"days",sub:"subs",gm:"Gifter of the month",gmNone:"Nobody yet, be the first",
       st:["hours watched (top 20)","XP earned","gifted subs","Kick followers","chat messages"],
       month:"Most active this month.",subT:"Watch time + chat + gifted subs, all in one score.",wait:"This month's count starts {g} at 06:00 (TRT). All-time ranking until then.",
-      pts:"pts",dF:"days following",m:"msgs",rest:"Everyone else (4–20)",none:"Nobody yet this month. Join the stream and be first!",
+      live:" Updates every minute during the stream.",hS:"hours",pts:"pts",dF:"days following",m:"msgs",rest:"Everyone else (4–20)",none:"Nobody yet this month. Join the stream and be first!",
       views:"views",dur:(h,m)=>`${h}h ${m}m`,upd:"Updated"}};
   const L=()=>T[en()?"en":"tr"];
 
@@ -49,8 +49,31 @@
   // Ayın kürsüsü
   const fig=hue=>`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g${hue}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(${hue} 70% 62%)"/><stop offset="1" stop-color="hsl(${hue} 60% 38%)"/></linearGradient></defs><circle cx="60" cy="60" r="58" fill="#0f1a1c" stroke="rgba(54,229,211,.5)" stroke-width="2"/><path d="M22 112c4-22 20-34 38-34s34 12 38 34" fill="url(#g${hue})"/><circle cx="60" cy="48" r="22" fill="url(#g${hue})"/><path d="M36 48a24 24 0 0 1 48 0" fill="none" stroke="#36e5d3" stroke-width="5" stroke-linecap="round"/><rect x="30" y="44" width="9" height="16" rx="4" fill="#36e5d3"/><rect x="81" y="44" width="9" height="16" rx="4" fill="#36e5d3"/><rect x="50" y="44" width="20" height="7" rx="3" fill="#0f1a1c"/></svg>`;
   const hues=[42,195,22], order=[1,0,2];
-  function ayin(){
+  // Canlı sıralama: Worker /ayin (bu ay, tüm yayınlar; puan = aktif dk×2 + mesaj + hediye abone×50 + abonelik×20).
+  // Cevap gelmezse data.js'teki (guncelle.py) aylık veriye / tüm zamanlara düşer.
+  let CANLI=null, canliImza="";
+  function canliCek(){ if(document.visibilityState!=="visible"&&CANLI) return;
+    fetch("https://davolta-giris.davolta.workers.dev/ayin",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+      if(!j||!j.ok||j.ay!==thisMonth||!Array.isArray(j.top)) return; const im=JSON.stringify(j.top); if(im===canliImza) return;
+      const ilk=!CANLI; CANLI=j; canliImza=im; safe(()=>ayin(!ilk),"stage"); }).catch(()=>{}); }
+  function ayinCanli(t,sessiz){
+    const rows=CANLI.top.map(x=>({name:String(x.name||"").slice(0,40),puan:int(x.puan),saat:num(x.saat),mesaj:int(x.mesaj),hediye:int(x.hediye)}));
+    $("ay_sub").textContent=t.subT+t.live;
+    $("stage").innerHTML='<span class="spark" style="left:8%;top:30%"></span><span class="spark" style="left:92%;top:18%"></span><span class="spark" style="left:70%;top:6%"></span><span class="spark" style="left:24%;top:4%"></span>'+
+      (rows.length?order.map(i=>{ const x=rows[i]; if(!x) return "<div></div>";
+        return `<div class="spot r${i+1}"><div class="who">${i===0?'<span class="crown" aria-hidden="true">👑</span>':""}${fig(hues[i])}<div class="nm">${esc(x.name)}</div><span class="cn-rz" data-cn="${esc(x.name)}" data-cn-s>—</span></div><div class="block"><span class="rk">${i+1}</span><span class="cnt"><b data-to="${x.puan}">0</b> ${t.pts}</span><span class="cnt sm">${fmt(x.saat)} ${t.h} · ${fmt(x.mesaj)} ${t.m}${x.hediye?` · ${x.hediye} 🎁`:""}</span></div></div>`; }).join("")
+      :`<div class="empty">${t.none}</div>`);
+    const rest=rows.slice(3,20);
+    $("rest").style.display=rest.length?"":"none"; $("rest_s").textContent=t.rest;
+    $("rest_l").innerHTML=rest.map(x=>`<li><b>${esc(x.name)}</b><span>${fmt(x.saat)} ${t.h} · ${fmt(x.mesaj)} ${t.m}${x.hediye?` · ${x.hediye} 🎁`:""} · 🪙 <span data-cn="${esc(x.name)}">—</span></span><em>${fmt(x.puan)} ${t.pts}</em></li>`).join("");
+    if(window.DV_COIN) DV_COIN.doldur($("ayin"));
+    const sec=$("ayin");
+    if(sessiz){ sec.querySelectorAll("b[data-to]").forEach(b=>b.textContent=fmt(num(b.dataset.to),0)); sec.querySelectorAll(".spot").forEach(sp=>sp.classList.add("done")); }
+    else if(sec.classList.contains("in")) countAyin(true);
+  }
+  function ayin(sessiz){
     const t=L(); $("ay_h").textContent=t.month;
+    if(CANLI) return ayinCanli(t,sessiz===true);
     if(!DOK){ $("stage").innerHTML=veriYok(); $("rest").style.display="none"; $("ay_sub").textContent=""; return; }
     const P=get(D.periods,"month"), ok=!!(P&&P.ok), rows=ok?arr(P.top):LOYAL;
     const trs=new Date(Date.now()+3*3600e3), sabah=trs.getUTCDate()>1&&trs.getUTCHours()<6; // ayın 2'si 00-06 TR: "bu sabah"
@@ -91,7 +114,8 @@
   const cn=$("cnote"); if(cn&&!$("cnoteUpd")){ const p=document.createElement("p"); p.className="note"; p.id="cnoteUpd"; p.style.marginTop="4px"; cn.after(p); }
   all();
   document.addEventListener("dil",all);
-  if(DOK) new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ countAyin(); o.disconnect(); } }),{threshold:.3}).observe($("ayin"));
+  canliCek(); setInterval(canliCek,60000); document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") canliCek(); });
+  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ countAyin(); o.disconnect(); } }),{threshold:.3}).observe($("ayin"));
   // eski adlar (başka betikler çağırıyor olabilir)
   window.renderAyin=ayin; window.renderVods=vods;
 })();

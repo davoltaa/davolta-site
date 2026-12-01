@@ -12,6 +12,8 @@
 //   Ek bilet DavCoin ile (sitede). Çekim yöneticinin "Çek" düğmesiyle, kripto-rastgele bilet ağırlıklı. İptalde ek bilet coinleri iade.
 //   GET /cekilis · POST /cekilis/katil {ek?} · yönetici: /cekilis/ac {odul, dk, ek, fiyat, maxb} · /cekilis/cek {id} · /cekilis/iptal {id}
 //   GET /arena → {cekilis, sampiyon} (ana sayfa kartı, 10 sn önbellek)
+//   GET /ayin → bu ayın en aktifleri (TR ayın 1'inden beri tüm yayınlar, botlar hariç, 45 sn önbellek). Puan (AYIN_PUAN):
+//     aktif dakika ×2 + mesaj ×1 (dakikada en çok 5 sayılır) + hediye abone ×50 + kendi aboneliği ×20
 import { olayYaz } from "./kamp_olay.js";
 
 export const ARENA = { duelloMin: 10, duelloMax: 200, bekle: 120000, davet: 30000, gunluk: 20, yakim: 0.05, yayinTolerans: 300000 };
@@ -20,7 +22,8 @@ const json = (d, cors = {}, s = 200, cache = "no-store") => new Response(JSON.st
 const rast = (n) => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };   // kripto-rastgele 0..n-1
 const trGun = (t = Date.now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
 const trAyBas = () => { const d = new Date(Date.now() + 3 * 3600e3); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1) - 3 * 3600e3; };
-const ONB = { ozet: "https://cache.davolta/yayin-ozet", arena: "https://cache.davolta/arena", cekilis: "https://cache.davolta/cekilis" };
+export const AYIN_PUAN = { dk: 2, mesaj: 1, mesajDk: 5, hediye: 50, abone: 20 };
+const ONB = { ayin: "https://cache.davolta/ayin", ozet: "https://cache.davolta/yayin-ozet", arena: "https://cache.davolta/arena", cekilis: "https://cache.davolta/cekilis" };
 const temizle = async (...k) => { for (const x of k) try { await caches.default.delete(new Request(ONB[x])); } catch {} };
 
 // ------------------------------------------------------------------ yayın kaydı
@@ -81,6 +84,26 @@ async function ozet(env) {
     izleyen: kisi.slice().sort((a, b) => b.dk - a.dk).slice(0, 10).map((k) => ({ ad: k.ad, n: k.dk })),
     coin, duello: duello[0] ? { ad: duello[0].ad, g: duello[0].n } : null,
     cekilis: kayit.filter((k) => k.tur === "cekilis").map((k) => ({ ad: k.ad, odul: k.ek || "" })), balik };
+}
+
+// Bu ayın en aktifleri: ayın 1'inden (TR) beri başlayan/devam eden yayınların toplamı
+export async function ayinSira(env, limit = 20) {
+  const bas = trAyBas(), P = AYIN_PUAN;
+  const ids = ((await env.DB.prepare("SELECT id FROM yayin WHERE bas >= ? OR bit IS NULL OR bit >= ?").bind(bas, bas).all()).results || []).map((r) => r.id);
+  const ay = new Date(bas + 3 * 3600e3).toISOString().slice(0, 7);
+  if (!ids.length) return { ok: true, ay, since: ay + "-01", puan: P, top: [] };
+  const ph = ids.map(() => "?").join(",");
+  const kisi = (await env.DB.prepare(`SELECT ad_lc, MAX(ad) ad, SUM(mesaj) mesaj, SUM(dk) dk, SUM(MIN(mesaj, dk * ?)) sayilan FROM yayin_kisi WHERE yayin_id IN (${ph}) GROUP BY ad_lc`).bind(P.mesajDk, ...ids).all()).results || [];
+  const kayit = (await env.DB.prepare(`SELECT LOWER(ad) ad_lc, MAX(ad) ad, tur, SUM(n) n FROM yayin_kayit WHERE yayin_id IN (${ph}) AND tur IN ('hediye','abone') GROUP BY LOWER(ad), tur`).bind(...ids).all()).results || [];
+  const K = {};
+  const al = (lc, ad) => (K[lc] = K[lc] || { name: ad, mesaj: 0, dk: 0, sayilan: 0, hediye: 0, abone: 0 });
+  for (const r of kisi) Object.assign(al(r.ad_lc, r.ad), { name: r.ad, mesaj: r.mesaj, dk: r.dk, sayilan: r.sayilan });
+  for (const r of kayit) al(r.ad_lc, r.ad)[r.tur] += r.n;
+  const top = Object.entries(K).filter(([lc]) => !BOT.has(lc) && lc !== "gizli")
+    .map(([, x]) => ({ name: x.name, mesaj: x.mesaj, dk: x.dk, saat: Math.round(x.dk / 6) / 10, hediye: x.hediye, abone: x.abone,
+      puan: x.dk * P.dk + x.sayilan * P.mesaj + x.hediye * P.hediye + x.abone * P.abone }))
+    .filter((x) => x.puan > 0).sort((a, b) => b.puan - a.puan || b.mesaj - a.mesaj).slice(0, limit);
+  return { ok: true, ay, since: ay + "-01", puan: P, yayin: ids.length, top };
 }
 
 // ------------------------------------------------------------------ coin yardımcıları (deftere tekil ref, eksiye düşmez)
@@ -226,6 +249,7 @@ export async function arena(req, env, url, H) {
     return new Response(r.body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + Math.min(sn, 10), ...c } });
   };
   if (p === "/yayin-ozet" && m === "GET") return onbellek("ozet", 30, () => ozet(env));
+  if (p === "/ayin" && m === "GET") return onbellek("ayin", 45, () => ayinSira(env));
   if (p === "/arena" && m === "GET") return onbellek("arena", 10, async () => {
     const r = await env.DB.prepare("SELECT CASE kazanan WHEN 'a' THEN a_ad ELSE r_ad END ad, COUNT(*) g FROM duello WHERE durum='bitti' AND at >= ? GROUP BY lower(CASE kazanan WHEN 'a' THEN a_ad ELSE r_ad END) ORDER BY g DESC, MIN(at) ASC LIMIT 1").bind(trAyBas()).first();
     return { ok: true, cekilis: await cekilisGoster(env, null), sampiyon: r ? { ad: r.ad, g: r.g } : null };

@@ -246,7 +246,7 @@ async function handle(req, env, ctx) {
 
     // 11) Sitede aktiflik (nabız) ve aktifler listesi
     if (["/is", "/sat", "/koleksiyon"].includes(url.pathname)) return idle(req, env, url, helpers);
-    if (["/yayin-ozet", "/arena", "/duello/istatistik", "/cekilis"].includes(url.pathname) || url.pathname.startsWith("/cekilis/")) return arena(req, env, url, helpers);
+    if (["/yayin-ozet", "/ayin", "/arena", "/duello/istatistik", "/cekilis"].includes(url.pathname) || url.pathname.startsWith("/cekilis/")) return arena(req, env, url, helpers);
     // Kick sadakat ödülleri (ODUL_AKTIF=1 değilse 404): yayıncı yetkisi + ödül kurulumu
     if (url.pathname.startsWith("/yayinci/") || url.pathname.startsWith("/odul/")) return odulHttp(req, env, url, helpers, {
       bilet: (p) => sign(p, env.SESSION_SECRET), dogrula: (b) => verify(b, env.SESSION_SECRET),

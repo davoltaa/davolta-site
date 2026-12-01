@@ -127,5 +127,17 @@ SIMDI += 10 * 60000; j = await ist("yon", "/cekilis/ac", { odul: "Kısa", dk: 1 
 ok((await ist("bora", "/cekilis/katil", {})).err === "kapali", "süresi dolan çekilişe katılınmaz");
 let a2 = await ist(null, "/arena"); ok(a2.cekilis && a2.cekilis.kapali === true, "ana sayfa kartı: süre doldu (çekim bekliyor)");
 o = await ist(null, "/yayin-ozet"); ok(o.duello === null || o.duello.g >= 1, "özet düello alanı");
+console.log("\n5) Ayın en aktifleri (/ayin)");
+{ const { AYIN_PUAN: P } = await al("arena.js"); const yid = db.prepare("SELECT MAX(id) i FROM yayin").get().i;
+  db.prepare("INSERT OR REPLACE INTO yayin_kisi(yayin_id, ad_lc, ad, mesaj, dk, son_dk) VALUES (?, 'botrix', 'BotRix', 999, 99, 0)").run(yid);
+  db.prepare("INSERT OR REPLACE INTO yayin_kisi(yayin_id, ad_lc, ad, mesaj, dk, son_dk) VALUES (?, 'spamci', 'Spamci', 500, 2, 0)").run(yid);
+  const o = await ist(null, "/ayin"); const bul = (n) => o.top.find((x) => x.name.toLowerCase() === n);
+  ok(o.ok && o.ay && o.top.length > 0 && !bul("botrix"), "aylık sıralama dolu, bot yok", o.top.map((x) => x.name + ":" + x.puan).join(" "));
+  const sp = bul("spamci"); ok(sp && sp.puan === 2 * P.dk + 2 * P.mesajDk * P.mesaj && sp.mesaj === 500, "mesaj dakikada en çok 5 sayılır (spam şişirmez)", sp && sp.puan);
+  const bo = bul("bora"); const bk = db.prepare("SELECT SUM(mesaj) m, SUM(dk) d, SUM(MIN(mesaj, dk*5)) s FROM yayin_kisi WHERE ad_lc='bora'").get();
+  const bh = db.prepare("SELECT COALESCE(SUM(n),0) n FROM yayin_kayit WHERE LOWER(ad)='bora' AND tur='hediye'").get().n;
+  ok(bo && bo.hediye === bh && bo.puan === (bk.d || 0) * P.dk + (bk.s || 0) * P.mesaj + bh * P.hediye + bo.abone * P.abone, "puan = dk×2 + mesaj + hediye×50 + abone×20", JSON.stringify(bo));
+  ok(o.top.every((x, i) => !i || o.top[i - 1].puan >= x.puan), "puana göre sıralı"); }
+
 console.log(hata ? `\n✗ ${hata} test başarısız` : "\n✓ hepsi geçti");
 process.exit(hata ? 1 : 0);
