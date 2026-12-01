@@ -6,6 +6,7 @@ import { aktif } from "./aktif.js";
 import { ekonomi, ekonomiCron } from "./ekonomi.js";
 import { tahmin } from "./tahmin.js";
 import { idle } from "./is.js";
+import { soru } from "./soru.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -232,6 +233,7 @@ async function handle(req, env) {
 
     // 11) Sitede aktiflik (nabız) ve aktifler listesi
     if (["/is", "/sat", "/koleksiyon"].includes(url.pathname)) return idle(req, env, url, helpers);
+    if (url.pathname === "/soru" || url.pathname.startsWith("/soru/")) return soru(req, env, url, helpers);
     if (["/nabiz", "/aktifler", "/saat", "/ayril"].includes(url.pathname)) return aktif(req, env, url, { ...helpers, canliDurum });
 
     // 10) Yayın Odası karakterleri

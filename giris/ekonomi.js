@@ -140,7 +140,7 @@ export async function ekonomi(req, env, url, { verify, cors, okOrigin, secret, a
     if (hit) return cev(hit.body);
     const tr = new Date(Date.now() + 3 * 3600e3), ay = tr.toISOString().slice(0, 7);
     const ayBas = new Date(Date.UTC(tr.getUTCFullYear(), tr.getUTCMonth(), 1) - 3 * 3600e3).toISOString();
-    const rows = (await env.DB.prepare("SELECT ad_lc, SUM(miktar) AS t, SUM(CASE WHEN at >= ? THEN miktar ELSE 0 END) AS a FROM hareket WHERE miktar > 0 GROUP BY ad_lc").bind(ayBas).all()).results || [];
+    const rows = (await env.DB.prepare("SELECT ad_lc, SUM(miktar) AS t, SUM(CASE WHEN at >= ? THEN miktar ELSE 0 END) AS a FROM hareket WHERE miktar > 0 AND sebep != 'tahmin-iade' GROUP BY ad_lc").bind(ayBas).all()).results || [];
     const items = {}; rows.forEach((r) => { items[r.ad_lc] = [r.t | 0, r.a | 0]; });
     const bugun = trGun(Date.now()), dun = trGun(Date.now() - 864e5), seri = {};
     ((await env.DB.prepare("SELECT ad_lc, seri FROM gunluk WHERE son_gun IN (?,?)").bind(bugun, dun).all()).results || []).forEach((r) => { if (r.seri > 0) seri[r.ad_lc] = r.seri; });
