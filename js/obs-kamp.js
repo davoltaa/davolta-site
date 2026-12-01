@@ -46,9 +46,22 @@
     });
     akisIlk = false;
   }
-  async function aktifler() {
+  // gerçek zamanlı kamp odası (deneme: ?gz=1): durum itilir, koltuklar sunucuda dağıtılır
+  const GZ = q.get("gz") === "1"; let gzWs = null, gzSon = 0;
+  const gzAcik = () => gzWs && gzWs.readyState === 1 && Date.now() - gzSon < 15000;
+  function gzBaglan() {
+    try { gzWs = new WebSocket(API.replace(/^http/, "ws") + "/kamp/ws"); } catch (e) { setTimeout(gzBaglan, 5000); return; }
+    gzWs.onopen = () => { try { if (sahne && typeof sahne.gzKap === "function") gzWs.send(JSON.stringify({ tip: "kap", k: sahne.gzKap() })); } catch (e) {} };
+    gzWs.onmessage = (e) => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (!m || m.tip !== "durum") return; gzSon = Date.now();
+      if (m.T && sahne && typeof sahne.saatAyarla === "function") { const f = m.T - Date.now(); if (Math.abs(f - SAAT_FARK) > 1500) { SAAT_FARK = f; window.YO_SAAT_FARK = f; sahne.saatAyarla(f); } }
+      aktifler(m); };
+    gzWs.onclose = () => { gzWs = null; setTimeout(gzBaglan, 4000); };
+    gzWs.onerror = () => { try { gzWs.close(); } catch (e) {} };
+  }
+  async function aktifler(itilen) {
+    if (!itilen && gzAcik()) return;
     let adlar = [], isler = {}, akis = [], sira = [], olaylar = [];
-    try { const r = await fetch(API + "/aktifler", { cache: "no-store" }); if (!r.ok) return; const j = await r.json(); adlar = j.items || []; isler = j.isler || {}; akis = j.akis || []; sira = j.sira || []; olaylar = j.olaylar || []; } catch (e) { return; }
+    try { const j = itilen || await (async () => { const r = await fetch(API + "/aktifler", { cache: "no-store" }); return r.ok ? r.json() : null; })(); if (!j) return; adlar = j.items || []; isler = j.isler || {}; akis = j.akis || []; sira = j.sira || []; olaylar = j.olaylar || []; if (typeof sahne.gzPlan === "function") sahne.gzPlan(itilen ? j.plan : null); } catch (e) { return; }
     if (typeof sahne.sira === "function") sahne.sira(sira);
     if (typeof sahne.olaylar === "function") sahne.olaylar(olaylar);
     akisGoster(akis);
@@ -89,6 +102,7 @@
       ses.ac();   // OBS tarayıcı kaynağı tıklama beklemeden ses çalabilir
     } catch (e) {} }
 
+    if (GZ) gzBaglan();
     await aktifler();
     ekran();
     setInterval(() => { if (!document.hidden) aktifler(); }, 4000);   // olaylar ~4 sn içinde gelsin; gizli sekmede çekme yok

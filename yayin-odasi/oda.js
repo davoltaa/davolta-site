@@ -74,7 +74,7 @@
   const betik = (src) => new Promise((ok) => { const s = document.createElement("script"); s.src = src; s.async = false; s.onload = s.onerror = ok; document.body.appendChild(s); });
   async function v3Yukle() {
     if (window.KampDunyasiV3) return true;
-    for (const f of ["yayin-odasi/ganimet.js", "yayin-odasi/dunya.js", "yayin-odasi/dunya_v3.js?v=yb11"]) await betik(f);
+    for (const f of ["yayin-odasi/ganimet.js", "yayin-odasi/dunya.js", "yayin-odasi/dunya_v3.js?v=yb11p"]) await betik(f);
     return !!(window.KampDunyasi && window.KampDunyasi.yeni && window.KampDunyasiV3);
   }
   const TEMA = new URLSearchParams(location.search).get("tema");
@@ -118,6 +118,7 @@
         if (j.g) { kendim = j.g; kar.set(lc(me.n), { ad: me.n, g: j.g }); aktifSet.add(lc(me.n)); sahne.ekle({ id: "u:" + lc(me.n), ad: me.n, gorunum: j.g, kenardan: true, ben: true }); }
       } catch (e) {}
     }
+    if (GZ) gzBaglan();
     await aktifler();
     ekran(); setInterval(ekran, 60000);
     setInterval(() => { if (!document.hidden) aktifler(); }, 4000);   // olaylar ~4 sn içinde gelsin; gizli sekmede çekme yok
@@ -128,6 +129,19 @@
     if (typeof sahne.ganimet === "function") j.is.ganimet.forEach((x, i) => setTimeout(() => sahne.ganimet("u:" + lc(me.n), x), i * 900));
   });
   window.YO_AKTIF_YENILE = () => aktifler();
+  // ---- gerçek zamanlı kamp odası (deneme: ?gz=1): durum sunucudan itilir, koltuklar sunucuda dağıtılır (herkes aynı yeri görür)
+  const GZ = new URLSearchParams(location.search).get("gz") === "1";
+  let gzWs = null, gzSon = 0;
+  const gzAcik = () => gzWs && gzWs.readyState === 1 && Date.now() - gzSon < 15000;
+  function gzBaglan() {
+    try { gzWs = new WebSocket(API.replace(/^http/, "ws") + "/kamp/ws"); } catch (e) { setTimeout(gzBaglan, 5000); return; }
+    gzWs.onopen = () => { try { if (sahne && typeof sahne.gzKap === "function") gzWs.send(JSON.stringify({ tip: "kap", k: sahne.gzKap() })); } catch (e) {} };
+    gzWs.onmessage = (e) => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (!m || m.tip !== "durum") return; gzSon = Date.now();
+      if (m.T && sahne && typeof sahne.saatAyarla === "function") { const f = m.T - Date.now(); if (Math.abs(f - SAAT_FARK) > 1500) { SAAT_FARK = f; window.YO_SAAT_FARK = f; sahne.saatAyarla(f); } }
+      aktifler(m); };
+    gzWs.onclose = () => { gzWs = null; setTimeout(gzBaglan, 4000); };   // koparsa 4 sn'de bir dener; bu arada eski çekme çalışır
+    gzWs.onerror = () => { try { gzWs.close(); } catch (e) {} };
+  }
   // Başkalarının ganimeti: SADECE sunucunun yayınladığı akıştan (envantere yazılan gerçek sonuç). Kendi ganimetim nabızdan gelir.
   const akisGoruldu = new Set(); let akisIlk = true;
   function akisGoster(akis) {
@@ -139,9 +153,10 @@
     });
     akisIlk = false;
   }
-  async function aktifler() {
+  async function aktifler(itilen) {
+    if (!itilen && gzAcik()) return;   // gerçek zamanlı oda bağlıyken çekme yok (durum itiliyor)
     let adlar = [], isler = {}, akis = [], sira = [], olaylar = [];
-    try { const r = await fetch(API + "/aktifler"); if (r.ok) { const j = await r.json(); adlar = j.items || []; isler = j.isler || {}; akis = j.akis || []; sira = j.sira || []; olaylar = j.olaylar || []; } } catch (e) { return; }
+    try { const j = itilen || await (async () => { const r = await fetch(API + "/aktifler"); return r.ok ? r.json() : null; })(); if (j) { adlar = j.items || []; isler = j.isler || {}; akis = j.akis || []; sira = j.sira || []; olaylar = j.olaylar || []; if (sahne && typeof sahne.gzPlan === "function") sahne.gzPlan(itilen ? j.plan : null); } } catch (e) { return; }
     // Takipçi sırası (sadece kamp sayfasında) ve yayın olayları (ortak saatle, herkeste aynı anda)
     if (sahne && TAM && typeof sahne.sira === "function") sahne.sira(sira);
     if (sahne && typeof sahne.olaylar === "function") sahne.olaylar(olaylar);
