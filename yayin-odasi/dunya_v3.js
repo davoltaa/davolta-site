@@ -8,6 +8,7 @@
  *   İskelenin ucundan ayrı bir "İSKELE" sahnesine geçilir (balık tutma alanı). Kişi istediği an görünüm değiştirir.
  *
  * Kamera: fare tekerleği = yakınlaş/uzaklaş, sürükle = gez, telefonda iki parmak = yakınlaş. Sol üstte Kamp/İskele düğmesi.
+ *   Seçenekler: kamera:false (tekerlek/sürükleme/±yok, sayfa kayar) · yakinlik: 1 (açılışta css px / dünya px; yoksa otomatik)
  *   d.gorunum('kamp'|'iskele') · d.kameraOdakla(x, y)
  * Gün döngüsü: Türkiye saatine göre gece / şafak / gündüz / akşam (hava durumu yok). d.gunDurumu() → { saat, faz, gece, isik }.
  *   Test: d.saatZorla = 21.5 (saat, ondalıklı) · null → gerçek saat.
@@ -127,11 +128,13 @@
       this.hizCarpan = 1.8;
       this.saatZorla = o.saat ?? null;
       this.kameraAcik = o.kamera ?? true;
+      this.yakinlik = o.yakinlik ?? null;   // açılış yakınlığı: css pikseli / dünya pikseli (ör. 1). null → otomatik
       this.hud = o.hud ?? true;
       this._kediDinleyici = [];
       this._parlak = { sicak: parlakSprite(255, 196, 120), ates: parlakSprite(255, 140, 60), soguk: parlakSprite(120, 220, 255), beyaz: parlakSprite(255, 250, 230) };
       this.tvC = document.createElement('canvas'); this.tvC.width = 64; this.tvC.height = 36; this._tvKare = -1;
       this._girdiKur();
+      if (this.kam) this.kam.ayarli = false;   // seçenekler artık belli: açılış kamerasını yeniden kur
       this._boyut(true);
     }
 
@@ -154,11 +157,22 @@
     _zMin() { const b = this._bolgeSinir(); return Math.max(this.c.width / (b[1] - b[0]), this.c.height / DH); }
     _zMax() { return Math.max(this._zMin() * 1.2, 5 * (this.dpr || 1)); }
     _bolgeSinir() { return this.kam.bolge === 'iskele' ? [IX, TW] : [0, DW]; }
+    // dar/dikey ekran (telefon): olabildiğince geniş aç
+    _dar() { return this.c.clientWidth < 640 || this.c.height > this.c.width * 1.05; }
+    // açılışta bakılacak yer: iskelede balık tutanların ortası, kampta ateş + meydan
+    _odak(bolge) {
+      if (bolge === 'iskele') {
+        let sx = 0, sy = 0, n = 0; for (const k of this.kisiler.values()) if (k.x > IX) { sx += k.x; sy += k.serit; n++; }
+        return n ? { x: sx / n, y: sy / n } : { x: IX + IW / 2, y: 450 };
+      }
+      return this._dar() ? { x: 360, y: 400 } : { x: 600, y: 360 };
+    }
     _kameraVarsayilan(ilk) {
       const k = this.kam, zmin = this._zMin();
-      // masaüstünde tüm genişlik, telefonda karakterler okunur kalsın (≈ 1,25 css piksel / dünya pikseli)
-      const z = Math.max(zmin, Math.min(this._zMax(), 1.25 * (this.dpr || 1)));
-      if (ilk || !k.z) { k.z = z; const m = k.bolge === 'iskele' ? { x: IX + IW / 2, y: 400 } : { x: 600, y: 360 }; k.x = m.x - this.c.width / z / 2; k.y = m.y - this.c.height / z / 2; k.ayarli = true; }
+      // masaüstünde tüm genişlik, telefonda en geniş görünüm (ateş ve insanlar birlikte görünsün)
+      const z = this.yakinlik != null ? sinir(this.yakinlik * (this.dpr || 1), zmin, this._zMax())
+        : this._dar() ? zmin : Math.max(zmin, Math.min(this._zMax(), 1.25 * (this.dpr || 1)));
+      if (ilk || !k.z) { k.z = z; const m = this._odak(k.bolge); k.x = m.x - this.c.width / z / 2; k.y = m.y - this.c.height / z / 2; k.ayarli = true; }
       else k.z = sinir(k.z, zmin, this._zMax());
     }
     _kameraSinirla() {
@@ -174,8 +188,9 @@
       if (b !== 'kamp' && b !== 'iskele') return this.kam.bolge;
       if (b === this.kam.bolge) return b;
       this.kam.gecis = performance.now(); this.kam.bolge = b;
-      const z = this.kam.z; this.kam.z = Math.max(this._zMin(), z);
-      if (b === 'iskele') this.kameraOdakla(IX + IW / 2, 400); else this.kameraOdakla(ISK.x, 560);
+      this.kam.z = this._dar() ? this._zMin() : Math.max(this._zMin(), this.kam.z);
+      const m = b === 'iskele' ? this._odak('iskele') : { x: ISK.x, y: 560 };
+      this.kameraOdakla(m.x, m.y);
       return b;
     }
     _yakinlas(oran, sx, sy) {   // sx, sy: ekran pikseli (sabit kalan nokta)
@@ -185,7 +200,7 @@
     }
 
     _girdiKur() {
-      const c = this.c; c.style.touchAction = 'none'; c.style.cursor = 'grab';
+      const c = this.c; c.style.touchAction = this.kameraAcik ? 'none' : 'pan-y'; c.style.cursor = this.kameraAcik ? 'grab' : 'default';
       const parmak = new Map(); let surukle = null, sikistir = null;
       const nokta = e => { const r = c.getBoundingClientRect(), d = this.dpr || 1; return { x: (e.clientX - r.left) * d, y: (e.clientY - r.top) * d }; };
       c.addEventListener('wheel', e => {
@@ -197,7 +212,7 @@
         try { c.setPointerCapture(e.pointerId); } catch (x) {}
         if (parmak.size === 1) surukle = { x: p.x, y: p.y, kx: this.kam.x, ky: this.kam.y, t: performance.now(), hareket: 0 };
         if (parmak.size === 2) { const [a, b] = [...parmak.values()]; sikistir = { d: Math.hypot(a.x - b.x, a.y - b.y), z: this.kam.z }; surukle = null; }
-        c.style.cursor = 'grabbing';
+        if (this.kameraAcik) c.style.cursor = 'grabbing';
       });
       c.addEventListener('pointermove', e => {
         if (!parmak.has(e.pointerId)) return;
@@ -215,11 +230,11 @@
         const p = parmak.get(e.pointerId); parmak.delete(e.pointerId);
         if (surukle && p && surukle.hareket < 6 * (this.dpr || 1) && performance.now() - surukle.t < 500) this._tikla(p.x, p.y);
         if (parmak.size < 2) sikistir = null;
-        if (parmak.size === 0) { surukle = null; c.style.cursor = 'grab'; }
+        if (parmak.size === 0) { surukle = null; if (this.kameraAcik) c.style.cursor = 'grab'; }
         else if (parmak.size === 1) { const q = [...parmak.values()][0]; surukle = { x: q.x, y: q.y, kx: this.kam.x, ky: this.kam.y, t: 0, hareket: 99 }; }
       };
       c.addEventListener('pointerup', birak); c.addEventListener('pointercancel', birak);
-      c.addEventListener('dblclick', e => { const p = nokta(e); this._yakinlas(1.6, p.x, p.y); });
+      c.addEventListener('dblclick', e => { if (!this.kameraAcik) return; const p = nokta(e); this._yakinlas(1.6, p.x, p.y); });
     }
     _tikla(x, y) {
       for (const b of this._dugmeler || []) if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) { b.f(); return; }
@@ -1323,6 +1338,7 @@
       const bw = Math.ceil(c.measureText(bt).width) + pad * 2, bx = pad, by = pad;
       kutu(bx, by, bw, sh, '#ffc83d'); c.fillStyle = '#ffe7b0'; c.fillText(bt, bx + pad, by + sh / 2 + d);
       this._dugmeler.push({ x: bx, y: by, w: bw, h: sh, f: () => this.gorunum(this.kam.bolge === 'kamp' ? 'iskele' : 'kamp') });
+      if (!this.kameraAcik) return;   // kamera kapalıysa +/− yok
       // + / −
       const z = Math.round(sh), zx = this.c.width - z - pad, zy = this.c.height - z * 2 - pad - d * 4;
       kutu(zx, zy, z, z); kutu(zx, zy + z + d * 4, z, z);
