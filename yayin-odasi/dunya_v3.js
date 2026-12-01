@@ -378,6 +378,7 @@
       nesne({ tip: 'odun', x: 300, y: 446, serit: 446 }); nesne({ tip: 'tabela', x: 584, y: 250, serit: 250 }); nesne({ tip: 'cop', x: 770, y: 430, serit: 430 });
       nesne({ tip: 'bisiklet', x: 330, y: 206, serit: 206 }); nesne({ tip: 'sandal', x: 700, y: 640, serit: 640 }); nesne({ tip: 'sandal', x: 1100, y: 646, serit: 646, renk: '#1f9e93' });
       nesne({ tip: 'piknik', x: 870, y: 300, serit: 300 });
+      nesne({ tip: 'yilbasi', x: 910, y: 356, serit: 356 });   // sinema perdesinin solunda ışıklı yılbaşı ağacı
       nesne({ tip: 'kopek_kulube', x: KOPEK.x + 6, y: KOPEK.y - 12, serit: KOPEK.y - 12 });
 
       // ---- iskele sahnesi
@@ -606,6 +607,13 @@
           else if (o.komut === 'selam') { this.mesaj(k.id, 'selam! 👋'); k.elSalla = now; }
           break;
         case 'duello': this._duelloKur(o, now, T); break;
+        case 'cekilis': {   // çekiliş kazananı: havai fişek + taç + ateş başına davet + duyuru
+          this._fisekBas = now;
+          const h = k || this._gecici('cekilis:' + o.id, ad, ad, 70000);
+          h.tacBit = now + 45000; h.parilti = now; h._komut = { plan: 'dinle', bas: T, bit: T + 45000 }; this.izleKontrol = 0;
+          h.etiket = { yazi: `🎉 ${ad} çekilişi kazandı!${o.odul ? ' ' + String(o.odul).slice(0, 40) : ''}${o.kisi ? ' (' + o.kisi + ' kişi)' : ''}`, bit: now + 9000 };
+          break;
+        }
         case 'raid': { const n = Math.max(1, Math.min(12, +o.n || 6));
           for (let i = 0; i < n; i++) setTimeout(() => { const h = this._gecici('raid:' + o.id + ':' + i, i ? ad + ' ekibi' : ad, ad + ':' + i, 55000); h._komut = { plan: 'dinle', bas: T, bit: T + 50000 }; this.izleKontrol = 0; if (!i) h.etiket = { yazi: `${ad} baskın yaptı! (${n})`, bit: now + 7000 }; }, i * 260);
           break; }
@@ -636,9 +644,12 @@
       if (a.toLowerCase() === b.toLowerCase()) return;
       const R = tohumUret('duello:' + (o.tohum != null ? o.tohum : o.id)), n = 3 + Math.floor(R() * 3);
       const kz = String(o.kazanan || a).toLowerCase() === b.toLowerCase() ? 1 : 0;   // 0: ad, 1: rakip kazandı
-      const vurus = []; for (let i = 0; i < n - 1; i++) vurus.push(R() < 0.5 ? 0 : 1); vurus.push(kz);   // son vuruş kazananın
-      const d = { o, a, b, kz, vurus, coin: Math.max(0, +o.coin || 0), T0: o.oyna || o.t || T, seyirci: [] };
-      d.bit = d.T0 + 5500 + n * 1200 + 3800;
+      let vurus = [];
+      if (Array.isArray(o.vurus) && o.vurus.length) vurus = o.vurus.slice(0, 9).map(v => v === 'r' || v === 1 || v === 'rakip' ? 1 : 0);   // sunucunun vuruş sırası (a = meydan okuyan, r = rakip)
+      else { for (let i = 0; i < n - 1; i++) vurus.push(R() < 0.5 ? 0 : 1); }
+      if (vurus.length < 1 || vurus[vurus.length - 1] !== kz) vurus.push(kz);   // son vuruş hep kazananın
+      const d = { o, a, b, kz, vurus, coin: Math.max(0, +(o.coin != null ? o.coin : o.bahis) || 0), T0: o.oyna || o.t || T, seyirci: [] };
+      d.bit = d.T0 + 5500 + vurus.length * 1200 + 3800;
       this._duelloKuyruk = this._duelloKuyruk || []; this._duelloKuyruk.push(d);
     }
     _duelloBasla(d, now, T) {
@@ -1374,6 +1385,11 @@
         c.globalCompositeOperation = 'multiply'; c.fillStyle = rgb(ton);
         c.fillRect(ga.x0 - 2, ga.y0 - 2, ga.x1 - ga.x0 + 4, ga.y1 - ga.y0 + 4);
         c.globalCompositeOperation = 'source-over';
+        // yılbaşı ağacının ampulleri ve yıldızı akşam/gece kararmasın (sadece kendi pikselleri, etrafa ışık yok)
+        if (this._yilbasiAmp && gd.gece > 0.15) {
+          for (const p of this._yilbasiAmp) if (p.on) { c.fillStyle = p.col; c.fillRect(p.x, p.y, 2, 2); c.fillStyle = '#ffffff'; c.fillRect(p.x, p.y, 1, 1); }
+          const ys = this._yilbasiYildiz; if (ys) { c.fillStyle = '#ffd23f'; c.fillRect(ys.x - 1, ys.y - 3, 3, 7); c.fillRect(ys.x - 3, ys.y - 1, 7, 3); c.fillStyle = '#fff1b0'; c.fillRect(ys.x, ys.y, 1, 1); }
+        }
       }
       const gece = gd.gece;
       // yıldızlar + ay (gece), güneş (gündüz)
@@ -1506,6 +1522,45 @@
           R(n.x - 3, n.y - 24, 6, 16, '#5a6180'); R(n.x - 3, n.y - 24, 2, 16, '#6e7694'); R(n.x - 6, n.y - 26, 12, 3, '#6e7694');
           if (!az) { const t = now / 1000; c.fillStyle = 'rgba(200,240,255,.85)';
             for (let i = 0; i < 10; i++) { const p = ((t * 1.3 + i / 10) % 1), aci = i / 10 * Math.PI * 2; c.fillRect(Math.round(n.x + Math.cos(aci) * p * 14), Math.round(n.y - 28 - Math.sin(p * Math.PI) * 9 + p * 18 + Math.sin(aci) * p * 3), 1, 1); } }
+          break;
+        }
+        case 'yilbasi': {   // piksel çam: yıldız, yanıp sönen ampuller, süsler, hediyeler (ışık sadece ampullerde)
+          const x = Math.round(n.x), y = Math.round(n.y), T = this.ortakZaman(), kar = this.kar;
+          golge(x + 3, y + 1, 24, 5, 0.25);
+          R(x - 3, y - 9, 7, 9, '#5a3a22'); R(x - 3, y - 9, 2, 9, '#3e2716');
+          const KAT = [[y - 62, 14, 1, 8], [y - 51, 15, 4, 12], [y - 39, 16, 7, 16], [y - 26, 18, 10, 20]];
+          const amp = [], RENK = ['#ff4a4a', '#ffd23f', '#36e5d3', '#ff7fb6', '#7bf04a', '#6a9aff'];
+          for (let ti = KAT.length - 1; ti >= 0; ti--) {
+            const [y0, h, a, b] = KAT[ti];
+            for (let r = 0; r < h; r++) {
+              const hw = Math.round(a + (b - a) * r / (h - 1)), yy = y0 + r, kenar = r === h - 1;
+              R(x - hw, yy, hw * 2 + 1, 1, kenar ? '#14432a' : '#1f6a3a');
+              R(x + Math.ceil(hw / 3), yy, hw - Math.ceil(hw / 3) + 1, 1, kenar ? '#0f3520' : '#175330');
+              if (!kenar) R(x - hw, yy, 2, 1, '#2f8a4a');
+              if (kenar) for (let px = x - hw; px <= x + hw; px += 3) R(px, yy + 1, 2, 1, '#14432a');   // dal uçları
+              if (kar && (r < 2 && hw > 0 || kenar && (r + hw) % 2 === 0)) R(x - hw + (kenar ? 1 : 0), yy - (kenar ? 1 : 0), hw * 2 + (kenar ? -1 : 1), 1, '#eef3fa');
+            }
+            // sim (altın) şeridi: katın ortasında çapraz
+            for (let r = 3; r < h - 2; r++) { const hw = Math.round(a + (b - a) * r / (h - 1)), px = x - hw + Math.round((r - 3) / (h - 5) * hw * 2); if ((r + ti) % 1 === 0) R(px, y0 + r, 2, 1, '#ffc83d'); }
+            // ampuller: satır başına 2-3 tane
+            for (let r = 4, j = 0; r < h - 1; r += 5, j++) {
+              const hw = Math.round(a + (b - a) * r / (h - 1));
+              for (const f of j % 2 ? [0.3, 0.75] : [0.15, 0.5, 0.88]) amp.push({ x: Math.round(x - hw + 1 + f * (hw * 2 - 2)), y: y0 + r, i: amp.length });
+            }
+          }
+          // süs topları (sabit)
+          for (const [dx, dy, col] of [[-6, -44, '#d8384c'], [7, -33, '#5a8aff'], [-11, -20, '#ffc83d'], [12, -14, '#d8384c'], [2, -55, '#f2f5f7']]) { R(x + dx - 1, y + dy - 1, 3, 3, col); R(x + dx - 1, y + dy - 1, 1, 1, '#ffffff'); R(x + dx, y + dy - 2, 1, 1, '#9aa4b8'); }
+          // ampuller: herkeste aynı ritimde yanıp söner (ortak saat)
+          const adim = az ? 0 : Math.floor(T / 520);
+          for (const p of amp) { const on = az || (adim + p.i) % 3 !== 0, col = RENK[(p.i + Math.floor(adim / 6)) % RENK.length]; p.on = on; p.col = col; R(p.x, p.y, 2, 2, on ? col : '#3a3f4d'); if (on) R(p.x, p.y, 1, 1, '#ffffff'); }
+          this._yilbasiAmp = amp;
+          // tepe yıldızı
+          const ys = y - 66, pr = !az && Math.floor(T / 700) % 2;
+          R(x - 1, ys - 3, 3, 7, '#ffc83d'); R(x - 3, ys - 1, 7, 3, '#ffc83d'); R(x - 2, ys - 2, 5, 5, '#ffd23f'); R(x, ys, 1, 1, pr ? '#ffffff' : '#fff1b0');
+          this._yilbasiYildiz = { x, y: ys };
+          // hediye paketleri
+          const paket = (px, py, w, h, col, kur) => { R(px, py, w, h, col); R(px, py, w, 1, '#0a0f1c' + '00'); R(px + Math.floor(w / 2), py, 1, h, kur); R(px, py + Math.floor(h / 2), w, 1, kur); R(px + Math.floor(w / 2) - 1, py - 2, 1, 2, kur); R(px + Math.floor(w / 2) + 1, py - 2, 1, 2, kur); R(px + w - 1, py, 1, h, 'rgba(0,0,0,.25)'); if (kar) R(px, py, w, 1, '#eef3fa'); };
+          paket(x - 22, y - 7, 10, 8, '#d8384c', '#ffd23f'); paket(x + 10, y - 6, 9, 7, '#3a6ff0', '#f2f5f7'); paket(x - 9, y - 4, 8, 5, '#3d8b5a', '#ff7fb6'); paket(x + 3, y - 3, 6, 4, '#f2b232', '#d8384c');
           break;
         }
         case 'agac': {
