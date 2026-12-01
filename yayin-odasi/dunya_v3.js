@@ -112,6 +112,51 @@
     for (let i = 0; i < w; i++) { const dy = Math.round(Math.sin(t * 4 - i * 0.55) * guc * (i / w) * 1.6); c.drawImage(b, i, 0, 1, h, x + i, y + dy, 1, h); }
     c.fillStyle = 'rgba(0,0,0,.15)'; c.fillRect(x, y + h - 1, w, 1);
   }
+  // direk tepesindeki altın alem (hilal + yıldız + küçük top), 4x5 dünya pikseli, r kat çözünürlük
+  const alemOnbellek = new Map();
+  function alem(r) {
+    if (alemOnbellek.has(r)) return alemOnbellek.get(r);
+    const c = document.createElement('canvas'); c.width = 4 * r; c.height = 5 * r; const g = c.getContext('2d'); g.scale(r, r);
+    g.fillStyle = '#f2c94c'; g.beginPath(); g.arc(2, 1.7, 1.55, 0, Math.PI * 2); g.fill();
+    g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(2.6, 1.55, 1.2, 0, Math.PI * 2); g.fill(); g.globalCompositeOperation = 'source-over';
+    g.fillStyle = '#fff1a8'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? 0.22 : 0.55; g.lineTo(2.75 + Math.cos(a) * rr, 1.65 + Math.sin(a) * rr); } g.fill();
+    g.fillStyle = '#c99417'; g.beginPath(); g.arc(2, 3.75, 0.7, 0, Math.PI * 2); g.fill(); g.fillRect(1.6, 3.2, 0.8, 1.8);
+    g.fillStyle = '#ffe58a'; g.fillRect(1.75, 3.5, 0.3, 0.3);
+    alemOnbellek.set(r, c); return c;
+  }
+  // uzak tepedeki direkli bayrak: dünya boyu sabit (uzaktan küçük), yakınlaştıkça r = ekran pikseli/dünya pikseli
+  // kadar ince çizilir → ay-yıldız keskinleşir, kumaşta kıvrım gölgesi, direkte parlaklık, altın alem, halat
+  function direkBayrakCiz(c, x, zemin, t, s) {
+    const r = Math.max(1, Math.min(8, Math.floor(s))), W = 12, H = 8, D = 21, ust = zemin - D, fy = ust + 2, inv = 1 / r;
+    // kaide
+    c.fillStyle = '#7d8190'; c.fillRect(x - 1, zemin - 1, 3, 2);
+    if (r >= 3) { c.fillStyle = '#a3a8b6'; c.fillRect(x - 1, zemin - 1, 3, inv); c.fillStyle = '#5d6170'; c.fillRect(x - 1, zemin + 1 - inv, 3, inv); }
+    // direk (parlak sol kenar)
+    c.fillStyle = '#b8bccb'; c.fillRect(x, ust + 1, 1, D - 1);
+    if (r >= 2) { c.fillStyle = '#eef0f6'; c.fillRect(x, ust + 1, inv, D - 1); c.fillStyle = '#7e8394'; c.fillRect(x + 1 - inv, ust + 1, inv, D - 1); }
+    // halat (sadece yakında)
+    if (r >= 3) { c.fillStyle = 'rgba(235,235,225,.7)'; c.fillRect(x + 1, fy + H, inv, zemin - 3 - fy - H); c.fillRect(x + 1 - inv, zemin - 3, inv * 2, inv * 2); }
+    // altın alem: uzakta 2x2 top, yakında hilal + yıldız
+    if (r < 3) { c.fillStyle = '#e8b931'; c.fillRect(x, ust - 1, 1, 2); c.fillStyle = '#fff1a8'; c.fillRect(x, ust - 1, 1, 1); }
+    else {
+      c.drawImage(alem(r), x - 1.5, ust - 3.5, 4, 5);
+    }
+    // kumaş: r kat çözünürlüklü bayrak, alt-sütun alt-sütun dalga + kıvrım gölgesi
+    const b = bayrak(W * r, H * r), n = W * r;
+    for (let i = 0; i < n; i++) {
+      const u = i / n, ph = t * 4 - u * W * 0.55, a = u * 0.85 + 0.15;
+      const dy = Math.round(Math.sin(ph) * 1.3 * a * r) / r;
+      const px = x + 1 + i * inv, kis = u > 0.6 ? Math.round((1 - Math.cos(ph)) * 0.25 * (u - 0.6) * r) / r : 0;   // uç kısım hafif büzülür
+      c.drawImage(b, i, 0, 1, H * r, px, fy + dy + kis, inv, H - kis * 2);
+      if (r >= 2) {
+        const gol = Math.cos(ph) * a;
+        c.fillStyle = gol > 0 ? `rgba(70,0,10,${(gol * 0.28).toFixed(3)})` : `rgba(255,220,220,${(-gol * 0.16).toFixed(3)})`;
+        c.fillRect(px, fy + dy + kis, inv, H - kis * 2);
+      }
+    }
+    if (r >= 2) { c.fillStyle = '#f4efe6'; c.fillRect(x + 1, fy, inv * Math.min(2, r) * 0.6, H); }   // kılıf (direğe takılan beyaz şerit)
+    else { c.fillStyle = 'rgba(0,0,0,.15)'; c.fillRect(x + 1, fy + H - 1, W, 1); }
+  }
 
   // ışık lekesi (ekleyici çizim için)
   function parlakSprite(r, g, b) {
@@ -1275,10 +1320,9 @@
         const yy = Math.max(0, y), hh = Math.min(DH, y + h) - yy; if (hh > 0) c.drawImage(this.arka, x, yy, w, hh, x, yy, w, hh);
       }
       // tek bayrak: kafe ile pub arasında, uzak tepede (küçük, puslu, hafif dalgalanır)
-      if (ga.x0 < 345 && ga.x1 > 315 && ga.y0 < GOK + 10) {
-        const bx = 330, by = GOK - 4 + Math.round(Math.sin(bx / 70) * 6 + Math.sin(bx / 23) * 2);
-        c.globalAlpha = 0.82; c.fillStyle = '#b8bccb'; c.fillRect(bx, by - 13, 1, 14);
-        bayrakCiz(c, bx + 1, by - 13, 9, 6, az ? 0 : t, 0.7); c.globalAlpha = 1;
+      if (ga.x0 < 348 && ga.x1 > 324 && ga.y0 < GOK + 10) {
+        // gök dolgusu GOK+2'ye kadar iner; kaide görünen ufuk çizgisine (tepeye) otursun
+        c.globalAlpha = 0.9; direkBayrakCiz(c, 330, GOK + 3, az ? 0 : t, this.s || 1); c.globalAlpha = 1;
       }
       // iskele sahnesi: tekneler, şamandıralar, deniz feneri ışığı
       if (ga.x1 > IX) this._iskeleCanli(c, t, T, az);
