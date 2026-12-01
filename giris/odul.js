@@ -15,10 +15,10 @@ export const ODULLER = [
   { kod: "tac", title: "👑 Karakterime 10 dk taç", cost: 1500, description: "Kamp karakterin 10 dakika taçla dolaşır.", renk: "#ffc83d" },
   { kod: "duyuru", title: "💬 Kampa duyuru balonu", cost: 800, description: "Yazdığın kısa mesaj (en fazla 60 harf) kampta balon olarak çıkar. Moderatör onaylar.", renk: "#36e5d3", girdi: true, kuyruk: true },
   // Sadakat puanı → DavCoin (kullanıcı kararı 2 Aralık): kademeli, büyük kademe bonuslu; kişi başı günde toplam 3 çevirme.
-  // Taban kur 100 puan = 1 DavCoin. Eski "davcoin" ödülü (2000 → 20, günde 1) aynı Kick ödülü olarak 1.000 → 10 kademesine dönüşür.
-  { kod: "davcoin", title: "🪙 1.000 puan → 10 DavCoin", cost: 1000, coin: 10, description: "Sadakat puanını davoltamedia.com cüzdanına 10 DavCoin olarak çevir. Kişi başı günde toplam 3 çevirme.", renk: "#9af5ec" },
-  { kod: "davcoin5", title: "🪙 5.000 puan → 60 DavCoin", cost: 5000, coin: 60, description: "Sadakat puanını davoltamedia.com cüzdanına 60 DavCoin olarak çevir (%20 bonus). Kişi başı günde toplam 3 çevirme.", renk: "#5fe0d0" },
-  { kod: "davcoin20", title: "🪙 20.000 puan → 300 DavCoin", cost: 20000, coin: 300, description: "Sadakat puanını davoltamedia.com cüzdanına 300 DavCoin olarak çevir (%50 bonus). Kişi başı günde toplam 3 çevirme.", renk: "#ffc83d" },
+  // Taban kur (kullanıcı kesin kararı): 2.000 puan = 200 DavCoin → 10 puan = 1 DavCoin. Eski "davcoin" ödülü (2000 → 20, günde 1) aynı Kick ödülü olarak bu temel kademeye dönüşür.
+  { kod: "davcoin", title: "🪙 2.000 puan → 200 DavCoin", cost: 2000, coin: 200, description: "Sadakat puanını davoltamedia.com cüzdanına 200 DavCoin olarak çevir. Kişi başı günde toplam 3 çevirme.", renk: "#9af5ec" },
+  { kod: "davcoin5", title: "🪙 5.000 puan → 550 DavCoin", cost: 5000, coin: 550, description: "Sadakat puanını davoltamedia.com cüzdanına 550 DavCoin olarak çevir (%10 bonus). Kişi başı günde toplam 3 çevirme.", renk: "#5fe0d0" },
+  { kod: "davcoin20", title: "🪙 20.000 puan → 2.400 DavCoin", cost: 20000, coin: 2400, description: "Sadakat puanını davoltamedia.com cüzdanına 2.400 DavCoin olarak çevir (%20 bonus). Kişi başı günde toplam 3 çevirme.", renk: "#ffc83d" },
 ];
 // Çevirme kademeleri (cüzdan ekranı da buradan okur) ve günlük tavan (kademe fark etmeksizin toplam)
 export const ODUL_COIN = { gunluk: 3, kademe: ODULLER.filter((o) => o.coin).map((o) => ({ kod: o.kod, puan: o.cost, coin: o.coin })) };
