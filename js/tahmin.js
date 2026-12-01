@@ -213,7 +213,11 @@
     secili = o; ara.value = o.ad; ara.classList.add("secili"); $("tGonder").disabled = false; kapat();
   }
   ara.addEventListener("input", oner);
-  ara.addEventListener("focus", () => { if (ara.value && !secili) oner(); });
+  ara.addEventListener("focus", () => {
+    if (ara.value && !secili) oner();
+    // Telefonda klavye açılınca öneriler görünsün: arama kutusunu üste kaydır
+    if (innerWidth < 700) setTimeout(() => ara.scrollIntoView({ block: "start", behavior: "smooth" }), 300);
+  });
   ara.addEventListener("keydown", (e) => {
     if (liste.hidden || !bulunan.length) return;
     if (e.key === "ArrowDown") { e.preventDefault(); aktif = (aktif + 1) % bulunan.length; listeCiz(); }
