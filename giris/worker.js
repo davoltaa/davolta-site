@@ -10,6 +10,7 @@ import { geribildirim } from "./geribildirim.js";
 import { kampOlay, kickAbonelik } from "./kamp_olay.js";
 import { arena, yayinCron } from "./arena.js";
 import { odulHttp, tokSakla } from "./odul.js";
+import { ziyaret, ziyaretTemizle } from "./ziyaret.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -100,7 +101,7 @@ const cok = (req) => new Response('{"ok":false,"err":"yavas"}', { status: 429, h
 export default {
   // Dakikada bir: yayın açıldıysa abonelere bildirim
   async scheduled(event, env, ctx) {
-    if (event.cron === "0 4 * * *") ctx.waitUntil(Promise.all([takipciCron(env), ekonomiCron(env)]));
+    if (event.cron === "0 4 * * *") ctx.waitUntil(Promise.all([takipciCron(env), ekonomiCron(env), ziyaretTemizle(env)]));
     else ctx.waitUntil(Promise.all([bildirimCron(env, canliDurum), kickAbonelik(env, appToken), yayinCron(env, canliDurum)]));
   },
   async fetch(req, env, ctx) {
@@ -130,6 +131,8 @@ async function handle(req, env, ctx) {
       kick: async (path) => fetch("https://api.kick.com" + path, { headers: { Authorization: "Bearer " + (await appToken(env)), Accept: "application/json" } }) };
     // Kick webhook'u: imzayla doğrulanır; Kick'in IP'leri genel yazma sınırına takılmasın diye sınırdan önce
     if (url.pathname === "/kick/webhook" || url.pathname === "/kick/tunel") return kampOlay(req, env, url, helpers, ctx);
+    // Ziyaret sayacı: kendi sınırı var (ayrı anahtar), kullanıcının yazma hakkını yemesin diye genel sınırdan önce
+    if (url.pathname === "/z" || url.pathname === "/z/durum") return ziyaret(req, env, url, { ...helpers, izin, ip });
     // Hız sınırları: giriş uçları ve tüm yazma (POST) istekleri IP başına
     if ((url.pathname === "/login" || url.pathname === "/callback") && !(await izin(env, "RL_GIRIS", ip(req)))) return new Response("Çok fazla deneme, 1 dakika sonra tekrar dene.", { status: 429, headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" } });
     if (!["GET", "HEAD", "OPTIONS"].includes(req.method) && !(await izin(env, "RL_YAZ", ip(req)))) return cok(req);

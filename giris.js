@@ -95,4 +95,6 @@
   setTimeout(gunluk,1500); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) gunluk(); }); document.addEventListener("giris",()=>setTimeout(gunluk,500));
   // Oturum belgesini arka uçta doğrulat (sahteyse çıkış yap)
   if(tok()) fetch(API+"/me",{headers:{Authorization:"Bearer "+tok()}}).then(r=>{ if(r.status===401){ put(null); renderGiris(); } }).catch(()=>{});
+  // Anonim ziyaret sayacı (ziyaret.js: OBS/yönetim sayfalarını kendisi atlar)
+  try{ const zs=document.createElement("script"); zs.src="ziyaret.js"; zs.defer=true; document.head.appendChild(zs); }catch(e){}
 })();

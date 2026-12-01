@@ -106,3 +106,8 @@ CREATE TABLE IF NOT EXISTS cekilis_bilet (cekilis_id INTEGER NOT NULL, uid TEXT 
 -- Kick sadakat ödülleri: bizim kurduğumuz ödüllerin Kick kimlikleri ve kullanımlar (tekrar engeli + günlük sınır)
 CREATE TABLE IF NOT EXISTS odul (kod TEXT PRIMARY KEY, kick_id TEXT NOT NULL, cost INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS odul_kullanim (id TEXT PRIMARY KEY, kod TEXT NOT NULL, uid TEXT, ad TEXT NOT NULL, t INTEGER NOT NULL, durum TEXT NOT NULL, gun TEXT);
+-- Ziyaret sayacı (giris/ziyaret.js): ham IP/tarayıcı yok, vid = günlük tuzlu özet
+CREATE TABLE IF NOT EXISTS ziyaret_canli (vid TEXT PRIMARY KEY, sayfa TEXT NOT NULL, giris INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS ziyaret_canli_t ON ziyaret_canli(t);
+CREATE TABLE IF NOT EXISTS ziyaret_gun (gun TEXT NOT NULL, vid TEXT NOT NULL, PRIMARY KEY (gun, vid));
+CREATE TABLE IF NOT EXISTS ziyaret_say (gun TEXT NOT NULL, saat INTEGER NOT NULL, sayfa TEXT NOT NULL, kaynak TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, saat, sayfa, kaynak));
