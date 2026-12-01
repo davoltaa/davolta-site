@@ -643,7 +643,7 @@
           h.etiket = { yazi: o.tur === 'abone' ? `${ad} abone oldu!${o.ay > 1 ? ' (' + o.ay + '. ay)' : ''}` : `${ad} ${o.n || 1} abonelik hediye etti!`, bit: now + 7000 };
           break;
         }
-        case 'ban': { const h = k || this._gecici('ban:' + o.id, ad, ad, 30000); setTimeout(() => { if (this.kisiler.has(h.id)) { this.banGecikme = 0; this.ban(h.id, { ad }); } }, k ? 0 : 2500); break; }
+        case 'ban': { if (!k && this._siraBan(ad, now)) break; const h = k || this._gecici('ban:' + o.id, ad, ad, 30000); setTimeout(() => { if (this.kisiler.has(h.id)) { this.banGecikme = 0; this.ban(h.id, { ad }); } }, k ? 0 : 2500); break; }
         case 'timeout': if (k) this.timeout(k.id, Math.min(600, +o.sn || 60)); break;
         case 'komut': if (!k) break;
           if (o.komut === 'cay') { k._komut = { plan: 'kafe', dukkan: 'cay', bas: T, bit: T + 60000 }; this.izleKontrol = 0; }
@@ -694,6 +694,55 @@
       }
       this._siraGuncelle(dt, now);
       this._duelloGuncelle(dt, now, T);
+      if (this._ense) this._enseGuncelle(dt, now);
+    }
+    // ================================================================ sıradaki biri banlanınca: biri ensesinden tutar, meydandaki çeşmeye
+    // fırlatır, çeşmede meydan dayağı (sahne.js ban akışı) ve aynı şekilde uçurulur
+    _siraBan(ad, now) {
+      const a = String(ad || '').toLowerCase();
+      const k = [...this.kisiler.values()].find(x => x._sira && !x._siraCik && String(x.ad || '').toLowerCase() === a);
+      if (!k) return false;
+      (this._siraBanli = this._siraBanli || new Set()).add(a);
+      k._sira = false; k.durum = 'olay'; k.kos = false; k.etiket = { yazi: `${k.ad} banlandı!`, bit: now + 60000, renk: '#ff6a8a' };
+      if (this.azHareket) { this.banGecikme = 0; this.ban(k.id, { ad: k.ad }); return true; }
+      // tutan: kapıya en yakın boşta kamp sakini, yoksa güvenlik görevlisi
+      const serbest = x => x !== k && !x._sira && !x._duel && !x._gecici && x.x < IX - 40 && !['olay', 'ucus', 'cikis', 'mola', 'mola_git', 'ban', 'giris'].includes(x.durum);
+      let b = [...this.kisiler.values()].filter(serbest).sort((p, q) => Math.hypot(p.x - SIRA.kapi.x, p.serit - SIRA.kapi.y) - Math.hypot(q.x - SIRA.kapi.x, q.serit - SIRA.kapi.y))[0];
+      if (!b || Math.hypot(b.x - SIRA.kapi.x, b.serit - SIRA.kapi.y) > 420) { b = this._gecici('guvenlik:' + a, 'Güvenlik', 'guvenlik', 45000); b.x = SIRA.kapi.x - 70; b.serit = SIRA.kapi.y + 10; }
+      if (this._koltukBirak) this._koltukBirak(b); b.durum = 'olay'; b.balon = null; b.hop = 0;
+      const yan = MEYDAN.x < SIRA.kapi.x ? 1 : -1;
+      this._ense = { k: k.id, b: b.id, faz: 'git', t0: now, hedef: { x: MEYDAN.x + yan * 44, y: MEYDAN.y + 22 } };
+      return true;
+    }
+    _enseGuncelle(dt, now) {
+      const e = this._ense, k = this.kisiler.get(e.k), b = this.kisiler.get(e.b);
+      if (!k) { if (b && b.durum === 'olay') b.durum = 'bekle'; this._ense = null; return; }
+      const yuru = (u, h, hiz) => { const dx = h.x - u.x, dy = h.y - u.serit, uz = Math.hypot(dx, dy), ad = hiz * dt / 1000; if (uz > ad) { u.x += dx / uz * ad; u.serit += dy / uz * ad; u.yon = dx >= 0 ? 1 : -1; u.kos = true; return false; } u.x = h.x; u.serit = h.y; u.kos = false; return true; };
+      if (!b) { e.faz = 'at'; e.t1 = e.t1 || now; e.bas = e.bas || { x: k.x, y: k.serit }; }
+      if (e.faz === 'git') {   // kurban kapıya çıkar, tutan kapıya gelir
+        const kapi = { x: SIRA.kapi.x, y: SIRA.kapi.y + 4 }, icerde = k.serit < SIRA.y1 - 2 && k.x > SIRA.x0 && k.x < SIRA.x1;
+        const k1 = icerde ? (yuru(k, { x: SIRA.kapi.x, y: SIRA.y1 - 3 }, 40), false) : yuru(k, kapi, 40);
+        const b1 = yuru(b, { x: kapi.x - 9, y: kapi.y + 1 }, 95);
+        if ((k1 && b1) || now - e.t0 > 9000) { e.faz = 'tasi'; e.t1 = now; k.etiket = { yazi: `${k.ad} ensesinden tutuldu!`, bit: now + 60000, renk: '#ff6a8a' }; }
+      } else if (e.faz === 'tasi') {   // ensesinden tutup meydana sürükler (kurban çırpınır)
+        const vardi = yuru(b, e.hedef, 72);
+        k.x = b.x + b.yon * 7; k.serit = b.serit - 1; k.yon = Math.floor(now / 180) % 2 ? 1 : -1; k.kos = true;
+        if (vardi || now - e.t1 > 20000) { e.faz = 'at'; e.t1 = now; e.bas = { x: k.x, y: k.serit }; b.yon = MEYDAN.x >= b.x ? 1 : -1; this.yazilar.push({ yazi: 'HOOP!', x: b.x, y: this.Z + b.serit - 30, t0: now, aci: -0.15 }); }
+      } else if (e.faz === 'at') {   // çeşmeye fırlatma: yay çizerek suya
+        const u = Math.min(1, (now - e.t1) / 750), h = Math.sin(u * Math.PI) * 26;
+        k.x = e.bas.x + (MEYDAN.x - e.bas.x) * u; k.serit = e.bas.y + (MEYDAN.y + 6 - e.bas.y) * u - h; k.kos = false; k.yon = Math.floor(now / 120) % 2 ? 1 : -1;
+        if (u >= 1) {
+          this._sicrama = { x: MEYDAN.x, y: MEYDAN.y + 4, t0: now };
+          this.yazilar.push({ yazi: 'ŞLAP!', x: MEYDAN.x, y: this.Z + MEYDAN.y - 18, t0: now, aci: 0.12 });
+          if (b) { b.durum = 'sevin'; b.anBas = now; }
+          k._cesme = true; this.banGecikme = 0; this.ban(k.id, { ad: k.ad }); this._ense = null;
+        }
+      }
+    }
+    _banBasla(bn, now) {   // çeşmeye atılan sanık: dayak çeşmenin içinde/başında olur
+      const k = this.kisiler.get(bn.id);
+      if (k && k._cesme) { const a = this.olayCx, sr = this.olaySerit; this.olayCx = MEYDAN.x; this.olaySerit = MEYDAN.y + 6; super._banBasla(bn, now); this.olayCx = a; this.olaySerit = sr; k._cesme = false; }
+      else super._banBasla(bn, now);
     }
 
     // ================================================================ düello (sunucu sonucu + tohum verir, herkeste aynı anda oynar)
@@ -815,6 +864,15 @@
       const g = k.gorunum || (k._otoG = k._otoG || this._otoGorunum(k.id));
       return { c: YK.duelloSheet(g), sx: i * 56, w: 56, dy: k._duelDy || 0 };
     }
+    _sicramaCiz(now) {
+      const s = this._sicrama, t = now - s.t0; if (t > 1100) { this._sicrama = null; return; }
+      const c = this.ctx, Z = this.Z, u = t / 1100;
+      for (let i = 0; i < 14; i++) {
+        const a = Math.PI * (0.1 + 0.8 * (i / 13)), v = 18 + (i * 37 % 11), x = s.x - Math.cos(a) * v * u * 1.4, y = Z + s.y - Math.sin(a) * v * 1.6 * u + 30 * u * u;
+        c.fillStyle = i % 3 ? '#9fe3ff' : '#ffffff'; c.globalAlpha = 1 - u; c.fillRect(Math.round(x), Math.round(y), 2, 2);
+      }
+      c.globalAlpha = 1;
+    }
     _duelloEfekt(now) {   // dünya uzayı: halka çizgisi, POF bulutu, dönen yıldızlar, coin
       const d = this._duello; if (!d || !d.k) return;
       const c = this.ctx, T = this.ortakZaman(), u = T - d.T0, az = this.azHareket, Z = this.Z || 0;
@@ -849,7 +907,7 @@
       }
     }
     _siraGuncelle(dt, now) {
-      const liste = this._siraListe || [], ids = new Set();
+      const banli = this._siraBanli, liste = (this._siraListe || []).filter(s => !banli || !banli.has(String(s.ad || '').toLowerCase())), ids = new Set();
       liste.slice(-SIRA.n).forEach((s, i) => {
         const id = 's:' + s.uid; ids.add(id);
         let k = this.kisiler.get(id);
@@ -1494,6 +1552,7 @@
     }
     _ustKatman(now) {
       if (this._duello) this._duelloEfekt(now);
+      if (this._sicrama) this._sicramaCiz(now);
       const c = this.ctx, ga = this._ga, gd = this._gd, ton = this._ton, az = this.azHareket, t = az ? 0 : now / 1000, T = this.ortakZaman();
       // gün/gece tonu (çarparak)
       if (gd.gece > 0.02 || gd.altin > 0.02) {
