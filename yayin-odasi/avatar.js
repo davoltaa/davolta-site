@@ -39,14 +39,37 @@
     YK.kare(g, YK.ANIM.bekle[0]).yaz(c.getContext("2d"), 0, 0); return c;
   }
 
+  // Kürsü dansları: sayfa açılışında 10 danstan 3'ü rastgele ve birbirinden farklı seçilir (1., 2., 3. sıraya)
+  const DANS3 = YK.DANSLAR ? [...YK.DANSLAR].sort(() => Math.random() - 0.5).slice(0, 3) : [];
+  const dansEden = [];   // { c, sheet, d }
+  const azHareket = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function dansci(g, spot) {
+    const sira = Math.max(1, Math.min(3, parseInt((spot.className.match(/\br(\d)\b/) || [])[1] || "1", 10)));
+    const ad = DANS3[sira - 1] || DANS3[0], d = YK.DANS[ad], sheet = YK.dansSheet(g, ad);
+    const c = document.createElement("canvas"); c.width = 32; c.height = 42; c.className = "yo-boy yo-dans"; c.title = d.ad; c.setAttribute("aria-hidden", "true");
+    const o = { c, sheet, d, ctx: c.getContext("2d") }; dansEden.push(o); dansCiz(o, 0);
+    if (dansEden.length === 1 && !azHareket) requestAnimationFrame(dansDongu);
+    return c;
+  }
+  function dansCiz(o, t) {
+    const f = azHareket ? 0 : Math.floor(t / o.d.ms) % o.d.n;
+    o.ctx.clearRect(0, 0, 32, 42); o.ctx.drawImage(o.sheet, f * 32, 0, 32, 32, 0, 10 + (o.d.dy[f] || 0), 32, 32);
+  }
+  let sonDans = 0;
+  function dansDongu(t) {
+    requestAnimationFrame(dansDongu);
+    if (document.hidden || t - sonDans < 50) return; sonDans = t;   // en fazla 20 fps
+    for (let i = dansEden.length - 1; i >= 0; i--) { const o = dansEden[i]; if (!o.c.isConnected) { dansEden.splice(i, 1); continue; } dansCiz(o, t); }
+  }
+
   function uygula() {
     document.querySelectorAll(KAP).forEach((kap) => kap.querySelectorAll(".pn").forEach((pn) => {
       const k = pn.dataset.u || lc(pn.textContent); const g = veri.get(k);
       if (!g) return;
       const spot = pn.closest(".spot");
-      if (spot) {   // aylık kürsü: temsili figür yerine kendi karakteri
+      if (spot) {   // aylık kürsü: temsili figür yerine kendi karakteri, dans ederek
         const who = spot.querySelector(".who");
-        if (who && !who.querySelector(".yo-boy")) { const svg = who.querySelector("svg"); const c = tamBoy(g); if (svg) { svg.style.display = "none"; svg.after(c); } else who.prepend(c); }
+        if (who && !who.querySelector(".yo-boy")) { const svg = who.querySelector("svg"); const c = YK.dansSheet ? dansci(g, spot) : tamBoy(g); if (svg) { svg.style.display = "none"; svg.after(c); } else who.prepend(c); }
         return;
       }
       if (pn.querySelector(".yo-av")) return;
@@ -69,7 +92,7 @@
   }
   const st = document.createElement("style");
   st.textContent = ".yo-av{width:22px;height:22px;image-rendering:pixelated;vertical-align:-5px;margin-right:6px;border-radius:5px;background:#0b1020;box-shadow:0 0 0 1px rgba(54,229,211,.45)}" +
-    ".yo-boy{width:84px;height:84px;image-rendering:pixelated;display:block;margin:0 auto;filter:drop-shadow(0 0 10px rgba(54,229,211,.35));animation:yoBob 2.4s ease-in-out infinite}" +
+    ".yo-dans{width:84px!important;height:110px!important;animation:none!important}.yo-boy{width:84px;height:84px;image-rendering:pixelated;display:block;margin:0 auto;filter:drop-shadow(0 0 10px rgba(54,229,211,.35));animation:yoBob 2.4s ease-in-out infinite}" +
     "@keyframes yoBob{50%{transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.yo-boy{animation:none}}";
   document.head.appendChild(st);
   window.YOAvatar = { kafa, tamBoy, getir: async (ad) => { const k = lc(ad); if (!veri.has(k)) { try { const r = await fetch(API + "/karakterler?u=" + encodeURIComponent(k)); const j = await r.json(); veri.set(k, (j.items || {})[k] || null); } catch (e) { return null; } } return veri.get(k); } };

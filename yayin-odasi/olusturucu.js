@@ -6,6 +6,32 @@ let gecmis = [];
 let anim = 'bekle', yon = 1;
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// ------------------------------------------------ kilitler
+// Sitede kayit.js doldurur: window.YO_KILIT = { kilitli:{alan:[id...]}, acik:Set|[...]|"hepsi" } ve document'a "yo-kilit" olayı atar.
+// YO_KILIT yoksa (giriş yok): kilitli parçaların hepsi kapalı.
+function kilitliMi(alan, id) {
+  const K = window.YO_KILIT;
+  if (K && K.kilitli && K.kilitli[alan]) return K.kilitli[alan].includes(id);
+  const sec = (YK.SECENEK[alan] || []).find(x => x[0] === id);
+  return !!(sec && sec[2]);
+}
+function acikMi(alan, id) {
+  if (!kilitliMi(alan, id)) return true;
+  const K = window.YO_KILIT; if (!K) return false;
+  if (K.acik === 'hepsi') return true;
+  const a = K.acik, anahtar = alan + ':' + id;
+  return a instanceof Set ? a.has(anahtar) : Array.isArray(a) ? a.includes(anahtar) : false;
+}
+const parcaAdi = (alan, id) => ((YK.SECENEK[alan] || []).find(x => x[0] === id) || [id, id])[1];
+// Kayıttan önce açılmamış kilitli parçaları varsayılana çevirir (sunucu zaten reddeder)
+function kilitTemizle() {
+  const cikan = [];
+  for (const alan of Object.keys(YK.SECENEK)) if (!acikMi(alan, g[alan])) { cikan.push(parcaAdi(alan, g[alan])); g[alan] = YK.VARSAYILAN[alan]; }
+  if (cikan.length) { g = YK.dogrula(g); yenile(); bildir('🔒 Kilitli parçalar çıkarıldı: ' + cikan.join(', ')); }
+  return cikan;
+}
+document.addEventListener('yo-kilit', () => { panelKur(); });
+
 // ------------------------------------------------ sekmeler
 const SEKMELER = [
   { id: 'set', ad: '★ Setler', set: true, aciklama: 'Tek tıkla komple takım. Ten, saç ve gözün değişmez.' },
@@ -51,9 +77,20 @@ function panelKur() {
       const b = document.createElement('button'); b.className = 'set-kart';
       const c = document.createElement('canvas'); c.width = 40; c.height = 40;
       b.append(c); b.insertAdjacentHTML('beforeend', `<b>${ad}</b><small>${Object.keys(parcalar).filter(k => !k.endsWith('R')).length} parça</small>`);
-      b.onclick = () => { degistir({ ...parcalar }); bildir(ad + ' seti giyildi!'); };
+      b.onclick = () => {
+        const kapali = Object.entries(parcalar).filter(([a, v]) => YK.SECENEK[a] && !acikMi(a, v)).map(([a, v]) => parcaAdi(a, v));
+        if (kapali.length) { bildir('🔒 Kilitli: ' + kapali.join(', ')); return; }
+        degistir({ ...parcalar }); bildir(ad + ' seti giyildi!');
+      };
       d.append(b);
-      yenileyiciler.push(() => kucukResim(c, { ...g, ...parcalar }, YK.ANIM.sevin[1]));
+      yenileyiciler.push(() => {
+        kucukResim(c, { ...g, ...parcalar }, YK.ANIM.sevin[1]);
+        const kapali = Object.entries(parcalar).some(([a, v]) => YK.SECENEK[a] && !acikMi(a, v));
+        b.classList.toggle('kapali', kapali);
+        let rozet = b.querySelector('.kilit');
+        if (kapali && !rozet) b.insertAdjacentHTML('beforeend', '<span class="kilit etiket">🔒</span>');
+        if (!kapali && rozet) rozet.remove();
+      });
     });
     panel.append(d);
   }
@@ -62,10 +99,23 @@ function panelKur() {
     YK.SECENEK[s.alan].forEach(([id, ad, kilit]) => {
       const b = document.createElement('button'); b.className = 'slot' + (kilit ? ' kilitli' : '');
       const c = document.createElement('canvas'); c.width = 36; c.height = 36;
-      b.append(c); b.insertAdjacentHTML('beforeend', `<span>${ad}</span>` + (kilit ? '<span class="kilit etiket" title="İleride DavCoin ile açılabilir">🔒</span>' : ''));
-      b.onclick = () => degistir({ [s.alan]: id });
+      b.append(c); b.insertAdjacentHTML('beforeend', `<span>${ad}</span>`);
+      b.onclick = () => {
+        if (!acikMi(s.alan, id)) { bildir('🔒 Kilitli: rozet ya da coin ile açılır'); return; }
+        degistir({ [s.alan]: id });
+      };
       d.append(b);
-      yenileyiciler.push(() => { kucukResim(c, { ...g, [s.alan]: id }, s.alan === 'el' ? YK.ANIM.sevin[1] : {}); b.setAttribute('aria-pressed', g[s.alan] === id); });
+      yenileyiciler.push(() => {
+        kucukResim(c, { ...g, [s.alan]: id }, s.alan === 'el' ? YK.ANIM.sevin[1] : {});
+        b.setAttribute('aria-pressed', g[s.alan] === id);
+        const kl = kilitliMi(s.alan, id), ac = acikMi(s.alan, id);
+        b.classList.toggle('kilitli', kl); b.classList.toggle('kapali', kl && !ac); b.classList.toggle('acildi', kl && ac);
+        b.setAttribute('aria-disabled', kl && !ac);
+        let rozet = b.querySelector('.kilit');
+        if (kl && !rozet) { b.insertAdjacentHTML('beforeend', '<span class="kilit etiket"></span>'); rozet = b.querySelector('.kilit'); }
+        if (!kl && rozet) rozet.remove();
+        if (rozet) { rozet.textContent = ac ? '🔓' : '🔒'; rozet.title = ac ? 'Açtın, senin' : 'Kilitli: rozet ya da coin ile açılır'; }
+      });
     });
     panel.append(d);
   }
@@ -116,7 +166,9 @@ function yenile() {
 }
 function bildir(yazi) { const b = document.getElementById('bildirim'); b.textContent = yazi; b.classList.add('goster'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('goster'), 1600); }
 
-document.getElementById('bRastgele').onclick = () => { degistir(YK.rastgele(false)); bildir('Zar atıldı!'); };
+document.getElementById('bRastgele').onclick = () => { degistir(YK.rastgele(false, null, acikMi)); bildir('Zar atıldı!'); };
+// Kaydetmeden önce kilit kontrolü (kayıt satırının kendisi sitede yamalandığı için ayrı dinleyici, yakalama evresinde önce çalışır)
+document.getElementById('bKaydet').addEventListener('click', kilitTemizle, true);
 document.getElementById('bUcretsiz').onclick = () => degistir(YK.rastgele(true));
 document.getElementById('bGeri').onclick = () => { const s = gecmis.pop(); if (s) { g = YK.dogrula(JSON.parse(s)); yenile(); } };
 document.getElementById('bKaydet').onclick = () => (window.YO_KAYDET ? window.YO_KAYDET(g, bildir) : (localStorage.setItem(ANAHTAR, JSON.stringify(g)), bildir('Kaydedildi ✓ (şimdilik bu tarayıcıda)')));

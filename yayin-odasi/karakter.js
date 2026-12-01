@@ -84,12 +84,13 @@
     return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
 
-  function rastgele(sadeceUcretsiz = false, tohum = null) {
+  /** izin(alan, id) verilirse sadece izinli parçalar seçilir (kilit sistemi için). */
+  function rastgele(sadeceUcretsiz = false, tohum = null, izin = null) {
     const R = tohum != null ? tohumlu(String(tohum).toLowerCase()) : Math.random;
     const sec = a => a[Math.floor(R() * a.length)];
     const o = { v: 1 };
     for (const alan of Object.keys(SECENEK)) {
-      let l = SECENEK[alan].filter(s => !sadeceUcretsiz || !s[2]);
+      let l = SECENEK[alan].filter(s => (!sadeceUcretsiz || !s[2]) && (!izin || izin(alan, s[0])));
       // aksesuarlar çoğu zaman "yok" olsun, kalabalık durmasın
       if (['gozluk', 'boyun', 'sirt', 'yuz', 'sapka'].includes(alan) && R() < 0.5) l = l.filter(s => s[0] === 'yok');
       o[alan] = sec(l)[0];
@@ -99,7 +100,7 @@
     o.ayakR = sec(['#e9eef5', '#16131c', '#3a2a22', '#d8384c', '#36e5d3', '#f2b232']);
     o.sapkaR = sec(PALET.kiyafet); o.gozlukR = sec(['#20263a', '#d8384c', '#f2b232', '#f2f5f7']);
     o.boyunR = sec(['#ffc83d', '#d9dbe6', '#d8384c', '#36e5d3']); o.sirtR = sec(PALET.kiyafet);
-    if (o.sapka === 'kedi' || o.sapka === 'tilki') o.sirt = R() < 0.6 ? 'kuyruk' : o.sirt;
+    if ((o.sapka === 'kedi' || o.sapka === 'tilki') && (!izin || izin('sirt', 'kuyruk')) && !(sadeceUcretsiz && SECENEK.sirt.find(x => x[0] === 'kuyruk')[2])) o.sirt = R() < 0.6 ? 'kuyruk' : o.sirt;
     if (R() < 0.6) o.el = 'yok';
     return dogrula(o);
   }
@@ -426,15 +427,39 @@
     if (k.boyun === 'atki') { const a = k.boyunRR; t.rect(7, by + 2, 9, by + 6, a); t.px(8, by + 4, koyu(a)); }
   }
 
-  function govde(t, k, by, kollar, kolDy, otur) {
+  // Kol pozları: normal · yukari · yana · yana2 · one (öne uzanık) · bukuk (robot) · capraz (yukarı çapraz, disko)
+  function arkaKol(t, mod, by, d, kol, ten) {
+    const ck = koyu(kol, 0.8), tk = koyu(ten, 0.9);
+    switch (mod) {
+      case 'yukari': t.rect(7, by - 6, 8, by - 1, ck); t.rect(7, by - 7, 8, by - 7, tk); break;
+      case 'yukari2': t.rect(8, by - 1, 9, by + 1, ck); t.rect(6, by - 3, 7, by - 1, ck); t.rect(4, by - 6, 5, by - 3, ck); t.rect(4, by - 8, 5, by - 7, tk); break;   // V: kafadan ayrık
+      case 'yana': case 'yana2': { const e = mod === 'yana2' ? 1 : 0; t.rect(5, by + 1 + e, 10, by + 2 + e, ck); t.rect(4, by + 1 + e, 4, by + 2 + e, tk); break; }
+      case 'one': t.rect(9, by + 1, 10, by + 3, ck); t.rect(9, by + 4, 10, by + 4, tk); break;
+      case 'bukuk': t.rect(9, by - 1, 10, by + 3, ck); t.rect(9, by - 2, 10, by - 2, tk); break;
+      case 'capraz': t.rect(8, by - 2, 9, by + 1, ck); t.rect(7, by - 4, 8, by - 3, ck); t.rect(6, by - 5, 7, by - 5, tk); break;
+      default: t.rect(9, by + 1 + d, 10, by + 5 + d, ck); t.rect(9, by + 6 + d, 10, by + 6 + d, tk);
+    }
+  }
+  function onKol(t, mod, by, d, kol, ten) {
+    switch (mod) {
+      case 'yukari': t.rect(22, by - 6, 23, by - 1, kol); t.rect(22, by - 7, 23, by - 7, ten); break;
+      case 'yukari2': t.rect(21, by - 1, 22, by + 1, kol); t.rect(23, by - 3, 24, by - 1, kol); t.rect(25, by - 6, 26, by - 3, kol); t.rect(25, by - 8, 26, by - 7, ten); break;
+      case 'yana': case 'yana2': { const e = mod === 'yana2' ? 0 : 1; t.rect(21, by + 1 + e, 26, by + 2 + e, kol); t.rect(27, by + 1 + e, 27, by + 2 + e, ten); break; }
+      case 'one': t.rect(21, by + 2, 25, by + 3, kol); t.rect(26, by + 2, 26, by + 3, ten); t.rect(21, by + 3, 25, by + 3, koyu(kol, 0.88)); break;
+      case 'bukuk': t.rect(21, by + 1, 22, by + 4, kol); t.rect(23, by + 3, 24, by + 4, kol); t.rect(23, by + 1, 24, by + 2, kol); t.rect(23, by, 24, by, ten); break;
+      case 'capraz': t.rect(21, by, 22, by + 2, kol); t.rect(23, by - 2, 24, by - 1, kol); t.rect(25, by - 4, 26, by - 3, kol); t.rect(27, by - 5, 27, by - 4, ten); break;
+      default: t.rect(21, by + 1 + d, 22, by + 5 + d, kol); t.rect(21, by + 6 + d, 22, by + 6 + d, ten); t.rect(21, by + 1 + d, 21, by + 5 + d, koyu(kol, 0.88));
+    }
+  }
+
+  function govde(t, k, by, kollar, kolDy, otur, kolA, kolO) {
+    kolA = kolA || kollar; kolO = kolO || kollar;
     const c = k.ustRR, ck = koyu(c), c2 = k.ust2RR, ten = k.tenR, st = k.ust;
     let alt = by + 6;
     if (st === 'cubbe') alt = by + (otur ? 7 : 9);
     const kol = st === 'atlet' ? ten : (st === 'zirh' ? koyu(c, 0.9) : c);
     k._kolDy = kolDy; k._kollar = kollar; k._by = by;
-    if (kollar === 'yukari') { t.rect(7, by - 6, 8, by - 1, koyu(kol, 0.8)); t.rect(7, by - 7, 8, by - 7, koyu(ten, 0.9)); }
-    else if (kollar === 'yana' || kollar === 'yana2') { const e = kollar === 'yana2' ? 1 : 0; t.rect(5, by + 1 + e, 10, by + 2 + e, koyu(kol, 0.8)); t.rect(4, by + 1 + e, 4, by + 2 + e, koyu(ten, 0.9)); }
-    else { const d = kolDy[0]; t.rect(9, by + 1 + d, 10, by + 5 + d, koyu(kol, 0.8)); t.rect(9, by + 6 + d, 10, by + 6 + d, koyu(ten, 0.9)); }
+    arkaKol(t, kolA, by, kolDy[0], kol, ten);
     t.rect(11, by, 20, alt, c); t.rect(11, alt, 20, alt, ck); t.rect(11, by, 11, alt, ck);
     switch (st) {
       case 'tisort': t.rect(14, by + 2, 16, by + 3, c2); t.px(15, by + 2, acik(c2, 0.5)); break;
@@ -466,10 +491,8 @@
     // etek / elbise eteği gövdeyle birlikte hareket eder
     const etek = st === 'elbise' ? c : (k.alt === 'etek' && st !== 'cubbe' ? k.altRR : null);
     if (etek && !otur) { t.rect(11, alt + 1, 20, alt + 2, etek); t.rect(10, alt + 2, 21, alt + 2, etek); t.rect(11, alt + 2, 20, alt + 2, koyu(etek, 0.85)); }
-    if (kollar === 'yukari') { t.rect(22, by - 6, 23, by - 1, kol); t.rect(22, by - 7, 23, by - 7, ten); }
-    else if (kollar === 'yana' || kollar === 'yana2') { const e = kollar === 'yana2' ? 0 : 1; t.rect(21, by + 1 + e, 26, by + 2 + e, kol); t.rect(27, by + 1 + e, 27, by + 2 + e, ten); }
-    else { const d = kolDy[1]; t.rect(21, by + 1 + d, 22, by + 5 + d, kol); t.rect(21, by + 6 + d, 22, by + 6 + d, ten); t.rect(21, by + 1 + d, 21, by + 5 + d, koyu(kol, 0.88)); }
-    if (st === 'mahkum') {
+    onKol(t, kolO, by, kolDy[1], kol, ten);
+    if (st === 'mahkum' && kolA === kolO) {
       if (kollar === 'yukari') { for (const y of [by - 5, by - 3]) { t.rect(7, y, 8, y, MAHKUM_S); t.rect(22, y, 23, y, MAHKUM_S); } }
       else if (kollar === 'yana' || kollar === 'yana2') { for (const x of [6, 8, 22, 24]) t.rect(x, by + 1, x, by + 3, MAHKUM_S); }
       else { for (const y of [2, 4]) { t.rect(9, by + y + kolDy[0], 10, by + y + kolDy[0], MAHKUM_S); t.rect(21, by + y + kolDy[1], 22, by + y + kolDy[1], MAHKUM_S); } }
@@ -532,6 +555,10 @@
     if (!k.el || k.el === 'yok') return;
     let ox, oy, kisa = false;
     if (kollar === 'yukari') { ox = 22; oy = by - 7; kisa = true; }
+    else if (kollar === 'one') { ox = 25; oy = by + 2; kisa = true; }
+    else if (kollar === 'yukari2') { ox = 25; oy = by - 8; kisa = true; }
+    else if (kollar === 'bukuk') { ox = 22; oy = by; kisa = true; }
+    else if (kollar === 'capraz') { ox = 26; oy = by - 5; kisa = true; }
     else if (kollar === 'yana' || kollar === 'yana2') { ox = 27; oy = by + 1 + (kollar === 'yana2' ? 0 : 1); kisa = true; }
     else { ox = 21; oy = by + 6 + (kolDy ? kolDy[1] : 0); }
     const ODUN = hx('#7a4a2a'), GUMUS = hx('#d9dbe6'), ALTIN = hx('#ffc83d');
@@ -577,7 +604,7 @@
     else { by = 20 + bob + dy; hy = 7 + bob + dy + ke; ly = 27 + dy; }
     sirt(t, k, by);
     if (otur) oturanBacak(t, k, ly); else bacaklar(t, k, ly, poz.sol || [0, 0], poz.sag || [0, 0]);
-    govde(t, k, by, poz.kollar || 'normal', poz.kol_dy || [0, 0], otur);
+    govde(t, k, by, poz.kollar || 'normal', poz.kol_dy || [0, 0], otur, poz.kolA, poz.kolO);
     if (TAM_KAFA.includes(k.sapka)) { sapka(t, k, hy); }
     else {
       kafa(t, k, hy);
@@ -588,8 +615,17 @@
     }
     if (k.gozluk !== 'yok' && !(TAM_KAFA.includes(k.sapka) && k.gozluk !== 'bant')) gozluk(t, k, hy);
     boyun(t, k, by);
-    elEsya(t, k, by, poz.kollar || 'normal', poz.kol_dy || [0, 0]);
+    elEsya(t, k, by, poz.kolO || poz.kollar || 'normal', poz.kol_dy || [0, 0]);
     t.kontur();
+    if (poz.dx || poz.ayna) {   // dans: yana kayma ve ayna (dönme)
+      const yeni = new Array(S * S).fill(null), dx = poz.dx || 0;
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+        const c = t.p[y * S + x]; if (!c) continue;
+        let nx = poz.ayna ? 31 - x : x; nx += dx;
+        if (nx >= 0 && nx < S) yeni[y * S + nx] = c;
+      }
+      t.p = yeni;
+    }
     return t;
   }
 
@@ -610,6 +646,59 @@
     tekayak: [{ sag: [1, 3], kollar: 'yana' }, { sag: [1, 3], kollar: 'yana2', bob: 1 }],   // timeout cezası
   };
   const SIRA = ['bekle', 'yuru', 'sevin', 'otur', 'uyu', 'tekayak'];
+
+  // Dans animasyonları (ayın ilk 3'ü için). dy: karenin dikey kayması (çizerken uygula, şapkalar kesilmesin diye sprite'ta değil)
+  const M = { ifade: 'mutlu' };
+  const DANS = {
+    kolsalla: { ad: 'Kol sallama', ms: 180, kare: [
+      { kolA: 'yukari2', kolO: 'normal', ...M }, { kolA: 'yana', kolO: 'yana2', bob: 1, ...M },
+      { kolA: 'normal', kolO: 'yukari2', ...M }, { kolA: 'yana2', kolO: 'yana', bob: 1, ...M }] },
+    zipzip: { ad: 'Zıp zıp', ms: 120, dy: [0, -4, -7, -4, 0, 1], kare: [
+      { bob: 2 }, { kollar: 'yukari2', sol: [0, 1], sag: [0, 1], ...M }, { kollar: 'yukari2', sol: [1, 2], sag: [-1, 2], ...M },
+      { kollar: 'yukari2', sol: [0, 1], sag: [0, 1], ...M }, { bob: 1 }, { bob: 2, ...M }] },
+    sallan: { ad: 'Sallanma', ms: 210, kare: [
+      { dx: -2, kollar: 'yana', sag: [0, 1] }, { dx: -1, kollar: 'yana2', bob: 1, ...M },
+      { dx: 1, kollar: 'yana', sol: [0, 1] }, { dx: 0, kollar: 'yana2', bob: 1, ...M }] },
+    robot: { ad: 'Robot', ms: 260, kare: [
+      { kolA: 'normal', kolO: 'bukuk' }, { kolA: 'bukuk', kolO: 'one', kafa_dy: 1 },
+      { kolA: 'normal', kolO: 'bukuk', dx: 1 }, { kolA: 'bukuk', kolO: 'normal', kafa_dy: 1, dx: 1 },
+      { kolA: 'one', kolO: 'one', bob: 1 }, { kolA: 'normal', kolO: 'normal' }] },
+    don: { ad: 'Dönme', ms: 140, dy: [0, -1, -2, -1, 0, 0], kare: [
+      { kollar: 'yana', ...M }, { kollar: 'yana2', ayna: true }, { kollar: 'yukari2', ayna: true, ...M },
+      { kollar: 'yana2' }, { kollar: 'yukari2', ...M }, { kollar: 'yana', ayna: true }] },
+    alkis: { ad: 'Alkış', ms: 150, kare: [
+      { kolA: 'one', kolO: 'one', ...M }, { kolA: 'normal', kolO: 'bukuk', bob: 1, ...M },
+      { kolA: 'one', kolO: 'one', ...M }, { kolA: 'bukuk', kolO: 'normal', bob: 1, ...M }] },
+    yumruk: { ad: 'Yumruk havaya', ms: 170, dy: [0, -3, 0, -1], kare: [
+      { kolO: 'yukari2', ...M }, { kolO: 'yukari2', sol: [0, 1], sag: [0, 1], ...M },
+      { kolO: 'bukuk', bob: 1, ...M }, { kolO: 'yukari2', ...M }] },
+    sek: { ad: 'Tek ayak sekme', ms: 160, dy: [0, -3, 0, -3], kare: [
+      { sag: [1, 3], kollar: 'yana' }, { sag: [1, 3], kollar: 'yana2', ...M },
+      { sol: [-1, 3], kollar: 'yana2' }, { sol: [-1, 3], kollar: 'yana', ...M }] },
+    disko: { ad: 'Disko', ms: 230, kare: [
+      { kolO: 'capraz', kolA: 'normal', sol: [0, 1], dx: 1, ...M }, { kolO: 'capraz', kolA: 'normal', dx: 1, bob: 1, ...M },
+      { kolO: 'normal', kolA: 'capraz', sag: [0, 1], dx: -1, ...M }, { kolO: 'one', kolA: 'normal', dx: -1, bob: 1 }] },
+    twist: { ad: 'Twist', ms: 150, kare: [
+      { sol: [1, 0], sag: [1, 0], dx: -1, kolA: 'bukuk', kolO: 'bukuk' }, { bob: 1, kolA: 'normal', kolO: 'one', ...M },
+      { sol: [-1, 0], sag: [-1, 0], dx: 1, kolA: 'bukuk', kolO: 'bukuk' }, { bob: 1, kolA: 'one', kolO: 'normal', ...M }] },
+  };
+  Object.values(DANS).forEach(d => { d.n = d.kare.length; d.dy = d.dy || d.kare.map(() => 0); });
+  const DANSLAR = Object.keys(DANS);
+
+  const dansOnbellek = new Map();
+  /** Tek dans: n×32 genişliğinde, 32 yüksekliğinde şerit canvas (önbellekli). Kare i: drawImage(c, i*32, 0, 32, 32, ...) + DANS[ad].dy[i] */
+  function dansSheet(g, ad) {
+    const d = DANS[ad]; if (!d) return null;
+    const anahtar = ad + JSON.stringify(dogrula(g));
+    if (dansOnbellek.has(anahtar)) return dansOnbellek.get(anahtar);
+    const k = hazirla(g);
+    const c = document.createElement('canvas'); c.width = d.n * S; c.height = S;
+    const ctx = c.getContext('2d');
+    d.kare.forEach((poz, i) => kare(k, poz).yaz(ctx, i * S, 0));
+    if (dansOnbellek.size > 120) dansOnbellek.delete(dansOnbellek.keys().next().value);
+    dansOnbellek.set(anahtar, c);
+    return c;
+  }
 
   function hazirla(g, mahkum = false) {
     const k = dogrula(g);
@@ -663,6 +752,8 @@
   window.YOKarakter = {
     SECENEK, PALET, VARSAYILAN, SABLON, SET, ANIM, SIRA, SEVIN_DY: [0, -5, -8, -1], dogrula, rastgele, kullanicidan, sheet,
     mahkumSheet: g => sheet(g, { mahkum: true }),
+    DANS, DANSLAR, dansSheet,
+    dansKare: (g, ad, i) => { const d = DANS[ad]; return d ? kare(hazirla(g), d.kare[((i % d.n) + d.n) % d.n]) : null; },
     kare: (g, poz, mahkum = false) => kare(hazirla(g, mahkum), poz),
   };
 })();
