@@ -25,7 +25,46 @@
   }
   function cikar(id) { const k = kisiler.get(id); if (!k) return; k.cikis = true; k.hedef = k.x < SAG / 2 ? -30 * O : SAG + 30 * O; }
   function balon(k, yazi, ms = 7000) { if (k) { k.balon = { yazi: String(yazi).slice(0, 70), bit: performance.now() + ms }; k.sallaBit = performance.now() + 2500; } }
-  function gecici(id, ad, ms) { const k = ekle(id, ad, null, { gecici: true }); setTimeout(() => cikar(id), ms); return k; }
+  function gecici(id, ad, ms, g) { const k = ekle(id, ad, g && typeof g === "object" ? g : null, { gecici: true }); setTimeout(() => cikar(id), ms); return k; }
+  // ---- şerit düellosu: iki karakter karşı karşıya, vuruşlar (POW!), kaybeden sersemler, kazanan zıplar + coin
+  const yazilar = [];   // {yazi, x, y, t0, renk}
+  const duellolar = [];
+  function duelloBasla(o, a, b) {
+    const vur = (Array.isArray(o.vurus) && o.vurus.length ? o.vurus.slice(0, 9) : ["a", "r", "a"]).map((v) => (v === "r" || v === 1 || v === "rakip" ? 1 : 0));
+    const kz = String(o.kazanan || o.ad || "").toLowerCase() === String(o.rakip || "").toLowerCase() ? 1 : 0;
+    if (vur[vur.length - 1] !== kz) vur.push(kz);
+    const cx = Math.max(30 * O, Math.min(SAG - 30 * O, (a.x + b.x) / 2 || SAG / 2));
+    const d = { a, b, vur, kz, coin: +(o.coin != null ? o.coin : o.bahis) || 0, t0: performance.now(), cx, ad: [o.ad || a.ad, o.rakip || b.ad] };
+    for (const [i, k] of [a, b].entries()) { k.duel = d; k.cikis = false; k.duelX = cx + (i ? 1 : -1) * 15 * O; }
+    balon(a, `⚔ ${d.ad[0]} vs ${d.ad[1]}!`, 3500);
+    duellolar.push(d);
+  }
+  function duelloGuncelle(now, dt) {
+    for (let i = duellolar.length - 1; i >= 0; i--) {
+      const d = duellolar[i], t = now - d.t0, ks = [d.a, d.b], HAZIR = 2600, VUR = 900, son = HAZIR + d.vur.length * VUR;
+      ks.forEach((k, j) => {
+        const hiz = 70 * O / 3 * dt / 1000 * 3, f = k.duelX - k.x;
+        if (Math.abs(f) > hiz) { k.x += Math.sign(f) * hiz; k.yon = Math.sign(f); k.hal = "yuru"; } else { k.x = k.duelX; k.yon = j ? -1 : 1; k.hal = "bekle"; }
+      });
+      if (t >= HAZIR && t < son) {
+        const n = Math.floor((t - HAZIR) / VUR);
+        if (d.son !== n) {
+          d.son = n; const at = ks[d.vur[n]], yer = ks[1 - d.vur[n]];
+          at.vurBas = now; yer.sarsBas = now;
+          const KEL = ["POW!", "BAM!", "PAT!", "ÇAT!", "BONK!", "ŞAK!"];
+          yazilar.push({ yazi: KEL[(n * 7 + d.vur.length) % KEL.length], x: (at.x + yer.x) / 2, y: ZEMIN - 26 * O, t0: now, renk: "#ffd23f" });
+        }
+      }
+      if (t >= son && !d.bitti) {
+        d.bitti = true; const kaz = ks[d.kz], kay = ks[1 - d.kz];
+        kaz.ziplaBas = now; kaz.ziplaBit = now + 3500;
+        kay.sersemBit = now + 3500;
+        balon(kaz, `🏆 ${kaz.ad} kazandı!${d.coin ? " +" + d.coin + " DavCoin" : ""}`, 6000);
+        yazilar.push({ yazi: "KO!", x: kay.x, y: ZEMIN - 30 * O, t0: now, renk: "#ff6a8a" });
+      }
+      if (t >= son + 4000) { ks.forEach((k) => { k.duel = null; k.hal = "bekle"; k.bekleBit = now + 1500; }); duellolar.splice(i, 1); }
+    }
+  }
   const adla = (ad) => kisiler.get("u:" + lc(ad));
 
   // ---- veri
@@ -39,15 +78,14 @@
   function olaylar(liste) {
     for (const o of liste || []) {
       if (!o || o.id == null || goruldu.has(o.id)) continue; goruldu.add(o.id);
-      if (ilk) continue;                       // açılışta eski olayları tekrar oynatma
+      if (ilk && !(Date.now() - (o.t || 0) < 30000)) continue;   // açılışta eski olayları tekrar oynatma (son 30 sn hariç)
       const ad = o.ad || "?", k = adla(ad), kim = (ms) => k || gecici(o.tur + ":" + o.id, ad, ms);
       switch (o.tur) {
         case "takip": balon(kim(40000), `${ad} aramıza katıldı!`); break;
         case "abone": case "hediye": balon(kim(50000), `🎉 ${ad} ${o.tur === "hediye" ? "abonelik hediye etti" : "abone oldu"}!`, 9000); break;
         case "duello": {
-          const a = kim(30000), b = adla(o.rakip) || gecici("duello2:" + o.id, o.rakip || "?", 30000), kz = o.kazanan || ad;
-          balon(a, `⚔ ${ad} vs ${o.rakip || "?"} → ${kz} kazandı!${o.coin || o.bahis ? " +" + (o.coin || o.bahis) : ""}`, 9000);
-          if (a && b) { b.hedef = Math.min(SAG - 40, Math.max(40, a.x + 18 * O)); a.hedef = a.x; }
+          const a = k || gecici("duello:" + o.id, ad, 40000, o.ga), b = adla(o.rakip) || gecici("duello2:" + o.id, o.rakip || "?", 40000, o.gb);
+          if (a && b && a !== b) duelloBasla(o, a, b);
           break;
         }
         case "cekilis": balon(kim(45000), `🎉 ${ad} çekilişi kazandı!${o.odul ? " " + String(o.odul).slice(0, 30) : ""}`, 10000); break;
@@ -83,7 +121,7 @@
     const now = performance.now(); k.ziplaBas = now; k.ziplaBit = now + ms; k.hal = "bekle"; k.hedef = k.x; k.bekleBit = Math.max(k.bekleBit, now + ms + 500);
     if (yazi) balon(k, yazi, ms + 1500);
   }
-  if (q.get("yerel") === "1") {
+  if (q.get("yerel") !== "0") {   // OBS'te kick-oyun açıksa bağlanır; yoksa 5 sn'de bir sessizce dener
     const adres = q.get("ws") || "ws://127.0.0.1:8780/ws";
     const baglan = () => {
       let ws; try { ws = new WebSocket(adres); } catch (e) { setTimeout(baglan, 5000); return; }
@@ -103,7 +141,9 @@
   // ---- hareket + çizim
   let son = performance.now();
   function guncelle(now, dt) {
+    duelloGuncelle(now, dt);
     for (const [id, k] of kisiler) {
+      if (k.duel) continue;
       if (k.hal === "bekle" || k.hal === "salla") {
         if (now > k.bekleBit) { k.hedef = Math.max(30, Math.min(SAG - 30, k.x + (R() < 0.5 ? -1 : 1) * (60 + R() * 380))); k.hal = "yuru"; }
         else k.hal = now < k.sallaBit ? "salla" : "bekle";
@@ -145,12 +185,23 @@
     for (const k of liste) {
       const zp = k.ziplaBit && now < k.ziplaBit, h = zp ? Math.abs(Math.sin((now - k.ziplaBas) / 260 * Math.PI)) * 9 * O : 0;
       k.zh = h;
-      YK.jenerikCiz(x, k.g, k.x, ZEMIN - h, { olcek: O, hal: zp ? "sevin" : k.hal, t: now + k.faz, yon: k.yon });
+      let dx = 0;
+      if (k.vurBas && now - k.vurBas < 320) dx = Math.sin((now - k.vurBas) / 320 * Math.PI) * 7 * O * k.yon;            // vuruşta öne atılır
+      if (k.sarsBas && now - k.sarsBas < 420) dx += Math.sin((now - k.sarsBas) / 40) * 2 * O;                          // darbe alınca sarsılır
+      const sersem = k.sersemBit && now < k.sersemBit;
+      YK.jenerikCiz(x, k.g, k.x + dx, ZEMIN - h, { olcek: O, hal: zp ? "sevin" : k.hal, t: now + k.faz, yon: sersem ? (Math.floor(now / 250) % 2 ? 1 : -1) : k.yon });
+      if (sersem) { x.fillStyle = "#ffd23f"; for (let s = 0; s < 3; s++) { const a = now / 300 + s * 2.1; x.fillRect(Math.round(k.x + Math.cos(a) * 7 * O), Math.round(ZEMIN - 33 * O + Math.sin(a) * 2 * O), O, O); } }
     }
     const fs = Math.max(11, Math.round(O * 4.2)), tepe = ZEMIN - 31 * O;
     for (const k of liste) {
       const ly = yaziKutu(k.ad, k.x, tepe, fs, k.gecici ? "#ffd23f" : "#ffffff", "rgba(10,12,26,.6)");
       if (k.balon && now < k.balon.bit) yaziKutu(k.balon.yazi, k.x, ly - 4, Math.round(fs * 1.1), "#1a1236", "rgba(255,241,168,.95)");
+    }
+    for (let i = yazilar.length - 1; i >= 0; i--) {
+      const y = yazilar[i], u = (now - y.t0) / 900; if (u >= 1) { yazilar.splice(i, 1); continue; }
+      const fs = Math.round(O * 7 * (1 + 0.3 * Math.sin(Math.min(1, u * 3) * Math.PI)));
+      x.save(); x.globalAlpha = 1 - u * u; x.font = `600 ${fs}px "Pixelify Sans", monospace`; x.textAlign = "center"; x.textBaseline = "middle";
+      x.lineWidth = Math.max(3, O * 1.5); x.strokeStyle = "#1a1236"; x.strokeText(y.yazi, y.x, y.y - u * 10 * O); x.fillStyle = y.renk; x.fillText(y.yazi, y.x, y.y - u * 10 * O); x.restore();
     }
     cagri();
     requestAnimationFrame(ciz);
@@ -159,6 +210,7 @@
   if (q.get("test") === "1") {
     ["kanki", "davoltafan", "zeyno", "mert41", "pikselci", "gececi", "kahveci", "elifx", "neonkedi", "tuna"].forEach((a, i) => { const k = ekle("t:" + a, a, null); k.x = 60 + i * (SAG - 120) / 9; k.hal = "bekle"; k.bekleBit = performance.now() + R() * 4000; });
     setTimeout(() => balon([...kisiler.values()][2], "🎉 zeyno abone oldu!", 30000), 500);
+    if (q.get("duello") === "1") setTimeout(() => { const v = [...kisiler.values()]; duelloBasla({ ad: v[3].ad, rakip: v[4].ad, kazanan: v[4].ad, vurus: ["a", "r", "a", "r", "r"], coin: 48 }, v[3], v[4]); }, 300);
   } else { aktifler(); setInterval(aktifler, 10000); }
   setTimeout(() => location.reload(), 4 * 3600 * 1000);   // uzun yayında tazele
   requestAnimationFrame(ciz);
