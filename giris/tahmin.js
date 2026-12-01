@@ -79,8 +79,8 @@ export async function tahmin(req, env, url, { verify, cors, okOrigin, ip }) {
     const b = await req.json().catch(() => ({}));
     const id = parseInt(b.oyun, 10);
     if (!Number.isFinite(id) || id <= 0) return json({ ok: false, err: "sec" }, c, 400);
-    // Sadece havuzdaki oyunlar tahmin edilebilir
-    if (!(await env.DB.prepare("SELECT 1 FROM tahmin_gun WHERE oyun=? LIMIT 1").bind(id).first())) return json({ ok: false, err: "sec" }, c, 400);
+    // Sadece listedeki oyunlar tahmin edilebilir (takvimdekiler + tahmin_ek: cevap olmayan ama seçilebilen oyunlar)
+    if (!(await env.DB.prepare("SELECT 1 FROM tahmin_gun WHERE oyun=? UNION ALL SELECT 1 FROM tahmin_ek WHERE oyun=? LIMIT 1").bind(id, id).first())) return json({ ok: false, err: "sec" }, c, 400);
 
     // Girişsiz: durum istemcide; sunucu sadece değerlendirir (IP başına günlük sınır)
     if (!s || !s.id) {

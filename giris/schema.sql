@@ -70,3 +70,5 @@ CREATE TABLE IF NOT EXISTS tahmin_ip (gun TEXT NOT NULL, ipk TEXT NOT NULL, tahm
 -- Son ganimetler akışı (herkese açık, 1 gün tutulur): kampta başkalarının tuttuğu
 CREATE TABLE IF NOT EXISTS ganimet_akis (t INTEGER NOT NULL, ad TEXT NOT NULL, tur TEXT NOT NULL, esya TEXT NOT NULL, nadir INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS ganimet_akis_t ON ganimet_akis(t);
+-- Pikselli: listede seçilebilen ama cevap olmayan oyunlar (kapağı yazıdan arınamayanlar)
+CREATE TABLE IF NOT EXISTS tahmin_ek (oyun INTEGER PRIMARY KEY, ad TEXT NOT NULL);

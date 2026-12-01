@@ -105,8 +105,14 @@
       resimSrc = src;
       ctx.clearRect(0, 0, cv.width, cv.height);
       ctx.imageSmoothingEnabled = !!tam;   // seviyelerde keskin kareler, tam görselde yumuşak
-      const s = Math.min(im.width, im.height), sx = (im.width - s) / 2, sy = (im.height - s) / 2;
-      ctx.drawImage(im, sx, sy, s, s, 0, 0, cv.width, cv.height);
+      if (tam) {   // oyun bitti: kapağın tamamı, kareye sığdırılmış
+        const k = Math.min(cv.width / im.width, cv.height / im.height), w = im.width * k, h = im.height * k;
+        ctx.fillStyle = "#05070f"; ctx.fillRect(0, 0, cv.width, cv.height);
+        ctx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+      } else {
+        const s = Math.min(im.width, im.height), sx = (im.width - s) / 2, sy = (im.height - s) / 2;
+        ctx.drawImage(im, sx, sy, s, s, 0, 0, cv.width, cv.height);
+      }
       $("tYukle").hidden = true;
       const tv = cv.parentElement; tv.classList.remove("parla"); void tv.offsetWidth; tv.classList.add("parla");
     };
