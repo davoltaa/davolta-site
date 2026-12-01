@@ -204,6 +204,7 @@ def main():
         elif s >= 7: give(disp.get(k, k), "seri7", str(s))
 
     # 4) Ayın 1.'si / kürsü: tamamlanmış her ay (ayın 1'i ve sonraki ayın 1'i görüntüsü varsa)
+    ay_sira = {}  # biten ay -> [1., 2., 3.] (DavCoin ödülü için sıralı)
     months = sorted({d.replace(day=1) for d in dates})
     for m in months:
         nxt = (m.replace(day=28) + datetime.timedelta(days=4)).replace(day=1)
@@ -223,6 +224,7 @@ def main():
         rows.sort(reverse=True)
         rows = [r for r in rows if r[0] > 0][:3]
         label = m.strftime("%Y-%m")
+        ay_sira[label] = [B[k]["name"] for _, k in rows]
         for i, (_, k) in enumerate(rows):
             give(B[k]["name"], "ay1" if i == 0 else "aykursu", label)
 
@@ -292,6 +294,7 @@ def main():
         "defs": {k: {"i": v[0], "tr": v[1], "en": v[2], "dtr": v[3], "den": v[4], "f": FAMILY.get(k, k)} for k, v in DEFS.items()},
         "users": out_users,
         "stats": stats,
+        "ay_sira": ay_sira,
         "mesaj_baslangic": out_meta_mesaj,  # mesaj sayımının başladığı ay
     }
     # Rozetler her seferinde baştan hesaplanır; girdilerden biri eski/hatalıysa "eski" işaretlenir

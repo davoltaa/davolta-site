@@ -11,22 +11,23 @@
   const G = () => window.DV_GIRIS;
   const lc = (s) => String(s || "").toLowerCase();
   const T = {
-    tr: { h: "Kamp.", gir: "🏕️ Kampa gir →", p: "Kampın ateşi yanıyor. Karakterini oluşturan herkes burada; yayın açılınca ekran başına toplanıyoruz.", olustur: "🎮 Karakterini oluştur", duzenle: "Karakterini düzenle", izle: "Kick'te izle →", sayi: (n) => n + " kişi kampta", bos: "Kamp henüz boş. İlk karakteri sen oluştur!" },
-    en: { h: "The Camp.", gir: "🏕️ Enter the camp →", p: "The campfire is lit. Everyone who made a character hangs out here; when the stream starts, we gather at the screen.", olustur: "🎮 Create your character", duzenle: "Edit your character", izle: "Watch on Kick →", sayi: (n) => n + " at the camp", bos: "The camp is empty. Be the first to make a character!" },
+    tr: { h: "Kamp.", gir: "🏕️ Kampa gir →", p: "Kampın ateşi yanıyor. Karakterini oluşturan herkes burada; yayın açılınca ekran başına toplanıyoruz.", olustur: "🎮 Karakterini oluştur", duzenle: "Karakterini düzenle", izle: "Kick'te izle →", sayi: (n) => "🟢 " + n + " kişi şu an kampta", bos: "Şu an kimse kampta değil. Gir, ateşi yakan sen ol!", cadir: "⛺ Çadırda uyuyanlar" },
+    en: { h: "The Camp.", gir: "🏕️ Enter the camp →", p: "The campfire is lit. Everyone who made a character hangs out here; when the stream starts, we gather at the screen.", olustur: "🎮 Create your character", duzenle: "Edit your character", izle: "Watch on Kick →", sayi: (n) => "🟢 " + n + " at the camp now", bos: "Nobody at the camp right now. Come light the fire!", cadir: "⛺ Asleep in the tents" },
   };
   const t = () => T[document.documentElement.lang === "en" ? "en" : "tr"];
 
   const TAM = kap.dataset.mod === "tam";   // kamp.html: büyük dünya; ana sayfa: küçük kamp + "Kampa gir"
   kap.innerHTML = `<div class="wrap"><div class="head"><h2 id="yo_h"></h2><p id="yo_p" class="yo-alt"></p></div>
     <div class="yo-kutu"><canvas id="yoSahne" aria-label="Yayın Odası sahnesi"></canvas>
-      <div class="yo-ust"><span class="yo-sayi" id="yoSayi"></span><span class="yo-sayi yo-aktif" id="yoAktif"></span></div></div>
+      <div class="yo-ust"><span class="yo-sayi" id="yoSayi"></span></div></div>
+    <div class="yo-cadir" id="yoCadir"></div>
     <div class="yo-dugmeler">${TAM ? "" : '<a class="btn ghost yo-ana" id="yoGir" href="kamp.html"></a>'}<a class="btn ghost${TAM ? " yo-ana" : ""}" id="yoOlustur" href="karakter.html"></a><a class="btn ghost" id="yoIzle" href="https://kick.com/davoltaa" target="_blank" rel="noopener"></a></div></div>`;
   const st = document.createElement("style");
   st.textContent = `.yo-kutu{position:relative;border-radius:var(--r,18px);overflow:hidden;border:1px solid var(--line);box-shadow:0 0 40px rgba(54,229,211,.08)}
 #yoSahne{display:block;width:100%;height:clamp(220px,34vw,360px);image-rendering:pixelated;background:#0b0f1e}
 .yo-ust{position:absolute;left:12px;top:10px;display:flex;gap:8px;pointer-events:none}
 .yo-sayi{font:600 12.5px var(--body);background:rgba(10,13,26,.75);color:var(--accent2);padding:4px 10px;border-radius:999px;border:1px solid rgba(54,229,211,.35)}
-.yo-sayi:empty{display:none}.yo-aktif{color:#7bf04a;border-color:rgba(123,240,74,.45);max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.yo-alt{color:var(--muted);max-width:60ch}
+.yo-sayi:empty{display:none}.yo-cadir{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border-radius:12px;background:rgba(10,13,26,.55);border:1px dashed rgba(140,151,196,.35)}.yo-cadir:empty{display:none}.yo-cadir-b{font:600 12.5px var(--body);color:var(--muted)}.yo-cadir-l{display:flex;gap:4px;flex-wrap:wrap}.yo-cadir-l canvas{width:28px;height:28px;image-rendering:pixelated;border-radius:7px;background:#0b1020;opacity:.55;filter:grayscale(.5);transition:opacity .2s}.yo-cadir-l a:hover canvas{opacity:1;filter:none}.yo-alt{color:var(--muted);max-width:60ch}
 .yo-dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .yo-ana{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg)}`;
   document.head.appendChild(st);
@@ -46,44 +47,69 @@
   yazilar();
 
   const resim = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  // Sahnede SADECE o an sitede aktif olanlar (nabız, /aktifler). Karakteri olup aktif olmayanlar altta "⛺ Çadırda uyuyanlar".
+  const kar = new Map();   // ad_küçük → { ad, g }
+  let aktifSet = new Set();
+  async function karakterGetir(adlar) {
+    const eksik = adlar.filter((k) => !kar.has(k));
+    if (!eksik.length) return;
+    try {
+      const r = await fetch(API + "/karakterler?u=" + encodeURIComponent(eksik.slice(0, 40).join(",")));
+      const j = r.ok ? await r.json() : { items: {} };
+      eksik.forEach((k) => { const g = (j.items || {})[k]; if (g) kar.set(k, { ad: k, g }); });
+    } catch (e) {}
+  }
   async function kur() {
     const [atlas, efekt] = await Promise.all([resim("yayin-odasi/sprites/karakterler.png"), resim("yayin-odasi/sprites/efektler.png")]);
     const Sinif = (TAM && window.KampDunyasi) || window.YayinSahnesi;
     sahne = new Sinif(document.getElementById("yoSahne"), { meta: window.YO_META, atlas, efekt, adlar: true });
     window.YO_SAHNE = sahne;
-    let liste = [];
-    try { const r = await fetch(API + "/karakterler?son=40"); if (r.ok) liste = (await r.json()).items || []; } catch (e) {}
-    for (const k of liste) sahne.ekle({ id: "u:" + lc(k.ad), ad: k.ad, gorunum: k.g });
-    // Giriş yaptıysan kendin (listede yoksa ya da değiştiyse en güncel halin)
+    // Bütün karakterler (çadır şeridi için): son 60
+    try { const r = await fetch(API + "/karakterler?son=60"); if (r.ok) ((await r.json()).items || []).forEach((k) => kar.set(lc(k.ad), { ad: k.ad, g: k.g })); } catch (e) {}
+    // Giriş yaptıysan sen hemen sahnedesin (nabzın birkaç saniye içinde gelir)
     const me = G() && G().me();
     if (me) {
       try {
         const r = await fetch(API + "/karakter", { headers: { Authorization: "Bearer " + G().tok() } });
         const j = r.ok ? await r.json() : {};
-        if (j.g) { kendim = j.g; sahne.cikar("u:" + lc(me.n)); sahne.ekle({ id: "u:" + lc(me.n), ad: me.n, gorunum: j.g, kenardan: true, ben: true }); }
+        if (j.g) { kendim = j.g; kar.set(lc(me.n), { ad: me.n, g: j.g }); aktifSet.add(lc(me.n)); sahne.ekle({ id: "u:" + lc(me.n), ad: me.n, gorunum: j.g, kenardan: true, ben: true }); }
       } catch (e) {}
     }
-    // Ayın ilk 3'ü taç takar (sıralama verisi varsa)
-    const D = window.DAVOLTA || {}, M = (D.periods || {}).month || {};
-    const ilk = ((M.ok ? M.top : D.loyal) || []).slice(0, 3).map((x) => "u:" + lc(x.name)).filter((id) => sahne.kisiler.has(id));
-    if (ilk.length) sahne.ilkUc(ilk);
-    yazilar(sahne.kisiler.size);
+    await aktifler();
     ekran(); setInterval(ekran, 60000);
-    aktifler(); setInterval(aktifler, 30000);
+    setInterval(aktifler, 30000);
   }
-  // Sitede o an aktif olanlar: sahnede belirgin (motor destekliyorsa sahne.aktif), üstte yeşil şerit
-  let aktifSet = new Set();
   async function aktifler() {
     let adlar = [];
     try { const r = await fetch(API + "/aktifler"); if (r.ok) adlar = (await r.json()).items || []; } catch (e) { return; }
-    const yeni = new Set(adlar.map(lc));
-    if (sahne && typeof sahne.aktif === "function") {
-      for (const k of yeni) if (!aktifSet.has(k)) sahne.aktif("u:" + k, true);
-      for (const k of aktifSet) if (!yeni.has(k)) sahne.aktif("u:" + k, false);
+    const me = G() && G().me(), benK = me ? lc(me.n) : null;
+    const yeni = new Set(adlar.map(lc)); if (benK && kendim) yeni.add(benK);
+    await karakterGetir([...yeni]);
+    if (sahne) {
+      for (const k of yeni) if (!sahne.kisiler.has("u:" + k) && kar.has(k)) { const x = kar.get(k); sahne.ekle({ id: "u:" + k, ad: x.ad, gorunum: x.g, kenardan: true, ben: k === benK }); if (typeof sahne.aktif === "function") sahne.aktif("u:" + k, true); }
+      for (const id of [...sahne.kisiler.keys()]) { const k = id.slice(2); if (!yeni.has(k)) sahne.cikar(id); }
+      // Ayın ilk 3'ü taç takar (sahnedeyse)
+      const D = window.DAVOLTA || {}, M = (D.periods || {}).month || {};
+      const ilk = ((M.ok ? M.top : D.loyal) || []).slice(0, 3).map((x) => "u:" + lc(x.name)).filter((id) => sahne.kisiler.has(id));
+      if (ilk.length) sahne.ilkUc(ilk);
     }
     aktifSet = yeni;
-    const el = document.getElementById("yoAktif");
-    if (el) el.textContent = adlar.length ? (document.documentElement.lang === "en" ? "🟢 Online now: " : "🟢 Şu an sitede: ") + adlar.slice(0, 8).join(", ") + (adlar.length > 8 ? " +" + (adlar.length - 8) : "") : "";
+    yazilar(sahne ? sahne.kisiler.size : 0);
+    cadir();
+  }
+  // Çadır şeridi: karakteri olup şu an sitede olmayanlar (uyuyan kafalar, tıklayınca profil)
+  function cadir() {
+    const el = document.getElementById("yoCadir"); if (!el || !window.YOAvatar) return;
+    const uyuyan = [...kar.entries()].filter(([k]) => !aktifSet.has(k));
+    const x = t();
+    if (!uyuyan.length) { el.innerHTML = ""; return; }
+    el.innerHTML = `<span class="yo-cadir-b">${x.cadir} · ${uyuyan.length}</span><div class="yo-cadir-l"></div>`;
+    const l = el.querySelector(".yo-cadir-l");
+    uyuyan.slice(0, 40).forEach(([k, v]) => {
+      const a = document.createElement("a"); a.href = "profil.html?u=" + encodeURIComponent(v.ad); a.title = v.ad + " 💤";
+      const c = document.createElement("canvas"); c.width = 32; c.height = 32; c.getContext("2d").drawImage(window.YOAvatar.kafa(v.g), 0, 0);
+      a.append(c); l.append(a);
+    });
   }
   async function ekran() {
     try { const r = await fetch(API + "/canli"); const d = await r.json(); sahne && sahne.ekran({ canli: !!d.live, kare: d.kare || null }); } catch (e) {}

@@ -3,6 +3,7 @@ import { bildirim, bildirimCron } from "./bildirim.js";
 import { yonetim, takipciCron } from "./yonetim.js";
 import { karakterApi } from "./karakter_api.js";
 import { aktif } from "./aktif.js";
+import { ekonomi, ekonomiCron } from "./ekonomi.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -93,7 +94,7 @@ const cok = (req) => new Response('{"ok":false,"err":"yavas"}', { status: 429, h
 export default {
   // Dakikada bir: yayın açıldıysa abonelere bildirim
   async scheduled(event, env, ctx) {
-    if (event.cron === "0 4 * * *") ctx.waitUntil(takipciCron(env));
+    if (event.cron === "0 4 * * *") ctx.waitUntil(Promise.all([takipciCron(env), ekonomiCron(env)]));
     else ctx.waitUntil(bildirimCron(env, canliDurum));
   },
   async fetch(req, env, ctx) {
@@ -220,6 +221,9 @@ async function handle(req, env) {
 
     // 9) Yönetim paneli + site içeriği (takvim, yazılar)
     if (url.pathname === "/icerik" || url.pathname === "/takipci" || url.pathname.startsWith("/yonetim/")) return yonetim(req, env, url, helpers);
+
+    // 12) DavCoin: cüzdan ve dükkân
+    if (url.pathname === "/cuzdan" || url.pathname === "/satin-al") return ekonomi(req, env, url, helpers);
 
     // 11) Sitede aktiflik (nabız) ve aktifler listesi
     if (url.pathname === "/nabiz" || url.pathname === "/aktifler") return aktif(req, env, url, { ...helpers, canliDurum });

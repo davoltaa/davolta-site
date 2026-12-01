@@ -37,3 +37,8 @@ CREATE TABLE IF NOT EXISTS acik (
 -- Sitede aktiflik (nabız) + yayın açıkken sitede izleme süresi (saniye, birikimli; DavCoin hesabı buradan okur)
 CREATE TABLE IF NOT EXISTS aktif (uid TEXT PRIMARY KEY, ad TEXT NOT NULL, son INTEGER NOT NULL, izle_sn INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS aktif_son ON aktif(son);
+-- DavCoin: cüzdan (Kick adı), hareket defteri (ref tekil → aynı kazanç iki kez yazılmaz), ekonomi durumu
+CREATE TABLE IF NOT EXISTS cuzdan (ad_lc TEXT PRIMARY KEY, bakiye INTEGER NOT NULL DEFAULT 0, toplam INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS hareket (ref TEXT PRIMARY KEY, ad_lc TEXT NOT NULL, miktar INTEGER NOT NULL, sebep TEXT NOT NULL, at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS hareket_ad ON hareket(ad_lc, at);
+CREATE TABLE IF NOT EXISTS eko (anahtar TEXT PRIMARY KEY, deger TEXT);

@@ -11,6 +11,8 @@ const kural = {
   kilitli: Object.fromEntries(Object.entries(Y.SECENEK).map(([k, l]) => [k, l.filter((s) => s[2]).map((s) => s[0])])),
   renk: JSON.parse(renk.replace(/'/g, '"')),
   varsayilan: Y.VARSAYILAN,
+  // Takımlar: sadece içindeki kilitli parçalar (dükkânda komple satılır)
+  setler: Object.fromEntries(Object.entries(Y.SET).map(([ad, p]) => [ad, Object.entries(p).filter(([alan, id]) => typeof id === "string" && !id.startsWith("#") && (Y.SECENEK[alan] || []).some((x) => x[0] === id && x[2])).map(([alan, id]) => alan + ":" + id)])),
 };
 fs.writeFileSync(new URL("./karakter_kural.js", import.meta.url),
   "// OTOMATİK ÜRETİLDİ (karakter_kural_uret.mjs) — elle değiştirme. Kaynak: yayin-odasi/karakter.js\nexport const KURAL = " + JSON.stringify(kural, null, 1) + ";\n");

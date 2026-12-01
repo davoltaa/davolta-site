@@ -1,0 +1,132 @@
+// DavCoin ekonomisi. Kural: SADECE 2 Aralık 2026 06:00 (TR) sonrası kazanılır; geçmişe coin/parça yok.
+// Cüzdan Kick adına (küçük harf) tutulur: kazanç kaynakları (sohbet, abonelik, sıralama) adla gelir.
+//   GET  /cuzdan       (giriş) → bakiye, son hareketler, dükkân (fiyatlar, setler, sahip olunanlar)
+//   POST /satin-al     (giriş) → {parca:"alan:id"} ya da {set:"Aşçı"}; bakiye yeterliyse düşer, parçalar açılır
+//   ekonomiCron(env)   (her sabah) → siteden günlük verileri okuyup coin yazar. Her kazanç "ref" ile bir kez yazılır.
+import { KURAL } from "./karakter_kural.js";
+
+export const BASLANGIC = Date.parse("2026-12-02T03:00:00Z");   // 2 Aralık 06:00 TR
+export const KAZANC = {
+  mesaj: 1, mesajTavan: 30,        // sohbet: mesaj başına 1, günde en fazla 30
+  yoklama: 10, yoklamaMin: 3,      // o gün en az 3 mesaj → +10
+  izle10dk: 5,                     // yayın açıkken sitede izleme: 10 dakikada 5 (saatte 30)
+  abone: 300, hediye: 150,         // abone / yeniden abone, hediye abonelik başına
+  ay: [1000, 600, 400],            // ayın 1., 2., 3.'sü
+  hosgeldin: 100,                  // ilk karakter kaydı
+};
+// Dükkân: setler sadece komple (5000). Kedi seti küçük olduğu için parçaları tek tek satılır.
+export const FIYAT = {
+  "sapka:kedi": 300, "sirt:kuyruk": 300, "sapka:tilki": 300, "sac:ibik": 300,
+  "sapka:boynuz": 800, "gozluk:vizor": 800, "boyun:madalyon": 800, "el:kalkan": 800,
+};
+export const SET_FIYAT = 5000;
+export const SATILIK_SET = ["Aşçı", "Büyücü", "Şövalye", "Korsan"];
+
+const SITE = "https://davoltamedia.com";
+const json = (d, cors, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors } });
+
+// Coin yaz: aynı ref ikinci kez yazılmaz. true = yeni yazıldı
+export async function coinYaz(env, ad, miktar, sebep, ref) {
+  const k = String(ad).toLowerCase();
+  const r = await env.DB.prepare("INSERT OR IGNORE INTO hareket(ref, ad_lc, miktar, sebep, at) VALUES (?,?,?,?,?)").bind(ref, k, miktar, sebep, new Date().toISOString()).run();
+  if (!r.meta || !r.meta.changes) return false;
+  await env.DB.prepare("INSERT INTO cuzdan(ad_lc, bakiye, toplam) VALUES (?,?,?) ON CONFLICT(ad_lc) DO UPDATE SET bakiye=bakiye+excluded.bakiye, toplam=toplam+excluded.toplam")
+    .bind(k, miktar, Math.max(0, miktar)).run();
+  return true;
+}
+
+// Sitedeki "window.X = {...};" dosyasından ilk JSON değerini güvenle çıkarır (dizgi içindeki ; ve } bozmaz)
+export function ilkDeger(t) {
+  const i = t.indexOf("="); if (i < 0) return null;
+  let j = i + 1; while (/s/.test(t[j] || "")) j++;
+  if (t.startsWith("null", j)) return null;
+  let derin = 0, dizgi = false, kac = false;
+  for (let k = j; k < t.length; k++) {
+    const ch = t[k];
+    if (dizgi) { if (kac) kac = false; else if (ch === "\\") kac = true; else if (ch === '"') dizgi = false; continue; }
+    if (ch === '"') dizgi = true; else if (ch === "{" || ch === "[") derin++;
+    else if (ch === "}" || ch === "]") { derin--; if (derin === 0) { try { return JSON.parse(t.slice(j, k + 1)); } catch { return null; } } }
+  }
+  return null;
+}
+async function siteJs(yol) {
+  const r = await fetch(SITE + "/" + yol + "?t=" + Date.now(), { headers: { "Cache-Control": "no-cache" } });
+  return r.ok ? ilkDeger(await r.text()) : null;
+}
+const durumAl = async (env, k) => JSON.parse((await env.DB.prepare("SELECT deger FROM eko WHERE anahtar=?").bind(k).first("deger")) || "null");
+const durumYaz = (env, k, v) => env.DB.prepare("INSERT INTO eko(anahtar, deger) VALUES (?,?) ON CONFLICT(anahtar) DO UPDATE SET deger=excluded.deger").bind(k, JSON.stringify(v)).run();
+
+export async function ekonomiCron(env) {
+  if (Date.now() < BASLANGIC) return { atla: "baslamadi" };
+  const gun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10), rapor = { gun, yazilan: 0 };
+  // 1) Sohbet: mesajlar.js ay içinde birikimli. Dünkü değerden fark = son yayın(lar)ın mesajı.
+  const msg = await siteJs("mesajlar.js");
+  if (msg && msg.month && msg.users) {
+    const anahtar = "msg:" + msg.month, onceki = await durumAl(env, anahtar);
+    if (onceki) {   // ayın ilk görüntüsü sadece taban olur (geçmiş sayılmaz)
+      for (const [ad, n] of Object.entries(msg.users)) {
+        const fark = (+n || 0) - (+onceki[ad.toLowerCase()] || 0);
+        if (fark <= 0) continue;
+        if (await coinYaz(env, ad, Math.min(fark, KAZANC.mesajTavan) * KAZANC.mesaj, "sohbet", `msg:${gun}:${ad.toLowerCase()}`)) rapor.yazilan++;
+        if (fark >= KAZANC.yoklamaMin && await coinYaz(env, ad, KAZANC.yoklama, "yoklama", `yok:${gun}:${ad.toLowerCase()}`)) rapor.yazilan++;
+      }
+    }
+    await durumYaz(env, anahtar, Object.fromEntries(Object.entries(msg.users).map(([a, n]) => [a.toLowerCase(), +n || 0])));
+  }
+  // 2) Abonelik ve hediye: son yayın özeti (yayın başına bir kez, başlama zamanı 2 Aralık sonrası olmalı)
+  const sy = await siteJs("yildizlar.js");
+  if (sy && sy.basladi && sy.basladi * 1000 >= BASLANGIC) {
+    for (const a of sy.aboneler || []) if (a.kullanici && await coinYaz(env, a.kullanici, KAZANC.abone, "abone", `abone:${sy.basladi}:${a.kullanici.toLowerCase()}`)) rapor.yazilan++;
+    for (const h of sy.abonelik_hediye_edenler || []) if (h.kullanici && await coinYaz(env, h.kullanici, KAZANC.hediye * (+h.sayi || 1), "hediye", `hediye:${sy.basladi}:${h.kullanici.toLowerCase()}`)) rapor.yazilan++;
+  }
+  // 3) Ayın 1-2-3'ü: rozetler.js "ay_sira" (biten aylar, sıralı). Sadece Aralık 2026 ve sonrası.
+  const rz = await siteJs("rozetler.js");
+  for (const [ay, l] of Object.entries((rz && rz.ay_sira) || {})) {
+    if (ay < "2026-12") continue;
+    for (let i = 0; i < Math.min(3, l.length); i++) if (await coinYaz(env, l[i], KAZANC.ay[i], "ayin" + (i + 1), `ay:${ay}:${String(l[i]).toLowerCase()}`)) rapor.yazilan++;
+  }
+  // 4) Sitede izleme: aktif.izle_sn her 600 sn = 5 coin; kalan saniye taşınır
+  const rows = (await env.DB.prepare("SELECT uid, ad, izle_sn FROM aktif WHERE izle_sn >= 600").all()).results || [];
+  for (const r of rows) {
+    const dilim = Math.floor(r.izle_sn / 600);
+    await env.DB.prepare("UPDATE aktif SET izle_sn = izle_sn - ? WHERE uid=?").bind(dilim * 600, r.uid).run();
+    if (await coinYaz(env, r.ad, dilim * KAZANC.izle10dk, "izleme", `izle:${gun}:${r.uid}:${Date.now()}`)) rapor.yazilan++;
+  }
+  console.log("ekonomi:", JSON.stringify(rapor));
+  return rapor;
+}
+
+export async function ekonomi(req, env, url, { verify, cors, okOrigin, secret, adminId }) {
+  const c = cors(req);
+  const s = await verify((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), secret);
+  if (!s || !s.id) return json({ ok: false, err: "giris" }, c, 401);
+  const uid = String(s.id), ad = String(s.n).toLowerCase(), hepsi = !!adminId && uid === adminId;
+  const acik = new Set(((await env.DB.prepare("SELECT parca FROM acik WHERE uid=?").bind(uid).all()).results || []).map((r) => r.parca));
+  const cuz = async () => (await env.DB.prepare("SELECT bakiye, toplam FROM cuzdan WHERE ad_lc=?").bind(ad).first()) || { bakiye: 0, toplam: 0 };
+
+  if (url.pathname === "/cuzdan" && req.method === "GET") {
+    const son = (await env.DB.prepare("SELECT miktar, sebep, at FROM hareket WHERE ad_lc=? ORDER BY at DESC LIMIT 15").bind(ad).all()).results || [];
+    const setler = SATILIK_SET.map((n) => ({ ad: n, parcalar: KURAL.setler[n] || [], fiyat: SET_FIYAT }));
+    return json({ ok: true, ...(await cuz()), son, fiyat: FIYAT, setler, acik: hepsi ? "hepsi" : [...acik], kazanc: KAZANC, baslangic: BASLANGIC }, c);
+  }
+  if (url.pathname === "/satin-al" && req.method === "POST") {
+    if (!okOrigin(req.headers.get("Origin"))) return json({ ok: false }, c, 403);
+    if (hepsi) return json({ ok: false, err: "zaten" }, c, 409);
+    const b = await req.json().catch(() => ({}));
+    let parcalar, fiyat, ref;
+    if (b.set && SATILIK_SET.includes(b.set)) { parcalar = (KURAL.setler[b.set] || []).filter((p) => !acik.has(p)); fiyat = SET_FIYAT; ref = "al:set:" + b.set; }
+    else if (b.parca && FIYAT[b.parca]) { parcalar = acik.has(b.parca) ? [] : [b.parca]; fiyat = FIYAT[b.parca]; ref = "al:" + b.parca; }
+    else return json({ ok: false, err: "yok" }, c, 400);
+    if (!parcalar.length) return json({ ok: false, err: "zaten" }, c, 409);
+    // Bakiyeyi tek adımda ve koşullu düş (aynı anda iki satın alma bakiyeyi eksiye düşüremez)
+    const r = await env.DB.prepare("UPDATE cuzdan SET bakiye = bakiye - ? WHERE ad_lc=? AND bakiye >= ?").bind(fiyat, ad, fiyat).run();
+    if (!r.meta || !r.meta.changes) return json({ ok: false, err: "yetersiz", ...(await cuz()) }, c, 402);
+    const now = new Date().toISOString();
+    await env.DB.batch([
+      env.DB.prepare("INSERT OR IGNORE INTO hareket(ref, ad_lc, miktar, sebep, at) VALUES (?,?,?,?,?)").bind(ref + ":" + uid + ":" + Date.now(), ad, -fiyat, "satin-al", now),
+      ...parcalar.map((p) => env.DB.prepare("INSERT OR IGNORE INTO acik(uid, parca, kaynak, at) VALUES (?,?,?,?)").bind(uid, p, "dukkan", now)),
+    ]);
+    return json({ ok: true, acilan: parcalar, ...(await cuz()) }, c);
+  }
+  return json({ ok: false }, c, 404);
+}

@@ -181,5 +181,36 @@ export const KURAL = {
   "sirtR": "#d68b3a",
   "yuz": "yok",
   "el": "yok"
+ },
+ "setler": {
+  "Aşçı": [
+   "sapka:asci",
+   "ust:asci",
+   "alt:kareli",
+   "el:kepce"
+  ],
+  "Büyücü": [
+   "sapka:buyucu",
+   "ust:cubbe",
+   "ayak:sivri",
+   "el:asa"
+  ],
+  "Şövalye": [
+   "sapka:kask",
+   "ust:zirh",
+   "alt:zirhalt",
+   "ayak:demir",
+   "el:kilic",
+   "sirt:pelerin"
+  ],
+  "Korsan": [
+   "sapka:korsan",
+   "el:kilic",
+   "gozluk:bant"
+  ],
+  "Kedi": [
+   "sapka:kedi",
+   "sirt:kuyruk"
+  ]
  }
 };

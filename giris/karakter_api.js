@@ -6,6 +6,7 @@
 //   GET    /karakterler?son=40   (herkes) → son kaydedilen karakterler (Yayın Odası sahnesi için)
 // İzin listesi karakter.js'ten otomatik üretilir (karakter_kural.js). Gizli "mahkum" parçası listede yok → reddedilir.
 import { KURAL } from "./karakter_kural.js";
+import { coinYaz, KAZANC, BASLANGIC } from "./ekonomi.js";
 
 const MAX_BAYT = 1024;
 const RENK = /^#[0-9a-fA-F]{6}$/;
@@ -85,6 +86,8 @@ export async function karakterApi(req, env, url, { verify, cors, okOrigin, secre
     if (!d.ok) return json({ ok: false, err: d.hata, alan: d.alan, parca: d.parca }, c, 400);
     await env.DB.prepare("INSERT INTO karakter(uid, ad, ad_lc, json, at) VALUES (?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET ad=excluded.ad, ad_lc=excluded.ad_lc, json=excluded.json, at=excluded.at")
       .bind(uid, s.n, String(s.n).toLowerCase(), JSON.stringify(d.ok), new Date().toISOString()).run();
+      // Hoş geldin: ilk karakter kaydında bir kez (2 Aralık sonrası)
+      if (Date.now() >= BASLANGIC) await coinYaz(env, s.n, KAZANC.hosgeldin, "hosgeldin", "hos:" + uid).catch(() => {});
     return json({ ok: true, g: d.ok }, c);
   }
   if (m === "DELETE") {
