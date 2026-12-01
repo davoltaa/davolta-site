@@ -25,7 +25,7 @@
     const D=window.DAVOLTA_ALL;
     if(D&&Array.isArray(D.items)){
       ITEMS=D.items.filter(i=>i&&typeof i==="object"&&TYPES.includes(i.t)&&safeUrl(i.url)).map(i=>{ const str=v=>typeof v==="string"?v.slice(0,200):"";
-        const x={t:i.t,url:safeUrl(i.url),img:safeUrl(i.img),title:str(i.title),game:str(i.game).slice(0,60),by:str(i.by).slice(0,40),views:H.int(i.views),dur:H.int(i.dur),date:H.isDate(i.date)?i.date:""};
+        const x={t:i.t,url:safeUrl(i.url),img:safeUrl(i.img),title:str(i.title),game:str(i.game).slice(0,60),by:str(i.by).slice(0,40),views:H.int(i.views),dur:H.int(i.dur),date:H.isDate(i.date)?i.date:"",ts:Number.isFinite(H.ms(i.ts))?i.ts:""};
         x._s=norm([x.title,x.game,x.by].join(" ")); return x; });
       UPD=typeof D.updated==="string"?D.updated:"";
     }
@@ -45,8 +45,10 @@
     else if(st.sira==="old") r=[...r].reverse();
     return r;
   }
+  // Son 30 gün: "3 gün önce"; daha eskisi: tarih
+  const when=i=>{ const t=H.ms(i.ts||i.date); return Number.isFinite(t)&&Date.now()-t<2592e6?H.ago(i.ts||i.date):fdate(i.date); };
   function card(i,k){
-    const img=safeUrl(i.img), dur=fd(i.dur), meta=[i.game?`<span class="g">${esc(i.game)}</span>`:"",i.views?`${fnum(i.views)} ${L.views}`:"",fdate(i.date)].filter(Boolean).join(" · ");
+    const img=safeUrl(i.img), dur=fd(i.dur), meta=[i.game?`<span class="g">${esc(i.game)}</span>`:"",i.views?`${fnum(i.views)} ${L.views}`:"",when(i)].filter(Boolean).join(" · ");
     const th=img?`<div class="th"><img src="${esc(img)}" alt="" ${k<4?'fetchpriority="high"':'loading="lazy"'} decoding="async" width="320" height="180">`:`<div class="th ph"><span>KICK</span>`;
     return `<a class="vid" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${th}<span class="badge tl ${i.t}">${L.tag[i.t]}</span>${dur?`<span class="badge br">${dur}</span>`:""}</div><div class="t">${esc(i.title)||"—"}</div><div class="m">${meta}${i.t==="klip"&&i.by?` · ${L.by} ${esc(i.by)}`:""}</div></a>`;
   }
@@ -88,7 +90,7 @@
     $("upd").textContent=UPD?`⟳ ${L.upd}: ${fdate(UPD)}`:"";
     document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
     try{localStorage.setItem("lang",l)}catch(e){}
-    games(); chips(); render(true);
+    games(); chips(); render(true); H.durumNotu("videolar",document.querySelector(".info"));
   }
 
   // kırık küçük resim: sessizce kaldır (satır içi onerror yok, CSP uyumlu)

@@ -27,12 +27,14 @@
       return;
     }
     badge.classList.remove("on"); badge.title=""; ttl.hidden=true; big.classList.remove("on"); big.textContent=((window.DV_SLOT&&window.DV_SLOT())||{next:null}).next?.saat||"22:00"; big.parentNode.classList.remove("on");
+    // Worker/Kick hatası: "kapalı" demeyelim, nötr kalsın
+    if(S.err){ cd.textContent=""; info.innerHTML=`<span>${E?"Stream status unavailable right now":"Yayın durumu şu an alınamadı"}</span>`; return; }
     if(soon()){ cd.textContent=E?" · starting soon":" · birazdan başlıyor"; info.innerHTML=`<span>${E?"Starting soon":"Yayın birazdan başlıyor"}</span>`; return; }
     const ms=next();
     cd.textContent=E?` · in ${fmt(ms)}`:` · ${fmt(ms)} sonra`;
     info.innerHTML=`<span>${E?"Next stream in":"Sonraki yayına"}</span><span class="t">${fmt(ms,true)}</span>`;
   }
-  async function poll(){ try{ const r=await fetch(API,{cache:"no-store"}); if(r.ok){ const j=await r.json(); S=j&&j.live===true?{live:true,title:String(j.title||"").slice(0,140),game:String(j.game||"").slice(0,60),viewers:H.int(j.viewers)}:{live:false}; } }catch(e){ S={live:false}; } render(); }
+  async function poll(){ try{ const r=await fetch(API,{cache:"no-store"}); if(!r.ok){ S={live:false,err:true}; } else { const j=await r.json(); S=j&&j.err===true?{live:false,err:true}:j&&j.live===true?{live:true,title:String(j.title||"").slice(0,140),game:String(j.game||"").slice(0,60),viewers:H.int(j.viewers)}:{live:false}; } }catch(e){ S={live:false,err:true}; } render(); }
   window.renderCanli=o=>{ if(o) S=o; render(); };
   document.addEventListener("takvim",()=>render());
   // Sekme gizliyken sorgu ve saniyelik sayaç durur, geri gelince hemen tazelenir

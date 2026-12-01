@@ -9,18 +9,18 @@
 
   const T={tr:{crown:"Bir numara",place:"sıra",lvl:"Seviye",hrs:"saat izleme",gft:"hediye abone",h:"sa",d:"gün",sub:"abone",gm:"Bu ayın hediyecisi",gmNone:"Henüz yok, ilk sen ol",
       st:["saat izlendi (ilk 20)","XP kazanıldı","hediye abonelik","Kick takipçisi","sohbet mesajı"],
-      month:"Bu ayın en aktifleri.",subT:"İzleme + sohbet + hediye abonelik, hepsi tek puanda.",wait:"Aylık sayım yeni başladı. Şimdilik tüm zamanların sıralaması görünüyor.",
+      month:"Bu ayın en aktifleri.",subT:"İzleme + sohbet + hediye abonelik, hepsi tek puanda.",wait:"Bu ayın sayımı yarın sabah 06:00'da başlıyor. O zamana kadar tüm zamanların sıralaması görünüyor.",
       pts:"puan",dF:"gündür takipte",m:"mesaj",rest:"Diğerleri (4–20)",none:"Bu ay henüz kimse yok. Yayına gel, ilk sen ol!",
       views:"izlenme",dur:(h,m)=>`${h} sa ${m} dk`,upd:"Güncellendi"},
     en:{crown:"Most loyal",place:"place",lvl:"Level",hrs:"hours watched",gft:"gifted subs",h:"h",d:"days",sub:"subs",gm:"Gifter of the month",gmNone:"Nobody yet, be the first",
       st:["hours watched (top 20)","XP earned","gifted subs","Kick followers","chat messages"],
-      month:"Most active this month.",subT:"Watch time + chat + gifted subs, all in one score.",wait:"Monthly counting just started. All-time ranking for now.",
+      month:"Most active this month.",subT:"Watch time + chat + gifted subs, all in one score.",wait:"This month's count starts tomorrow at 06:00 (TRT). All-time ranking until then.",
       pts:"pts",dF:"days following",m:"msgs",rest:"Everyone else (4–20)",none:"Nobody yet this month. Join the stream and be first!",
       views:"views",dur:(h,m)=>`${h}h ${m}m`,upd:"Updated"}};
   const L=()=>T[en()?"en":"tr"];
 
   // Mesaj sayıları (bu ay)
-  const thisMonth=new Date().toISOString().slice(0,7), M=window.DAVOLTA_MSG;
+  const thisMonth=H.trMonth(), M=window.DAVOLTA_MSG;
   const MSG=(M&&typeof M==="object"&&M.month===thisMonth&&M.users&&typeof M.users==="object")?M.users:{};
   const msgN=n=>{ const v=get(MSG,n)??get(MSG,String(n||"").toLowerCase()); return v==null?null:int(v); };
   const msg=n=>{ const v=msgN(n); return v==null?"–":fmt(v); };
@@ -40,6 +40,7 @@
     $("gifters").innerHTML=GIFT.map(g=>`<li><b>${esc(name(g))}</b><span>${int(g.n)} ${t.sub}</span></li>`).join("");
     const m=GMON[0];
     $("gmonth").innerHTML=`<small>${t.gm}</small>`+(m?`<b>${esc(name(m))}</b> · ${int(m.n)} ${t.sub}`:`<span>${t.gmNone}</span>`);
+    H.durumNotu("data",$("topluluk").querySelector(".wrap"));
     const n=$("cnoteUpd"); if(n) n.textContent=H.isDate(D.updated)?`⟳ ${t.upd}: ${date(D.updated,{day:"numeric",month:"long",year:"numeric"})}`:"";
   }
 
@@ -77,9 +78,9 @@
   const VODS=arr(window.DAVOLTA_VODS).filter(v=>H.id(v.uuid,/^[0-9a-f-]{36}$/i));
   function vods(){ const el=$("vods"); if(!el) return; const t=L();
     if(!VODS.length){ el.innerHTML=veriYok(); return; }
-    el.innerHTML=VODS.map(v=>{ const s=int(v.dur), h=Math.floor(s/3600), mi=Math.round(s%3600/60), img=/^vod\/[\w-]+\.(jpg|webp)$/.test(v.img||"")?v.img:"", d=date(v.start);
+    el.innerHTML=VODS.map(v=>{ const s=int(v.dur), h=Math.floor(s/3600), mi=Math.round(s%3600/60), img=/^vod\/[\w-]+\.(jpg|webp)$/.test(v.img||"")?v.img:"", t0=H.ms(v.baslangic), d=Number.isFinite(t0)&&Date.now()-t0<6048e5?H.ago(v.baslangic):date(v.start);
       return `<a class="vid vodc" href="https://kick.com/davoltaa/videos/${v.uuid}" target="_blank" rel="noopener"><div class="th wide"${img?` data-bg="${img}"`:""}>${v.game?`<span class="badge bl">${esc(v.game)}</span>`:""}<span class="badge br">${t.dur(h,mi)}</span></div><div class="t">${esc(v.title)||"—"}</div><div class="m">${d?d+" · ":""}${fmt(int(v.views))} ${t.views}</div></a>`; }).join("");
-    lazyBg(el); }
+    lazyBg(el); H.durumNotu("vods",el.parentElement); }
 
   const safe=(f,box)=>{ try{ f(); }catch(e){ console.warn("bölüm çizilemedi",e); const b=$(box); if(b) b.innerHTML=veriYok(); } };
   const all=()=>{ safe(topluluk,"podium"); safe(ayin,"stage"); safe(vods,"vods"); };

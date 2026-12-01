@@ -14,7 +14,7 @@ const EN={
  sy_h:"Stars of the last stream.",sy_chat:"Most active in chat",
  vod_h:"Latest streams.",all_vods:"All past streams →",
  clip_h:"Clips.",kick_clips:"Latest on Kick",kb_clips:"Latest on KickBot",
- kb1:"Clipped by chrisjericho46",kb2:"Clipped by Nerisssaa",kb4:"Clipped by SoniK0002",kbd1:"2 days ago",kbd2:"3 days ago",kbd3:"12 days ago",kbd4:"14 days ago",all_clips:"All 93 clips →",all_kclips:"All Kick clips →",
+ kb1:"Clipped by chrisjericho46",kb2:"Clipped by Nerisssaa",kb4:"Clipped by SoniK0002",all_clips:"All clips on KickBot →",all_kclips:"All Kick clips →",
  br_h:"Someone who actually uses your product.",
  o1h:"Product review",o1p:"An honest, simple review video plus 2–3 Shorts. Headsets, microphones, keyboards, streaming gear.",
  o2h:"Live integration",o2p:"Using the product on Kick streams, talking about it in chat, sharing the link via panel and chat command.",
