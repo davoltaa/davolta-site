@@ -66,8 +66,12 @@ console.log("\n2) Düello");
 const sonDuello = () => db.prepare("SELECT * FROM duello ORDER BY id DESC").get();
 const BAS = tum();
 await chat(1, "Ali", "!düello @Ali 50"); ok(!sonDuello(), "kendine düello yok");
-await chat(1, "Ali", "!düello @Yok 50"); ok(!sonDuello(), "karakteri olmayana düello yok");
+await chat(1, "Ali", "!düello @Yok 50"); ok(!sonDuello(), "karakteri de sırası da olmayana düello yok");
 await chat(1, "Ali", "!düello @Bora 100"); ok(sonDuello() && sonDuello().durum === "bekliyor" && sonDuello().bahis === 100, "Ali → Bora 100 DavCoin davet");
+{ const t = db.prepare("SELECT t, ek FROM kamp_olay WHERE tur='duello_teklif' ORDER BY id DESC").get(); const te = t && JSON.parse(t.ek);
+  ok(te && te.rakip === "Bora" && te.sn === 30, "teklif anında duello_teklif olayı (rakip, 30 sn)");
+  const { kampAkis } = await al("kamp_olay.js"); const ak = (await kampAkis(env)).olaylar.find((o) => o.tur === "duello_teklif");
+  ok(ak && ak.oyna === ak.t, "duello_teklif hemen oynar (oyna = t)"); }
 await chat(3, "Cem", "!kabul"); ok(sonDuello().durum === "bekliyor", "başkası kabul edemez");
 await Promise.all([chat(2, "Bora", "!kabul"), chat(2, "Bora", "!kabul")]);
 let d = sonDuello(); ok(d.durum === "bitti", "Bora kabul etti, düello bitti (çift kabul tek düello)");
@@ -80,14 +84,21 @@ ok(e.coin === 95 && e.ga && e.gb && e.kazanan === (kaz === "ali" ? "Ali" : "Bora
 const kz = db.prepare("SELECT SUM(miktar) t FROM hareket WHERE ad_lc=? AND miktar > 0 AND sebep NOT IN ('duello-iade')").get(kaz).t; ok(kz === 95, "kazanılan coin'e sadece kâr yazıldı");
 await chat(1, "Ali", "!düello @Bora 50"); ok(sonDuello().id === d.id, "2 dk bekleme: yeni düello açılmadı");
 SIMDI += ARENA.bekle + 1000;
-await chat(3, "Cem", "!düello @Ali 50"); ok(sonDuello().id === d.id, "Cem'in 50 coini yok → davet yok");
-await chat(3, "Cem", "!duello @Ali"); ok(sonDuello().bahis === 0 && sonDuello().a_ad === "Cem", "bahissiz dostluk maçı daveti");
-SIMDI += ARENA.davet + 1000; await chat(1, "Ali", "!kabul"); ok(sonDuello().durum === "bekliyor", "60 sn geçti, kabul düşmedi");
+await chat(3, "Cem", "!düello @Ali 50"); ok(sonDuello().id !== d.id && sonDuello().bahis === 0 && sonDuello().a_ad === "Cem", "Cem'in 50 coini yok → davet düşmedi, dostluk düellosu (bahis 0)");
+SIMDI += ARENA.davet + 1000; await chat(1, "Ali", "!kabul"); ok(sonDuello().durum === "bekliyor", "30 sn geçti, kabul düşmedi");
 await chat(1, "Ali", "!düello @Cem 500"); const d2 = sonDuello(); ok(d2.bahis === ARENA.duelloMax, "bahis 200'e sınırlandı");
 const cemOnce = bak("cem"); await chat(3, "Cem", "!kabul"); ok(sonDuello().durum === "dustu" && bak("ali") === (kaz === "ali" ? 1095 : 900) && bak("cem") === cemOnce, "Cem'in coini yetmedi → düello düştü, Ali'nin kilitlenen bahsi iade");
 for (let i = 0; i < 1000; i++) { const v = vurusUret(i % 2 === 0); if (v.at(-1) !== (i % 2 === 0 ? "a" : "r")) { ok(false, "vuruş sırası"); break; } }
 let ist2 = await ist(null, "/duello/istatistik?u=" + kaz); ok(ist2.g === 1 && ist2.m === 0, "istatistik: kazanan 1G 0M");
 let ar = await ist(null, "/arena"); ok(ar.sampiyon && ar.sampiyon.ad.toLowerCase() === kaz, "ayın düello şampiyonu");
+SIMDI += ARENA.bekle + 1000;
+await chat(9, "Deniz", "selam"); ok(db.prepare("SELECT 1 x FROM sira WHERE uid='9'").get(), "karaktersiz chat'çi sırada");
+await chat(9, "Deniz", "!düello Cem"); let d3 = sonDuello(); ok(d3.a_uid === "9" && d3.r_ad === "Cem" && d3.bahis === 0 && d3.durum === "bekliyor", "karakteri olmayan meydan okuyabilir (\"!düello isim\")");
+await chat(3, "Cem", "!kabul"); d3 = sonDuello(); ok(d3.durum === "bitti", "karaktersiz rakiple düello oynandı");
+{ const e3 = JSON.parse(db.prepare("SELECT ek FROM kamp_olay WHERE tur='duello' ORDER BY id DESC").get().ek); ok(e3.rakip === "Cem" && e3.ga === undefined && e3.gb, "karaktersiz taraf ga boş (istemci temel karakter çizer)"); }
+SIMDI += ARENA.bekle + 1000;
+await chat(3, "Cem", "!düello @deniz"); d3 = sonDuello(); ok(d3.r_uid === "9" && d3.r_ad === "Deniz" && d3.durum === "bekliyor", "karakteri olmayan hedef sıradan bulundu");
+await chat(9, "Deniz", "!kabul"); ok(sonDuello().durum === "bitti", "karaktersiz hedef kabul etti");
 
 console.log("\n3) Çekiliş");
 ok((await ist("ali", "/cekilis/ac", { odul: "Steam kodu", dk: 10 })).err === "yetki", "izleyici çekiliş açamaz");

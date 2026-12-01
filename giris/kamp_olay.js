@@ -50,7 +50,7 @@ export async function kampAkis(env) {
   const now = Date.now();
   const sira = ((await env.DB.prepare("SELECT ad, uid, t FROM sira ORDER BY t DESC, rowid DESC LIMIT ?").bind(OLAY.siraMax).all()).results || []).map((r) => ({ ad: r.ad, uid: r.uid, t: r.t }));
   const olaylar = ((await env.DB.prepare("SELECT id, t, tur, ad, ek FROM kamp_olay WHERE t > ? ORDER BY id DESC LIMIT 40").bind(now - OLAY.pencere).all()).results || [])
-    .map((r) => { let ek = {}; try { ek = JSON.parse(r.ek || "{}"); } catch {} return { ...ek, id: r.id, t: r.t, oyna: r.t + OLAY.gecikme, tur: r.tur, ad: r.ad }; });
+    .map((r) => { let ek = {}; try { ek = JSON.parse(r.ek || "{}"); } catch {} return { ...ek, id: r.id, t: r.t, oyna: r.t + (r.tur === "duello_teklif" ? 0 : OLAY.gecikme), tur: r.tur, ad: r.ad }; });
   return { sira, olaylar };
 }
 

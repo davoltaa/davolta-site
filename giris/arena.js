@@ -3,7 +3,8 @@
 // YAYIN KAYDI (jenerik için): dakikalık cron canlı durumunu izler → yayin satırı açar/kapatır (5 dk tolerans), izleyici zirvesi.
 //   Chat mesajı (Kick webhook) → yayin_kisi.mesaj/dk · sitede izleme nabzı → yayin_kisi.dk · takip/abone/hediye/düello/çekiliş → yayin_kayit
 //   GET /yayin-ozet → açık yayın, yoksa son yayın: sayılar + listeler (sadece ad ve sayı). 30 sn önbellek.
-// DÜELLO (chat): "!düello @ad [bahis]" → hedef 60 sn içinde "!kabul". İkisinin de sitede karakteri olmalı. Bahis 10–200 (yoksa 0 = dostluk).
+// DÜELLO (chat): "!düello @ad [bahis]" → hedef 30 sn içinde "!kabul". Karakter şart değil (hedef karakter ya da sıra tablosundan bulunur).
+//   Bahis 10–200; yazılmadıysa ya da bakiye/günlük sınır yetmiyorsa 0 = dostluk düellosu (davet düşmez). Teklifte "duello_teklif" olayı.
 //   Kabulde iki bahis koşullu kilitlenir; sonuç kripto-rastgele %50. Kazanan havuzu alır, kaybedenin bahsinin %5'i yakılır.
 //   Kişi başı 2 dk bekleme, günde en fazla 20 bahisli düello. Silah vb. sadece görünüş: sonuca hiçbir etkisi yok.
 //   GET /duello/istatistik?u=ad → {g, m} · olay akışı: tur "duello" {rakip, kazanan, bahis, tohum, vurus}
@@ -13,7 +14,7 @@
 //   GET /arena → {cekilis, sampiyon} (ana sayfa kartı, 10 sn önbellek)
 import { olayYaz } from "./kamp_olay.js";
 
-export const ARENA = { duelloMin: 10, duelloMax: 200, bekle: 120000, davet: 60000, gunluk: 20, yakim: 0.05, yayinTolerans: 300000 };
+export const ARENA = { duelloMin: 10, duelloMax: 200, bekle: 120000, davet: 30000, gunluk: 20, yakim: 0.05, yayinTolerans: 300000 };
 const BOT = new Set(["botrix", "kickbot", "streamelements", "nightbot", "moobot", "fossabot", "sery_bot", "davoltaa"]);
 const json = (d, cors = {}, s = 200, cache = "no-store") => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": cache, ...cors } });
 const rast = (n) => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };   // kripto-rastgele 0..n-1
@@ -99,7 +100,8 @@ async function ekle(env, ad, miktar, sebep, ref, kazanc = 0) {
   await env.DB.prepare("INSERT INTO cuzdan(ad_lc, bakiye, toplam) VALUES (?,?,?) ON CONFLICT(ad_lc) DO UPDATE SET bakiye=bakiye+excluded.bakiye, toplam=toplam+excluded.toplam").bind(ad, miktar, Math.max(0, kazanc)).run();
   return true;
 }
-const karakterUid = async (env, ad_lc) => env.DB.prepare("SELECT uid, ad FROM karakter WHERE ad_lc=?").bind(ad_lc).first();
+const karakterUid = async (env, ad_lc) => (await env.DB.prepare("SELECT uid, ad FROM karakter WHERE ad_lc=?").bind(ad_lc).first())
+  || env.DB.prepare("SELECT uid, ad FROM sira WHERE ad_lc=? ORDER BY t DESC LIMIT 1").bind(ad_lc).first();   // karakteri olmayan chat'çi: sıradan
 async function bekleme(env, anahtar, sure) {   // koşullu: süre dolmadıysa false
   const now = Date.now();
   const r = await env.DB.prepare("INSERT INTO komut_son(uid, t) VALUES (?,?) ON CONFLICT(uid) DO UPDATE SET t=excluded.t WHERE komut_son.t < ?").bind(anahtar, now, now - sure).run();
@@ -117,18 +119,17 @@ async function duelloDavet(env, s, metin) {
   const p = metin.trim().split(/\s+/);
   const hedef = String(p[1] || "").replace(/^@/, "").toLowerCase().slice(0, 40);
   if (!hedef || hedef === s.ad.toLowerCase()) return;   // kendine düello yok
-  const a = await env.DB.prepare("SELECT uid FROM karakter WHERE uid=?").bind(s.uid).first(); if (!a) return;
   const r = await karakterUid(env, hedef); if (!r || r.uid === s.uid) return;
   let bahis = Math.floor(+p[2] || 0); if (bahis > 0) bahis = Math.max(ARENA.duelloMin, Math.min(ARENA.duelloMax, bahis)); else bahis = 0;
   if (bahis) {
     const bak = await env.DB.prepare("SELECT bakiye FROM cuzdan WHERE ad_lc=?").bind(s.ad.toLowerCase()).first("bakiye");
-    if ((bak || 0) < bahis) return;
     const bugun = await env.DB.prepare("SELECT COUNT(*) n FROM duello WHERE durum='bitti' AND bahis > 0 AND gun=? AND (a_uid=? OR r_uid=?)").bind(trGun(), s.uid, s.uid).first("n");
-    if (bugun >= ARENA.gunluk) return;
+    if ((bak || 0) < bahis || bugun >= ARENA.gunluk) bahis = 0;   // yetmiyorsa sessizce düşmesin: dostluk düellosu
   }
   if (!(await bekleme(env, "duello:" + s.uid, ARENA.bekle))) return;
   await env.DB.prepare("UPDATE duello SET durum='dustu' WHERE a_uid=? AND durum='bekliyor'").bind(s.uid).run();
   await env.DB.prepare("INSERT INTO duello(a_uid, a_ad, r_uid, r_ad, bahis, durum, at, gun) VALUES (?,?,?,?,?,'bekliyor',?,?)").bind(s.uid, s.ad, r.uid, r.ad, bahis, Date.now(), trGun()).run();
+  await olayYaz(env, "duello_teklif", s.ad, { rakip: r.ad, sn: ARENA.davet / 1000, bahis });
 }
 export async function duelloKabul(env, s) {
   const d = await env.DB.prepare("SELECT * FROM duello WHERE r_uid=? AND durum='bekliyor' AND at > ? ORDER BY id DESC LIMIT 1").bind(s.uid, Date.now() - ARENA.davet).first();
