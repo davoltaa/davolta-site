@@ -39,6 +39,33 @@
     balon(a, `⚔ ${d.ad[0]} vs ${d.ad[1]}!`, 3500);
     duellolar.push(d);
   }
+  // ---- sohbet: ara sıra iki kişi yan yana gelir, karşılıklı bakar, sırayla emoji baloncuğu çıkar; gülünce karşıdaki zıplar
+  const EMO = ["💬", "😂", "🤔", "👀", "🎮", "🔥", "❤️", "😄", "🙌", "😮", "☕", "👋"];
+  const sohbetler = []; let sohbetSon = 0;
+  function sohbetGuncelle(now) {
+    for (let i = sohbetler.length - 1; i >= 0; i--) {
+      const s = sohbetler[i], t = now - s.t0, [a, b] = s.k;
+      if (!kisiler.has(s.id[0]) || !kisiler.has(s.id[1]) || a.cikis || b.cikis || a.duel || b.duel || t > s.sure) { for (const k of s.k) { k.sohbet = null; if (!k.sabit) { k.hal = "bekle"; k.bekleBit = now + 800; } } sohbetler.splice(i, 1); continue; }
+      if (!s.vardi) { if (!a.sabit) { a.hedef = b.x + (a.x < b.x ? -22 : 22) * O; } s.vardi = Math.abs(a.x - a.hedef) < 2 || a.sabit; if (s.vardi) s.t1 = now; continue; }
+      a.yon = b.x > a.x ? 1 : -1; b.yon = -a.yon; if (!a.sabit) a.hal = "bekle"; if (!b.sabit) b.hal = "bekle";
+      const n = Math.floor((now - s.t1) / 1600), u = (now - s.t1) % 1600;
+      if (n !== s.n) { s.n = n; s.e = EMO[(s.tohum + n * 5) % EMO.length]; if (s.e === "😂") { const din = s.k[1 - (n % 2)]; din.ziplaBas = now; din.ziplaBit = now + 700; } if (n % 3 === 0) s.k[n % 2].sallaBit = now + 900; }
+      s.k[n % 2].emoji = u < 1250 ? s.e : null; s.k[1 - (n % 2)].emoji = null;
+    }
+    if (now - sohbetSon < 5000 || sohbetler.length >= Math.max(1, Math.floor(kisiler.size / 6))) return;
+    sohbetSon = now;
+    const bos = [...kisiler.values()].filter((k) => !k.sohbet && !k.duel && !k.cikis && !(k.ziplaBit > now) && k.x > 20 && k.x < SAG - 20);
+    if (bos.length < 2) return;
+    const a = bos[Math.floor(R() * bos.length)];
+    const b = bos.filter((k) => k !== a && Math.abs(k.x - a.x) < 260 * O / 3).sort((p, q) => Math.abs(p.x - a.x) - Math.abs(q.x - a.x))[0];
+    if (!b) return;
+    const [g, d] = a.sabit && !b.sabit ? [b, a] : [a, b];   // yürüyebilen olan yanına gider
+    const id = [...kisiler.entries()].filter(([, k]) => k === g || k === d).map(([i]) => i);
+    if (id.length < 2) return;
+    const s = { k: [g, d], id: [id.find((i) => kisiler.get(i) === g), id.find((i) => kisiler.get(i) === d)], t0: now, sure: 9000 + R() * 5000, tohum: Math.floor(R() * 1000), n: -1 };
+    g.sohbet = d.sohbet = s; if (!g.sabit) { g.hal = "yuru"; g.hedef = d.x + (g.x < d.x ? -22 : 22) * O; }
+    sohbetler.push(s);
+  }
   function duelloGuncelle(now, dt) {
     for (let i = duellolar.length - 1; i >= 0; i--) {
       const d = duellolar[i], t = now - d.t0, ks = [d.a, d.b], HAZIR = 2600, VUR = 900, son = HAZIR + d.vur.length * VUR;
@@ -154,8 +181,11 @@
   let son = performance.now();
   function guncelle(now, dt) {
     duelloGuncelle(now, dt);
+    sohbetGuncelle(now);
     for (const [id, k] of kisiler) {
       if (k.duel || (k.sabit && !k.cikis)) continue;
+      if (k.sohbet && k.sohbet.vardi) continue;
+      if (k.sohbet) { const d = k.hedef - k.x, hiz = 72 * O / 3 * (dt / 1000); if (Math.abs(d) <= hiz) k.x = k.hedef; else { k.yon = Math.sign(d); k.x += k.yon * hiz; k.hal = "yuru"; } continue; }
       if (k.hal === "bekle" || k.hal === "salla") {
         if (now > k.bekleBit) { k.hedef = Math.max(30, Math.min(SAG - 30, k.x + (R() < 0.5 ? -1 : 1) * (60 + R() * 380))); k.hal = "yuru"; }
         else k.hal = now < k.sallaBit ? "salla" : "bekle";
@@ -189,7 +219,8 @@
     x.font = `600 ${fs}px "Pixelify Sans", monospace`; x.fillStyle = "#ffffff"; x.fillText(s1, lx + pad, ly + pad * 0.8);
     x.font = `400 ${Math.round(fs * 0.8)}px "Pixelify Sans", monospace`; x.fillStyle = "#ffd23f"; x.fillText(s2, lx + pad, ly + pad * 0.8 + fs * 1.15);
   }
-  function ciz(now) {
+  function ciz() {
+    const now = performance.now();   // tüm zamanlayıcılar (zıplama, balon, düello) performance.now ile; rAF zaman damgası her yerde aynı olmayabilir
     const dt = Math.min(100, now - son); son = now;
     guncelle(now, dt);
     x.clearRect(0, 0, W, H); x.imageSmoothingEnabled = false;
@@ -208,6 +239,9 @@
     for (const k of liste) {
       const ly = yaziKutu(k.ad, k.x, tepe, fs, k.gecici ? "#ffd23f" : "#ffffff", "rgba(10,12,26,.6)");
       if (k.balon && now < k.balon.bit) yaziKutu(k.balon.yazi, k.x, ly - 4, Math.round(fs * 1.1), "#1a1236", "rgba(255,241,168,.95)");
+      else if (k.emoji) { const es = Math.round(fs * 1.7), bx = Math.round(k.x - es * 0.75), by = ly - es - 12;
+        x.fillStyle = "rgba(10,12,26,.85)"; x.fillRect(bx - 2, by - 2, Math.round(es * 1.5) + 4, es + 10); x.fillStyle = "#f7fbff"; x.fillRect(bx, by, Math.round(es * 1.5), es + 6); x.fillRect(Math.round(k.x - 3), by + es + 6, 6, 4);
+        x.font = `${es}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(k.emoji, Math.round(k.x), by + es / 2 + 3); }
     }
     for (let i = yazilar.length - 1; i >= 0; i--) {
       const y = yazilar[i], u = (now - y.t0) / 900; if (u >= 1) { yazilar.splice(i, 1); continue; }
@@ -219,7 +253,8 @@
     requestAnimationFrame(ciz);
   }
 
-  if (q.get("test") === "1") {
+  if (q.get("test") === "1") { window._serit = { kisiler, sohbetler };
+    if (q.get("ad")) for (const ms of (q.get("ms") || "8000,11000").split(",").map(Number)) setTimeout(() => fetch("http://127.0.0.1:8096/", { method: "POST", body: q.get("ad") + "_" + ms + "|" + c.toDataURL("image/png") }), ms);
     ["kanki", "davoltafan", "zeyno", "mert41", "pikselci", "gececi", "kahveci", "elifx", "neonkedi", "tuna"].forEach((a, i) => { const k = ekle("t:" + a, a, null); k.x = 60 + i * (SAG - 120) / 9; k.hal = "bekle"; k.bekleBit = performance.now() + R() * 4000; });
     setTimeout(() => balon([...kisiler.values()][2], "🎉 zeyno abone oldu!", 30000), 500);
     if (q.get("duello") === "1") setTimeout(() => { const v = [...kisiler.values()]; duelloBasla({ ad: v[3].ad, rakip: v[4].ad, kazanan: v[4].ad, vurus: ["a", "r", "a", "r", "r"], coin: 48 }, v[3], v[4]); }, 300);

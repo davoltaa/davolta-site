@@ -487,7 +487,7 @@
       const sirali = liste.slice().sort((a, b) => (P.get(a.id).bas - P.get(b.id).bas) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
       // sohbet çiftleri: selam · muhabbet · birlikte kahve
       const S = Math.floor(T / SOSYAL_MS), ts = T - S * SOSYAL_MS;
-      const aday = sirali.filter(k => { const p = P.get(k.id); return !k.is && (p.tur === 'yuru' || p.tur === 'sahil' || p.tur === 'ates') && tohum(k.id + ':so:' + S) < 0.4; })
+      const aday = sirali.filter(k => { const p = P.get(k.id); return !k.is && (p.tur === 'yuru' || p.tur === 'sahil' || p.tur === 'ates') && tohum(k.id + ':so:' + S) < 0.6; })
         .sort((a, b) => tohum(a.id + ':so:' + S) - tohum(b.id + ':so:' + S));
       const ciftler = [];
       for (let i = 0; i + 1 < aday.length; i += 2) {
@@ -2044,6 +2044,18 @@
       if (k.durum === 'izle' && k.koltuk != null) { const s = this.koltuklar[k.koltuk]; if (s && s.ayakta) return { anim: 'bekle', f: this.azHareket ? 0 : Math.floor((now + k.faz) / 500) % 4 }; }
       return super._animSec(k, now, anim);
     }
+    // sohbet emojisi: küçük beyaz balon içinde gerçek emoji; kameranın yakınlığına göre keskin çizilir (önbellekli)
+    _emoji(c, x, y, e) {
+      const r = Math.max(1, Math.min(8, Math.ceil(this.s || 2))), key = e + '|' + r, m = this._emojiS || (this._emojiS = new Map());
+      let im = m.get(key);
+      if (!im) { im = document.createElement('canvas'); im.width = im.height = 9 * r; const g = im.getContext('2d'); g.font = `${8 * r}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 4.5 * r, 5 * r); m.set(key, im); }
+      c.fillStyle = '#0a0f1c'; c.fillRect(x - 2, y - 2, 15, 13); c.fillStyle = '#f7fbff'; c.fillRect(x - 1, y - 1, 13, 11); c.fillRect(x + 1, y + 10, 3, 1); c.fillRect(x + 2, y + 11, 1, 1);
+      c.drawImage(im, x + 1, y, 9, 9);
+    }
+    _sohbetEmoji(anahtar, sira, tip) {
+      const L = tip === 'kahve' ? ['☕', '😊', '🍪', '💬', '😂', '☕'] : tip === 'bank' ? ['💬', '😂', '👀', '🔥', '🎮', '👏', '😮', '❤️'] : ['💬', '😂', '🤔', '👀', '🎮', '🔥', '❤️', '😄', '🙌', '😮'];
+      return L[(hashSayi(anahtar) + sira * 7) % L.length];
+    }
     _miniBalon(c, x, y, tur) {
       c.fillStyle = '#0a0f1c'; c.fillRect(x - 1, y - 1, 11, 8); c.fillStyle = '#f2fbfa'; c.fillRect(x, y, 9, 6); c.fillRect(x + 1, y + 6, 2, 1);
       c.fillStyle = ['#ff4a7d', '#1f9e93', '#5a6690', '#e0913a', '#3a6ff0', '#7a4a2a'][tur % 6];
@@ -2070,11 +2082,18 @@
           if (!k._selamT || now - k._selamT > 30000) { k._selamT = now; k.elSalla = now; }   // karşılaşınca selam
           if (cf.tip !== 'selam') {
             const konusan = Math.floor(ts / 2600) % 2 === (cf.a === k ? 0 : 1), sira = Math.floor(ts / 2600);
-            if (konusan && (ts % 2600) < 2000) this._miniBalon(c, x + 17, y - 1, (hashSayi(cf.anahtar) + sira * 3) % 6);
+            if (konusan && (ts % 2600) < 2000) { const e = this._sohbetEmoji(cf.anahtar, sira, cf.tip); this._emoji(c, x + 16, y - 9, e); if (e === '😂' && !o.hop && !az && (ts % 2600) < 120) o.hop = now; }   // komik bir şey → karşısındaki güler (zıplar)
             if (cf.tip === 'muhabbet' && cf.sure - ts < 2500 && cf.sure - ts > 0 && !k._vedaT) { k._vedaT = now; k.elSalla = now; }   // vedalaşma
           }
         }
       } else k._vedaT = 0;
+      if (k._bankta && k.koltuk != null && !k.balon && !k.etiket && !az) {   // bankta yan yana oturanlar ara sıra sohbet eder (ortak saat)
+        const Y = this._chatKoltuklar(), i = Y.indexOf(k.koltuk), j = i ^ 1, kom = j >= 0 && j < Y.length ? this.koltuklar[Y[j]] : null, o = kom && kom.dolu && this.kisiler.get(kom.dolu);
+        if (i >= 0 && o && o._bankta) {
+          const W = Math.floor(T / 9000), ts = T % 9000, cift = (i >> 1) + ':' + W;
+          if (tohum('bank:' + cift) < 0.35 && ts < 7000) { const sira = Math.floor(ts / 1750); if (sira % 2 === (i & 1) && ts % 1750 < 1400) this._emoji(c, x + 16, y - 3, this._sohbetEmoji('bank' + cift, sira, 'bank')); }
+        }
+      }
       if (k.durum !== 'izle' || k.koltuk == null) return super._ekCiz(k, x, y, now, anim);
       const s = this.koltuklar[k.koltuk]; if (!s) return;
       if (s.tur === 'kafe') return this._ikram(k, s, x, y, now, fx);
@@ -2102,7 +2121,7 @@
         if (!yudum && !az) { const u = Math.floor(now / 250) % 4; c.fillStyle = 'rgba(240,245,255,.55)'; c.fillRect(tx + (u % 2), ty - 2 - u, 1, 1); }
       }
       // masada sohbet (birlikte kahveye gelen çift)
-      if (k._cift && k._cift.faz === 'kahve' && !k.balon) { const ts = this.ortakZaman() % SOSYAL_MS, konusan = Math.floor(ts / 3000) % 2 === (k._cift.a === k ? 0 : 1); if (konusan && ts % 3000 < 2200) this._miniBalon(c, x + 17, y + 2, (hashSayi(k._cift.anahtar) + Math.floor(ts / 3000)) % 6); }
+      if (k._cift && k._cift.faz === 'kahve' && !k.balon) { const ts = this.ortakZaman() % SOSYAL_MS, konusan = Math.floor(ts / 3000) % 2 === (k._cift.a === k ? 0 : 1); if (konusan && ts % 3000 < 2200) this._emoji(c, x + 16, y - 6, this._sohbetEmoji(k._cift.anahtar, Math.floor(ts / 3000), 'kahve')); }
     }
 
     _sigara(k, x, y, now, fx) {   // dertli takıl: denize bakıp sigara
