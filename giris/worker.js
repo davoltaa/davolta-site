@@ -130,7 +130,7 @@ async function handle(req, env) {
       let hit = await cache.match(key);
       if (!hit) {
         const data = await canliDurum(env).catch(() => ({ live: false, err: true }));
-        hit = new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=45" } });
+        hit = new Response(JSON.stringify(data), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=" + (data.err ? 10 : 45) } });
         await cache.put(key, hit.clone());
       }
       return new Response(hit.body, { headers: h });
@@ -214,7 +214,7 @@ async function handle(req, env) {
     }
 
     // 9) Yönetim paneli + site içeriği (takvim, yazılar)
-    if (url.pathname === "/icerik" || url.pathname.startsWith("/yonetim/")) return yonetim(req, env, url, helpers);
+    if (url.pathname === "/icerik" || url.pathname === "/takipci" || url.pathname.startsWith("/yonetim/")) return yonetim(req, env, url, helpers);
 
     // 8) Web Push abonelikleri
     if (url.pathname.startsWith("/bildirim/")) return bildirim(req, env, url, { cors, okOrigin, izin });

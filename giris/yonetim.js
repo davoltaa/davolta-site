@@ -88,6 +88,19 @@ export async function yonetim(req, env, url, { verify, cors, okOrigin, secret })
     return new Response(hit.body, { headers: { ...h, "Cache-Control": "public, max-age=60" } });
   }
 
+  // Herkese açık: her platformun son kayıtlı takipçi sayısı (istatistik.py için), 10 dk önbellek
+  if (p === "/takipci" && req.method === "GET") {
+    const key = new Request("https://cache.davolta/takipci");
+    let hit = await caches.default.match(key);
+    if (!hit) {
+      const g = await gecmis(env), o = {};
+      for (const k of ["kick", "yt", "ig", "tt"]) { const r = [...g].reverse().find((x) => x[k] != null); o[k] = r ? { n: r[k], d: r.d } : null; }
+      hit = new Response(JSON.stringify(o), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=600" } });
+      await caches.default.put(key, hit.clone());
+    }
+    return new Response(hit.body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=600" } });
+  }
+
   // Buradan sonrası sadece yönetici (Kick ID ile)
   const s = await verify((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), secret);
   if (!s) return out({ ok: false, err: "giris" }, 401);
@@ -109,6 +122,7 @@ export async function yonetim(req, env, url, { verify, cors, okOrigin, secret })
   if (p === "/yonetim/takipci" && req.method === "POST") {
     const d = /^\d{4}-\d{2}-\d{2}$/.test(body.d || "") ? body.d : bugun();
     const rec = await kaydet(env, d, { ig: body.ig, tt: body.tt, yt: body.yt });
+    await caches.default.delete(new Request("https://cache.davolta/takipci"));
     return out({ ok: true, d, rec });
   }
   if (p === "/icerik" && req.method === "POST") {
