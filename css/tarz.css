@@ -91,8 +91,10 @@ section .head h2::after{content:"";display:block;width:64px;height:6px;margin-to
 /* ---------- Canlı Kamp vurgusu ---------- */
 #yayin-odasi:not(:empty){padding-top:40px}
 #yayin-odasi:not(:empty) > .wrap{position:relative}
-#yayin-odasi:not(:empty) > .wrap::before{content:"● CANLI KAMP";position:absolute;right:24px;top:-6px;z-index:2;font:700 12px var(--px);letter-spacing:.14em;color:#06150a;background:var(--kick);padding:4px 10px;box-shadow:3px 3px 0 #1f6b06}
-html[lang="en"] #yayin-odasi:not(:empty) > .wrap::before{content:"● LIVE CAMP"}
+.kamp-ust{position:absolute;right:24px;top:-8px;z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.kamp-etiket{font:700 12px var(--px);letter-spacing:.14em;color:#06150a;background:var(--kick);padding:4px 10px;box-shadow:3px 3px 0 #1f6b06}
+.kamp-saat{font:700 13px var(--px);letter-spacing:.06em;color:#dffaf6;background:rgba(10,20,22,.9);border:1px solid rgba(54,229,211,.45);padding:3px 10px;box-shadow:3px 3px 0 rgba(10,91,83,.8);font-variant-numeric:tabular-nums}
+@media(max-width:820px){.kamp-ust{position:static;justify-content:flex-start;margin-bottom:14px}}
 #yayin-odasi:empty,#gunluk-oyun:empty{display:none}
 
 /* ---------- Kartlarda HUD köşeleri + basma hissi ---------- */
@@ -114,15 +116,25 @@ html[lang="en"] #yayin-odasi:not(:empty) > .wrap::before{content:"● LIVE CAMP"
 .plat:hover .ic{transform:scale(1.12) rotate(-6deg)}
 
 /* ---------- En sıkı izleyiciler: satır arka planında karakter ---------- */
-.tbl tr.kar-sat{background:linear-gradient(90deg,hsla(var(--ton),85%,58%,.17),hsla(var(--ton),85%,58%,.05) 45%,transparent 75%)}
-.tbl tr.kar-sat.kar-kendi{background:linear-gradient(90deg,hsla(var(--ton),90%,60%,.28),hsla(var(--ton),90%,60%,.09) 50%,transparent 80%)}
-.tbl tr.kar-sat td.n{background:var(--kar) no-repeat right 6px center/auto 100%;image-rendering:pixelated;min-width:150px;padding-right:56px}
-.tbl tr.kar-sat.kar-kendi td.n{filter:none}
+.tbl tr.kar-sat{background:linear-gradient(90deg,color-mix(in srgb,var(--renk) 17%,transparent),color-mix(in srgb,var(--renk) 5%,transparent) 45%,transparent 75%)}
+.tbl tr.kar-sat.kar-secti{background:linear-gradient(90deg,color-mix(in srgb,var(--renk) 26%,transparent),color-mix(in srgb,var(--renk) 8%,transparent) 50%,transparent 80%)}
+.tbl tr.kar-sat.kar-kendi td.n{background:var(--kar) no-repeat right 6px center/auto 100%;image-rendering:pixelated;min-width:150px;padding-right:56px}
 .tbl tr.kar-sat td.n{text-shadow:0 1px 6px rgba(0,0,0,.85)}
+/* 1-2-3 kartları: kişinin rengiyle tema, sağda kendi karakteri (32 px'in 4 katı) */
+.pod.kar-pod{border-color:color-mix(in srgb,var(--renk) 45%,var(--line));background:
+  radial-gradient(120% 90% at 100% 100%,color-mix(in srgb,var(--renk) 22%,transparent),transparent 60%),
+  linear-gradient(160deg,color-mix(in srgb,var(--renk) 16%,var(--bg2)),var(--bg2) 65%);overflow:hidden}
+.pod.kar-pod .rank{color:color-mix(in srgb,var(--renk) 70%,#fff)}
+.pod.kar-pod::before{background:radial-gradient(260px circle at var(--mx) var(--my),color-mix(in srgb,var(--renk) 22%,transparent),transparent 60%)}
+.pod.kar-pod.kar-kendi{padding-right:130px}
+.pod.kar-pod.kar-kendi::after{content:"";position:absolute;right:8px;bottom:-6px;width:128px;height:128px;pointer-events:none;background:var(--kar) no-repeat center/128px 128px;image-rendering:pixelated;
+  filter:drop-shadow(0 0 14px color-mix(in srgb,var(--renk) 55%,transparent));opacity:.95}
+.pod.kar-pod > *{position:relative;z-index:1}
+@media(max-width:560px){.pod.kar-pod.kar-kendi{padding-right:92px}.pod.kar-pod.kar-kendi::after{width:96px;height:96px;background-size:96px 96px;right:2px}}
 .tbl tbody tr{transition:filter .2s}
 .tbl tbody tr:hover{filter:brightness(1.18) saturate(1.15)}
 .tbl tbody tr:nth-child(1) td.r{color:var(--gold);font-weight:800}.tbl tbody tr:nth-child(2) td.r{color:var(--silver);font-weight:800}.tbl tbody tr:nth-child(3) td.r{color:var(--bronze);font-weight:800}
-@media(max-width:560px){.tbl tr.kar-sat td.n{min-width:0;padding-right:44px}}
+@media(max-width:560px){.tbl tr.kar-sat.kar-kendi td.n{min-width:0;padding-right:44px}}
 
 /* ---------- Sponsorluk ---------- */
 .sponsor .head{align-items:flex-end}
