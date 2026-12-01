@@ -34,7 +34,7 @@
 .kg-go:hover{filter:brightness(1.08)}
 
 /* Günlük giriş ödülü bildirimi (giris.js) */
-.kg-odul{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);opacity:0;transition:transform .35s ease,opacity .35s ease;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 20px;border-radius:14px;background:#0f1a1c;border:1px solid rgba(231,180,90,.55);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 24px rgba(231,180,90,.18);color:#f2f6f7;font:500 13px system-ui,sans-serif;text-align:center;max-width:calc(100vw - 32px)}
+.kg-odul{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);opacity:0;transition:transform .35s ease,opacity .35s ease;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 20px;border-radius:14px;background:#0f1a1c;border:1px solid rgba(231,180,90,.55);box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 24px rgba(231,180,90,.18);color:#f2f6f7;font:500 13px system-ui,sans-serif;text-align:center;width:max-content;max-width:calc(100vw - 32px)}
 .kg-odul b{font-size:15px;color:#e7b45a}
 .kg-odul span{color:#a9b8bb}
 .kg-odul.on{transform:translate(-50%,0);opacity:1}
