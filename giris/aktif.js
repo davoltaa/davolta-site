@@ -6,6 +6,7 @@
 const PENCERE = 90 * 1000;
 import { isNabiz } from "./is.js";
 import { kampAkis } from "./kamp_olay.js";
+import { yayinKisi } from "./arena.js";
 
 const json = (d, cors, s = 200, cache = "no-store") => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": cache, ...cors } });
 
@@ -51,6 +52,7 @@ export async function aktif(req, env, url, { verify, cors, okOrigin, secret, can
       ON CONFLICT(uid) DO UPDATE SET ad=excluded.ad, son=excluded.son, izle_sn=aktif.izle_sn + excluded.izle_sn`).bind(uid, s.n, now, izle).run();
     // Yeni gelen hemen listede görünsün
     if (!onceki || now - onceki > PENCERE) await caches.default.delete(new Request("https://cache.davolta/aktifler"));
+    if (canli && izle) { try { await yayinKisi(env, s.n, false); } catch (e) {} }   // jenerik: sitede izleme de aktif dakika sayılır
     return json({ ok: true, canli, t: now, is }, c);
   }
   return json({ ok: false }, c, 404);

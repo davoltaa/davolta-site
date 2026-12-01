@@ -8,6 +8,7 @@ import { idle } from "./is.js";
 import { soru } from "./soru.js";
 import { geribildirim } from "./geribildirim.js";
 import { kampOlay, kickAbonelik } from "./kamp_olay.js";
+import { arena, yayinCron } from "./arena.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -99,7 +100,7 @@ export default {
   // Dakikada bir: yayın açıldıysa abonelere bildirim
   async scheduled(event, env, ctx) {
     if (event.cron === "0 4 * * *") ctx.waitUntil(Promise.all([takipciCron(env), ekonomiCron(env)]));
-    else ctx.waitUntil(Promise.all([bildirimCron(env, canliDurum), kickAbonelik(env, appToken)]));
+    else ctx.waitUntil(Promise.all([bildirimCron(env, canliDurum), kickAbonelik(env, appToken), yayinCron(env, canliDurum)]));
   },
   async fetch(req, env, ctx) {
     let res;
@@ -235,6 +236,7 @@ async function handle(req, env, ctx) {
 
     // 11) Sitede aktiflik (nabız) ve aktifler listesi
     if (["/is", "/sat", "/koleksiyon"].includes(url.pathname)) return idle(req, env, url, helpers);
+    if (["/yayin-ozet", "/arena", "/duello/istatistik", "/cekilis"].includes(url.pathname) || url.pathname.startsWith("/cekilis/")) return arena(req, env, url, helpers);
     if (url.pathname.startsWith("/kamp/")) return kampOlay(req, env, url, helpers, ctx);
     if (url.pathname === "/geribildirim" || url.pathname.startsWith("/geribildirim/")) return geribildirim(req, env, url, { ...helpers, ip });
     if (url.pathname === "/soru" || url.pathname.startsWith("/soru/")) return soru(req, env, url, helpers);

@@ -7,6 +7,7 @@
 // Olay türleri: takip · abone {ay} · hediye {n} · ban · timeout {sn} · komut {komut: cay|dans|balik|selam} · raid {n} (ayrılmış)
 // Ban/timeout hiçbir kazanç vermez (coin, rozet yok); sadece Kick'in moderasyon olayı tetikler.
 export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 30, komutBekle: 60000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
+import { arenaChat, yayinKisi, yayinKayit } from "./arena.js";
 const KOMUT = { "!çay": "cay", "!cay": "cay", "!dans": "dans", "!balık": "balik", "!balik": "balik", "!selam": "selam" };
 const AKT = "https://cache.davolta/aktifler";
 const json = (d, cors = {}, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors } });
@@ -61,10 +62,11 @@ export async function olayIsle(env, tip, d, mid) {
       await env.DB.prepare("INSERT INTO sira(uid, ad, ad_lc, t) VALUES (?,?,?,?) ON CONFLICT(uid) DO UPDATE SET ad=excluded.ad, ad_lc=excluded.ad_lc").bind(f.uid || "ad:" + f.ad.toLowerCase(), f.ad, f.ad.toLowerCase(), Date.now()).run();
       await env.DB.prepare("DELETE FROM sira WHERE uid NOT IN (SELECT uid FROM sira ORDER BY t DESC, rowid DESC LIMIT ?)").bind(OLAY.siraMax).run();
     }
+    await yayinKayit(env, "takip", f.ad);
     return olayYaz(env, "takip", f.ad, { uid: f.uid });
   }
-  if (tip === "channel.subscription.new" || tip === "channel.subscription.renewal") { const s = kul(d.subscriber); if (s.ad) return olayYaz(env, "abone", s.ad, { ay: Math.max(1, +d.duration || 1) }); return; }
-  if (tip === "channel.subscription.gifts") { const g = kul(d.gifter); const n = (d.giftees || []).length || 1; return olayYaz(env, "hediye", g.ad || "Gizli", { n }); }
+  if (tip === "channel.subscription.new" || tip === "channel.subscription.renewal") { const s = kul(d.subscriber); if (s.ad) { await yayinKayit(env, "abone", s.ad); return olayYaz(env, "abone", s.ad, { ay: Math.max(1, +d.duration || 1) }); } return; }
+  if (tip === "channel.subscription.gifts") { const g = kul(d.gifter); const n = (d.giftees || []).length || 1; await yayinKayit(env, "hediye", g.ad || "Gizli", n); return olayYaz(env, "hediye", g.ad || "Gizli", { n }); }
   if (tip === "moderation.banned") {
     const b = kul(d.banned_user); if (!b.ad) return;
     const m = d.metadata || {}, bit = m.expires_at ? Date.parse(m.expires_at) : NaN, bas = Date.parse(m.created_at || "") || Date.now();
@@ -72,6 +74,9 @@ export async function olayIsle(env, tip, d, mid) {
     return olayYaz(env, "ban", b.ad);
   }
   if (tip === "chat.message.sent") {
+    const sk = kul(d.sender);
+    if (sk.ad) await yayinKisi(env, sk.ad, true);                     // jenerik: bu yayındaki mesaj/aktif dakika
+    if (sk.uid && sk.ad && (await arenaChat(env, sk, d.content))) return;   // !düello, !kabul, !katıl
     const ilk = String(d.content || "").trim().split(/\s+/)[0].toLocaleLowerCase("tr");
     const komut = KOMUT[ilk]; if (!komut) return;
     const s = kul(d.sender); if (!s.uid || !s.ad || !(await karakterVar(env, s.uid))) return;   // sadece kamp karakteri olanlar

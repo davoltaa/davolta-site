@@ -89,3 +89,14 @@ CREATE TABLE IF NOT EXISTS sira (uid TEXT PRIMARY KEY, ad TEXT NOT NULL, ad_lc T
 -- Kick webhook tekrar engeli (1 gün) ve chat komutu bekleme süresi
 CREATE TABLE IF NOT EXISTS kick_mid (mid TEXT PRIMARY KEY, t INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS komut_son (uid TEXT PRIMARY KEY, t INTEGER NOT NULL);
+
+-- Yayın kaydı (kapanış jeneriği): cron açar/kapatır; kişi başı mesaj ve aktif dakika; takip/abone/hediye/düello/çekiliş kayıtları
+CREATE TABLE IF NOT EXISTS yayin (id INTEGER PRIMARY KEY AUTOINCREMENT, bas INTEGER NOT NULL, bit INTEGER, son_canli INTEGER NOT NULL, zirve INTEGER NOT NULL DEFAULT 0, baslik TEXT);
+CREATE TABLE IF NOT EXISTS yayin_kisi (yayin_id INTEGER NOT NULL, ad_lc TEXT NOT NULL, ad TEXT NOT NULL, mesaj INTEGER NOT NULL DEFAULT 0, dk INTEGER NOT NULL DEFAULT 0, son_dk INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(yayin_id, ad_lc));
+CREATE TABLE IF NOT EXISTS yayin_kayit (yayin_id INTEGER NOT NULL, t INTEGER NOT NULL, tur TEXT NOT NULL, ad TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, ek TEXT);
+CREATE INDEX IF NOT EXISTS yayin_kayit_y ON yayin_kayit(yayin_id);
+-- Düello (chat !düello / !kabul) ve çekiliş
+CREATE TABLE IF NOT EXISTS duello (id INTEGER PRIMARY KEY AUTOINCREMENT, a_uid TEXT NOT NULL, a_ad TEXT NOT NULL, r_uid TEXT NOT NULL, r_ad TEXT NOT NULL, bahis INTEGER NOT NULL DEFAULT 0, durum TEXT NOT NULL, at INTEGER NOT NULL, gun TEXT NOT NULL, kazanan TEXT, vurus TEXT);
+CREATE INDEX IF NOT EXISTS duello_r ON duello(r_uid, durum);
+CREATE TABLE IF NOT EXISTS cekilis (id INTEGER PRIMARY KEY AUTOINCREMENT, odul TEXT NOT NULL, durum TEXT NOT NULL, bas INTEGER NOT NULL, bit INTEGER NOT NULL, ek INTEGER NOT NULL DEFAULT 0, fiyat INTEGER NOT NULL DEFAULT 50, maxb INTEGER NOT NULL DEFAULT 5, kazanan TEXT, kazanan_ad TEXT, bitti_at INTEGER);
+CREATE TABLE IF NOT EXISTS cekilis_bilet (cekilis_id INTEGER NOT NULL, uid TEXT NOT NULL, ad TEXT NOT NULL, ad_lc TEXT NOT NULL, bilet INTEGER NOT NULL DEFAULT 1, PRIMARY KEY(cekilis_id, uid));
