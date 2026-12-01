@@ -61,3 +61,28 @@
 @media(max-width:760px){.oy-game{grid-template-columns:1fr}.oy-cand{min-height:0}}
 @media(max-width:480px){.oy-card{padding:16px}.oy-clips{gap:8px}.oy-pod{gap:6px}.oy-pod .pt{font-size:11.5px}}
 .oy-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* Kick'ten oyun seçici + kapaklar + klip sıra rozetleri (2026-12-01) */
+.oy-cand{position:relative;isolation:isolate}
+.oy-cand-bg{position:absolute;inset:0;z-index:-1;opacity:.28;mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.oy-cand-bg .cv{position:absolute;inset:0;background:center/cover no-repeat}
+.oy-cand-bg .cv.ph{display:none}
+.oy-cov{position:relative;flex:none;width:34px;height:46px;border-radius:7px;background:var(--bg2) center/cover no-repeat;border:1px solid var(--line)}
+.oy-cov.ph,.oy-rc.ph{display:grid;place-items:center;font:800 15px var(--display);color:var(--accent)}
+.oy-search{position:relative;margin-top:12px}
+.oy-search input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);font:15px var(--body);padding:11px 14px}
+.oy-search input:focus{outline:none;border-color:var(--accent)}
+.oy-res{margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;max-height:280px;overflow:auto;padding:4px}
+.oy-ri{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:9px;color:var(--text);font:14px var(--body);text-align:left;padding:6px 8px;cursor:pointer}
+.oy-ri:hover,.oy-ri:focus-visible{background:var(--bg3)}
+.oy-ri span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oy-ri em{font-style:normal;font-size:12px;color:var(--accent2);flex:none}
+.oy-ri:disabled{opacity:.5}
+.oy-rc{flex:none;width:30px;height:40px;border-radius:6px;background:var(--bg2) center/cover no-repeat}
+.oy-clip .rk{position:absolute;left:8px;top:8px;font:800 14px var(--display);background:rgba(0,0,0,.72);color:#fff;padding:3px 9px;border-radius:999px}
+.oy-clip .rk small{font:600 10.5px var(--body);color:var(--muted);margin-left:2px}
+.oy-clip.r1 .rk{background:linear-gradient(135deg,#f3cf7a,#c9952f);color:#2a1a00}
+.oy-clip.r2 .rk{background:linear-gradient(135deg,#e6edef,#9fb0b4);color:#1a2427}
+.oy-clip.r3 .rk{background:linear-gradient(135deg,#e0a57a,#a86a3c);color:#2a1300}
+.oy-clip.r1{border-color:rgba(231,180,90,.55)}
+.oy-clip .me{position:absolute;right:8px;top:8px;font:600 11px var(--body);background:rgba(47,216,198,.9);color:var(--on-accent);padding:3px 8px;border-radius:999px}
+.oy-clip a.th::after{content:none}

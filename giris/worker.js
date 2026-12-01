@@ -115,7 +115,8 @@ async function handle(req, env) {
       return s;
     };
     const bearer = () => (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-    const helpers = { verify: (t) => verifySess(t), cors, okOrigin, secret: env.SESSION_SECRET, adminId: String(env.ADMIN_ID || "") };
+    const helpers = { verify: (t) => verifySess(t), cors, okOrigin, secret: env.SESSION_SECRET, adminId: String(env.ADMIN_ID || ""),
+      kick: async (path) => fetch("https://api.kick.com" + path, { headers: { Authorization: "Bearer " + (await appToken(env)), Accept: "application/json" } }) };
     // Hız sınırları: giriş uçları ve tüm yazma (POST) istekleri IP başına
     if ((url.pathname === "/login" || url.pathname === "/callback") && !(await izin(env, "RL_GIRIS", ip(req)))) return new Response("Çok fazla deneme, 1 dakika sonra tekrar dene.", { status: 429, headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" } });
     if (req.method === "POST" && !(await izin(env, "RL_YAZ", ip(req)))) return cok(req);
@@ -220,7 +221,7 @@ async function handle(req, env) {
     if (url.pathname.startsWith("/bildirim/")) return bildirim(req, env, url, { cors, okOrigin, izin });
 
     // 6) Oyun önerileri + oylama, 7) Ayın klibi oylaması
-    if (["/oyunlar", "/oyun", "/oy", "/oyun-sil", "/klipler", "/klip-oy"].includes(url.pathname)) {
+    if (["/oyunlar", "/oyun", "/oy", "/oyun-sil", "/klipler", "/klip-oy", "/kategori"].includes(url.pathname)) {
       return oylama(req, env, url, helpers);
     }
 

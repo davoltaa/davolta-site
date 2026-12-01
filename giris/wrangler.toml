@@ -15,6 +15,11 @@ VAPID_PUBLIC = "BCgfsEFkCl0oE9q80Z3FKKIA7N8v9PXRG_ePM3JaYA21VSVM2CwNyaS8uBy61qa4
 binding = "RENK"
 id = "4706fbb14cf2492fa6645d1861932df1"
 
+[[d1_databases]]
+binding = "DB"
+database_name = "davolta-oy"
+database_id = "a3cb4273-e622-45e2-952d-43bcec7c4286"
+
 [triggers]
 crons = ["* * * * *", "0 4 * * *"]
 
