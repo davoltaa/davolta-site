@@ -76,3 +76,7 @@ CREATE TABLE IF NOT EXISTS tahmin_ek (oyun INTEGER PRIMARY KEY, ad TEXT NOT NULL
 -- Canlı tahmin (DavCoin havuzu): soru ve yatırımlar (kişi başı tek seçenek)
 CREATE TABLE IF NOT EXISTS soru (id INTEGER PRIMARY KEY AUTOINCREMENT, metin TEXT NOT NULL, secenekler TEXT NOT NULL, durum TEXT NOT NULL, kazanan INTEGER, acildi INTEGER, kilit_at INTEGER, bitti_at INTEGER);
 CREATE TABLE IF NOT EXISTS soru_bahis (soru_id INTEGER NOT NULL, uid TEXT NOT NULL, ad_lc TEXT NOT NULL, secenek INTEGER NOT NULL, miktar INTEGER NOT NULL, at INTEGER, PRIMARY KEY(soru_id, uid));
+
+-- Geri bildirim (site + kamp formu). ip_h: IP'nin tuzlu özeti (ham IP tutulmaz), saatlik sınır için
+CREATE TABLE IF NOT EXISTS geribildirim (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, konu TEXT NOT NULL, mesaj TEXT NOT NULL, sayfa TEXT, gen INTEGER, uid TEXT, ad TEXT, ip_h TEXT NOT NULL, okundu INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS geribildirim_at ON geribildirim(at);
