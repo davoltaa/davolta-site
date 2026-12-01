@@ -682,8 +682,25 @@
       }
       this._olayBekleyen.sort((a, b) => (a.oyna || a.t || 0) - (b.oyna || b.t || 0));
     }
+    // tekil karakter: aynı ad için ikinci karakter oluşmasın (gerçek karakter geç yüklenirse geçici olan devreder)
+    ekle(o) {
+      if (o && typeof o.id === 'string' && o.id.startsWith('u:')) {
+        const lc = String(o.ad || o.id.slice(2)).toLowerCase();
+        for (const x of [...this.kisiler.values()]) {
+          if (!x._gecici || String(x.ad || '').toLowerCase() !== lc) continue;
+          if (x._duel || x.rol || ['olay', 'ucus', 'cikis', 'ban'].includes(x.durum)) return x;   // olay sürüyor: gerçek karakter olay bitince eklenir (oda.js her çekişte tekrar dener)
+          this._koltukBirak(x); this.kisiler.delete(x.id);   // boştaki geçici kopyayı kaldır
+        }
+        // banktaki (chat) kopya da kalksın: artık sitede karakteri var
+        for (const x of [...this.kisiler.values()]) if (x._chat && String(x.ad || '').toLowerCase() === lc && !x._duel && x.durum !== 'ucus') { this._koltukBirak(x); this.kisiler.delete(x.id); }
+      }
+      return super.ekle(o);
+    }
     _gecici(id, ad, tohumAd, sureMs, ek = {}) {   // olay için geçici karakter (kenardan girer, süre sonunda ayrılır)
       if (this.kisiler.has(id)) return this.kisiler.get(id);
+      const lcAd = String(ad || '').toLowerCase();
+      const var_ = [...this.kisiler.values()].find(x => String(x.ad || '').toLowerCase() === lcAd && !['ucus', 'cikis'].includes(x.durum) && (x._chat || (!x._gecici && !x._sira)));
+      if (var_) { if (var_._chat) var_._kilit = performance.now() + sureMs; return var_; }   // aynı kişi zaten sahnede (bankta ya da gezerken): onu kullan
       const k = this.ekle({ id, ad, gorunum: this._otoGorunum(tohumAd), kenardan: !this.azHareket, ...ek }); k._gecici = true;
       setTimeout(() => { if (this.kisiler.has(id)) this.cikar(id); }, sureMs);
       return k;
@@ -1115,9 +1132,12 @@
       const yerler = this._chatKoltuklar();
       let fazla = 0;
       for (const s of liste) {
-        const id = 's:' + s.uid; ids.add(id);
+        const id = 's:' + s.uid, lcAd = String(s.ad || '').toLowerCase();
+        if (this.kisiler.has('u:' + lcAd)) continue;   // sitede karakteri var: bankta ikinci kopya yok
+        ids.add(id);
         let k = this.kisiler.get(id);
         if (k && !k._sira) continue;   // banlandı / olayda
+        if (k && (k._duel || (k._kilit && now < k._kilit))) { if (k.koltuk != null) { this._koltukBirak(k); } k._bankta = false; continue; }   // olayda (düello vb.): banka zorlanmaz
         if (!k) { k = this.ekle({ id, ad: s.ad, gorunum: this._temelGorunum() }); k._sira = true; k._chat = true; }
         if (k.koltuk == null || !this.koltuklar[k.koltuk] || this.koltuklar[k.koltuk].dolu !== k.id) {
           // boş bank yeri bul; kamp sakini oturuyorsa onu kaldır (bank chat'tekilerin)
