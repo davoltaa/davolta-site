@@ -3,7 +3,7 @@
   const API="https://davolta-giris.davolta.workers.dev/canli";
   const badge=document.getElementById("heroLive"), big=document.getElementById("liveBig"), info=document.getElementById("liveInfo");
   if(!badge||!big||!info) return;
-  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const esc=H.esc;
   const lx=document.createElement("span"); lx.className="lx"; badge.appendChild(lx);
   const cd=document.createElement("span"); cd.className="cd"; badge.appendChild(cd);
   const ttl=document.createElement("p"); ttl.className="livet"; ttl.hidden=true; badge.insertAdjacentElement("afterend",ttl);
@@ -32,9 +32,14 @@
     cd.textContent=E?` · in ${fmt(ms)}`:` · ${fmt(ms)} sonra`;
     info.innerHTML=`<span>${E?"Next stream in":"Sonraki yayına"}</span><span class="t">${fmt(ms,true)}</span>`;
   }
-  async function poll(){ try{ const r=await fetch(API,{cache:"no-store"}); if(r.ok){ const j=await r.json(); S=j&&j.live?j:{live:false}; } }catch(e){ S={live:false}; } render(); }
+  async function poll(){ try{ const r=await fetch(API,{cache:"no-store"}); if(r.ok){ const j=await r.json(); S=j&&j.live===true?{live:true,title:String(j.title||"").slice(0,140),game:String(j.game||"").slice(0,60),viewers:H.int(j.viewers)}:{live:false}; } }catch(e){ S={live:false}; } render(); }
   window.renderCanli=o=>{ if(o) S=o; render(); };
   document.addEventListener("takvim",()=>render());
-  render(); poll(); setInterval(poll,60000); setInterval(()=>{ if(!S.live) render(); },1000);
-  document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",render));
+  // Sekme gizliyken sorgu ve saniyelik sayaç durur, geri gelince hemen tazelenir
+  let tp=0, tc=0;
+  const start=()=>{ if(tp) return; poll(); tp=setInterval(poll,60000); tc=setInterval(()=>{ if(!S.live) render(); },1000); };
+  const stop=()=>{ clearInterval(tp); clearInterval(tc); tp=tc=0; };
+  render(); if(!document.hidden) start();
+  document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
+  document.addEventListener("dil",render);
 })();

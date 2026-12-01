@@ -7,6 +7,8 @@
 <meta name="description" content="Davolta'nın tüm hesapları: Kick, YouTube, Instagram, TikTok, Discord ve iş birliği maili.">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="og.jpg">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <link rel="canonical" href="https://davoltamedia.com/links.html">
 <meta name="theme-color" content="#0d1214">
 <meta property="og:type" content="website">
@@ -27,7 +29,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Davolta", "alternateName": "Davoltaa", "url": "https://davoltamedia.com/", "image": "https://davoltamedia.com/og-cover.jpg", "jobTitle": "Oyun yayıncısı ve içerik üreticisi", "worksFor": {"@type": "Organization", "name": "Davolta Media", "url": "https://davoltamedia.com/"}, "email": "mailto:business@davoltamedia.com", "sameAs": ["https://kick.com/davoltaa", "https://www.youtube.com/@davoltaa", "https://www.instagram.com/da.volta", "https://www.tiktok.com/@davoltaaa"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" media="print" data-font>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#0c0b10;--bg2:#15131c;--line:#2a2633;--text:#ecebf2;--muted:#a19dae;--accent:#9b6bff;--accent-bg:#6f3df0;--kick:#53fc18;
 --display:"Bricolage Grotesque",Onest,system-ui,sans-serif;--body:Onest,system-ui,sans-serif}
@@ -52,6 +56,7 @@ h1{font:800 34px var(--display);letter-spacing:-.02em}
 .l.main{background:var(--kick);color:#0b0b0b;border-color:var(--kick)}
 .l.main span,.l.main .ar{color:#1d3b10}
 .l.biz{background:var(--accent-bg);border-color:var(--accent-bg);color:#fff}
+.l.biz span,.l.biz .ar{color:#fff}
 .l.biz span,.l.biz .ar{color:#e3d8ff}
 .foot{margin-top:30px;font-size:13px;color:var(--muted)}
 .foot a{color:var(--text)}
@@ -95,14 +100,6 @@ h1{font:800 34px var(--display);letter-spacing:-.02em}
   </nav>
   <p class="foot"><a href="index.html">davoltamedia.com</a></p>
 </main>
-<script>
-const EN={sub:"Gaming streamer · content creator",live:"Live every day at 22:00 (TRT) on Kick",kick:"Live streams · kick.com/davoltaa",yt:"Shorts and videos · @davoltaa",dc:"Community server",don:"Donate",don_s:"Support the stream · Bynogame",biz:"Business"};
-const els=[...document.querySelectorAll("[data-i18n]")];els.forEach(e=>e.dataset.tr=e.innerHTML);
-function setLang(l){document.documentElement.lang=l;els.forEach(e=>e.innerHTML=(l==="en"&&EN[e.dataset.i18n])?EN[e.dataset.i18n]:e.dataset.tr);
-document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));try{localStorage.setItem("lang",l)}catch(e){}}
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-let s=null;try{s=localStorage.getItem("lang")}catch(e){}
-setLang(s||((navigator.language||"tr").toLowerCase().startsWith("tr")?"tr":"en"));
-</script>
+<script src="js/links.js"></script>
 </body>
 </html>

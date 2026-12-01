@@ -1,6 +1,5 @@
 const EN={
- nav_cm:"Community",m_ay:"Top of month",m_vod:"Streams",ay_h:"Most active this month.",ay_sub:"Watch time + chat + gifted subs, all in one score.",ay_sub0:"Monthly counting starts on December 1. All-time ranking for now.",cm_h:"Most loyal viewers.",th_user:"User",th_lvl:"Level",th_hrs:"Watched",th_gift:"Gifted subs",th_score:"Score",th_msg:"Messages",th_since:"Following",d_s:"days",gift_h:"Top sub gifters",
- crown:"Most loyal",r1:"place",r2:"place",lvl:"Level",hrs:"hours watched",gft:"gifted subs",h_s:"h",sub_s:"subs",gm:"Gifter of the month",gm_none:"Nobody yet, be the first",
+ nav_cm:"Community",m_ay:"Top of month",m_vod:"Streams",cm_h:"Most loyal viewers.",th_user:"User",th_lvl:"Level",th_hrs:"Watched",th_gift:"Gifted subs",th_score:"Score",th_msg:"Messages",th_since:"Following",gift_h:"Top sub gifters",
  cm_note:"Score = watch hours + chat XP + gifted subs. Data from Botrix and Kick.",
  nav_live:"Live",nav_ct:"Videos",nav_cl:"Clips",nav_br:"For brands",nav_links:"Links",
  live:"Live every day at 22:00 (TRT) · Kick",
@@ -14,7 +13,6 @@ const EN={
  d1:"143 views · 2 days ago",l2:"GTA 6 with Turkish subtitles · Episode 1",d2:"37 views · 11 days ago",d3:"56 views · 13 days ago",l4:"Escape The Backrooms · all endings, one sitting",d4:"234 views · 2 months ago",
  sy_h:"Stars of the last stream.",sy_chat:"Most active in chat",
  vod_h:"Latest streams.",all_vods:"All past streams →",
- vd1:"Nov 29",vd2:"Nov 28",vd3:"Nov 27",vd4:"Nov 26",h754:"7h 54m",h745:"7h 45m",h456:"4h 56m",h335:"3h 35m",w72:"72 views",w68:"68 views",w92:"92 views",w56:"56 views",
  clip_h:"Clips.",kick_clips:"Latest on Kick",kb_clips:"Latest on KickBot",
  kb1:"Clipped by chrisjericho46",kb2:"Clipped by Nerisssaa",kb4:"Clipped by SoniK0002",kbd1:"2 days ago",kbd2:"3 days ago",kbd3:"12 days ago",kbd4:"14 days ago",all_clips:"All 93 clips →",all_kclips:"All Kick clips →",
  br_h:"Someone who actually uses your product.",
@@ -29,12 +27,15 @@ const EN_N={"53B":"53K","5B":"5K","4,5B":"4.5K","3,3B":"3.3K"};
 const els=[...document.querySelectorAll("[data-i18n]")];els.forEach(e=>e.dataset.tr=e.innerHTML);
 const nums=[...document.querySelectorAll("[data-n]")];nums.forEach(v=>v.dataset.tr=v.textContent);
 function setLang(l){
+  l=l==="en"?"en":"tr";
   document.documentElement.lang=l;
   els.forEach(e=>e.innerHTML=(l==="en"&&EN[e.dataset.i18n])?EN[e.dataset.i18n]:e.dataset.tr);
   nums.forEach(v=>v.textContent=l==="en"?(EN_N[v.dataset.tr]||v.dataset.tr):v.dataset.tr);
-  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
+  document.querySelectorAll(".lang button").forEach(b=>{ const on=b.dataset.lang===l; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
   try{localStorage.setItem("lang",l)}catch(e){}
+  // Dinamik bölümler (kürsü, topluluk, yayınlar, yıldızlar, canlı) bu olayla yeniden çizilir
+  document.dispatchEvent(new CustomEvent("dil",{detail:l}));
 }
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang); if(window.renderAyin) renderAyin(); if(window.renderSY) renderSY(); if(window.renderVods) renderVods();});
-let saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
-setLang(saved || ((navigator.language||"tr").toLowerCase().startsWith("tr") ? "tr" : "en")); if(window.renderAyin) renderAyin(); if(window.renderSY) renderSY();
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+(function(){ let saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
+  setLang(saved||((navigator.language||"tr").toLowerCase().startsWith("tr")?"tr":"en")); })();

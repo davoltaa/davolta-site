@@ -16,7 +16,9 @@ section.in-view h2{animation:sheen 2.4s ease .2s 1}
 .tilt{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)!important}
 /* logo: neon nabız */
 .logo .o{animation:opulse 3.2s ease-in-out infinite}
-@keyframes opulse{0%,100%{text-shadow:0 0 8px rgba(54,229,211,.7)}50%{text-shadow:0 0 18px rgba(54,229,211,1),0 0 34px rgba(54,229,211,.6)}}
+/* nabız yalnızca opaklıkla: her karede yeniden boyama yok */
+.logo .o{text-shadow:0 0 12px rgba(54,229,211,.9),0 0 26px rgba(54,229,211,.45)}
+@keyframes opulse{50%{opacity:.72}}
 /* hero fotoğraf halkası döner */
 .photo::before{content:"";position:absolute;inset:-10px;border-radius:50%;padding:2px;pointer-events:none;
   background:conic-gradient(from 0deg,transparent 0 60%,rgba(54,229,211,.9) 75%,rgba(231,180,90,.8) 85%,transparent 100%);
@@ -40,3 +42,14 @@ section:not(.ayin)::before{content:"";position:absolute;left:10%;right:10%;top:0
 .vid:hover .th::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
 @media(prefers-reduced-motion:reduce){#fx{display:none}.logo .o,.photo::before,.btn.kick,.spark,section.in-view h2{animation:none!important}.tilt{transform:none!important}}
 @media(max-width:820px){.photo::before{inset:-7px}}
+
+/* ---- Performans ---- */
+/* ekran dışındaki bölümlerde sürekli animasyonlar durur (js/efektler.js .durdu ekler) */
+.durdu,.durdu *,.durdu::before,.durdu::after,.durdu *::before,.durdu *::after{animation-play-state:paused!important}
+/* zayıf cihaz / dar ekran (.hafif): pahalı bulanıklıklar kapalı, efektler sade */
+.hafif #fx{display:none}
+.hafif .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,14,16,.97)}
+.hafif .hero::after{animation:none;filter:blur(40px)}
+.hafif.js .rv{filter:none}
+.hafif .btn.kick{animation:none;box-shadow:0 0 18px rgba(83,252,24,.28)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

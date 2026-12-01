@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://davoltamedia.com/videolar.html">
 <meta name="theme-color" content="#0d1214">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Davolta Media">
 <meta property="og:url" content="https://davoltamedia.com/videolar.html">
@@ -17,74 +18,10 @@
 <meta property="og:image" content="https://davoltamedia.com/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600&display=optional">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600&display=optional" media="print" data-font>
 <link rel="preconnect" href="https://i.ytimg.com">
-<style>
-:root{--bg:#0d1214;--bg2:#141b1e;--bg3:#1a2427;--line:#24373a;--text:#eaf3f3;--muted:#9db1b1;--accent:#36e5d3;--accent2:#9af5ec;--accent-bg:#2fd8c6;--on-accent:#03201d;--kick:#53fc18;--yt:#ff2b4a;--r:16px;
-  --display:"Bricolage Grotesque",Onest,system-ui,sans-serif;--body:Onest,system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color-scheme:dark}
-body{background:radial-gradient(1200px 700px at 15% -5%,rgba(54,229,211,.10),transparent 60%) no-repeat,var(--bg);color:var(--text);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;min-height:100vh}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-h1,h2{font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
-.top{position:sticky;top:0;z-index:10;background:rgba(12,11,16,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{font:800 20px var(--display);letter-spacing:.02em;color:#dfe7e9}.logo .o{color:var(--accent);text-shadow:0 0 10px rgba(54,229,211,.8)}
-.nav{display:flex;gap:18px;align-items:center;font-size:14px;color:var(--muted)}
-.nav a:hover{color:var(--text)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--muted);font:600 12px var(--body);padding:7px 12px;cursor:pointer}
-.lang button.on{background:var(--accent-bg);color:var(--on-accent)}
-@media(max-width:620px){.nav .hide-m{display:none}}
-.hd{padding:48px 0 18px}
-.hd h1{font-size:clamp(40px,7vw,76px);font-weight:800;background:linear-gradient(180deg,#fff,#b9c6c9 70%,#8d9ca0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hd h1 em{font-style:normal;-webkit-text-fill-color:var(--accent);text-shadow:0 0 18px rgba(54,229,211,.55)}
-.hd p{color:var(--muted);margin-top:10px;max-width:60ch}
-.bar{position:sticky;top:64px;z-index:5;background:rgba(13,18,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 0}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.q{flex:1 1 260px;position:relative}
-.q input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);font:15px var(--body);padding:11px 14px 11px 40px;outline:none}
-.q input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(54,229,211,.15)}
-.q svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
-select{background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);font:14px var(--body);padding:11px 12px;max-width:100%}
-select:focus{outline:none;border-color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;width:100%}
-.chip{background:var(--bg2);border:1px solid var(--line);border-radius:999px;color:var(--muted);font:600 13px var(--body);padding:7px 14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
-.chip small{font-weight:500;opacity:.7}
-.chip.on{background:var(--accent-bg);border-color:var(--accent-bg);color:var(--on-accent)}
-.chip:focus-visible,.lang button:focus-visible,.more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.info{color:var(--muted);font-size:14px;margin:18px 0 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.wrap{padding:0 14px}}
-.vid{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .15s,border-color .2s}
-.vid:hover{transform:translateY(-3px);border-color:rgba(54,229,211,.45)}
-.th{position:relative;aspect-ratio:16/9;background:#071012;overflow:hidden}
-.th img{width:100%;height:100%;object-fit:cover}
-.th.ph{display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(83,252,24,.16),transparent 70%),#0b1412}
-.th.ph span{font:800 22px var(--display);color:var(--kick);opacity:.8}
-.th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.75))}
-.badge{position:absolute;z-index:1;font:700 12px var(--body);background:rgba(0,0,0,.72);padding:4px 8px;border-radius:7px}
-.badge.br{right:8px;bottom:8px}
-.badge.tl{left:8px;top:8px;color:#06150a;font-size:11px}
-.tl.video{background:var(--yt);color:#fff}.tl.short{background:#ff7ad9;color:#2a0520}.tl.yayin{background:var(--kick)}.tl.klip{background:var(--accent);color:var(--on-accent)}
-.vid .t{padding:10px 12px 2px;font-size:14px;color:#dedbe9;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.vid .m{padding:2px 12px 12px;font-size:12.5px;color:var(--muted);margin-top:auto}
-.vid .g{color:var(--accent2)}
-.empty{grid-column:1/-1;text-align:center;padding:60px 20px;background:var(--bg2);border:1px dashed var(--line);border-radius:var(--r);color:var(--muted)}
-.empty b{display:block;color:var(--text);font:700 20px var(--display);margin-bottom:6px}
-.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--body);padding:12px 22px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);cursor:pointer}
-.btn:hover{border-color:var(--accent)}
-.morewrap{text-align:center;margin:26px 0 60px}
-.more{color:var(--accent2);font-weight:600}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a:hover{color:var(--text)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-</style>
+<link rel="stylesheet" href="css/videolar.css">
 </head>
 <body>
 <header class="top">
@@ -133,110 +70,8 @@ footer a:hover{color:var(--text)}
   </div>
 </footer>
 
-<script src="videolar.js" onerror="window.DAVOLTA_ALL_ERR=true"></script>
-<script>
-(function(){
-  "use strict";
-  const TR={home:"← Ana sayfa",home2:"Ana sayfa",links:"Linkler",h1:'Tüm vide<em>o</em>lar',lead:"YouTube videoları, Shorts, Kick yayın tekrarları ve klipler tek yerde. Ara, oyuna ya da türe göre süz.",
-    ph:"Video, oyun ya da klip ara…",all:"Hepsi",video:"Videolar",short:"Shorts",yayin:"Yayın tekrarları",klip:"Klipler",games:"Tüm oyunlar",other:"Diğer",
-    s_new:"En yeni",s_views:"En çok izlenen",s_old:"En eski",n:"içerik",views:"izlenme",more:"Daha fazla göster",left:"kaldı",upd:"Güncellendi",
-    none_h:"Sonuç yok",none_p:"Başka bir kelime dene ya da filtreleri temizle.",clear:"Filtreleri temizle",
-    nodata_h:"Şu an veri yok",nodata_p:"Video listesi şu an yüklenemedi. Biraz sonra tekrar dene ya da doğrudan kanallara bak.",
-    tag:{video:"Video",short:"Short",yayin:"Yayın",klip:"Klip"},by:"kırpan",search_l:"Ara",game_l:"Oyun",sort_l:"Sıralama"};
-  const EN={home:"← Home",home2:"Home",links:"Links",h1:'All vide<em>o</em>s',lead:"YouTube videos, Shorts, Kick past streams and clips in one place. Search, or filter by game and type.",
-    ph:"Search videos, games or clips…",all:"All",video:"Videos",short:"Shorts",yayin:"Past streams",klip:"Clips",games:"All games",other:"Other",
-    s_new:"Newest",s_views:"Most viewed",s_old:"Oldest",n:"items",views:"views",more:"Show more",left:"left",upd:"Updated",
-    none_h:"No results",none_p:"Try another word or clear the filters.",clear:"Clear filters",
-    nodata_h:"No data right now",nodata_p:"The video list couldn't be loaded. Try again in a bit, or check the channels directly.",
-    tag:{video:"Video",short:"Short",yayin:"Stream",klip:"Clip"},by:"clipped by",search_l:"Search",game_l:"Game",sort_l:"Sort"};
-  let L=TR;
-  const $=id=>document.getElementById(id);
-  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const safeUrl=u=>{u=String(u||""); return /^https:\/\/[^\s"'<>]+$/.test(u)||/^vod\/[\w-]+\.(jpg|webp)$/.test(u)?u:"";};
-  const norm=s=>String(s||"").toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
-  const TYPES=["video","short","yayin","klip"];
-
-  // Veri: eksik ya da bozuk gelirse sayfa durmaz, "Şu an veri yok" gösterir
-  let ITEMS=[], UPD="";
-  try{
-    const D=window.DAVOLTA_ALL;
-    if(D&&Array.isArray(D.items)){
-      ITEMS=D.items.filter(i=>i&&TYPES.includes(i.t)&&safeUrl(i.url)).map(i=>({...i,_s:norm([i.title,i.game,i.by].join(" "))}));
-      UPD=typeof D.updated==="string"?D.updated:"";
-    }
-  }catch(e){ ITEMS=[]; }
-
-  const st={q:"",tur:"",oyun:"",sira:"new",n:24};
-  try{ const p=new URLSearchParams(location.search); st.q=(p.get("q")||"").slice(0,80); st.tur=TYPES.includes(p.get("tur"))?p.get("tur"):""; st.oyun=(p.get("oyun")||"").slice(0,80); st.sira=["new","views","old"].includes(p.get("sira"))?p.get("sira"):"new"; }catch(e){}
-
-  const fd=s=>{s=+s||0; if(!s) return ""; const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,"0"); return h?`${h}:${p(m)}:${p(x)}`:`${m}:${p(x)}`;};
-  const fdate=d=>{ if(!/^\d{4}-\d{2}-\d{2}$/.test(d||"")) return ""; try{ return new Date(d+"T12:00:00").toLocaleDateString(L===EN?"en-GB":"tr-TR",{day:"numeric",month:"short",year:"numeric"}); }catch(e){ return d; } };
-  const fnum=n=>Number(n||0).toLocaleString(L===EN?"en-GB":"tr-TR");
-
-  function filtered(){
-    const words=norm(st.q).split(/\s+/).filter(Boolean);
-    let r=ITEMS.filter(i=>(!st.tur||i.t===st.tur)&&(!st.oyun||(st.oyun==="__other"?!i.game:i.game===st.oyun))&&words.every(w=>i._s.includes(w)));
-    if(st.sira==="views") r=[...r].sort((a,b)=>(b.views||0)-(a.views||0));
-    else if(st.sira==="old") r=[...r].reverse();
-    return r;
-  }
-  function card(i){
-    const img=safeUrl(i.img), dur=fd(i.dur), meta=[i.game?`<span class="g">${esc(i.game)}</span>`:"",i.views?`${fnum(i.views)} ${L.views}`:"",fdate(i.date)].filter(Boolean).join(" · ");
-    const th=img?`<div class="th"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" width="320" height="180" onerror="this.remove()">`:`<div class="th ph"><span>KICK</span>`;
-    return `<a class="vid" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${th}<span class="badge tl ${i.t}">${L.tag[i.t]}</span>${dur?`<span class="badge br">${dur}</span>`:""}</div><div class="t">${esc(i.title)||"—"}</div><div class="m">${meta}${i.t==="klip"&&i.by?` · ${L.by} ${esc(i.by)}`:""}</div></a>`;
-  }
-  function render(keepN){
-    if(!keepN) st.n=24;
-    const grid=$("grid"), btn=$("daha");
-    if(!ITEMS.length){
-      grid.innerHTML=`<div class="empty"><b>${L.nodata_h}</b>${L.nodata_p}<br><br><a class="more" href="https://www.youtube.com/@davoltaa/videos" target="_blank" rel="noopener noreferrer">YouTube →</a> &nbsp; <a class="more" href="https://kick.com/davoltaa/videos" target="_blank" rel="noopener noreferrer">Kick →</a></div>`;
-      btn.hidden=true; $("say").textContent=""; return;
-    }
-    const r=filtered();
-    $("say").textContent=`${fnum(r.length)} ${L.n}`;
-    if(!r.length){ grid.innerHTML=`<div class="empty"><b>${L.none_h}</b>${L.none_p}<br><br><button type="button" class="btn" id="temizle">${L.clear}</button></div>`; $("temizle").onclick=()=>{st.q="";st.tur="";st.oyun="";$("q").value="";$("oyun").value="";sync();}; btn.hidden=true; return; }
-    grid.innerHTML=r.slice(0,st.n).map(card).join("");
-    const left=r.length-st.n; btn.hidden=left<=0; btn.textContent=`${L.more} (${fnum(left)} ${L.left})`;
-  }
-  function chips(){
-    if(!ITEMS.length){ $("tur").innerHTML=""; return; }
-    const c={"":ITEMS.length}; TYPES.forEach(t=>c[t]=ITEMS.filter(i=>i.t===t).length);
-    $("tur").innerHTML=["",...TYPES].filter(t=>t===""||c[t]).map(t=>`<button type="button" class="chip${st.tur===t?" on":""}" data-t="${t}" aria-pressed="${st.tur===t}">${t?L[t]:L.all} <small>${c[t]}</small></button>`).join("");
-  }
-  function games(){
-    const m=new Map(); let other=0; ITEMS.forEach(i=>{ if(i.game) m.set(i.game,(m.get(i.game)||0)+1); else other++; });
-    const list=[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-    if(st.oyun&&st.oyun!=="__other"&&!m.has(st.oyun)) st.oyun="";
-    $("oyun").innerHTML=`<option value="">${L.games}</option>`+list.map(([g,n])=>`<option value="${esc(g)}">${esc(g)} (${n})</option>`).join("")+(other?`<option value="__other">${L.other} (${other})</option>`:"");
-    $("oyun").value=st.oyun;
-  }
-  function sync(keepN){
-    try{ const p=new URLSearchParams(); if(st.q)p.set("q",st.q); if(st.tur)p.set("tur",st.tur); if(st.oyun)p.set("oyun",st.oyun); if(st.sira!=="new")p.set("sira",st.sira);
-      history.replaceState(null,"",location.pathname+(p.toString()?"?"+p:"")); }catch(e){}
-    chips(); render(keepN);
-  }
-  function setLang(l){
-    L=l==="en"?EN:TR; document.documentElement.lang=l;
-    document.querySelectorAll("[data-i18n]").forEach(e=>{ const v=L[e.dataset.i18n]; if(v) e.innerHTML=v; });
-    $("q").placeholder=L.ph; $("q").setAttribute("aria-label",L.search_l);
-    const so=$("sira").options; so[0].text=L.s_new; so[1].text=L.s_views; so[2].text=L.s_old;
-    $("upd").textContent=UPD?`⟳ ${L.upd}: ${fdate(UPD)}`:"";
-    document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
-    try{localStorage.setItem("lang",l)}catch(e){}
-    games(); chips(); render(true);
-  }
-
-  $("q").value=st.q; $("sira").value=st.sira;
-  let t; $("q").addEventListener("input",e=>{ clearTimeout(t); t=setTimeout(()=>{ st.q=e.target.value.slice(0,80); sync(); },150); });
-  $("oyun").addEventListener("change",e=>{ st.oyun=e.target.value; sync(); });
-  $("sira").addEventListener("change",e=>{ st.sira=e.target.value; sync(); });
-  $("tur").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(!b) return; st.tur=b.dataset.t; sync(); });
-  $("daha").addEventListener("click",()=>{ st.n+=24; render(true); });
-  document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
-  let saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
-  setLang(saved||((navigator.language||"tr").toLowerCase().startsWith("tr")?"tr":"en"));
-  sync(true);
-})();
-</script>
+<script src="js/yardim.js"></script>
+<script src="videolar.js"></script>
+<script src="js/videolar-sayfa.js"></script>
 </body>
 </html>
