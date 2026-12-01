@@ -11,7 +11,15 @@ import path from "path";
 
 const KAYNAK = "D:/AI-Tools/yayin-odasi";
 const HEDEF = path.resolve("yayin-odasi");
-const kopya = (a, b = a) => { fs.mkdirSync(path.dirname(path.join(HEDEF, b)), { recursive: true }); fs.copyFileSync(path.join(KAYNAK, a), path.join(HEDEF, b)); };
+// Koruma: sitedeki kopya kaynaktan daha yeni ve farklıysa (başka bir oturum doğrudan sitede düzenlemiş) üzerine yazma; önce kaynağa al.
+// Bilerek ezmek için: KOPYALA_ZORLA=1 node yayin-odasi/kopyala.mjs
+const ezilecek = [];
+const kopya = (a, b = a) => {
+  const ka = path.join(KAYNAK, a), hd = path.join(HEDEF, b);
+  if (fs.existsSync(hd) && !process.env.KOPYALA_ZORLA && fs.statSync(hd).mtimeMs > fs.statSync(ka).mtimeMs + 1000 && !fs.readFileSync(hd).equals(fs.readFileSync(ka))) { ezilecek.push(b); return; }
+  fs.mkdirSync(path.dirname(hd), { recursive: true }); fs.copyFileSync(ka, hd);
+};
+process.on("exit", () => { if (ezilecek.length) { console.error("UYARI: sitede daha yeni, kopyalanmadı (önce kaynağa al): " + ezilecek.join(", ")); process.exitCode = 1; } });
 
 for (const f of ["karakter.js", "sahne.js", "dunya.js", "dunya_v2.js", "dunya_v3.js", "kamp_ses.js", "ganimet.js", "tema.css", "sprites/meta.js", "sprites/meta.json", "sprites/karakterler.png", "sprites/efektler.png"]) kopya(f);
 
