@@ -63,6 +63,7 @@ ${g}
 <script src="yayin-odasi/karakter.js"></script>
 <script src="yayin-odasi/olusturucu.js"></script>
 <script src="yayin-odasi/kayit.js"></script>
+<script src="yayin-odasi/dukkan.js"></script>
 </body>
 </html>
 `;
