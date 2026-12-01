@@ -139,5 +139,24 @@ console.log("\n5) Ayın en aktifleri (/ayin)");
   ok(bo && bo.hediye === bh && bo.puan === (bk.d || 0) * P.dk + (bk.s || 0) * P.mesaj + bh * P.hediye + bo.abone * P.abone, "puan = dk×2 + mesaj + hediye×50 + abone×20", JSON.stringify(bo));
   ok(o.top.every((x, i) => !i || o.top[i - 1].puan >= x.puan), "puana göre sıralı"); }
 
+console.log("\n6) Düello karnesi ve arena kralları");
+{ const { duelloKarne, arenaKrallari } = await al("arena.js"); const T0 = Date.now();
+  const R = [
+    { a_ad: "Ali", r_ad: "Bora", kazanan: "a", bahis: 100, vurus: "aara", at: T0 + 1 },
+    { a_ad: "Bora", r_ad: "Ali", kazanan: "r", bahis: 0, vurus: "rra", at: T0 + 2 },
+    { a_ad: "Ali", r_ad: "Cem", kazanan: "a", bahis: 200, vurus: "aaa", at: T0 + 3 },
+    { a_ad: "Cem", r_ad: "Ali", kazanan: "a", bahis: 50, vurus: "rca", at: T0 + 4 },
+    { a_ad: "Ali", r_ad: "Bora", kazanan: "a", bahis: 0, vurus: "a", at: T0 + 5 } ];
+  const k = duelloKarne(R, "ali");
+  ok(k.g === 4 && k.m === 1 && k.n === 5 && k.oran === 80, "G/M/oran", JSON.stringify([k.g, k.m, k.oran]));
+  ok(k.seri.en === 3 && k.seri.simdi === 1, "en uzun seri 3, şu anki 1", JSON.stringify(k.seri));
+  ok(k.coin.kazanc === 95 + 190 && k.coin.kayip === 50 && k.coin.net === 235 && k.vurgun.coin === 190 && k.vurgun.rakip === "Cem", "bahis kazanç/kayıp ve en büyük vurgun", JSON.stringify(k.coin));
+  ok(k.ezeli.ad === "Bora" && k.ezeli.n === 3 && k.avi.ad === "Bora" && k.kabusu.ad === "Cem", "ezeli rakip, en çok yendiği, en çok yenildiği");
+  ok(k.son.length === 5 && k.son[0].rakip === "Bora" && k.son[0].sonuc === "G" && k.son[1].sonuc === "M", "son 5 düello (yeniden eskiye)");
+  ok(k.vurus.atilan + k.vurus.yenilen === 14, "vuruş sayıları");
+  const kr = arenaKrallari(R); ok(kr[0].ad === "Ali" && kr[0].g === 4 && kr[0].net === 235 && kr.every((x) => x.g > 0), "arena kralları: galibiyete göre", JSON.stringify(kr));
+  const j = await ist(null, "/duello/istatistik?u=ali"); ok(j.ok && j.g + j.m === j.n && Array.isArray(j.son) && j.seri, "uç ayrıntılı karne döndürüyor");
+  const a = await ist(null, "/arena"); ok(Array.isArray(a.krallar), "/arena krallar listesi"); }
+
 console.log(hata ? `\n✗ ${hata} test başarısız` : "\n✓ hepsi geçti");
 process.exit(hata ? 1 : 0);

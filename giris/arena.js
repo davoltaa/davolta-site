@@ -7,11 +7,12 @@
 //   Bahis 10–200; yazılmadıysa ya da bakiye/günlük sınır yetmiyorsa 0 = dostluk düellosu (davet düşmez). Teklifte "duello_teklif" olayı.
 //   Kabulde iki bahis koşullu kilitlenir; sonuç kripto-rastgele %50. Kazanan havuzu alır, kaybedenin bahsinin %5'i yakılır.
 //   Kişi başı 2 dk bekleme, günde en fazla 20 bahisli düello. Silah vb. sadece görünüş: sonuca hiçbir etkisi yok.
-//   GET /duello/istatistik?u=ad → {g, m} · olay akışı: tur "duello" {rakip, kazanan, bahis, tohum, vurus}
+//   GET /duello/istatistik?u=ad → {g, m, n, oran, seri{simdi,en}, coin{kazanc,kayip,net}, vurgun, vurus{atilan,yenilen}, ezeli, avi, kabusu, son[5], ay{g,m}}
+//   olay akışı: tur "duello" {rakip, kazanan, bahis, tohum, vurus}
 // ÇEKİLİŞ: yönetici açar (ödül, süre, ek bilet açık/kapalı, fiyat, kişi başı en fazla bilet). İlk bilet bedava (sitede "Katıl" ya da chat "!katıl").
 //   Ek bilet DavCoin ile (sitede). Çekim yöneticinin "Çek" düğmesiyle, kripto-rastgele bilet ağırlıklı. İptalde ek bilet coinleri iade.
 //   GET /cekilis · POST /cekilis/katil {ek?} · yönetici: /cekilis/ac {odul, dk, ek, fiyat, maxb} · /cekilis/cek {id} · /cekilis/iptal {id}
-//   GET /arena → {cekilis, sampiyon} (ana sayfa kartı, 10 sn önbellek)
+//   GET /arena → {cekilis, sampiyon, krallar[5]: bu ayın galibiyet sıralaması {ad, g, m, net}} (ana sayfa kartı, 10 sn önbellek)
 //   GET /ayin → bu ayın en aktifleri (TR ayın 1'inden beri tüm yayınlar, botlar hariç, 45 sn önbellek). Puan (AYIN_PUAN):
 //     aktif dakika ×2 + mesaj ×1 (dakikada en çok 5 sayılır) + hediye abone ×50 + kendi aboneliği ×20
 import { olayYaz } from "./kamp_olay.js";
@@ -186,6 +187,39 @@ export async function duelloKabul(env, s) {
   return { id: d.id, kazanan: kaz, bahis: b, yakilan: yak };
 }
 
+// Düello karnesi: bir kişinin bütün bitmiş düellolarından (bahis net kazanç: kazanınca rakibin bahsi − %5, kaybedince −bahis)
+export function duelloKarne(rows, u) {
+  const k = { g: 0, m: 0, n: 0, oran: 0, seri: { simdi: 0, en: 0 }, coin: { kazanc: 0, kayip: 0, net: 0 }, vurgun: null, vurus: { atilan: 0, yenilen: 0 }, ezeli: null, avi: null, kabusu: null, son: [], ay: { g: 0, m: 0 } };
+  const rk = {}, ayBas = trAyBas(); let cur = 0;
+  for (const d of rows) {
+    const benA = d.a_ad.toLowerCase() === u, rakip = benA ? d.r_ad : d.a_ad, kaz = (d.kazanan === "a") === benA, b = d.bahis || 0;
+    k.n++; kaz ? k.g++ : k.m++;
+    if (d.at >= ayBas) kaz ? k.ay.g++ : k.ay.m++;
+    cur = kaz ? cur + 1 : 0; k.seri.en = Math.max(k.seri.en, cur);
+    if (b) { if (kaz) { const net = b - Math.floor(b * ARENA.yakim); k.coin.kazanc += net; if (!k.vurgun || net > k.vurgun.coin) k.vurgun = { coin: net, rakip, at: d.at }; } else k.coin.kayip += b; }
+    const v = String(d.vurus || ""), ben = benA ? "a" : "r";
+    for (const ch of v) ch === ben ? k.vurus.atilan++ : k.vurus.yenilen++;
+    const r = (rk[rakip.toLowerCase()] = rk[rakip.toLowerCase()] || { ad: rakip, n: 0, g: 0, m: 0 }); r.ad = rakip; r.n++; kaz ? r.g++ : r.m++;
+    k.son.unshift({ rakip, sonuc: kaz ? "G" : "M", bahis: b, at: d.at });
+  }
+  k.son = k.son.slice(0, 5); k.seri.simdi = cur; k.coin.net = k.coin.kazanc - k.coin.kayip; k.oran = k.n ? Math.round((k.g / k.n) * 100) : 0;
+  const R = Object.values(rk), en = (f) => R.filter((x) => f(x) > 0).sort((a, b) => f(b) - f(a) || b.n - a.n)[0] || null;
+  const e = en((x) => x.n); k.ezeli = e && e.n >= 2 ? e : null;
+  const av = en((x) => x.g); k.avi = av ? { ad: av.ad, n: av.g } : null;
+  const kb = en((x) => x.m); k.kabusu = kb ? { ad: kb.ad, n: kb.m } : null;
+  return k;
+}
+export function arenaKrallari(rows, limit = 5) {
+  const K = {};
+  for (const d of rows) {
+    const b = d.bahis || 0, net = b - Math.floor(b * ARENA.yakim);
+    for (const [ad, kaz] of [[d.a_ad, d.kazanan === "a"], [d.r_ad, d.kazanan === "r"]]) {
+      const x = (K[ad.toLowerCase()] = K[ad.toLowerCase()] || { ad, g: 0, m: 0, net: 0 }); kaz ? x.g++ : x.m++; x.net += b ? (kaz ? net : -b) : 0;
+    }
+  }
+  return Object.values(K).filter((x) => x.g > 0).sort((a, b) => b.g - a.g || a.m - b.m || b.net - a.net).slice(0, limit);
+}
+
 // ------------------------------------------------------------------ çekiliş
 async function cekilisGoster(env, uid) {
   const c = await env.DB.prepare("SELECT * FROM cekilis WHERE durum='acik' OR (durum IN ('bitti','iptal') AND bitti_at > ?) ORDER BY id DESC LIMIT 1").bind(Date.now() - 86400e3).first();
@@ -252,12 +286,13 @@ export async function arena(req, env, url, H) {
   if (p === "/ayin" && m === "GET") return onbellek("ayin", 45, () => ayinSira(env));
   if (p === "/arena" && m === "GET") return onbellek("arena", 10, async () => {
     const r = await env.DB.prepare("SELECT CASE kazanan WHEN 'a' THEN a_ad ELSE r_ad END ad, COUNT(*) g FROM duello WHERE durum='bitti' AND at >= ? GROUP BY lower(CASE kazanan WHEN 'a' THEN a_ad ELSE r_ad END) ORDER BY g DESC, MIN(at) ASC LIMIT 1").bind(trAyBas()).first();
-    return { ok: true, cekilis: await cekilisGoster(env, null), sampiyon: r ? { ad: r.ad, g: r.g } : null };
+    const ay = (await env.DB.prepare("SELECT a_ad, r_ad, kazanan, bahis FROM duello WHERE durum='bitti' AND at >= ?").bind(trAyBas()).all()).results || [];
+    return { ok: true, cekilis: await cekilisGoster(env, null), sampiyon: r ? { ad: r.ad, g: r.g } : null, krallar: arenaKrallari(ay) };
   });
   if (p === "/duello/istatistik" && m === "GET") {
     const u = String(url.searchParams.get("u") || "").toLowerCase().slice(0, 40);
-    const r = await env.DB.prepare("SELECT SUM(CASE WHEN (kazanan='a' AND lower(a_ad)=?1) OR (kazanan='r' AND lower(r_ad)=?1) THEN 1 ELSE 0 END) g, COUNT(*) n FROM duello WHERE durum='bitti' AND (lower(a_ad)=?1 OR lower(r_ad)=?1)").bind(u).first();
-    return json({ ok: true, g: r.g || 0, m: (r.n || 0) - (r.g || 0) }, c, 200, "public, max-age=60");
+    const rows = (await env.DB.prepare("SELECT a_ad, r_ad, kazanan, bahis, vurus, at FROM duello WHERE durum='bitti' AND (lower(a_ad)=?1 OR lower(r_ad)=?1) ORDER BY at ASC, id ASC").bind(u).all()).results || [];
+    return json({ ok: true, ...duelloKarne(rows, u) }, c, 200, "public, max-age=30");
   }
   if (p === "/cekilis" && m === "GET") return json({ ok: true, cekilis: await cekilisGoster(env, s ? String(s.id) : null) }, c);
   if (m !== "POST") return json({ ok: false, err: "yok" }, c, 404);
