@@ -7,10 +7,11 @@
   const T=()=>en()?{t:"Welcome to the camp!",p:"Connect with Kick, create your character, take your spot in the camp and level up your character.",b:"Create my character",k:"Later",x:"Close"}
                   :{t:"Kampa hoş geldin!",p:"Kick üzerinden bağlan, karakterini oluştur. Kamp alanında yerini al, karakterini geliştir.",b:"Karakterimi oluştur",k:"Sonra",x:"Kapat"};
 
-  // Hero kartı: hedef bölüm boşsa (ör. günlük oyun henüz eklenmediyse) gizli kalsın, dolunca görünsün
-  const bosKartlar=[...document.querySelectorAll(".yap[data-bos-gizle]")];
-  const kartBak=()=>bosKartlar.forEach(a=>{ let h=null; try{ h=document.querySelector(a.getAttribute("href")); }catch(e){} a.hidden=!(h&&h.children.length); });
-  if(bosKartlar.length){ kartBak(); const mo=new MutationObserver(kartBak); bosKartlar.forEach(a=>{ try{ const h=document.querySelector(a.getAttribute("href")); if(h) mo.observe(h,{childList:true}); }catch(e){} }); }
+  // Pikselli (günlük oyun tahmini) bağlantıları: js/tahmin-kart.js #gunluk-oyun'u doldurunca görünür
+  // (data-hazir niteliği ya da "tahmin-hazir" olayı); sayfa yayına girmeden ölü bağlantı göstermez.
+  const gun=document.getElementById("gunluk-oyun"), tl=[...document.querySelectorAll("[data-tahmin]")];
+  const tBak=()=>{ const ok=!!(gun&&(gun.hasAttribute("data-hazir")||gun.children.length)); tl.forEach(a=>a.hidden=!ok); };
+  if(tl.length){ tBak(); if(gun) new MutationObserver(tBak).observe(gun,{childList:true,attributes:true,attributeFilter:["data-hazir"]}); document.addEventListener("tahmin-hazir",tBak); }
 
   let gorulmus=false; try{ gorulmus=!!localStorage.getItem(KEY); }catch(e){ return; }
   if(gorulmus) return;

@@ -202,3 +202,5 @@ html[lang="en"] #yayin-odasi:not(:empty) > .wrap::before{content:"● LIVE CAMP"
   .hos{transition:none}
   .yap,.yap-ic{transition:none}
 }
+[data-tahmin][hidden]{display:none!important}
+@media(max-width:1000px){.nav{gap:13px}}

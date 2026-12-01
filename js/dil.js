@@ -8,7 +8,7 @@ const EN={
  y1:"Create your character",y1p:"Design your own pixel character to represent you everywhere.",y2:"Join the camp",y2p:"Your character takes a seat by the campfire.",
  y3:"Earn DavCoin",y3p:"Collect DavCoin as you watch the stream and chat.",y4:"Suggest & vote games",y4p:"Pick the next game on stream.",
  y5:"Clip of the month",y5p:"We pick the best moment together by vote.",y6:"Collect badges",y6p:"Unlock badges with follow time, watch hours and chat.",
- y7:"Climb the podium",y7p:"The month's most active viewers take the podium and a crown.",y8:"Daily game",y8p:"A new game and a new guess every day.",
+ y7:"Climb the podium",y7p:"The month's most active viewers take the podium and a crown.",y8:"Guess today's game",y8p:"Super pixelated image, 6 tries. Win DavCoin.",nav_px:"Pixel Guess",
  g1:"Stream",g1s:"Live stream and camp",g2:"Community",g2s:"Rankings, votes and games",g3:"Content",g3s:"Videos, past streams and clips",g4:"Collab",g4s:"For brands and game studios",
  hos_t:"Welcome to the camp!",hos_p:"Connect with Kick, create your character, take your spot in the camp and level up your character.",hos_b:"Create my character",hos_k:"Later",
  cta_watch:"Watch the stream",cta_join:"Create your character",tag:"followers, 4 platforms",
