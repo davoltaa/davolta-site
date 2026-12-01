@@ -271,10 +271,17 @@
     }
     _kameraTakip(now) {
       const k = this.kam, dt = this._takipSon ? Math.min(100, Math.max(0, now - this._takipSon)) : 16; this._takipSon = now;
-      if (!this.kameraAcik || this.kamTakip === 'elle' || this.kamTakip === 'sabit' || !k.z) return;
-      const ben = this._benBul();
+      if (this.kamTakip === 'elle' || this.kamTakip === 'sabit' || !k.z) return;
+      const du = this._duello && this._duello.cx != null;   // düello: kamera kısa süre meydana kayar (ana sayfadaki küçük kampta da)
+      if (!this.kameraAcik && !du && !this._duelKam) return;
+      const ben = du ? null : this._benBul();
       let hx, hy, tau;
-      if (ben) { hx = ben.x; hy = ben.serit - 12; tau = 450; this.kamTakip = 'ben'; }
+      if (du) { hx = this._duello.cx; hy = this._duello.cy - 14; tau = 900; this._duelKam = true; }
+      else if (!this.kameraAcik) {   // ana sayfa: düello bitti, ateşe geri dön
+        const o = this._odak(); hx = o.x; hy = o.y; tau = 1200;
+        if (Math.hypot(k.x + this.c.width / k.z / 2 - hx, k.y + this.c.height / k.z / 2 - hy) < 3) { this._duelKam = false; return; }
+      }
+      else if (ben) { hx = ben.x; hy = ben.serit - 12; tau = 450; this.kamTakip = 'ben'; }
       else {
         this.kamTakip = 'kalabalik';
         if (!this._kal) this._kal = { ad: 'ates', x: ATES.x, y: ATES.y - 4, t: now - 2000 };
