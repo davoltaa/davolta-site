@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://davoltamedia.com/og-cover.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Davolta", "alternateName": "Davoltaa", "url": "https://davoltamedia.com/", "image": "https://davoltamedia.com/og-cover.jpg", "jobTitle": "Oyun yayıncısı ve içerik üreticisi", "worksFor": {"@type": "Organization", "name": "Davolta Media", "url": "https://davoltamedia.com/"}, "email": "mailto:business@davoltamedia.com", "sameAs": ["https://kick.com/davoltaa", "https://www.youtube.com/@davoltaa", "https://www.instagram.com/da.volta", "https://www.tiktok.com/@davoltaaa"]}</script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev https://api.davoltamedia.com; frame-src https://player.kick.com https://kick.com; worker-src 'self'; manifest-src 'self'; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev https://api.davoltamedia.com https://clips.kick.com https://clips.kickbot.com https://kickbot-clip.s3.us-west-004.backblazeb2.com; frame-src https://player.kick.com https://kick.com https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; media-src 'self' https: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap">
@@ -39,6 +39,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="css/efektler.css">
+<link rel="stylesheet" href="css/oynatici.css">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
@@ -282,5 +283,6 @@
 <script src="js/canli.js"></script>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="js/efektler.js"></script>
+<script src="js/oynatici.js"></script>
 </body>
 </html>

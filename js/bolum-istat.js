@@ -14,7 +14,8 @@
                      :{views:"izlenme",short:"Short",video:"Video",elle:"elle girildi",oto:"otomatik güncellendi",fol:"takipçi, 4 platform"};
     // Hero: toplam takipçi
     const tot=int(I.toplam_takipci), tag=document.querySelector(".photo .tag");
-    if(tot&&tag){ tag.querySelector("b").textContent=fmt(tot); }
+    // Küsuratsız, aşağı yuvarlanmış: 3684 -> "3.600+" (yukarı yuvarlamak abartı olur)
+    if(tot&&tag){ const st=tot>=1000?100:tot>=100?10:1, r=Math.floor(tot/st)*st; const b=tag.querySelector("b"); b.textContent=fmt(r)+(r<tot?"+":""); b.title=fmt(tot); }
     // Sosyal medya kartları (Kick, YouTube, Instagram, TikTok sırasıyla)
     const keys={"kick.com":"kick","www.youtube.com":"youtube","www.instagram.com":"instagram","www.tiktok.com":"tiktok"};
     document.querySelectorAll("#kanallar .plat").forEach(a=>{ let host=""; try{ host=new URL(a.href).hostname; }catch(e){}
