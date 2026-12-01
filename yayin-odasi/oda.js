@@ -85,7 +85,7 @@
     await saatAl();
     const [atlas, efekt] = await Promise.all([resim("yayin-odasi/sprites/karakterler.png"), resim("yayin-odasi/sprites/efektler.png")]);
     const Sinif = ((TAM || anaV3) && window.KampDunyasi) || window.YayinSahnesi;
-    const sec = { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false, tema: TEMA || (TAM || anaV3 ? "v3" : null), ...(anaV3 ? { kamera: false, yakinlik: matchMedia("(max-width: 700px)").matches ? 1 : 1.25, fpsMax: HAFIF ? 15 : 24 } : {}), saatFarki: SAAT_FARK };
+    const sec = { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false, tema: TEMA || (TAM || anaV3 ? "v3" : null), ...(anaV3 ? { kamera: false, yakinlik: matchMedia("(max-width: 700px)").matches ? 0.5 : 0.7, fpsMax: HAFIF ? 15 : 24 } : {}), saatFarki: SAAT_FARK };
     // Kamp sayfası varsayılanı büyük kamp v3 (eskisi: ?tema=v1 / ?tema=v2). Tema fabrikası (?tema=v2 ve dunya_v2.js yüklüyse v2, değilse v1). Ana sayfa küçük sahne.
     sahne = (TAM || anaV3) && window.KampDunyasi && typeof window.KampDunyasi.yeni === "function" ? window.KampDunyasi.yeni(document.getElementById("yoSahne"), sec) : new Sinif(document.getElementById("yoSahne"), sec);
     // Ambiyans sesi (WebAudio, dosya yok; varsayılan kapalı): sadece kamp sayfasında
