@@ -80,7 +80,7 @@
     const kaynak = c.createBufferSource(); kaynak.buffer = buf; kaynak.loop = true;
     g.dalgaFiltre = c.createBiquadFilter(); g.dalgaFiltre.type = 'lowpass'; g.dalgaFiltre.frequency.value = 260; g.dalgaFiltre.Q.value = 0.4;
     const ikinci = c.createBiquadFilter(); ikinci.type = 'lowpass'; ikinci.frequency.value = 900;
-    g.dalga = c.createGain(); g.dalga.gain.value = 0.05;
+    g.dalga = c.createGain(); g.dalga.gain.value = 0.03;
     // yakınlık katmanları: kaynağın kameraya uzaklığına göre (1 = yanında)
     const kat = () => { const k = c.createGain(); k.gain.value = 1; k.connect(g.ana); return k; };
     g.dalgaKat = kat(); g.atesKat = kat(); g.cayKat = kat(); g.gitarKat = kat();
@@ -121,9 +121,9 @@
     while (durum.sonrakiDalga < bit) {
       const t = Math.max(bas, durum.sonrakiDalga), yuk = 2.4 + Math.random() * 1.0, vur = 0.35, cek = 3.8 + Math.random() * 1.6;
       const gn = g.dalga.gain, fr = g.dalgaFiltre.frequency, k = g.kopuk.gain;
-      gn.setValueAtTime(0.05, t); gn.linearRampToValueAtTime(0.5 + Math.random() * 0.12, t + yuk); gn.setTargetAtTime(0.05, t + yuk + vur, cek / 3);
+      gn.setValueAtTime(0.03, t); gn.linearRampToValueAtTime(0.2 + Math.random() * 0.05, t + yuk); gn.setTargetAtTime(0.03, t + yuk + vur, cek / 3);   // dalga kısıldı (çok baskındı)
       fr.setValueAtTime(220, t); fr.linearRampToValueAtTime(520, t + yuk); fr.setTargetAtTime(200, t + yuk + vur, cek / 2.5);
-      k.setValueAtTime(0, t + yuk); k.linearRampToValueAtTime(0.018, t + yuk + 0.6); k.linearRampToValueAtTime(0, t + yuk + cek);   // çekilme fısıltısı
+      k.setValueAtTime(0, t + yuk); k.linearRampToValueAtTime(0.008, t + yuk + 0.6); k.linearRampToValueAtTime(0, t + yuk + cek);   // çekilme fısıltısı
       durum.sonrakiDalga = t + yuk + vur + cek + Math.random() * 1.2;
     }
   }
@@ -284,7 +284,7 @@
       this.g.atesKat.gain.setTargetAtTime(this._yakin('ates'), ct, 0.35);
       this.g.gitarKat.gain.setTargetAtTime(Math.max(0.12, this._yakin('gitar')), ct, 0.35);
       this.g.cayKat.gain.setTargetAtTime(this._yakin('cay'), ct, 0.35);
-      this.g.dalgaKat.gain.setTargetAtTime(0.35 + 0.65 * this._yakin('dalga'), ct, 0.5);
+      this.g.dalgaKat.gain.setTargetAtTime(0.12 + 0.5 * this._yakin('dalga'), ct, 0.5);
       this.durum.cirYakin = this._yakin('cir'); this.durum.martiYakin = this._yakin('marti');
       cirPlanla(c, this.g, bit, this.durum);
       martiPlanla(c, this.g, bit, this.durum);
