@@ -7,6 +7,7 @@ import { ekonomi, ekonomiCron } from "./ekonomi.js";
 import { idle } from "./is.js";
 import { soru } from "./soru.js";
 import { geribildirim } from "./geribildirim.js";
+import { kampOlay, kickAbonelik } from "./kamp_olay.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -98,7 +99,7 @@ export default {
   // Dakikada bir: yayın açıldıysa abonelere bildirim
   async scheduled(event, env, ctx) {
     if (event.cron === "0 4 * * *") ctx.waitUntil(Promise.all([takipciCron(env), ekonomiCron(env)]));
-    else ctx.waitUntil(bildirimCron(env, canliDurum));
+    else ctx.waitUntil(Promise.all([bildirimCron(env, canliDurum), kickAbonelik(env, appToken)]));
   },
   async fetch(req, env, ctx) {
     let res;
@@ -113,7 +114,7 @@ export default {
   },
 };
 
-async function handle(req, env) {
+async function handle(req, env, ctx) {
     const url = new URL(req.url);
     // Oturum doğrulama: imza + süre + çıkışta iptal edilmiş mi
     const verifySess = async (t) => {
@@ -125,6 +126,8 @@ async function handle(req, env) {
     const bearer = () => (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     const helpers = { verify: (t) => verifySess(t), cors, okOrigin, secret: env.SESSION_SECRET, adminId: String(env.ADMIN_ID || ""),
       kick: async (path) => fetch("https://api.kick.com" + path, { headers: { Authorization: "Bearer " + (await appToken(env)), Accept: "application/json" } }) };
+    // Kick webhook'u: imzayla doğrulanır; Kick'in IP'leri genel yazma sınırına takılmasın diye sınırdan önce
+    if (url.pathname === "/kick/webhook" || url.pathname === "/kick/tunel") return kampOlay(req, env, url, helpers, ctx);
     // Hız sınırları: giriş uçları ve tüm yazma (POST) istekleri IP başına
     if ((url.pathname === "/login" || url.pathname === "/callback") && !(await izin(env, "RL_GIRIS", ip(req)))) return new Response("Çok fazla deneme, 1 dakika sonra tekrar dene.", { status: 429, headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" } });
     if (!["GET", "HEAD", "OPTIONS"].includes(req.method) && !(await izin(env, "RL_YAZ", ip(req)))) return cok(req);
@@ -232,6 +235,7 @@ async function handle(req, env) {
 
     // 11) Sitede aktiflik (nabız) ve aktifler listesi
     if (["/is", "/sat", "/koleksiyon"].includes(url.pathname)) return idle(req, env, url, helpers);
+    if (url.pathname.startsWith("/kamp/")) return kampOlay(req, env, url, helpers, ctx);
     if (url.pathname === "/geribildirim" || url.pathname.startsWith("/geribildirim/")) return geribildirim(req, env, url, { ...helpers, ip });
     if (url.pathname === "/soru" || url.pathname.startsWith("/soru/")) return soru(req, env, url, helpers);
     if (["/nabiz", "/aktifler", "/saat", "/ayril"].includes(url.pathname)) return aktif(req, env, url, { ...helpers, canliDurum });

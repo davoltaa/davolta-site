@@ -86,6 +86,8 @@ export async function karakterApi(req, env, url, { verify, cors, okOrigin, secre
     if (!d.ok) return json({ ok: false, err: d.hata, alan: d.alan, parca: d.parca }, c, 400);
     await env.DB.prepare("INSERT INTO karakter(uid, ad, ad_lc, json, at) VALUES (?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET ad=excluded.ad, ad_lc=excluded.ad_lc, json=excluded.json, at=excluded.at")
       .bind(uid, s.n, String(s.n).toLowerCase(), JSON.stringify(d.ok), new Date().toISOString()).run();
+      // Takipçi sırasındaysa çıkar: artık kendi karakteriyle kampta
+      await env.DB.prepare("DELETE FROM sira WHERE uid=? OR ad_lc=?").bind(uid, String(s.n).toLowerCase()).run().catch(() => {});
       // Hoş geldin: ilk karakter kaydında bir kez (başlangıçtan sonra)
       if (Date.now() >= BASLANGIC) await coinYaz(env, s.n, KAZANC.hosgeldin, "hosgeldin", "hos:" + uid).catch(() => {});
     return json({ ok: true, g: d.ok }, c);

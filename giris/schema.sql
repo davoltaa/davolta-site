@@ -80,3 +80,12 @@ CREATE TABLE IF NOT EXISTS soru_bahis (soru_id INTEGER NOT NULL, uid TEXT NOT NU
 -- Geri bildirim (site + kamp formu). ip_h: IP'nin tuzlu özeti (ham IP tutulmaz), saatlik sınır için
 CREATE TABLE IF NOT EXISTS geribildirim (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, konu TEXT NOT NULL, mesaj TEXT NOT NULL, sayfa TEXT, gen INTEGER, uid TEXT, ad TEXT, ip_h TEXT NOT NULL, okundu INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS geribildirim_at ON geribildirim(at);
+
+-- Kamp olayları (Kick imzalı webhook'tan): takip/abone/hediye/ban/timeout/komut. 1 saat tutulur, /aktifler son 3 dk'yı verir
+CREATE TABLE IF NOT EXISTS kamp_olay (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER NOT NULL, tur TEXT NOT NULL, ad TEXT NOT NULL, ek TEXT);
+CREATE INDEX IF NOT EXISTS kamp_olay_t ON kamp_olay(t);
+-- Takipçi sırası: karakteri olmayan son 30 takipçi (karakter kaydedince silinir)
+CREATE TABLE IF NOT EXISTS sira (uid TEXT PRIMARY KEY, ad TEXT NOT NULL, ad_lc TEXT NOT NULL, t INTEGER NOT NULL);
+-- Kick webhook tekrar engeli (1 gün) ve chat komutu bekleme süresi
+CREATE TABLE IF NOT EXISTS kick_mid (mid TEXT PRIMARY KEY, t INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS komut_son (uid TEXT PRIMARY KEY, t INTEGER NOT NULL);
