@@ -162,7 +162,8 @@
       if (ilk.length) sahne.ilkUc(ilk);
     }
     aktifSet = yeni;
-    yazilar(sahne ? [...sahne.kisiler.keys()].filter((i) => i.startsWith("u:")).length : 0);
+    // Sayı: sitede karakteri olanlar + sadece chat'ten gelenler (sıra), aynı kişi iki kez sayılmaz
+    { const say = new Set(sahne ? [...sahne.kisiler.keys()].filter((i) => i.startsWith("u:")).map((i) => i.slice(2)) : [...yeni]); sira.forEach((x) => x && x.ad && say.add(lc(x.ad))); yazilar(say.size); }
     cadir();
   }
   // Çadır şeridi: karakteri olup şu an sitede olmayanlar (uyuyan kafalar, tıklayınca profil)
