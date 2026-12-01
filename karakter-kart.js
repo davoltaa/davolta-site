@@ -26,16 +26,16 @@
     const r = rnd(1234);
     for (let i = 0; i < (kare ? 90 : 150); i++) { const s = r() < 0.15 ? 6 : 3; x.fillStyle = `rgba(242,251,250,${0.35 + r() * 0.6})`; x.fillRect(Math.floor(r() * W / 3) * 3, Math.floor(r() * Hh * 0.55 / 3) * 3, s, s); }
     // Ay
-    x.fillStyle = "#f2e9c9"; x.beginPath(); x.arc(W - 170, kare ? 150 : 230, 70, 0, 7); x.fill(); x.fillStyle = "#1b2440"; x.beginPath(); x.arc(W - 140, kare ? 130 : 210, 62, 0, 7); x.fill();
+    x.fillStyle = "#f2e9c9"; x.beginPath(); x.arc(W - 170, kare ? 380 : 230, 70, 0, 7); x.fill(); x.fillStyle = "#1b2440"; x.beginPath(); x.arc(W - 140, kare ? 360 : 210, 62, 0, 7); x.fill();
     // Zemin
     const yer = kare ? 760 : 1380;
     x.fillStyle = "#14301f"; x.fillRect(0, yer, W, Hh - yer);
     x.fillStyle = "#1c4229"; for (let i = 0; i < W; i += 24) x.fillRect(i, yer, 12, 12);
     // Ateş + ışık
-    const fx = W / 2 + 230, fy = yer + 40;
+    const fx = W / 2 + (kare ? 250 : 260), fy = yer + 30;
     const isik = x.createRadialGradient(fx, fy - 40, 10, fx, fy - 40, kare ? 420 : 560); isik.addColorStop(0, "rgba(255,170,60,.45)"); isik.addColorStop(1, "rgba(255,170,60,0)");
     x.fillStyle = isik; x.fillRect(0, 0, W, Hh);
-    const P = 12;
+    const P = kare ? 16 : 22;
     const blok = (bx, by, w, h, renk) => { x.fillStyle = renk; x.fillRect(fx + bx * P, fy + by * P, w * P, h * P); };
     blok(-5, 0, 10, 2, "#5a3a22"); blok(-4, -1, 8, 1, "#7a5232");
     blok(-3, -4, 6, 3, "#e8582a"); blok(-2, -7, 4, 3, "#f2b232"); blok(-1, -9, 2, 2, "#ffe58a"); blok(-1, -3, 2, 2, "#ffe58a");
