@@ -4,7 +4,9 @@
 (function () {
   "use strict";
   const API = "https://davolta-giris.davolta.workers.dev";
-  const LISTE = (window.TAHMIN_LISTE || []).map(([id, ad]) => ({ id, ad, n: norm(ad) }));
+  // Arama: ad + baş harfler (gta, cod, rdr2, nfs, lol, cs2 gibi kısaltmalar da bulunsun)
+  const kisa = (n) => n.split(" ").map((w) => (/^\d+$/.test(w) ? w : w[0])).join("");
+  const LISTE = (window.TAHMIN_LISTE || []).map(([id, ad]) => { const n = norm(ad); return { id, ad, n, k: kisa(n) + " " + kisa(n.replace(/(the|of|a)/g, " ").replace(/\s+/g, " ").trim()) }; });
   const AD = Object.fromEntries(LISTE.map((o) => [o.id, o.ad]));
   const $ = (id) => document.getElementById(id);
   const cv = $("tCanvas"), ctx = cv.getContext("2d");
@@ -190,8 +192,8 @@
     secili = null; ara.classList.remove("secili"); $("tGonder").disabled = true;
     if (q.length < 1) { kapat(); return; }
     const kel = q.split(" ");
-    bulunan = LISTE.filter((o) => !denenen.has(o.id) && kel.every((k) => o.n.includes(k)))
-      .sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)) || a.ad.length - b.ad.length).slice(0, 8);
+    bulunan = LISTE.filter((o) => !denenen.has(o.id) && (kel.every((k) => o.n.includes(k)) || (kel.length === 1 && q.length >= 2 && o.k.split(" ").some((x) => x.startsWith(q)))))
+      .sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)) || a.ad.localeCompare(b.ad)).slice(0, 8);
     aktif = bulunan.length ? 0 : -1;
     listeCiz();
   }
