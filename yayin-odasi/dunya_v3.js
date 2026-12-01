@@ -654,7 +654,7 @@
       const hepsi = [...d.k, ...d.seyirci];
       d.k.forEach((k, i) => { k._duelYer = d.yer[i]; });
       for (const k of hepsi) {
-        this._koltukBirak(k); k.durum = 'olay'; k._duel = d; k.balon = null; k._komut = null; k._dansBit = 0;
+        this._koltukBirak(k); k.durum = 'olay'; k._duel = d; k.balon = null; k._komut = null; k._dansBit = 0; k._yeni = false;   // düellodan sonra yerine ışınlanmasın, yürüsün
         if (k.x > IX - 40) { k.x = cx + (k.x > cx ? 180 : -180); k.serit = cy; }
         const u = Math.hypot(k._duelYer.x - k.x, k._duelYer.y - k.serit);
         if (u > 230) { const f = 230 / u; k.x = k._duelYer.x + (k.x - k._duelYer.x) * f; k.serit = k._duelYer.y + (k.serit - k._duelYer.y) * f; }
