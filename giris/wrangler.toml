@@ -8,6 +8,7 @@ compatibility_date = "2026-11-01"
 KICK_CLIENT_ID = "01M7KXZJ6V1PF8SRRZ3TCBRPYW"
 # Yönetim paneli: sadece bu Kick kullanıcı ID'si (Davoltaa)
 ADMIN_ID = "84788537"
+ODUL_AKTIF = "1"   # Kick sadakat ödülleri (giris/odul.js)
 # Web Push (VAPID) açık anahtarı. Özel anahtar sadece secret: VAPID_JWK
 VAPID_PUBLIC = "BCgfsEFkCl0oE9q80Z3FKKIA7N8v9PXRG_ePM3JaYA21VSVM2CwNyaS8uBy61qa4Pm5tKHpJuAoOhcTS-9K3SCM"
 
