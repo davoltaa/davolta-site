@@ -1,14 +1,23 @@
-"""Davolta sitesi veri güncelleyici.
+"""Davolta sitesi veri güncelleyici -> data.js + anlik/<TR tarihi>.json
 
 Botrix (izleme süresi, seviye, XP) ve Kick (hediye abonelik, takipçi) verilerini çeker,
-tek bir "sadakat puanı"nda birleştirir ve data.js dosyasına yazar.
+tek bir "sadakat puanı"nda birleştirir. Puan = saat + XP/200 + hediye×20.
 Çalıştır:  uv run --python 3.12 python guncelle.py
+
+Saat: tüm tarihler Türkiye saati (veri_ortak.TR). Action 06:00 TR'de çalışır; o sabahın görüntüsü
+bir önceki gecenin yayınını içerir, böylece gece yarısını geçen yayın başladığı güne/aya sayılır.
+Hata: Botrix çökerse data.js'in eski verisi korunur ve "eski" işaretlenir, anlik/ görüntüsü yazılmaz.
+Kick çökerse hediye sayıları son görüntüden alınır (sıfırlanmaz), bu ayın hediyecileri ay değiştiyse boşalır.
 """
 import json, datetime, pathlib, urllib.request
 
+import veri_ortak as V
+
 HERE = pathlib.Path(__file__).parent
+DATA = HERE / "data.js"
+SNAPDIR = HERE / "anlik"
 CHANNEL = "davoltaa"
-BOTS = {"kickbot", "botrix", "davoltaa", "streamelements", "nightbot"}
+BOTS = V.BOTS
 UA = {"User-Agent": "Mozilla/5.0 (davolta-site updater)"}
 
 
@@ -18,97 +27,165 @@ def get(url):
         return json.loads(r.read().decode("utf-8"))
 
 
-def previous():
-    """Önceki data.js'i oku (Kick reddederse eski hediye verisini korumak için)."""
-    f = HERE / "data.js"
-    if not f.exists():
-        return {}
-    txt = f.read_text(encoding="utf-8").strip()
-    try:
-        return json.loads(txt[txt.index("=") + 1:].rstrip(";"))
-    except Exception:
-        return {}
+def puan(wm, xp, g):
+    return wm / 60 + xp / 200 + g * 20
+
+
+def since_of(x):
+    fa = x.get("followage")
+    if not isinstance(fa, dict):
+        return None
+    return V.tr_tarih(fa.get("date")) or None
+
+
+# ---------- anlık görüntüler ----------
+def load_snap(f):
+    """Görüntü -> {küçük harf ad: {name, wm, xp, g}}. Eski biçim (hours) da okunur."""
+    d = json.loads(pathlib.Path(f).read_text(encoding="utf-8"))
+    out = {}
+    for n, v in d.items():
+        if n.lower() in BOTS:
+            continue
+        out[n.lower()] = {"name": n, "wm": v.get("wm", v.get("hours", 0) * 60), "xp": v.get("xp", 0), "g": v.get("g", 0)}
+    return out
+
+
+def snap_files(snapdir=None):
+    out = {}
+    for f in pathlib.Path(snapdir or SNAPDIR).glob("????-??-??.json"):
+        try:
+            out[datetime.date.fromisoformat(f.stem)] = f
+        except ValueError:
+            pass
+    return out
+
+
+def _sirala(rows):
+    rows.sort(key=lambda r: (-r["_s"], -r["_wm"], r["name"].lower()))
+    for r in rows:
+        r.pop("_s"); r.pop("_wm")
+    return rows
+
+
+def period(raw, snaps, start, today):
+    """raw: {küçük ad: {name, wm, xp, g, lv, since}} bugünkü değerler.
+    snaps: {tarih: {küçük ad: {...}}} bugünden önceki görüntüler.
+    Dönem tabanı = start ile bugün arasındaki ilk görüntü. Tabanda olmayan biri (ilk 20'ye sonradan girdi)
+    için dönem içindeki ilk görünüşü taban alınır; hiç görünmemişse dönemde sayılmaz (tüm zamanlar
+    toplamı aylıkmış gibi sayılmasın diye)."""
+    cands = sorted(d for d in snaps if start <= d < today)
+    rows = []
+    if not cands:
+        for v in raw.values():
+            s = puan(v["wm"], v["xp"], v["g"])
+            rows.append({"name": v["name"], "level": v["lv"], "since": v.get("since"), "hours": round(v["wm"] / 60, 1),
+                         "xp": v["xp"], "gifts": v["g"], "score": round(s, 1), "_s": s, "_wm": v["wm"]})
+        return {"ok": False, "since": None, "top": _sirala(rows)[:20]}
+    for k, v in raw.items():
+        b = next((snaps[d][k] for d in cands if k in snaps[d]), None)
+        if b is None:
+            continue
+        wm = max(0, v["wm"] - b["wm"]); xp = max(0, v["xp"] - b["xp"]); g = max(0, v["g"] - b["g"])
+        s = puan(wm, xp, g)
+        if s <= 0:
+            continue
+        rows.append({"name": v["name"], "level": v["lv"], "since": v.get("since"), "hours": round(wm / 60, 1),
+                     "xp": xp, "gifts": g, "score": round(s, 1), "_s": s, "_wm": wm})
+    return {"ok": True, "since": cands[0].isoformat(), "top": _sirala(rows)[:20]}
+
+
+def build(botrix, gifts, today, snaps):
+    """botrix: Botrix listesi, gifts: {küçük ad: hediye}, snaps: bugünden önceki görüntüler.
+    -> (bugünün görüntüsü {Görünen ad: {...}}, loyal listesi, periods)"""
+    raw = {}
+    for x in botrix:
+        name = (x.get("name") or "").strip()
+        if not name or name.lower() in BOTS:
+            continue
+        raw[name.lower()] = {"name": name, "wm": int(x.get("watchtime") or 0), "xp": int(x.get("xp") or 0),
+                             "lv": int(x.get("level") or 0), "since": since_of(x), "g": int(gifts.get(name.lower(), 0))}
+    people = []
+    for v in raw.values():
+        s = puan(v["wm"], v["xp"], v["g"])
+        people.append({"name": v["name"], "level": v["lv"], "hours": round(v["wm"] / 60), "xp": v["xp"],
+                       "gifts": v["g"], "score": round(s), "since": v["since"], "_s": s, "_wm": v["wm"]})
+    periods = {
+        "day": period(raw, snaps, today - datetime.timedelta(days=1), today),
+        "week": period(raw, snaps, today - datetime.timedelta(days=7), today),
+        "month": period(raw, snaps, today.replace(day=1), today),
+    }
+    snap = {v["name"]: {"wm": v["wm"], "xp": v["xp"], "lv": v["lv"], "since": v["since"], "g": v["g"]} for v in raw.values()}
+    return snap, _sirala(people)[:20], periods
 
 
 def main():
-    prev = previous()
-    botrix = get(f"https://botrix.live/api/public/leaderboard?platform=kick&user={CHANNEL}")
+    now = V.simdi(); today = now.date()
+    prev = V.oku(DATA) or {}
+    prev_meta = V.oku_durum(DATA)
+    prev_month = (prev_meta.get("guncellendi") or prev.get("updated") or "")[:7]
+    kaynaklar = {}
+
+    try:
+        botrix = get(f"https://botrix.live/api/public/leaderboard?platform=kick&user={CHANNEL}")
+        if not isinstance(botrix, list):
+            raise ValueError("Botrix beklenmeyen yanıt")
+        kaynaklar["botrix"] = "ok"
+    except Exception as e:
+        print("Botrix alınamadı, data.js'in eski verisi korunuyor:", e)
+        V.yaz(DATA, "DAVOLTA", prev, "data", durum="eski" if prev else "hata", hata="Botrix: " + V.kisa_hata(e),
+              kaynaklar={"botrix": "hata"})
+        return
+
+    snaps = {d: load_snap(f) for d, f in snap_files().items() if d < today}
+    last_snap = snaps[max(snaps)] if snaps else {}
+
     try:
         kick_lb = get(f"https://kick.com/api/v2/channels/{CHANNEL}/leaderboards")
-    except Exception as e:  # Kick bazen bot korumasıyla reddeder -> eski veriyi kullan
-        print("Kick leaderboard alınamadı, önceki veri korunuyor:", e)
-        kick_lb = {"gifts": [{"username": g["name"], "quantity": g["n"]} for g in prev.get("gifters", [])],
-                   "gifts_month": [{"username": g["name"], "quantity": g["n"]} for g in prev.get("gifters_month", [])]}
+        gifts = {g["username"].lower(): int(g["quantity"]) for g in kick_lb.get("gifts", []) if g.get("username")}
+        gifters = [{"name": g["username"], "n": g["quantity"]} for g in kick_lb.get("gifts", []) if g["username"].lower() not in BOTS][:6]
+        gifters_month = [{"name": g["username"], "n": g["quantity"]} for g in kick_lb.get("gifts_month", []) if g["username"].lower() not in BOTS][:3]
+        kaynaklar["kick_hediye"] = "ok"
+    except Exception as e:  # Kick bazen bot korumasıyla reddeder
+        print("Kick leaderboard alınamadı, hediyeler son görüntüden:", e)
+        gifts = {k: v["g"] for k, v in last_snap.items()}
+        for g in prev.get("gifters", []):
+            gifts[g["name"].lower()] = max(gifts.get(g["name"].lower(), 0), g["n"])
+        gifters = prev.get("gifters", [])
+        gifters_month = prev.get("gifters_month", []) if prev_month == now.strftime("%Y-%m") else []
+        kaynaklar["kick_hediye"] = "eski"
+
     try:
         followers = get(f"https://kick.com/api/v2/channels/{CHANNEL}").get("followers_count")
-    except Exception:
+        if not isinstance(followers, int):
+            raise ValueError("followers_count yok")
+        kaynaklar["kick_takipci"] = "ok"
+    except Exception as e:
+        print("Kick takipçi alınamadı:", e)
         followers = prev.get("kick_followers")
+        kaynaklar["kick_takipci"] = "eski"
 
-    gifts = {g["username"].lower(): g["quantity"] for g in kick_lb.get("gifts", [])}
-    people = []
-    for x in botrix:
-        name = x["name"]
-        if name.lower() in BOTS:
-            continue
-        hours = round(x.get("watchtime", 0) / 60)
-        xp = x.get("xp", 0)
-        g = gifts.get(name.lower(), 0)
-        score = round(hours + xp / 200 + g * 20)
-        fa = x.get("followage")
-        since = fa.get("date", "")[:10] if isinstance(fa, dict) else None
-        people.append({"name": name, "level": x.get("level", 0), "hours": hours, "xp": xp,
-                       "gifts": g, "score": score, "since": since})
-    people.sort(key=lambda p: p["score"], reverse=True)
-
-    # --- dönemler: her çalıştırmada anlık görüntü sakla, geçmiş görüntüyle farkı al ---
-    snapdir = HERE / "anlik"; snapdir.mkdir(exist_ok=True)
-    today = datetime.date.today()
-    raw = {x["name"]: {"wm": x.get("watchtime", 0), "xp": x.get("xp", 0), "lv": x.get("level", 0), "since": (x["followage"].get("date", "")[:10] if isinstance(x.get("followage"), dict) else None)}
-           for x in botrix if x["name"].lower() not in BOTS}
-    for n in raw:
-        raw[n]["g"] = gifts.get(n.lower(), 0)
-    (snapdir / f"{today.isoformat()}.json").write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
-
-    def load(f):
-        d = json.loads(f.read_text(encoding="utf-8"))
-        # eski biçim (hours/xp) uyumluluğu
-        return {n: {"wm": v.get("wm", v.get("hours", 0) * 60), "xp": v.get("xp", 0), "g": v.get("g", 0)} for n, v in d.items()}
-
-    snaps = {datetime.date.fromisoformat(f.stem): f for f in snapdir.glob("????-??-??.json")}
-    def base_for(start):
-        # dönem başlangıcına en yakın (o gün ya da sonrası, bugünden önce) görüntü
-        cands = sorted(d for d in snaps if start <= d < today)
-        return (load(snaps[cands[0]]), cands[0]) if cands else (None, None)
-
-    def period(start):
-        base, bdate = base_for(start)
-        rows = []
-        for n, v in raw.items():
-            b = (base or {}).get(n, {"wm": 0, "xp": 0, "g": 0}) if base is not None else {"wm": 0, "xp": 0, "g": 0}
-            wm = max(0, v["wm"] - b["wm"]); xp = max(0, v["xp"] - b["xp"]); g = max(0, v["g"] - b["g"])
-            rows.append({"name": n, "level": v["lv"], "since": v.get("since"), "hours": round(wm / 60, 1), "xp": xp, "gifts": g,
-                         "score": round(wm / 60 + xp / 200 + g * 20, 1)})
-        rows.sort(key=lambda r: r["score"], reverse=True)
-        if base is not None:
-            rows = [r for r in rows if r["score"] > 0]
-        return {"ok": base is not None, "since": bdate.isoformat() if bdate else None, "top": rows[:20]}
-
-    periods = {
-        "day": period(today - datetime.timedelta(days=1)),
-        "week": period(today - datetime.timedelta(days=7)),
-        "month": period(today.replace(day=1)),
-    }
+    snap, loyal, periods = build(botrix, gifts, today, snaps)
+    SNAPDIR.mkdir(exist_ok=True)
+    sf = SNAPDIR / f"{today.isoformat()}.json"
+    # Görüntü "o sabahki durum"dur. Gün içinde elle tekrar çalıştırılırsa yalnız 06:00-18:00 arası
+    # (yayın yokken) üzerine yazılır; akşam/gece çalıştırma yarım yayını tabana katmasın.
+    if not sf.exists() or 6 <= now.hour < 18:
+        sf.write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
+    else:
+        print("Bugünün görüntüsü zaten var, yayın saatinde üzerine yazılmadı:", sf.name)
 
     data = {
         "periods": periods,
-        "updated": datetime.date.today().isoformat(),
+        "updated": today.isoformat(),
         "kick_followers": followers,
-        "loyal": people[:20],
-        "gifters": [{"name": g["username"], "n": g["quantity"]} for g in kick_lb.get("gifts", []) if g["username"].lower() not in BOTS][:6],
-        "gifters_month": [{"name": g["username"], "n": g["quantity"]} for g in kick_lb.get("gifts_month", []) if g["username"].lower() not in BOTS][:3],
+        "loyal": loyal,
+        "gifters": gifters,
+        "gifters_month": gifters_month,
     }
-    (HERE / "data.js").write_text("window.DAVOLTA=" + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
-    print("data.js yazıldı:", data["updated"], "|", len(data["loyal"]), "izleyici,", len(data["gifters"]), "hediyeci")
+    durum = "ok" if all(v == "ok" for v in kaynaklar.values()) else "eski"
+    # Botrix tazeyse sıralama taze; "eski" yalnız hediye/takipçi kısmı için (kaynaklar'da yazıyor)
+    V.yaz(DATA, "DAVOLTA", data, "data", durum=durum, kaynaklar=kaynaklar, guncellendi=V.iso(now))
+    print("data.js yazıldı:", data["updated"], "|", len(loyal), "izleyici,", len(gifters), "hediyeci |", kaynaklar)
 
 
 if __name__ == "__main__":
