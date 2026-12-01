@@ -7,6 +7,7 @@
 //   POST /satin-al     (giriş) → {parca:"alan:id"} ya da {set:"Aşçı"}; bakiye yeterliyse düşer, parçalar açılır
 //   ekonomiCron(env)   (her sabah) → siteden günlük verileri okuyup coin yazar. Her kazanç "ref" ile bir kez yazılır.
 import { KURAL } from "./karakter_kural.js";
+import { ODUL_COIN, odulAktif } from "./odul.js";
 
 export const BASLANGIC = Date.parse("2026-11-30T21:00:00Z");   // 1 Aralık 2026 00:00 TR (kullanıcı kararı: 1 Aralık yayınından itibaren)
 const BASLANGIC_AY = "2026-12";   // bu ay ve sonrası tamamen başlangıçtan sonra
@@ -187,7 +188,7 @@ export async function ekonomi(req, env, url, { verify, cors, okOrigin, secret, a
     const son = (await env.DB.prepare("SELECT miktar, sebep, at FROM hareket WHERE ad_lc=? ORDER BY at DESC LIMIT 15").bind(ad).all()).results || [];
     const setler = SATILIK_SET.map((n) => ({ ad: n, parcalar: KURAL.setler[n] || [], fiyat: SET_FIYAT }));
     const izDk = (await env.DB.prepare("SELECT dk FROM izleme WHERE ad_lc=?").bind(ad).first("dk")) || 0;
-    return json({ ok: true, ...(await cuz()), izleme_dk: izDk, son, fiyat: FIYAT, setler, acik: hepsi ? "hepsi" : [...acik], kazanc: KAZANC, baslangic: BASLANGIC }, c);
+    return json({ ok: true, ...(await cuz()), izleme_dk: izDk, son, fiyat: FIYAT, setler, acik: hepsi ? "hepsi" : [...acik], kazanc: KAZANC, baslangic: BASLANGIC, sadakat: odulAktif(env) ? ODUL_COIN : null }, c);
   }
   if (url.pathname === "/satin-al" && req.method === "POST") {
     if (!okOrigin(req.headers.get("Origin"))) return json({ ok: false }, c, 403);

@@ -15,6 +15,8 @@
 .dk-u canvas{width:64px;height:64px;image-rendering:pixelated}.dk-u b{font-family:var(--piksel)}.dk-u .f{color:var(--altin);font:600 13px var(--piksel)}
 .dk-u.set{box-shadow:inset 0 0 0 2px #5b2bbf;background:linear-gradient(180deg,#2a1a3a,#1a1230)}.dk-u.var{opacity:.6}
 .dk-u button{margin-top:2px;font-size:12px;padding:5px 10px}.dk-not{font-size:12px;color:var(--soluk);margin-top:10px}
+.dk-sd{margin-top:10px;padding:10px 12px;background:#0e1330;box-shadow:inset 0 0 0 2px #1f6f68;font-size:13px;color:var(--soluk)}
+.dk-sd b{color:var(--yazi)}.dk-sd table{border-collapse:collapse;margin-top:6px}.dk-sd td{padding:3px 12px 3px 0;white-space:nowrap}.dk-sd td.c{color:var(--altin);font-family:var(--piksel)}.dk-sd .bn{color:var(--neon);font-size:12px}
 details.dk-ac>summary{cursor:pointer;font-family:var(--piksel);margin-top:10px;color:var(--neon)}
 @media(max-width:700px){.dk{margin:12px 14px 0}}`;
   document.head.appendChild(st);
@@ -46,6 +48,7 @@ details.dk-ac>summary{cursor:pointer;font-family:var(--piksel);margin-top:10px;c
         <span>📺 Yayın açıkken sitede izle: 10 dk'da <b>${K.izle10dk}</b></span><span>⭐ Abone ol: <b>+${K.abone}</b></span><span>🎁 Hediye abonelik: <b>+${K.hediye}</b> (her biri)</span>
         <span>🥇 Ayın 1-2-3'ü: <b>${K.ay.join(" / ")}</b></span><span>👋 İlk karakter: <b>+${K.hosgeldin}</b></span></div>
         <div class="dk-not">Coin'ler her sabah 07:00'de hesaplanır. 1 Aralık 2026'dan itibaren sayılır; geçmiş sayılmaz.</div></details>
+      ${sadakat()}
       <div class="dk-l" id="dkL"></div>`;
     const L = kutu.querySelector("#dkL");
     const ekle = (parcalar, baslik, fiyat, istek, set) => {
@@ -57,6 +60,15 @@ details.dk-ac>summary{cursor:pointer;font-family:var(--piksel);margin-top:10px;c
     };
     (V.setler || []).forEach((s) => ekle(s.parcalar, s.ad + " takımı", s.fiyat, { set: s.ad }, true));
     Object.entries(V.fiyat || {}).sort((a, b) => a[1] - b[1]).forEach(([p, f]) => ekle([p], AD(p), f, { parca: p }));
+  }
+  // Kick sadakat puanı → DavCoin: kademeler ve günlük tavan sunucudan gelir (giris/odul.js ODUL_COIN)
+  function sadakat() {
+    const S = V.sadakat; if (!S || !S.kademe || !S.kademe.length) return "";
+    const taban = S.kademe[0].coin / S.kademe[0].puan;
+    const satir = S.kademe.map((k) => { const bonus = Math.round((k.coin / k.puan / taban - 1) * 100);
+      return `<tr><td>${k.puan.toLocaleString("tr-TR")} puan</td><td>→</td><td class="c">${k.coin.toLocaleString("tr-TR")} 🪙</td><td class="bn">${bonus > 0 ? "+%" + bonus + " bonus" : ""}</td></tr>`; }).join("");
+    return `<div class="dk-sd">⭐ <b>Kick sadakat puanını DavCoin'e çevir:</b> Kick'te kanal puanları → 🪙 ödülleri. Coin bu cüzdana gelir (Kick adınla).
+      <table>${satir}</table><div class="dk-not" style="margin-top:4px">Kişi başı günde toplam ${S.gunluk} çevirme. Sınır dolunca Kick puanını iade eder.</div></div>`;
   }
   async function al(istek, baslik, fiyat, b) {
     if (!b.dataset.onay) { b.dataset.onay = "1"; b.textContent = fiyat.toLocaleString("tr-TR") + " 🪙 öde?"; setTimeout(() => { if (b.isConnected) { delete b.dataset.onay; b.textContent = "Satın al"; } }, 3500); return; }

@@ -66,7 +66,7 @@ const yanlis = { ...env, SESSION_SECRET: "baska" }; ok((await yayinciTok(yanlis)
 
 console.log("\n3) Ödülleri kur (idempotent)");
 let j = await (await http("yon", "/odul/kur")).json();
-ok(j.ok && j.sonuc.every((x) => x.endsWith(":ok")) && db.prepare("SELECT COUNT(*) n FROM odul").get().n === ODULLER.length, "5 ödül Kick'te oluşturuldu", j.sonuc.join(","));
+ok(j.ok && j.sonuc.every((x) => x.endsWith(":ok")) && db.prepare("SELECT COUNT(*) n FROM odul").get().n === ODULLER.length, `${ODULLER.length} ödül Kick'te oluşturuldu`, j.sonuc.join(","));
 const duy = kickCagri.find((x) => x.govde && x.govde.title.includes("duyuru"));
 ok(duy.govde.is_user_input_required && duy.govde.should_redemptions_skip_request_queue === false, "duyuru: metinli + moderatör kuyruğu");
 ok(kickCagri.every((x) => x.auth === "Bearer yeni-erisim"), "Kick çağrıları yayıncı token'ıyla");
@@ -88,12 +88,26 @@ await webhook(red("K4", ID.duyuru, "accepted", "Ali", "selam kamp https://kotu.l
 ok(dj.kod === "duyuru" && dj.metin === "selam kamp" && !kickCagri.length, "onaylanınca balon çıktı, link temizlendi, tekrar kabul çağrısı yok", dj.metin);
 await webhook(red("K5", ID.duyuru, "accepted", "Ali", "https://sadece.link")); ok(db.prepare("SELECT durum FROM odul_kullanim WHERE id='K5'").get().durum === "red", "boş kalan duyuru gösterilmedi");
 
-console.log("\n5) DavCoin'e çevirme: günlük sınır, ret = iade");
+console.log("\n5) Sadakat puanı → DavCoin: kademeler, günlük toplam 3, ret = iade");
+const bak = () => (db.prepare("SELECT bakiye FROM cuzdan WHERE ad_lc='ali'").get() || { bakiye: 0 }).bakiye;
+const reddedildi = (id) => kickCagri.some((x) => x.u.endsWith("/redemptions/reject") && x.govde.ids[0] === id);
+const kabul = (id) => kickCagri.some((x) => x.u.endsWith("/redemptions/accept") && x.govde.ids[0] === id);
+ok(JSON.stringify(ODUL_COIN.kademe.map((k) => [k.puan, k.coin])) === "[[1000,10],[5000,60],[20000,300]]" && ODUL_COIN.gunluk === 3, "kademeler 1000→10, 5000→60, 20000→300; günde 3");
+kickCagri.length = 0; await http("yon", "/odul/kur");
+const dc = kickCagri.find((x) => x.govde && x.govde.cost === 1000 && x.govde.title.includes("10 DavCoin"));
+ok(dc && dc.m === "PATCH" && dc.u.endsWith("/" + ID.davcoin), "eski 'davcoin' ödülü aynı Kick ödülünde 1.000 → 10 kademesine güncellenir");
 kickCagri.length = 0;
-await webhook(red("K6", ID.davcoin, "pending", "Ali"));
-ok(db.prepare("SELECT bakiye FROM cuzdan WHERE ad_lc='ali'").get().bakiye === ODUL_COIN.miktar, "Ali +20 DavCoin");
-await webhook(red("K7", ID.davcoin, "pending", "Ali"));
-ok(db.prepare("SELECT bakiye FROM cuzdan WHERE ad_lc='ali'").get().bakiye === ODUL_COIN.miktar && kickCagri.some((x) => x.u.endsWith("/redemptions/reject") && x.govde.ids[0] === "K7"), "aynı gün ikincisi: coin yok, Kick'te reddedildi (puan iadesi)");
-const d = await (await http("yon", "/odul/durum", "GET")).json(); ok(d.ok && d.bagli && d.kurulu.length === 5 && d.son.length >= 5, "yönetim durumu");
+await webhook(red("K6", ID.davcoin, "pending", "Ali")); ok(bak() === 10 && kabul("K6"), "1.000 puan → +10, Kick'te kabul");
+await webhook(red("K6", ID.davcoin, "pending", "Ali")); ok(bak() === 10, "aynı kullanım tekrar gelirse ikinci kez coin yazılmaz");
+await webhook(red("K7", ID.davcoin5, "pending", "Ali")); ok(bak() === 70, "5.000 puan → +60 (%20 bonus)");
+await webhook(red("K8", ID.davcoin20, "pending", "Ali")); ok(bak() === 370, "20.000 puan → +300 (%50 bonus)");
+const ol = JSON.parse(olay().ek); ok(ol.kod === "davcoin" && ol.coin === 300, "kamp/OBS balonu: +300 DavCoin");
+await webhook(red("K9", ID.davcoin, "pending", "Ali")); ok(bak() === 370 && reddedildi("K9"), "aynı gün 4. çevirme: coin yok, Kick'te reddedildi (puan iade)");
+await webhook({ ...red("K10", ID.davcoin, "pending", "Veli"), redeemer: { user_id: 2, username: "Veli" } }); ok((db.prepare("SELECT bakiye FROM cuzdan WHERE ad_lc='veli'").get() || {}).bakiye === 10, "tavan kişi başı: başkası çevirebilir");
+db.exec("UPDATE odul_kullanim SET gun='2000-01-01'");   // dünkü çevirmeler
+await webhook(red("K11", ID.davcoin5, "pending", "Ali")); ok(bak() === 430, "ertesi gün tavan sıfırlanır");
+await webhook({ ...red("K12", ID.davcoin, "pending", "Ali"), redeemer: { username: "" } }); ok(reddedildi("K12") && !db.prepare("SELECT 1 FROM odul_kullanim WHERE id='K12'").get(), "kişi tanınmazsa reddedilir");
+await webhook({ ...red("K13", ID.davcoin, "pending", "Ali"), redeemer: { username: "Ali" } }); ok(reddedildi("K13") && bak() === 430, "kullanıcı id'si yoksa reddedilir");
+const d = await (await http("yon", "/odul/durum", "GET")).json(); ok(d.ok && d.bagli && d.kurulu.length === ODULLER.length && d.son.length >= 5, "yönetim durumu");
 console.log(hata ? `\n✗ ${hata} test başarısız` : "\n✓ hepsi geçti");
 process.exit(hata ? 1 : 0);

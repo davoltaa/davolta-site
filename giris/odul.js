@@ -14,9 +14,15 @@ export const ODULLER = [
   { kod: "cay", title: "🍵 Kampa çay ısmarla", cost: 1000, description: "Kamptaki herkes çaycıdan bir bardak çay alır, senin hesabına.", renk: "#c8833a" },
   { kod: "tac", title: "👑 Karakterime 10 dk taç", cost: 1500, description: "Kamp karakterin 10 dakika taçla dolaşır.", renk: "#ffc83d" },
   { kod: "duyuru", title: "💬 Kampa duyuru balonu", cost: 800, description: "Yazdığın kısa mesaj (en fazla 60 harf) kampta balon olarak çıkar. Moderatör onaylar.", renk: "#36e5d3", girdi: true, kuyruk: true },
-  { kod: "davcoin", title: "🪙 20 DavCoin'e çevir", cost: 2000, description: "Sadakat puanını sitede 20 DavCoin'e çevir. Kişi başı günde 1 kez.", renk: "#9af5ec" },
+  // Sadakat puanı → DavCoin (kullanıcı kararı 2 Aralık): kademeli, büyük kademe bonuslu; kişi başı günde toplam 3 çevirme.
+  // Taban kur 100 puan = 1 DavCoin. Eski "davcoin" ödülü (2000 → 20, günde 1) aynı Kick ödülü olarak 1.000 → 10 kademesine dönüşür.
+  { kod: "davcoin", title: "🪙 1.000 puan → 10 DavCoin", cost: 1000, coin: 10, description: "Sadakat puanını davoltamedia.com cüzdanına 10 DavCoin olarak çevir. Kişi başı günde toplam 3 çevirme.", renk: "#9af5ec" },
+  { kod: "davcoin5", title: "🪙 5.000 puan → 60 DavCoin", cost: 5000, coin: 60, description: "Sadakat puanını davoltamedia.com cüzdanına 60 DavCoin olarak çevir (%20 bonus). Kişi başı günde toplam 3 çevirme.", renk: "#5fe0d0" },
+  { kod: "davcoin20", title: "🪙 20.000 puan → 300 DavCoin", cost: 20000, coin: 300, description: "Sadakat puanını davoltamedia.com cüzdanına 300 DavCoin olarak çevir (%50 bonus). Kişi başı günde toplam 3 çevirme.", renk: "#ffc83d" },
 ];
-export const ODUL_COIN = { miktar: 20, gunluk: 1 };
+// Çevirme kademeleri (cüzdan ekranı da buradan okur) ve günlük tavan (kademe fark etmeksizin toplam)
+export const ODUL_COIN = { gunluk: 3, kademe: ODULLER.filter((o) => o.coin).map((o) => ({ kod: o.kod, puan: o.cost, coin: o.coin })) };
+const COIN_KOD = ODULLER.filter((o) => o.coin).map((o) => o.kod);
 const SCOPE_Y = "user:read channel:rewards:read channel:rewards:write";
 const API = "https://api.kick.com/public/v1";
 const json = (d, cors = {}, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors } });
@@ -77,22 +83,25 @@ export async function odulIsle(env, d) {
   if (!kod) return;                                   // bizim ödülümüz değil (yayıncının kendi elle kurduğu ödüller)
   const o = ODULLER.find((x) => x.kod === kod); if (!o) return;
   const ad = String((d.redeemer || {}).username || "").slice(0, 40), uid = String((d.redeemer || {}).user_id || "");
-  if (!ad) return;
+  if (!ad || (o.coin && !uid)) { if (o.coin && !o.kuyruk) await karar(env, String(d.id), false); return; }   // kişi tanınmazsa çevirme reddedilir (puan iade)
   // Kuyruklu ödül (duyuru): "pending" iken moderatörü bekle; "accepted" gelince göster. Diğerleri "pending" gelince hemen işlenir.
   if (o.kuyruk ? d.status !== "accepted" : d.status !== "pending") return;
-  const al = await env.DB.prepare("INSERT OR IGNORE INTO odul_kullanim(id, kod, uid, ad, t, durum) VALUES (?,?,?,?,?,'isleniyor')").bind(String(d.id), kod, uid, ad, Date.now()).run();
+  const al = await env.DB.prepare("INSERT OR IGNORE INTO odul_kullanim(id, kod, uid, ad, t, durum, gun) VALUES (?,?,?,?,?,'isleniyor',?)").bind(String(d.id), kod, uid, ad, Date.now(), trGun()).run();
   if (!al.meta || !al.meta.changes) return;          // aynı kullanım ikinci kez gelirse yok say
   let ok = true, ek = { kod };
   if (kod === "duyuru") { const m = duzelt(d.user_input); if (m.length < 2) ok = false; else ek.metin = m; }
   if (kod === "tac") ek.sn = 600;
-  if (kod === "davcoin") {
-    const bugun = await env.DB.prepare("SELECT COUNT(*) n FROM odul_kullanim WHERE kod='davcoin' AND uid=? AND durum='tamam' AND gun=?").bind(uid, trGun()).first("n");
+  if (o.coin) {
+    // Günlük tavan: bugün bu kişinin reddedilmemiş çevirmeleri (işlenmekte olanlar dahil, bu hariç). Aynı anda gelen iki kullanım
+    // tavanı aşamaz: ikisi de birbirini sayar (en kötü ihtimal fazladan biri reddedilir, puanı iade olur).
+    const yer = COIN_KOD.map(() => "?").join(",");
+    const bugun = await env.DB.prepare(`SELECT COUNT(*) n FROM odul_kullanim WHERE kod IN (${yer}) AND uid=? AND gun=? AND durum<>'red' AND id<>?`).bind(...COIN_KOD, uid, trGun(), String(d.id)).first("n");
     if (bugun >= ODUL_COIN.gunluk) ok = false;
     else {
       const lc = ad.toLowerCase();
-      const h = await env.DB.prepare("INSERT OR IGNORE INTO hareket(ref, ad_lc, miktar, sebep, at) VALUES (?,?,?,?,?)").bind("odul:" + d.id, lc, ODUL_COIN.miktar, "sadakat", new Date().toISOString()).run();
-      if (h.meta && h.meta.changes) await env.DB.prepare("INSERT INTO cuzdan(ad_lc, bakiye, toplam) VALUES (?,?,?) ON CONFLICT(ad_lc) DO UPDATE SET bakiye=bakiye+excluded.bakiye, toplam=toplam+excluded.toplam").bind(lc, ODUL_COIN.miktar, ODUL_COIN.miktar).run();
-      ek.coin = ODUL_COIN.miktar;
+      const h = await env.DB.prepare("INSERT OR IGNORE INTO hareket(ref, ad_lc, miktar, sebep, at) VALUES (?,?,?,?,?)").bind("odul:" + d.id, lc, o.coin, "sadakat", new Date().toISOString()).run();
+      if (h.meta && h.meta.changes) await env.DB.prepare("INSERT INTO cuzdan(ad_lc, bakiye, toplam) VALUES (?,?,?) ON CONFLICT(ad_lc) DO UPDATE SET bakiye=bakiye+excluded.bakiye, toplam=toplam+excluded.toplam").bind(lc, o.coin, o.coin).run();
+      ek = { kod: "davcoin", coin: o.coin };   // kamp/OBS balonu tek tür bilir: "+X DavCoin"
     }
   }
   if (ok) await olayYaz(env, "odul", ad, ek);
