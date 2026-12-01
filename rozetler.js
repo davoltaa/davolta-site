@@ -341,15 +341,21 @@ window.DAVOLTA_ROZET={
     "id": "takip1"
    }
   ],
-  "peacekeepery": [
+  "sonik0002": [
    {
     "id": "saat100"
    },
    {
-    "id": "saat50"
+    "id": "seviye20"
    },
    {
-    "id": "fikir"
+    "id": "takip6"
+   },
+   {
+    "id": "hediye1"
+   },
+   {
+    "id": "saat50"
    },
    {
     "id": "takip3"
@@ -367,21 +373,41 @@ window.DAVOLTA_ROZET={
     "id": "takip1"
    }
   ],
-  "sonik0002": [
+  "rematchtr1": [
    {
     "id": "saat100"
-   },
-   {
-    "id": "seviye20"
    },
    {
     "id": "takip6"
    },
    {
-    "id": "hediye1"
+    "id": "saat50"
+   },
+   {
+    "id": "takip3"
+   },
+   {
+    "id": "seviye10"
+   },
+   {
+    "id": "takip2"
+   },
+   {
+    "id": "saat10"
+   },
+   {
+    "id": "takip1"
+   }
+  ],
+  "peacekeepery": [
+   {
+    "id": "saat100"
    },
    {
     "id": "saat50"
+   },
+   {
+    "id": "fikir"
    },
    {
     "id": "takip3"
@@ -434,10 +460,67 @@ window.DAVOLTA_ROZET={
     "id": "takip1"
    }
   ],
-  "rematchtr1": [
+  "chrisjericho46": [
+   {
+    "id": "takip6"
+   },
+   {
+    "id": "takip3"
+   },
+   {
+    "id": "seviye10"
+   },
+   {
+    "id": "takip2"
+   },
+   {
+    "id": "saat10"
+   },
+   {
+    "id": "takip1"
+   }
+  ],
+  "yaman22ghhf": [
+   {
+    "id": "saat50"
+   },
+   {
+    "id": "seviye10"
+   },
+   {
+    "id": "takip2"
+   },
+   {
+    "id": "saat10"
+   },
+   {
+    "id": "takip1"
+   }
+  ],
+  "moy19": [
    {
     "id": "saat100"
    },
+   {
+    "id": "saat50"
+   },
+   {
+    "id": "takip3"
+   },
+   {
+    "id": "seviye10"
+   },
+   {
+    "id": "takip2"
+   },
+   {
+    "id": "saat10"
+   },
+   {
+    "id": "takip1"
+   }
+  ],
+  "bugraaa09": [
    {
     "id": "takip6"
    },
@@ -460,9 +543,52 @@ window.DAVOLTA_ROZET={
     "id": "takip1"
    }
   ],
-  "moy19": [
+  "as24zf": [
+   {
+    "id": "takip3"
+   },
+   {
+    "id": "seviye10"
+   },
+   {
+    "id": "takip2"
+   },
+   {
+    "id": "saat10"
+   },
+   {
+    "id": "takip1"
+   }
+  ],
+  "kihushna": [
+   {
+    "id": "takip6"
+   },
+   {
+    "id": "saat50"
+   },
+   {
+    "id": "takip3"
+   },
+   {
+    "id": "seviye10"
+   },
+   {
+    "id": "takip2"
+   },
+   {
+    "id": "saat10"
+   },
+   {
+    "id": "takip1"
+   }
+  ],
+  "ozanyetkin00": [
    {
     "id": "saat100"
+   },
+   {
+    "id": "takip6"
    },
    {
     "id": "saat50"
@@ -506,21 +632,54 @@ window.DAVOLTA_ROZET={
     "id": "takip1"
    }
   ],
-  "ozanyetkin00": [
-   {
-    "id": "saat100"
-   },
+  "miro00000": [
    {
     "id": "takip6"
-   },
-   {
-    "id": "saat50"
    },
    {
     "id": "takip3"
    },
    {
-    "id": "seviye10"
+    "id": "takip2"
+   },
+   {
+    "id": "saat10"
+   },
+   {
+    "id": "takip1"
+   }
+  ],
+  "foklugitarist": [
+   {
+    "id": "takip3"
+   },
+   {
+    "id": "takip2"
+   },
+   {
+    "id": "saat10"
+   },
+   {
+    "id": "takip1"
+   }
+  ],
+  "asimbittle": [
+   {
+    "id": "takip3"
+   },
+   {
+    "id": "takip2"
+   },
+   {
+    "id": "saat10"
+   },
+   {
+    "id": "takip1"
+   }
+  ],
+  "mamedveltari": [
+   {
+    "id": "takip3"
    },
    {
     "id": "takip2"
@@ -555,175 +714,10 @@ window.DAVOLTA_ROZET={
     "id": "takip1"
    }
   ],
-  "bugraaa09": [
+  "memonardodavinci": [
    {
-    "id": "takip6"
+    "id": "hediye1"
    },
-   {
-    "id": "saat50"
-   },
-   {
-    "id": "takip3"
-   },
-   {
-    "id": "seviye10"
-   },
-   {
-    "id": "takip2"
-   },
-   {
-    "id": "saat10"
-   },
-   {
-    "id": "takip1"
-   }
-  ],
-  "kihushna": [
-   {
-    "id": "takip6"
-   },
-   {
-    "id": "saat50"
-   },
-   {
-    "id": "takip3"
-   },
-   {
-    "id": "seviye10"
-   },
-   {
-    "id": "takip2"
-   },
-   {
-    "id": "saat10"
-   },
-   {
-    "id": "takip1"
-   }
-  ],
-  "chontr": [
-   {
-    "id": "takip9"
-   },
-   {
-    "id": "takip6"
-   },
-   {
-    "id": "saat50"
-   },
-   {
-    "id": "takip3"
-   },
-   {
-    "id": "takip2"
-   },
-   {
-    "id": "saat10"
-   },
-   {
-    "id": "takip1"
-   }
-  ],
-  "yaman22ghhf": [
-   {
-    "id": "saat50"
-   },
-   {
-    "id": "seviye10"
-   },
-   {
-    "id": "takip2"
-   },
-   {
-    "id": "saat10"
-   },
-   {
-    "id": "takip1"
-   }
-  ],
-  "asimbittle": [
-   {
-    "id": "takip3"
-   },
-   {
-    "id": "takip2"
-   },
-   {
-    "id": "saat10"
-   },
-   {
-    "id": "takip1"
-   }
-  ],
-  "miro00000": [
-   {
-    "id": "takip6"
-   },
-   {
-    "id": "takip3"
-   },
-   {
-    "id": "takip2"
-   },
-   {
-    "id": "saat10"
-   },
-   {
-    "id": "takip1"
-   }
-  ],
-  "chrisjericho46": [
-   {
-    "id": "takip6"
-   },
-   {
-    "id": "takip3"
-   },
-   {
-    "id": "seviye10"
-   },
-   {
-    "id": "takip2"
-   },
-   {
-    "id": "saat10"
-   },
-   {
-    "id": "takip1"
-   }
-  ],
-  "as24zf": [
-   {
-    "id": "takip3"
-   },
-   {
-    "id": "seviye10"
-   },
-   {
-    "id": "takip2"
-   },
-   {
-    "id": "saat10"
-   },
-   {
-    "id": "takip1"
-   }
-  ],
-  "foklugitarist": [
-   {
-    "id": "takip3"
-   },
-   {
-    "id": "takip2"
-   },
-   {
-    "id": "saat10"
-   },
-   {
-    "id": "takip1"
-   }
-  ],
-  "emiko09": [
    {
     "id": "takip3"
    },
@@ -738,11 +732,6 @@ window.DAVOLTA_ROZET={
    }
   ],
   "yokartikbaris": [
-   {
-    "id": "hediye1"
-   }
-  ],
-  "memonardodavinci": [
    {
     "id": "hediye1"
    }
@@ -768,25 +757,13 @@ window.DAVOLTA_ROZET={
    "saat": 379,
    "seviye": 27,
    "takip_ay": 6,
-   "takip_tarih": "2026-05-23"
-  },
-  "peacekeepery": {
-   "saat": 217,
-   "seviye": 18,
-   "takip_ay": 5,
-   "takip_tarih": "2026-06-03"
+   "takip_tarih": "2026-05-24"
   },
   "sonik0002": {
-   "saat": 202,
+   "saat": 203,
    "seviye": 20,
    "takip_ay": 6,
    "takip_tarih": "2026-05-23"
-  },
-  "zeynepulaan": {
-   "saat": 195,
-   "seviye": 17,
-   "takip_ay": 10,
-   "takip_tarih": "2026-01-30"
   },
   "rematchtr1": {
    "saat": 175,
@@ -794,65 +771,17 @@ window.DAVOLTA_ROZET={
    "takip_ay": 6,
    "takip_tarih": "2026-05-23"
   },
-  "moy19": {
-   "saat": 121,
-   "seviye": 13,
+  "peacekeepery": {
+   "saat": 219,
+   "seviye": 18,
    "takip_ay": 5,
-   "takip_tarih": "2026-06-10"
+   "takip_tarih": "2026-06-03"
   },
-  "rainover": {
-   "saat": 115,
-   "seviye": 9,
-   "takip_ay": 8,
-   "takip_tarih": "2026-03-23"
-  },
-  "ozanyetkin00": {
-   "saat": 121,
-   "seviye": 10,
-   "takip_ay": 8,
-   "takip_tarih": "2026-03-31"
-  },
-  "qatarin": {
-   "saat": 84,
-   "seviye": 8,
+  "zeynepulaan": {
+   "saat": 195,
+   "seviye": 17,
    "takip_ay": 10,
-   "takip_tarih": "2026-02-01"
-  },
-  "bugraaa09": {
-   "saat": 81,
-   "seviye": 11,
-   "takip_ay": 6,
-   "takip_tarih": "2026-05-17"
-  },
-  "kihushna": {
-   "saat": 84,
-   "seviye": 11,
-   "takip_ay": 7,
-   "takip_tarih": "2026-04-14"
-  },
-  "chontr": {
-   "saat": 70,
-   "seviye": 5,
-   "takip_ay": 10,
-   "takip_tarih": "2026-01-29"
-  },
-  "yaman22ghhf": {
-   "saat": 62,
-   "seviye": 13,
-   "takip_ay": 2,
-   "takip_tarih": "2026-09-21"
-  },
-  "asimbittle": {
-   "saat": 47,
-   "seviye": 8,
-   "takip_ay": 5,
-   "takip_tarih": "2026-06-06"
-  },
-  "miro00000": {
-   "saat": 46,
-   "seviye": 9,
-   "takip_ay": 8,
-   "takip_tarih": "2026-03-27"
+   "takip_tarih": "2026-01-30"
   },
   "chrisjericho46": {
    "saat": 42,
@@ -860,11 +789,53 @@ window.DAVOLTA_ROZET={
    "takip_ay": 8,
    "takip_tarih": "2026-03-27"
   },
+  "yaman22ghhf": {
+   "saat": 62,
+   "seviye": 13,
+   "takip_ay": 2,
+   "takip_tarih": "2026-09-21"
+  },
+  "moy19": {
+   "saat": 121,
+   "seviye": 13,
+   "takip_ay": 5,
+   "takip_tarih": "2026-06-10"
+  },
+  "bugraaa09": {
+   "saat": 81,
+   "seviye": 11,
+   "takip_ay": 6,
+   "takip_tarih": "2026-05-18"
+  },
   "as24zf": {
    "saat": 47,
    "seviye": 11,
    "takip_ay": 5,
    "takip_tarih": "2026-06-03"
+  },
+  "kihushna": {
+   "saat": 85,
+   "seviye": 11,
+   "takip_ay": 7,
+   "takip_tarih": "2026-04-15"
+  },
+  "ozanyetkin00": {
+   "saat": 121,
+   "seviye": 10,
+   "takip_ay": 8,
+   "takip_tarih": "2026-03-31"
+  },
+  "rainover": {
+   "saat": 115,
+   "seviye": 9,
+   "takip_ay": 8,
+   "takip_tarih": "2026-03-24"
+  },
+  "miro00000": {
+   "saat": 46,
+   "seviye": 9,
+   "takip_ay": 8,
+   "takip_tarih": "2026-03-27"
   },
   "foklugitarist": {
    "saat": 31,
@@ -872,13 +843,32 @@ window.DAVOLTA_ROZET={
    "takip_ay": 5,
    "takip_tarih": "2026-06-21"
   },
-  "emiko09": {
-   "saat": 30,
-   "seviye": 6,
+  "asimbittle": {
+   "saat": 47,
+   "seviye": 8,
    "takip_ay": 5,
-   "takip_tarih": "2026-06-16"
+   "takip_tarih": "2026-06-07"
+  },
+  "mamedveltari": {
+   "saat": 19,
+   "seviye": 8,
+   "takip_ay": 4,
+   "takip_tarih": "2026-07-18"
+  },
+  "qatarin": {
+   "saat": 84,
+   "seviye": 8,
+   "takip_ay": 9,
+   "takip_tarih": "2026-02-02"
+  },
+  "memonardodavinci": {
+   "saat": 15,
+   "seviye": 8,
+   "takip_ay": 5,
+   "takip_tarih": "2026-06-09"
   }
  },
+ "ay_sira": {},
  "mesaj_baslangic": null
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["rozetler"]={"durum":"ok","guncellendi":"2026-12-01T04:46:24+03:00","denendi":"2026-12-01T04:46:24+03:00","kaynaklar":{"data":"ok","klip":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["rozetler"]={"durum":"ok","guncellendi":"2026-12-01T07:46:18+03:00","denendi":"2026-12-01T07:46:18+03:00","kaynaklar":{"data":"ok","klip":"ok"}};

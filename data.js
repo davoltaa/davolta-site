@@ -591,4 +591,4 @@ window.DAVOLTA={
  ],
  "gifters_month": []
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["data"]={"durum":"ok","guncellendi":"2026-12-01T04:02:26+03:00","denendi":"2026-12-01T04:02:27+03:00","kaynaklar":{"botrix":"ok","kick_hediye":"ok","kick_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["data"]={"durum":"ok","guncellendi":"2026-12-01T07:46:16+03:00","denendi":"2026-12-01T07:46:16+03:00","kaynaklar":{"botrix":"ok","kick_hediye":"ok","kick_takipci":"ok"}};
