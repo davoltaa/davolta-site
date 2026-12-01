@@ -140,11 +140,18 @@ export async function kampOlay(req, env, url, H, ctx) {
     if (!s || String(s.id) !== H.adminId || !H.adminId) return json({ ok: false, err: "yetki" }, c, 403);
     let b = {}; try { b = await req.json(); } catch {}
     const ad = String(b.ad || "deneme").slice(0, 40);
-    const TUR = { takip: {}, abone: { ay: 1 }, hediye: { n: 3 }, ban: {}, timeout: { sn: 60 }, komut: { komut: "dans" }, raid: { n: 8 } };
+    const TUR = { takip: {}, abone: { ay: 1 }, hediye: { n: 3 }, ban: {}, timeout: { sn: 60 }, komut: { komut: "dans" }, raid: { n: 8 }, duello: {}, cekilis: { odul: "Deneme ödülü", bilet: 10, kisi: 4 } };
     if (!(b.tur in TUR)) return json({ ok: false, err: "tur" }, c, 400);
     const ek = { ...TUR[b.tur], deneme: true };
     if (b.tur === "komut" && ["cay", "dans", "balik", "selam"].includes(b.komut)) ek.komut = b.komut;
     if (+b.n > 0) ek.n = Math.min(50, Math.floor(+b.n));
+    if (b.tur === "duello") {   // {ad, rakip, kazanan, coin}: sonuç denemede elle verilir
+      ek.rakip = String(b.rakip || "rakip").slice(0, 40); ek.kazanan = b.kazanan === ek.rakip ? ek.rakip : ad;
+      ek.coin = Math.max(0, Math.min(1000, Math.floor(+b.coin || 0))); ek.bahis = ek.coin; ek.tohum = Math.floor(Math.random() * 2147483647);
+      ek.vurus = ["a", "r", "a", ek.kazanan === ad ? "a" : "r"];
+      for (const [k, a] of [["ga", ad], ["gb", ek.rakip]]) { const j = await env.DB.prepare("SELECT json FROM karakter WHERE ad_lc=?").bind(a.toLowerCase()).first("json"); if (j) ek[k] = JSON.parse(j); }
+    }
+    if (b.tur === "cekilis" && b.odul) ek.odul = String(b.odul).slice(0, 80);
     if (+b.sn > 0) ek.sn = Math.min(86400, Math.floor(+b.sn));
     if (b.tur === "takip") {
       const uid = "deneme:" + ad.toLowerCase();

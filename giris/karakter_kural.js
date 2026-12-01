@@ -104,6 +104,15 @@ export const KURAL = {
    "kirli",
    "keci",
    "sakal"
+  ],
+  "silah": [
+   "tahta_kilic",
+   "terlik",
+   "oklava",
+   "tava",
+   "balik",
+   "semsiye",
+   "altin_terlik"
   ]
  },
  "kilitli": {
@@ -155,7 +164,13 @@ export const KURAL = {
    "kuyruk",
    "efsane_pelerin"
   ],
-  "yuz": []
+  "yuz": [],
+  "silah": [
+   "tava",
+   "balik",
+   "semsiye",
+   "altin_terlik"
+  ]
  },
  "renk": [
   "ten",
@@ -192,7 +207,8 @@ export const KURAL = {
   "sirt": "yok",
   "sirtR": "#d68b3a",
   "yuz": "yok",
-  "el": "yok"
+  "el": "yok",
+  "silah": "tahta_kilic"
  },
  "odul": {
   "ust:kamp_ceket": "50 saat izleyene",

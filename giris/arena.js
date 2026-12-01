@@ -154,7 +154,9 @@ export async function duelloKabul(env, s) {
     await ekle(env, kazLc, b - yak, "duello-kazanc", `duello:${d.id}:kar`, b - yak);  // rakibin bahsi − %5
   }
   await env.DB.prepare("UPDATE duello SET durum='bitti', kazanan=?, vurus=? WHERE id=?").bind(kazA ? "a" : "r", vurus.join(""), d.id).run();
-  await olayYaz(env, "duello", d.a_ad, { rakip: d.r_ad, kazanan: kaz, bahis: b, tohum, vurus });
+  // Kamp çizimi için iki tarafın karakteri (silah dahil) olayla birlikte
+  const kj = async (uid) => { try { const j = await env.DB.prepare("SELECT json FROM karakter WHERE uid=?").bind(uid).first("json"); return j ? JSON.parse(j) : undefined; } catch { return undefined; } };
+  await olayYaz(env, "duello", d.a_ad, { rakip: d.r_ad, kazanan: kaz, bahis: b, coin: b ? b - yak : 0, tohum, vurus, ga: await kj(d.a_uid), gb: await kj(d.r_uid) });
   await yayinKayit(env, "duello", kaz);
   await temizle("arena");
   return { id: d.id, kazanan: kaz, bahis: b, yakilan: yak };

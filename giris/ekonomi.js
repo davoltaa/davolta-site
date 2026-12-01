@@ -24,6 +24,7 @@ const trGun = (ms) => new Date(ms + 3 * 3600e3).toISOString().slice(0, 10);   //
 export const FIYAT = {
   "sapka:kedi": 3000, "sirt:kuyruk": 3000, "sapka:tilki": 3000, "sac:ibik": 3000,
   "sapka:boynuz": 8000, "gozluk:vizor": 8000, "boyun:madalyon": 8000, "el:kalkan": 8000,
+  "silah:tava": 3000, "silah:balik": 3000, "silah:semsiye": 8000, "silah:altin_terlik": 8000,   // düello silahları: sadece görünüş
 };
 export const SET_FIYAT = 50000;
 export const SATILIK_SET = ["Aşçı", "Büyücü", "Şövalye", "Korsan"];

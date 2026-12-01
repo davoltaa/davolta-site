@@ -76,6 +76,7 @@ ok(bak(kaz) === 1000 + 95 && bak(kay) === 900, "kazanan +95 (100 − %5), kaybed
 ok(tum() === BAS - 5, "toplam coin = başlangıç − 5 yakım");
 const ol = db.prepare("SELECT ek FROM kamp_olay WHERE tur='duello'").get(); const e = JSON.parse(ol.ek);
 ok(e.rakip === "Bora" && e.vurus.length >= 3 && e.vurus.length <= 7 && e.vurus.at(-1) === d.kazanan && Number.isInteger(e.tohum), "olay akışında düello: vuruş sırası kazananla bitiyor");
+ok(e.coin === 95 && e.ga && e.gb && e.kazanan === (kaz === "ali" ? "Ali" : "Bora"), "olayda coin (95) ve iki tarafın karakter JSON'u var");
 const kz = db.prepare("SELECT SUM(miktar) t FROM hareket WHERE ad_lc=? AND miktar > 0 AND sebep NOT IN ('duello-iade')").get(kaz).t; ok(kz === 95, "kazanılan coin'e sadece kâr yazıldı");
 await chat(1, "Ali", "!düello @Bora 50"); ok(sonDuello().id === d.id, "2 dk bekleme: yeni düello açılmadı");
 SIMDI += ARENA.bekle + 1000;
