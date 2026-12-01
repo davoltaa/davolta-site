@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://davolta-giris.davolta.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Kapanış jeneriği · Davolta</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;color:#f2fbfa;font-family:Onest,system-ui,sans-serif}
+  body{background:#070b1d}
+  body.seffaf{background:transparent}
+  #gok{position:fixed;inset:0;width:1920px;height:1080px}
+  body.seffaf #gok{display:none}
+  #akis{position:absolute;left:0;right:0;top:0;text-align:center;will-change:transform}
+  .bol{margin:0 auto 150px;max-width:1500px}
+  .bol h2{font:700 64px 'Pixelify Sans',Onest,sans-serif;color:#36e5d3;margin:0 0 36px;letter-spacing:1px;text-shadow:0 4px 0 rgba(0,0,0,.5)}
+  .bol h2 small{display:block;font:600 26px Onest,sans-serif;color:#9db1b1;margin-top:8px;letter-spacing:0}
+  .izgara{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 34px}
+  .kisi{display:flex;flex-direction:column;align-items:center;width:150px}
+  .kisi canvas{width:96px;height:96px;image-rendering:pixelated}
+  .kisi b{font:600 24px Onest,sans-serif;margin-top:6px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kisi i{font:500 20px Onest,sans-serif;color:#e7b45a;font-style:normal}
+  .liste{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .satir{display:flex;align-items:center;gap:22px;font:600 38px Onest,sans-serif}
+  .satir canvas{width:84px;height:84px;image-rendering:pixelated}
+  .satir .s{font:700 30px 'Pixelify Sans',sans-serif;color:#e7b45a;min-width:56px;text-align:right}
+  .satir .n{color:#9af5ec;font-size:30px}
+  .tek{font:800 72px 'Bricolage Grotesque',Onest,sans-serif;display:flex;align-items:center;justify-content:center;gap:26px}
+  .tek canvas{width:150px;height:150px;image-rendering:pixelated}
+  .tek small{display:block;font:600 30px Onest,sans-serif;color:#9db1b1}
+  .rakam{display:flex;justify-content:center;gap:90px;flex-wrap:wrap}
+  .rakam div{font:700 96px 'Pixelify Sans',sans-serif;color:#f2fbfa}
+  .rakam span{display:block;font:600 28px Onest,sans-serif;color:#9db1b1}
+  .bas h1{font:700 110px 'Pixelify Sans',Onest,sans-serif;margin:0;color:#f2fbfa;text-shadow:0 6px 0 rgba(0,0,0,.5)}
+  .bas p{font:600 34px Onest,sans-serif;color:#9db1b1;margin:14px 0 0}
+  .son h1{font:700 120px 'Pixelify Sans',Onest,sans-serif;margin:0;color:#ffc83d}
+  .son p{font:800 56px 'Bricolage Grotesque',sans-serif;color:#36e5d3;margin:20px 0 0}
+  #bos{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 60px 'Pixelify Sans',sans-serif;color:#9db1b1}
+</style>
+</head>
+<body>
+<canvas id="gok" width="1920" height="1080"></canvas>
+<div id="akis"></div>
+<div id="bos" hidden>Kamp ateşi yanıyor… 🔥</div>
+<script src="yayin-odasi/karakter.js"></script>
+<script src="jenerik.js"></script>
+</body>
+</html>

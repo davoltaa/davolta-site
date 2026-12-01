@@ -130,6 +130,7 @@ main{padding:40px 0 70px}
 <script src="yayin-odasi/ganimet.js"></script>
 <script src="yayin-odasi/ganimet_site.js"></script>
 <script src="karakter-kart.js" defer></script>
+<script src="arena-kart.js" defer></script>
 <script>
 (function(){
   const API="https://davolta-giris.davolta.workers.dev";
@@ -192,6 +193,7 @@ main{padding:40px 0 70px}
     chips.push(`<div class="rzs"><span>🪙</span><b data-cn="${na}" data-cn-t="top">—</b><small>${cb?x.cn_top:x.cn_bas}</small></div>`);
     if(cb) chips.push(`<div class="rzs"><span>📈</span><b data-cn="${na}">—</b><small>${x.cn_ay}</small></div>`);
     const sr=cb&&C.seri?C.seri[lc(name)]:0; if(sr) chips.push(`<div class="rzs"><span>🔥</span><b>${fN(sr)}</b><small>${x.seri}</small></div>`);
+    chips.push(`<div class="rzs" data-duello="${na}" style="display:none"><span>⚔️</span><b>—</b><small></small></div>`);
     if(!list.length&&!chips.length) return "";
     const ex=b=>{ if(!b.x) return ""; if(/^\d{4}-\d{2}$/.test(b.x)) return new Date(b.x+"-15").toLocaleDateString(loc,{month:"long",year:"numeric"}); return b.x+" "+x.streak; };
     return `<div class="sec" data-nopn><h2>${x.rz_h} <small style="font:500 13px var(--body);color:var(--muted)">· ${list.length}</small></h2>
