@@ -32,7 +32,7 @@
       if(u) el.style.setProperty("--kar",`url("${u}")`); else el.style.removeProperty("--kar");
     });
   }
-  async function getir(){
+  async function getir(){ uygula();
     const L=[...new Set(hedefler().map(x=>x.ad))].filter(a=>!veri.has(a)).slice(0,40);
     if(L.length&&!istendi&&YK){ istendi=true;
       try{ const r=await fetch(API+encodeURIComponent(L.join(","))); const j=r.ok?await r.json():{};
