@@ -118,8 +118,10 @@ export class KampOda extends DurableObject {
 
     // üyeler: giriş sırası sabit (ilk görülme), gidenler 10 dk sonra unutulur
     const items = rows.map((r) => r.ad), simdi = new Set();
-    for (const ad of items) { const k = String(ad).toLowerCase(); simdi.add(k); if (!this.giris.has(k)) this.giris.set(k, T); }
-    for (const [k, t] of this.giris) if (!simdi.has(k) && T - t > 600000) this.giris.delete(k);
+    this.sonGorulme = this.sonGorulme || new Map();
+    for (const ad of items) { const k = String(ad).toLowerCase(); simdi.add(k); if (!this.giris.has(k)) this.giris.set(k, T); this.sonGorulme.set(k, T); }
+    // ayrılan kişi 10 dk boyunca giriş sırasını korur (geri dönerse yeri/sırası aynı); sonra unutulur
+    for (const k of [...this.giris.keys()]) if (!simdi.has(k) && T - (this.sonGorulme.get(k) || 0) > 600000) { this.giris.delete(k); this.sonGorulme.delete(k); }
     const uyeler = items.map((ad) => ({ id: "u:" + String(ad).toLowerCase(), ad, g: this.giris.get(String(ad).toLowerCase()) })).sort((a, b) => a.g - b.g || (a.id < b.id ? -1 : 1));
     const plan = planla(uyeler, this.onceki, this.kap || KAP0, T, canli, isler);
     this.onceki = plan;
