@@ -262,7 +262,7 @@
       const yeni = !this.kisiler.has(o.id);
       const k = super.ekle(o);
       if (!yeni) return k;
-      const now = performance.now();
+      const now = performance.now(); k._girisT = now;
       if (o.kenardan) { k.serit = this.bolge.yolY; const p = this._rastgeleNokta(); k.hedef = Math.min(p.x, this.W * 0.5); k.hedefSerit = p.y; }
       else { const p = this._rastgeleNokta(); k.x = p.x; k.serit = p.y; k._yeni = this.senkron; }   // senkronda ilk turda olması gereken yere konur
       k.etkinlikZaman = now + Math.random() * 8000;
@@ -542,6 +542,9 @@
       const yeni = tur === 'balik' || tur === 'maden' ? tur : null;
       if ((k.is || null) === yeni) return;
       k.is = yeni; this.izleKontrol = 0;
+      k.hizKat = yeni ? 3 : 1;   // işe giden/işten dönen hızlı yürür
+      // sayfa açılışında ya da kişi yeni geldiyse doğrudan iş yerinde başlasın
+      if (yeni && this.senkron && performance.now() - (k._girisT || 0) < 10000 && !['ban', 'mola'].includes(k.durum)) k._yeni = true;
     }
     /** Sunucudan gelen ganimet: { tur, id, nadir:0|1|2 } */
     ganimet(kisiId, g) {
@@ -648,6 +651,11 @@
     _ekCiz(k, x, y, now, anim) {
       const idle = this._idleKoltuk(k);
       if (idle) return this._idleCiz(k, idle, x, y, now);
+      if (k._ganimet && window.GANIMET) {   // yerine varmadan gelen ganimet: başının üstünde göster
+        const t = now - k._ganimet.t0;
+        if (t >= 2700) k._ganimet = null;
+        else this._ikonCiz(this.ctx, k._ganimet.esya, x + 16, y - 6 - Math.min(6, t / 120), now, Math.min(1, 1.9 - t / 1300, t / 150));
+      }
       if (k.durum !== 'izle' || k.koltuk == null) return;
       const s = this.koltuklar[k.koltuk]; if (!s) return;
       const c = this.ctx, az = this.azHareket, fx = px => (k.yon > 0 ? x + px : x + 31 - px);

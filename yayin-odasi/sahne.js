@@ -187,10 +187,12 @@
       const aralik = 1000 / this.fpsAktif;
       const sonraki = (hedef) => { this.zaman = setTimeout(() => { this.raf = requestAnimationFrame(this._dongu); }, Math.max(0, hedef - performance.now() - 3)); };
       if (now - this.son < aralik - 4) { sonraki(this.son + aralik); return; }
-      const dt = Math.min(100, now - this.son);
+      // tarayıcı kareleri seyreltirse (arka plan, yavaş makine) zaman kaybolmasın: 1 sn'ye kadar 100 ms'lik adımlarla yetiş
+      let dt = Math.min(1000, now - this.son);
       this.son = (now - this.son < aralik * 2) ? this.son + aralik : now;
       sonraki(this.son + aralik);
       const t0 = performance.now();
+      while (dt > 100) { this._guncelle(100, now - dt + 100); dt -= 100; }
       this._guncelle(dt, now);
       this._ciz(now);
       const ms = performance.now() - t0;
@@ -463,7 +465,7 @@
             if (now > k.molaBit) { this._molaBirak(k); k.durum = 'sevin'; k.anBas = now; k.sonMesaj = now; }
             break;
           case 'gez': case 'giris': case 'koltuga_git': {
-            const hiz = (k.durum === 'giris' ? 55 : 16) * (this.hizCarpan || 1);
+            const hiz = (k.durum === 'giris' ? 55 : 16) * (this.hizCarpan || 1) * (k.hizKat || 1);
             const hs = k.durum === 'koltuga_git' ? this.koltuklar[k.koltuk].serit : (k.hedefSerit ?? k.serit);
             const fx = k.hedef - k.x, fy = hs - k.serit, mesafe = Math.hypot(fx, fy);
             if (Math.abs(fx) > 0.5) k.yon = fx >= 0 ? 1 : -1;
