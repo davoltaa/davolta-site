@@ -61,7 +61,7 @@
   async function aktifler(itilen) {
     if (!itilen && gzAcik()) return;
     let adlar = [], isler = {}, akis = [], sira = [], olaylar = [];
-    try { const j = itilen || await (async () => { const r = await fetch(API + "/aktifler", { cache: "no-store" }); return r.ok ? r.json() : null; })(); if (!j) return; adlar = j.items || []; isler = j.isler || {}; akis = j.akis || []; sira = j.sira || []; olaylar = j.olaylar || []; if (typeof sahne.gzPlan === "function") sahne.gzPlan(itilen ? j.plan : null); } catch (e) { return; }
+    try { const j = itilen || await (async () => { const r = await fetch(API + "/aktifler", { cache: "no-store" }); return r.ok ? r.json() : null; })(); if (!j) return; adlar = j.items || []; isler = j.isler || {}; akis = j.akis || []; sira = j.sira || []; olaylar = j.olaylar || []; if (sahne && typeof sahne.gzPlan === "function") sahne.gzPlan(itilen ? j.plan : null); } catch (e) { return; }
     if (typeof sahne.sira === "function") sahne.sira(sira);
     if (typeof sahne.olaylar === "function") sahne.olaylar(olaylar);
     akisGoster(akis);
