@@ -2,11 +2,12 @@
 //   POST /kick/webhook   Kick → (imza RSA-SHA256 + tazelik + tekrar engeli) → olay/sıra yaz → kick-oyun tüneline aktar
 //   POST /kick/tunel {url}   (kick-oyun, RELAY_SECRET ile) → bu yayının tünel adresini kaydet (sadece *.trycloudflare.com)
 //   POST /kamp/deneme {tur, ad, ...}   (yönetici) → deneme olayı (çizimleri test etmek için)
-// /aktifler yanıtına eklenen alanlar (aktif.js): sira [{ad, uid, t}] (son 20 dk içinde yazan/takip eden, en çok 30), olaylar [{id, t, oyna, tur, ad, ...}] (son 3 dk)
+// /aktifler yanıtına eklenen alanlar (aktif.js): sira [{ad, uid, t, uyku}] — yayın açıkken yayın başından (−10 dk) beri yazan/takip eden herkes,
+//   kapalıyken son 3 saat; en çok 60. t = son mesaj/takip zamanı, uyku = 20 dk'dır bir şey yazmadı. Süresiz ban → sıradan silinir, bir daha eklenmez (kamp_ban)., olaylar [{id, t, oyna, tur, ad, ...}] (son 3 dk)
 //   oyna = t + 15 sn: herkes ortak sunucu saatiyle aynı anda oynatsın (istemci 12 sn'de bir çekiyor).
 // Olay türleri: takip · abone {ay} · hediye {n} · ban · timeout {sn} · komut {komut: cay|dans|balik|selam} · raid {n} (ayrılmış)
 // Ban/timeout hiçbir kazanç vermez (coin, rozet yok); sadece Kick'in moderasyon olayı tetikler.
-export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 30, siraAktif: 20 * 60000, komutBekle: 60000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
+export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 60, siraAktif: 20 * 60000, siraPay: 10 * 60000, siraKapali: 3 * 3600e3, komutBekle: 60000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
 import { arenaChat, yayinKisi, yayinKayit } from "./arena.js";
 import { odulIsle } from "./odul.js";
 const BOTLAR = new Set(["botrix", "kickbot", "fossabot", "nightbot", "streamelements", "sery_bot"]);
@@ -48,7 +49,9 @@ export async function olayYaz(env, tur, ad, ek = {}) {
 // /aktifler için (aktif.js çağırır)
 export async function kampAkis(env) {
   const now = Date.now();
-  const sira = ((await env.DB.prepare("SELECT ad, uid, t FROM sira WHERE t >= ? ORDER BY t DESC, rowid DESC LIMIT ?").bind(now - OLAY.siraAktif, OLAY.siraMax).all()).results || []).map((r) => ({ ad: r.ad, uid: r.uid, t: r.t }));
+  let bas = null; try { bas = await env.DB.prepare("SELECT bas FROM yayin WHERE bit IS NULL ORDER BY id DESC LIMIT 1").first("bas"); } catch {}
+  const den = bas ? bas - OLAY.siraPay : now - OLAY.siraKapali;
+  const sira = ((await env.DB.prepare("SELECT ad, uid, t FROM sira WHERE t >= ? ORDER BY t DESC, rowid DESC LIMIT ?").bind(den, OLAY.siraMax).all()).results || []).map((r) => ({ ad: r.ad, uid: r.uid, t: r.t, uyku: r.t < now - OLAY.siraAktif }));
   const olaylar = ((await env.DB.prepare("SELECT id, t, tur, ad, ek FROM kamp_olay WHERE t > ? ORDER BY id DESC LIMIT 40").bind(now - OLAY.pencere).all()).results || [])
     .map((r) => { let ek = {}; try { ek = JSON.parse(r.ek || "{}"); } catch {} return { ...ek, id: r.id, t: r.t, oyna: r.t + (r.tur === "duello_teklif" ? 0 : OLAY.gecikme), tur: r.tur, ad: r.ad }; });
   return { sira, olaylar };
@@ -61,7 +64,8 @@ export async function olayIsle(env, tip, d, mid) {
   if (tip === "channel.followed") {
     const f = kul(d.follower); if (!f.ad) return;
     if (!(await karakterVar(env, f.uid))) {
-      await env.DB.prepare("INSERT INTO sira(uid, ad, ad_lc, t) VALUES (?,?,?,?) ON CONFLICT(uid) DO UPDATE SET ad=excluded.ad, ad_lc=excluded.ad_lc").bind(f.uid || "ad:" + f.ad.toLowerCase(), f.ad, f.ad.toLowerCase(), Date.now()).run();
+      const fu = f.uid || "ad:" + f.ad.toLowerCase();
+      await env.DB.prepare("INSERT INTO sira(uid, ad, ad_lc, t) SELECT ?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM kamp_ban WHERE uid=?) ON CONFLICT(uid) DO UPDATE SET ad=excluded.ad, ad_lc=excluded.ad_lc, t=excluded.t").bind(fu, f.ad, f.ad.toLowerCase(), Date.now(), fu).run();
       await env.DB.prepare("DELETE FROM sira WHERE uid NOT IN (SELECT uid FROM sira ORDER BY t DESC, rowid DESC LIMIT ?)").bind(OLAY.siraMax).run();
     }
     await yayinKayit(env, "takip", f.ad);
@@ -73,6 +77,8 @@ export async function olayIsle(env, tip, d, mid) {
     const b = kul(d.banned_user); if (!b.ad) return;
     const m = d.metadata || {}, bit = m.expires_at ? Date.parse(m.expires_at) : NaN, bas = Date.parse(m.created_at || "") || Date.now();
     if (Number.isFinite(bit)) return olayYaz(env, "timeout", b.ad, { sn: Math.max(1, Math.min(86400, Math.round((bit - bas) / 1000))) });
+    if (b.uid) await env.DB.prepare("INSERT OR REPLACE INTO kamp_ban(uid, ad_lc, t) VALUES (?,?,?)").bind(b.uid, b.ad.toLowerCase(), Date.now()).run();
+    await env.DB.prepare("DELETE FROM sira WHERE uid=? OR ad_lc=?").bind(b.uid || "-", b.ad.toLowerCase()).run();   // süresiz ban: kamptan gider, chat'le geri gelmez
     return olayYaz(env, "ban", b.ad);
   }
   if (tip === "channel.reward.redemption.updated") return odulIsle(env, d);
@@ -81,7 +87,7 @@ export async function olayIsle(env, tip, d, mid) {
     if (sk.ad) await yayinKisi(env, sk.ad, true);                     // jenerik: bu yayındaki mesaj/aktif dakika
     // Chat'e yazabilen herkes takipçidir: karakteri yoksa bekleme sırasına al (botlar hariç; zaten sıradaysa yazma yok)
     if (sk.uid && sk.ad && !BOTLAR.has(sk.ad.toLowerCase()) && !(await karakterVar(env, sk.uid))) {
-      const r = await env.DB.prepare("INSERT INTO sira(uid, ad, ad_lc, t) VALUES (?,?,?,?) ON CONFLICT(uid) DO UPDATE SET t=excluded.t WHERE sira.t < excluded.t - 60000").bind(sk.uid, sk.ad, sk.ad.toLowerCase(), Date.now()).run();   // her mesajda tazele (dakikada en çok 1 yazım)
+      const r = await env.DB.prepare("INSERT INTO sira(uid, ad, ad_lc, t) SELECT ?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM kamp_ban WHERE uid=?) ON CONFLICT(uid) DO UPDATE SET t=excluded.t WHERE sira.t < excluded.t - 60000").bind(sk.uid, sk.ad, sk.ad.toLowerCase(), Date.now(), sk.uid).run();   // her mesajda tazele (dakikada en çok 1 yazım)
       if (r.meta && r.meta.changes) await env.DB.prepare("DELETE FROM sira WHERE uid NOT IN (SELECT uid FROM sira ORDER BY t DESC, rowid DESC LIMIT ?)").bind(OLAY.siraMax).run();
     }
     if (sk.uid && sk.ad && (await arenaChat(env, sk, d.content))) return;   // !düello, !kabul, !katıl

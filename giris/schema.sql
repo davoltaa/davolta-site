@@ -86,6 +86,8 @@ CREATE TABLE IF NOT EXISTS kamp_olay (id INTEGER PRIMARY KEY AUTOINCREMENT, t IN
 CREATE INDEX IF NOT EXISTS kamp_olay_t ON kamp_olay(t);
 -- Takipçi sırası: karakteri olmayan son 30 takipçi (karakter kaydedince silinir)
 CREATE TABLE IF NOT EXISTS sira (uid TEXT PRIMARY KEY, ad TEXT NOT NULL, ad_lc TEXT NOT NULL, t INTEGER NOT NULL);
+-- süresiz banlananlar: kamp sırasına bir daha eklenmez
+CREATE TABLE IF NOT EXISTS kamp_ban (uid TEXT PRIMARY KEY, ad_lc TEXT NOT NULL, t INTEGER NOT NULL);
 -- Kick webhook tekrar engeli (1 gün) ve chat komutu bekleme süresi
 CREATE TABLE IF NOT EXISTS kick_mid (mid TEXT PRIMARY KEY, t INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS komut_son (uid TEXT PRIMARY KEY, t INTEGER NOT NULL);
