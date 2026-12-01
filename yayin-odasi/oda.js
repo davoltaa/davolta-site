@@ -66,7 +66,11 @@
     await saatAl();
     const [atlas, efekt] = await Promise.all([resim("yayin-odasi/sprites/karakterler.png"), resim("yayin-odasi/sprites/efektler.png")]);
     const Sinif = (TAM && window.KampDunyasi) || window.YayinSahnesi;
-    sahne = new Sinif(document.getElementById("yoSahne"), { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false, tema: new URLSearchParams(location.search).get("tema") || null, saatFarki: SAAT_FARK });
+    const sec = { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false, tema: new URLSearchParams(location.search).get("tema") || null, saatFarki: SAAT_FARK };
+    // Kamp sayfası: tema fabrikası (?tema=v2 ve dunya_v2.js yüklüyse v2, değilse v1). Ana sayfa küçük sahne.
+    sahne = TAM && window.KampDunyasi && typeof window.KampDunyasi.yeni === "function" ? window.KampDunyasi.yeni(document.getElementById("yoSahne"), sec) : new Sinif(document.getElementById("yoSahne"), sec);
+    // Ambiyans sesi (WebAudio, dosya yok; varsayılan kapalı): sadece kamp sayfasında
+    if (TAM && window.KampSes) { try { new window.KampSes().arayuz(kap.querySelector(".yo-dugmeler")); } catch (e) {} }
     window.YO_SAHNE = sahne;
     // Bütün karakterler (çadır şeridi için): son 60
     try { const r = await fetch(API + "/karakterler?son=60"); if (r.ok) ((await r.json()).items || []).forEach((k) => kar.set(lc(k.ad), { ad: k.ad, g: k.g })); } catch (e) {}

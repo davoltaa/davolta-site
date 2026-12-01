@@ -8,6 +8,14 @@
  *        sağda açık hava sineması (canlı yayın küçük resmi) · altta sahil (havlu/şemsiye) ve dalgalı deniz.
  * Herkes 30-90 sn'de bir etkinlik değiştirir: kafe, sahil, ateş başı, gitar (tek kişi), yürüyüş, yayın canlıysa sinema.
  * Kalabalık arttıkça ölçek küçülür (geniş açı). Performans: 30 fps, gizliyken durur, az hareket desteği (sahne.js'ten).
+ *
+ * ORTAK SAAT (senkron): kimin ne yaptığı rastgele değil; sunucu saatine hizalı ortak zaman + karakter id'sinden
+ * hesaplanır. Aynı kişi listesine bakan herkes aynı sahneyi görür (yürüme hedefi, kafe/sahil/ateş/gitar/sinema, koltuk).
+ *   d.zamanAyarla(sunucuMs, gidisDonusMs)  // sunucu zamanı (ms) ile ofseti ayarla
+ *   await d.zamanOlc('https://…/aktifler')  // cevaptaki JSON "t" alanından (yoksa Date başlığından) ofset ölçer
+ *   new KampDunyasi(canvas, { saatFarki }) / d.saatAyarla(fark)   // oda.js'in /saat ofseti (ms)
+ *   KampDunyasi.yeni(canvas, { tema:'v2', ... })  // tema 'v2' ise (dunya_v2.js yüklüyse) KampDunyasiV2
+ *   new KampDunyasi(canvas, { senkron:false }) → eski serbest-rastgele davranış
  */
 (function () {
   const YS = window.YayinSahnesi;
@@ -21,10 +29,50 @@
     ' ': '000000000000000',
   };
 
+  // metinden sabit sayı ve tohumlu [0,1) değer (her istemcide aynı)
+  function hashSayi(metin) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < metin.length; i++) { const c = metin.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0) * 2097152 + (h1 >>> 0) % 2097152;
+  }
+  const tohum = metin => (hashSayi(String(metin)) % 1000003) / 1000003;
+  const tohumUret = metin => { let a = hashSayi(String(metin)) >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const ETKINLIK_MS = 60000, YURUYUS_MS = 9000;
+
   class KampDunyasi extends YS {
     constructor(canvas, o = {}) {
       super(canvas, o);
       this.hizCarpan = 1.2;
+      this.senkron = o.senkron ?? true;
+      this.saatOfset = o.saatFarki ?? o.saatOfset ?? window.YO_SAAT_FARK ?? 0;   // oda.js: /saat → saatFarki
+    }
+
+    /** oda.js saat yenilendikçe çağırır: ortak zaman = Date.now() + fark */
+    saatAyarla(fark) { if (Number.isFinite(+fark)) this.saatOfset = +fark; }
+
+    /** Temaya göre doğru sınıfı kurar: KampDunyasi.yeni(canvas, { tema:'v2', ... }) */
+    static yeni(canvas, o = {}) {
+      const S = o.tema === 'v2' && window.KampDunyasiV2 ? window.KampDunyasiV2 : KampDunyasi;
+      return new S(canvas, o);
+    }
+
+    // ------------------------------------------------ ortak saat
+    ortakZaman() { return Date.now() + this.saatOfset; }
+    zamanAyarla(sunucuMs, gidisDonus = 0) {
+      if (!Number.isFinite(+sunucuMs)) return;
+      const yeni = +sunucuMs + gidisDonus / 2 - Date.now();
+      // küçük titremeleri yumuşat, büyük farkı hemen al
+      this.saatOfset = Math.abs(yeni - this.saatOfset) > 2000 ? yeni : this.saatOfset * 0.6 + yeni * 0.4;
+    }
+    async zamanOlc(url) {
+      const t0 = Date.now(), cevap = await fetch(url, { cache: 'no-store', credentials: 'include' }), t1 = Date.now();
+      let sunucu = null;
+      try { const j = await cevap.clone().json(); sunucu = j.t ?? j.zaman ?? null; } catch (e) {}
+      if (sunucu == null) { const d = cevap.headers.get('Date'); if (d) sunucu = Date.parse(d) + 500; }   // Date başlığı saniye hassasiyetinde
+      if (sunucu != null) this.zamanAyarla(sunucu, t1 - t0);
+      return cevap;
     }
 
     // ------------------------------------------------ ölçek ve yerleşim
@@ -52,10 +100,11 @@
 
     _yerlesim() {
       const W = this.W, H = this.H, X = f => Math.round(W * f), Y = f => Math.round(H * f);
+      const o = this._oranlar();
       const b = this.bolge = {
-        gok: Y(0.05), cephe: Y(0.21), masaY: Y(0.29), yolY: Y(0.36),
-        atesX: Math.max(54, X(0.15)), atesY: Y(0.55), kampX1: X(0.30),
-        kumY0: Y(0.72), denizY: Y(0.87),
+        gok: Y(o.gok), cephe: Y(o.cephe), masaY: Y(o.masaY), yolY: Y(o.yolY),
+        atesX: Math.max(54, X(0.15)), atesY: Y(o.atesY), kampX1: X(0.30),
+        kumY0: Y(o.kumY0), denizY: Y(o.denizY),
       };
       this.atesX = b.atesX;
       this.olayCx = X(0.47); this.olaySerit = Y(0.55);
@@ -65,7 +114,7 @@
       const ekle = (tur, x, serit, yon, yuk, ek = {}) => this.koltuklar.push({ tur, x: Math.round(x), serit: Math.round(serit), yon, yuk, dolu: null, ...ek });
 
       // kafeler: her kafe önünde 2 masa, her masada 2 sandalye
-      const nk = Math.max(2, Math.min(5, Math.floor(W / 150)));
+      const nk = this.senkron === false ? Math.max(2, Math.min(5, Math.floor(W / 150))) : 4;   // senkronda her ekranda aynı
       this.kafeler = [];
       for (let i = 0; i < nk; i++) {
         const x0 = Math.round(W * i / nk) + 4, x1 = Math.round(W * (i + 1) / nk) - 4, cx = (x0 + x1) / 2;
@@ -93,7 +142,7 @@
         this.nesneler.push({ tip: 'bank', x0: Math.min(...xs) - 8, x1: Math.max(...xs) + 6, y: sy, serit: sy - 0.5 });
       });
       // sahil: havlular, iki havluda bir şemsiye
-      const ns = Math.max(4, Math.min(14, Math.floor(W / 52)));
+      const ns = this.senkron === false ? Math.max(4, Math.min(14, Math.floor(W / 52))) : 10;
       for (let i = 0; i < ns; i++) {
         const x = Math.round(W * (i + 0.5) / ns), y = b.kumY0 + (i % 2 ? 15 : 6);
         ekle('sahil', x, y, i % 3 ? 1 : -1, 0, { minder: true, havlu: ['#ff4a7d', '#36e5d3', '#ffc83d', '#7b5cff'][i % 4] });
@@ -105,19 +154,71 @@
       this.molaSlot = [{ x: 12, serit: Y(0.44) }, { x: 26, serit: Y(0.44) }, { x: 12, serit: Y(0.64) }, { x: 26, serit: Y(0.64) }].map((m, i) => ({ ...m, dolu: (eski[i] || {}).dolu || null }));
     }
 
-    _rastgeleNokta() {
-      const b = this.bolge, W = this.W, H = this.H, r = Math.random();
+    // bölge oranları (varyasyonlar üzerine yazabilir)
+    _oranlar() { return { gok: 0.05, cephe: 0.21, masaY: 0.29, yolY: 0.36, atesY: 0.55, kumY0: 0.72, denizY: 0.87 }; }
+
+    _rastgeleNokta(R = Math.random) {
+      const b = this.bolge, W = this.W, H = this.H, r = R();
       let x, y;
-      if (r < 0.35) { x = W * (0.32 + Math.random() * 0.30); y = H * (0.40 + Math.random() * 0.26); }        // meydan
-      else if (r < 0.6) { x = W * (0.04 + Math.random() * 0.92); y = b.yolY + (Math.random() * 6 - 3); }      // yol
-      else if (r < 0.85) { x = W * (0.04 + Math.random() * 0.92); y = b.kumY0 + 2 + Math.random() * (b.denizY - b.kumY0 - 8); }   // kum
-      else { x = W * (0.04 + Math.random() * 0.24); y = H * (0.42 + Math.random() * 0.24); }                  // kamp kenarı
+      if (r < 0.35) { x = W * (0.32 + R() * 0.30); y = H * (0.40 + R() * 0.26); }        // meydan
+      else if (r < 0.6) { x = W * (0.04 + R() * 0.92); y = b.yolY + (R() * 6 - 3); }      // yol
+      else if (r < 0.85) { x = W * (0.04 + R() * 0.92); y = b.kumY0 + 2 + R() * (b.denizY - b.kumY0 - 8); }   // kum
+      else { x = W * (0.04 + R() * 0.24); y = H * (0.42 + R() * 0.24); }                  // kamp kenarı
       if (Math.hypot(x - b.atesX, (y - b.atesY) * 2) < 30) x += x < b.atesX ? -30 : 30;
       if (x > this.ekranX - 4 && y < this.ekranY + EH + 30) x = this.ekranX - 20;
       return { x: Math.round(Math.max(10, Math.min(W - 10, x))), y: Math.round(y) };
     }
 
-    _gezHedef(k) { const p = this._rastgeleNokta(); k.hedef = p.x; k.hedefSerit = p.y; }
+    _gezHedef(k) { const p = this.senkron ? this._yuruNokta(k, this.ortakZaman()) : this._rastgeleNokta(); k.hedef = p.x; k.hedefSerit = p.y; }
+
+    // ------------------------------------------------ senkron plan: id + ortak zaman → etkinlik
+    _plan(k, T) {
+      const faz = hashSayi(k.id + ':faz') % ETKINLIK_MS;
+      const dilim = Math.floor((T + faz) / ETKINLIK_MS), bas = dilim * ETKINLIK_MS - faz;
+      const r = tohum(k.id + ':e:' + dilim);
+      let tur;
+      if (this.ekranDurum.canli && tohum(k.id + ':s:' + dilim) < 0.4) tur = 'izle';
+      else tur = r < 0.24 ? 'kafe' : r < 0.46 ? 'sahil' : r < 0.64 ? 'ates' : r < 0.69 ? 'gitar' : 'yuru';
+      return { tur, bas, tercih: tohum(k.id + ':k:' + dilim) };
+    }
+    _yuruNokta(k, T) {
+      const faz = hashSayi(k.id + ':y') % YURUYUS_MS, w = Math.floor((T + faz) / YURUYUS_MS);
+      return this._rastgeleNokta(tohumUret(k.id + ':w:' + w));
+    }
+    _senkronYonet(now, az) {
+      const T = this.ortakZaman();
+      const ozel = ['olay', 'ucus', 'cikis', 'mola', 'mola_git', 'giris', 'sevin', 'otur', 'uyu'];
+      const liste = [...this.kisiler.values()].filter(k => !ozel.includes(k.durum));
+      const planli = new Set(liste.map(k => k.id));
+      const dolu = new Set();
+      this.koltuklar.forEach((s, i) => { if (s.dolu && !planli.has(s.dolu)) dolu.add(i); });   // özel durumdakilerin yeri korunur
+      const sirali = liste.map(k => ({ k, p: this._plan(k, T) })).sort((a, b) => (a.p.bas - b.p.bas) || (a.k.id < b.k.id ? -1 : a.k.id > b.k.id ? 1 : 0));
+      for (const { k, p } of sirali) {
+        let hedef = null;
+        if (p.tur !== 'yuru') {
+          const adaylar = []; this.koltuklar.forEach((s, i) => { if (s.tur === p.tur) adaylar.push(i); });
+          const i0 = Math.floor(p.tercih * adaylar.length);
+          for (let j = 0; j < adaylar.length; j++) { const idx = adaylar[(i0 + j) % adaylar.length]; if (!dolu.has(idx)) { hedef = idx; break; } }
+        }
+        const anlik = az || k._yeni;
+        if (hedef != null) {
+          dolu.add(hedef);
+          if (k.koltuk === hedef && (k.durum === 'izle' || k.durum === 'koltuga_git')) { k.izleBit = Infinity; }
+          else {
+            if (k.koltuk != null && k.koltuk !== hedef && this.koltuklar[k.koltuk] && this.koltuklar[k.koltuk].dolu === k.id) this.koltuklar[k.koltuk].dolu = null;
+            const s = this.koltuklar[hedef]; s.dolu = k.id; k.koltuk = hedef; k.hedefSerit = null;
+            if (anlik) { k.x = s.x; k.serit = s.serit; k.yon = s.yon; k.durum = 'izle'; k.izleBit = Infinity; }
+            else { k.hedef = s.x; k.durum = 'koltuga_git'; k.sonra = 'izle'; }
+          }
+        } else {
+          if (k.koltuk != null) { if (this.koltuklar[k.koltuk] && this.koltuklar[k.koltuk].dolu === k.id) this.koltuklar[k.koltuk].dolu = null; k.koltuk = null; if (k.durum === 'izle' || k.durum === 'koltuga_git') k.durum = 'bekle'; }
+          const n = this._yuruNokta(k, T);
+          if (anlik) { k.x = n.x; k.serit = n.y; k.durum = 'bekle'; k.bekleBit = now + 1000; }
+          else if ((k.durum === 'bekle' || k.durum === 'gez') && (k.hedef !== n.x || (k.hedefSerit ?? k.serit) !== n.y) && Math.hypot(k.x - n.x, k.serit - n.y) > 1) { k.durum = 'gez'; k.hedef = n.x; k.hedefSerit = n.y; }
+        }
+        k._yeni = false;
+      }
+    }
 
     ekle(o) {
       const yeni = !this.kisiler.has(o.id);
@@ -125,8 +226,9 @@
       if (!yeni) return k;
       const now = performance.now();
       if (o.kenardan) { k.serit = this.bolge.yolY; const p = this._rastgeleNokta(); k.hedef = Math.min(p.x, this.W * 0.5); k.hedefSerit = p.y; }
-      else { const p = this._rastgeleNokta(); k.x = p.x; k.serit = p.y; }
+      else { const p = this._rastgeleNokta(); k.x = p.x; k.serit = p.y; k._yeni = this.senkron; }   // senkronda ilk turda olması gereken yere konur
       k.etkinlikZaman = now + Math.random() * 8000;
+      if (this.senkron) { k.faz = hashSayi(k.id) % 1000; this.izleKontrol = 0; }   // animasyon fazı da herkeste aynı
       this._olcekKontrol();
       return k;
     }
@@ -137,6 +239,7 @@
     _koltukTur(k) { return k.koltuk != null && this.koltuklar[k.koltuk] ? this.koltuklar[k.koltuk].tur : null; }
 
     _etkinlikYonet(now, az) {
+      if (this.senkron) return this._senkronYonet(now, az);
       if (now > this.hedefYenile) {
         this.izleHedef = this.ekranDurum.canli ? 4 + Math.floor(Math.random() * 6) : 0;
         this.hedefYenile = now + 40000 + Math.random() * 30000;
