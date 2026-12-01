@@ -337,3 +337,4 @@ html,body{overflow-x:clip;max-width:100%}
 img,svg,iframe,video{max-width:100%}
 .who,.spot{min-width:0}
 @media(max-width:560px){.tbl th,.tbl td{padding:10px 8px}.tbl table{font-size:13px}.tbl td.r{width:24px}}
+button.btn{background:none;color:inherit;cursor:pointer}

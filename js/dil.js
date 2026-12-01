@@ -1,10 +1,10 @@
 const EN={
  skip:"Skip to content", nav_cm:"Community",m_ay:"Top of month",m_vod:"Streams",cm_h:"Most loyal viewers.",th_user:"User",th_lvl:"Level",th_hrs:"Watched",th_gift:"Gifted subs",th_score:"Score",th_msg:"Messages",th_since:"Following",gift_h:"Top sub gifters",
  cm_note:"Score = watch hours + chat XP + gifted subs. Data from Botrix and Kick.",
- nav_live:"Live",nav_ct:"Videos",nav_cl:"Clips",nav_br:"For brands",nav_links:"Links",
+ nav_live:"Live",nav_ct:"Videos",nav_cl:"Clips",nav_br:"Collab",nav_links:"Links",
  live:"Live every day at 22:00 (TRT) · Kick",
- lead:"Turkish streamer jumping into games he knows nothing about. Let's see what happens.",
- cta_watch:"Watch the stream",cta_brand:"Work with me",tag:"followers, 4 platforms",
+ lead:"Connect your Kick account, create your character and join us!",
+ cta_watch:"Watch the stream",cta_join:"Create your character",tag:"followers, 4 platforms",
  ch_h:"All my socials.",
  live_h:"The stream lives here.",live_more:"Open on Kick →",live_sub:"Every day, Turkey time. When offline, the last stream shows.",chat_h:"Live chat",dc_n:"Join",dc_h:"Community server",follow:"Follow",donate:"Donate",
  top_h:"Most watched.",all_shorts:"All Shorts →",
