@@ -13,7 +13,7 @@ const EN={
  hos_t:"Welcome to the camp!",hos_p:"Connect with Kick, create your character, take your spot in the camp and level up your character.",hos_b:"Create my character",hos_k:"Later",
  cta_watch:"Watch the stream",cta_join:"Create your character",tag:"followers, 4 platforms",
  ch_h:"All my socials.",
- live_h:"The stream lives here.",live_more:"Open on Kick →",live_sub:"Every day, Turkey time. When offline, the last stream shows.",chat_h:"Live chat",dc_n:"Join",dc_h:"Community server",follow:"Follow",donate:"Donate",
+ live_h:"The stream lives here.",live_more:"Open on Kick →",sinema_btn:"🎬 Cinema mode",live_sub:"Every day, Turkey time. When offline, the last stream shows.",chat_h:"Live chat",dc_n:"Join",dc_h:"Community server",follow:"Follow",donate:"Donate",
  top_h:"Most watched.",all_shorts:"All Shorts →",
  v1:"NFS 2 online in the browser",v2:"Phasmophobia ghost guide: Jinn",v3:"Phasmophobia ghost guide: Spirit",v4:"Havit GK65 microphone review",review:"Review",
  long_h:"Fresh uploads.",all_videos:"All videos →",all_videos2:"All videos",all_site_vods:"All streams and clips on the site →",

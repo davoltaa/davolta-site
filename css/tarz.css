@@ -264,3 +264,8 @@ section .head h2::after{content:"";display:block;width:64px;height:6px;margin-to
 @keyframes na-satir{0%{transform:translateX(-8px);opacity:0}12%,85%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 @media(max-width:820px){.na-pop{display:none}}
 @media(prefers-reduced-motion:reduce){.na-pop{display:none}}
+
+/* Canlı bölümü: Sinema modu düğmesi (sinema.html ayrı sayfa; burada sadece bağlantı) */
+.lv-head-r{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn.sinema-btn{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg);font-weight:700}
+.btn.sinema-btn:hover{box-shadow:0 0 22px rgba(54,229,211,.45)}

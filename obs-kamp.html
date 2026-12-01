@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamp · OBS</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+<style>
+  /* OBS tarayıcı kaynağı: 1920x1080 önerilir. Menü, düğme, yazı yok; yalnız kamp. */
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a0d1a}
+  html.seffaf,html.seffaf body{background:transparent}
+  #obsKamp{display:block;width:100vw;height:100vh;image-rendering:pixelated;cursor:none}
+  /* ?seffaf=1 → kenarlar yumuşakça saydamlaşır (yayının üstüne bindirmek için) */
+  html.seffaf #obsKamp{
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);
+    mask-composite:intersect}
+</style>
+</head>
+<body>
+<canvas id="obsKamp" aria-label="Davolta kampı"></canvas>
+<script src="data.js"></script>
+<script src="yayin-odasi/karakter.js"></script>
+<script src="yayin-odasi/sprites/meta.js"></script>
+<script src="yayin-odasi/ganimet.js"></script>
+<script src="yayin-odasi/sahne.js"></script>
+<script src="yayin-odasi/dunya.js"></script>
+<script src="yayin-odasi/dunya_v3.js"></script>
+<script src="yayin-odasi/kamp_ses.js"></script>
+<script src="js/obs-kamp.js"></script>
+</body>
+</html>

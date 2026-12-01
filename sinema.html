@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinema modu · Davolta</title>
+<meta name="description" content="Davolta sinema modu: yayın, canlı sohbet ve kamp aynı ekranda. Karakterinle kampta gez, yayını buradan izle.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev; media-src 'self' blob:; frame-src https://player.kick.com https://kick.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="canonical" href="https://davoltamedia.com/sinema">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#0a0d1a">
+<link rel="stylesheet" href="yayin-odasi/tema.css">
+<link rel="stylesheet" href="giris.css">
+<link rel="stylesheet" href="yayin-odasi/site.css">
+<link rel="stylesheet" href="css/sinema.css">
+</head>
+<body class="sinema">
+<header class="ka-top sn-top">
+  <a href="index.html" class="ka-logo" aria-label="Davolta ana sayfa">DAV<span>O</span>LTA</a>
+  <div class="ka-baslik"><b>🎬 SİNEMA</b><span>// yayın + sohbet + kamp</span></div>
+  <nav class="ka-nav">
+    <button type="button" class="kg-btn" id="kgBtn"><span class="kg-k">K</span><span class="kg-tx">Kick ile giriş</span></button>
+    <a class="btn sn-cik" href="index.html#canli" title="Sinema modundan çık">✕ Çık</a>
+  </nav>
+  <div class="kg-pan" id="kgPan" hidden></div>
+</header>
+<main class="sn-izgara">
+  <div class="sn-yayin"><iframe src="https://player.kick.com/davoltaa?autoplay=true" title="Davolta Kick yayını" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="sn-sekme" role="tablist" aria-label="Alt bölüm">
+    <button type="button" role="tab" id="snSekKamp" aria-selected="true" aria-controls="snKamp">🏕️ Kamp</button>
+    <button type="button" role="tab" id="snSekSohbet" aria-selected="false" aria-controls="snSohbet">💬 Sohbet</button>
+  </div>
+  <aside class="sn-sohbet" id="snSohbet" role="tabpanel" aria-labelledby="snSekSohbet"><iframe src="https://kick.com/popout/davoltaa/chat" title="Davolta Kick sohbet" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-storage-access-by-user-activation"></iframe></aside>
+  <div class="sn-kamp" id="snKamp" role="tabpanel" aria-labelledby="snSekKamp"><section id="yayin-odasi" data-mod="tam"></section></div>
+</main>
+<script src="data.js"></script>
+<script src="ortak.js"></script>
+<script src="giris.js"></script>
+<script src="yayin-odasi/karakter.js"></script>
+<script src="yayin-odasi/avatar.js"></script>
+<script src="yayin-odasi/sprites/meta.js"></script>
+<script src="yayin-odasi/ganimet.js"></script>
+<script src="yayin-odasi/ganimet_site.js"></script>
+<script src="yayin-odasi/sahne.js"></script>
+<script src="yayin-odasi/dunya.js"></script>
+<script src="yayin-odasi/dunya_v2.js"></script>
+<script src="yayin-odasi/dunya_v3.js"></script>
+<script src="yayin-odasi/kamp_ses.js"></script>
+<script src="yayin-odasi/oda.js"></script>
+<script src="yayin-odasi/isler.js"></script>
+<script src="js/sinema.js"></script>
+</body>
+</html>

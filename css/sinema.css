@@ -1,0 +1,47 @@
+/* Sinema modu (sinema.html): solda yayın, sağda sohbet, altta geniş kamp. Ekranı doldurur, kaydırma yok.
+   Dar ekranda: yayın üstte, altında Kamp / Sohbet sekmeleri (ikisi aynı yerde, biri görünür). */
+html,body.sinema{height:100%}
+body.sinema{display:flex;flex-direction:column;overflow:hidden}
+@media (min-width:901px){html:has(body.sinema){overflow:hidden}}
+.sn-top{position:relative;padding:8px 18px;flex:none}
+.sn-top .ka-baslik b{font-size:19px}
+.sn-cik{white-space:nowrap}
+.sn-izgara{--sw:clamp(300px,24vw,380px);--gap:8px;flex:1;min-height:0;display:grid;gap:var(--gap);padding:var(--gap);
+  grid-template-columns:minmax(0,1fr) var(--sw);
+  grid-template-rows:min(calc((100vw - var(--sw) - var(--gap) * 3) * .5625),50vh) minmax(0,1fr);
+  grid-template-areas:"yayin sohbet" "kamp kamp"}
+.sn-yayin{grid-area:yayin;background:#000;min-height:0;box-shadow:inset 0 0 0 2px #222b57}
+.sn-yayin iframe,.sn-sohbet iframe{display:block;width:100%;height:100%;border:0}
+.sn-sohbet{grid-area:sohbet;min-height:0;background:#0b0f10;box-shadow:inset 0 0 0 2px #222b57}
+.sn-kamp{grid-area:kamp;min-height:0;position:relative}
+.sn-sekme{display:none}
+
+/* Kamp (oda.js'in çizdiği kutu): başlık ve çadır şeridi yok, kutu bölümü tümüyle doldurur */
+.sn-kamp #yayin-odasi,.sn-kamp #yayin-odasi>.wrap{height:100%}
+.sn-kamp #yayin-odasi>.wrap{position:relative;max-width:none;margin:0;padding:0}
+.sn-kamp #yayin-odasi .head,.sn-kamp .yo-cadir,.sn-kamp #yoIzle{display:none!important}
+.sn-kamp .yo-kutu{height:100%;border-radius:0!important;border:0!important;box-shadow:inset 0 0 0 2px #222b57,0 0 40px rgba(54,229,211,.08)!important}
+.sn-kamp #yoSahne{height:100%!important;min-height:0;max-height:none}
+.sn-kamp .yo-dugmeler{position:absolute;right:12px;bottom:10px;margin:0;gap:6px;align-items:center;z-index:2}
+.sn-kamp .yo-dugmeler .btn,.sn-kamp .yo-dugmeler button{font-size:12px;padding:5px 10px;text-decoration:none}
+.sn-kamp .yo-dugmeler input[type=range]{width:80px}
+
+/* Dar ekran: tek sütun, sekmeli alt bölüm */
+@media (max-width:900px){
+  body.sinema{overflow:auto;height:auto;min-height:100%}
+  .sn-izgara{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"yayin" "sekme" "alt";padding:6px;gap:6px;min-height:calc(100svh - 56px)}
+  .sn-yayin{aspect-ratio:16/9}
+  .sn-sekme{grid-area:sekme;display:flex;gap:6px}
+  .sn-sekme button{flex:1;padding:9px 10px;font:600 14px var(--piksel);color:var(--soluk);background:var(--panel);border:0;box-shadow:inset 0 0 0 2px var(--cizgi);cursor:pointer}
+  .sn-sekme button[aria-selected=true]{color:#03201d;background:var(--neon);box-shadow:none}
+  .sn-kamp,.sn-sohbet{grid-area:alt;height:max(360px,calc(100svh - 56px - 56.25vw - 64px));overflow:hidden}
+  .sn-izgara.sohbette .sn-kamp,.sn-izgara:not(.sohbette) .sn-sohbet{visibility:hidden;pointer-events:none}
+  .sn-top .ka-baslik span{display:none}
+  .sn-top{flex-wrap:nowrap;gap:8px;padding:8px 10px}
+  .sn-top .ka-logo{font-size:16px}
+  .sn-top .ka-baslik b{font-size:15px;white-space:nowrap}
+  .sn-top .ka-nav{gap:6px;min-width:0}
+  .ka-nav .btn.sn-cik{display:inline-flex;padding:7px 10px;font-size:13px}
+  body.sinema{overflow-x:hidden}
+  .sn-kamp .yo-dugmeler{right:8px;bottom:8px}
+}
