@@ -4,7 +4,6 @@ import { yonetim, takipciCron } from "./yonetim.js";
 import { karakterApi } from "./karakter_api.js";
 import { aktif } from "./aktif.js";
 import { ekonomi, ekonomiCron } from "./ekonomi.js";
-import { tahmin } from "./tahmin.js";
 import { idle } from "./is.js";
 import { soru } from "./soru.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
@@ -225,8 +224,7 @@ async function handle(req, env) {
     // 9) Yönetim paneli + site içeriği (takvim, yazılar)
     if (url.pathname === "/icerik" || url.pathname === "/takipci" || url.pathname.startsWith("/yonetim/")) return yonetim(req, env, url, helpers);
 
-    // 13) Pikselli oyun tahmini (günlük)
-    if (url.pathname.startsWith("/tahmin/")) return tahmin(req, env, url, { ...helpers, ip });
+    // 13) Pikselli oyun tahmini: 1 Aralık 2026'da kaldırıldı (yedek: git tag yedek-pikselli-kaldirma-oncesi). D1 tahmin_* tabloları kullanılmıyor, silinmedi.
 
     // 12) DavCoin: cüzdan ve dükkân
     if (url.pathname === "/cuzdan" || url.pathname === "/satin-al" || url.pathname === "/coinler" || url.pathname === "/gunluk") return ekonomi(req, env, url, helpers);

@@ -3,97 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pikselli · Günlük oyun tahmini · Davolta</title>
-<meta name="description" content="Her gün yeni bir oyun, çok pikselli bir görselle başlar. 6 tahminde bil, sonucunu paylaş. Kick ile girersen DavCoin kazan, tabloya gir.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<meta name="referrer" content="no-referrer">
-<link rel="canonical" href="https://davoltamedia.com/tahmin">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Davolta Pikselli · Günün oyununu bil">
-<meta property="og:description" content="Çok pikselli görsel, 6 tahmin hakkı. Her gün yeni oyun.">
-<meta property="og:url" content="https://davoltamedia.com/tahmin">
-<meta property="og:image" content="https://davoltamedia.com/og-cover.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png">
-<meta name="theme-color" content="#0a0d1a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Onest:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="giris.css">
-<link rel="stylesheet" href="css/tahmin.css?v=6">
+<title>Davolta</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=./">
+<link rel="canonical" href="https://davoltamedia.com/">
 </head>
-<body>
-<header class="tp-top">
-  <div class="tp-wrap">
-    <a href="index.html" class="tp-logo" aria-label="Davolta ana sayfa">DAV<span>O</span>LTA</a>
-    <div class="tp-sag">
-      <div class="lang" role="group" aria-label="Dil / Language">
-        <button type="button" data-lang="tr" class="on">TR</button>
-        <button type="button" data-lang="en">EN</button>
-      </div>
-      <button type="button" class="kg-btn" id="kgBtn"><span class="kg-k">K</span><span class="kg-tx">Kick ile giriş</span></button>
-    </div>
-  </div>
-  <div class="kg-pan" id="kgPan" hidden></div>
-</header>
-
-<main class="tp-wrap tp-main">
-  <div class="tp-bas">
-    <h1><span class="px">PİKSELLİ</span> <small id="tNo">#–</small></h1>
-    <p class="tp-alt" data-i18n="alt">Günün oyununu bul. Her yanlış tahminde görsel biraz netleşir.</p>
-  </div>
-
-  <div class="tp-davet" id="tDavet" hidden></div>
-
-  <section class="tp-oyun" aria-live="polite">
-    <div class="tp-tuval">
-      <canvas id="tCanvas" width="480" height="480" aria-label="Pikselli oyun görseli" role="img"></canvas>
-      <div class="tp-seviye" id="tSeviye"></div>
-      <div class="tp-yukle" id="tYukle" data-i18n="yukle">Yükleniyor…</div>
-    </div>
-
-    <form class="tp-giris" id="tForm" autocomplete="off">
-      <div class="tp-ara">
-        <input id="tAra" type="text" inputmode="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tListe" spellcheck="false" maxlength="60">
-        <ul id="tListe" role="listbox" hidden></ul>
-      </div>
-      <button type="submit" class="tp-btn ana" id="tGonder" disabled data-i18n="gonder">Tahmin et</button>
-    </form>
-    <p class="tp-not" id="tNot" data-i18n="not">Listeden bir oyun seç. Serbest yazı kabul edilmez.</p>
-
-    <ol class="tp-satir" id="tSatir"></ol>
-
-    <div class="tp-son" id="tSon" hidden></div>
-  </section>
-
-  <section class="tp-tablo" id="tTablo">
-    <h2 data-i18n="tablo">Skor tablosu</h2>
-    <div class="tp-sekme" role="tablist">
-      <button type="button" role="tab" data-t="gunluk" class="on" data-i18n="t_gun">Bugün</button>
-      <button type="button" role="tab" data-t="aylik" data-i18n="t_ay">Bu ay</button>
-      <button type="button" role="tab" data-t="seri" data-i18n="t_seri">Seri</button>
-    </div>
-    <div id="tTabloIc" class="tp-tablo-ic"></div>
-    <p class="tp-kural" id="tKural"></p>
-  </section>
-
-  <details class="tp-nasil">
-    <summary data-i18n="nasil">Nasıl oynanır?</summary>
-    <ul>
-      <li data-i18n="n1">Her gün Türkiye saatiyle 00:00'da yeni oyun gelir; herkese aynı oyun çıkar.</li>
-      <li data-i18n="n2">6 tahmin hakkın var. Her yanlışta görsel biraz daha netleşir.</li>
-      <li data-i18n="n3">Tahmini listeden seçerek yaparsın. Yazmaya başla, öneriler çıksın.</li>
-      <li data-i18n="n4">Kick ile girersen bildiğinde DavCoin kazanırsın (az tahmin = çok coin), günlük ve aylık tabloya girersin, serin tutulur.</li>
-    </ul>
-  </details>
-</main>
-
-<footer class="tp-wrap tp-alt-bilgi"><a href="index.html" data-i18n="ana">← Ana sayfa</a><span data-i18n="telif">Görseller Kick kategori kapaklarından; oyunlar sahiplerine aittir.</span></footer>
-
-<div class="tp-toast" id="tToast" role="status" hidden></div>
-
-<script src="giris.js"></script>
-<script src="js/tahmin-liste.js?v=6"></script>
-<script src="js/tahmin.js?v=6"></script>
+<body style="background:#0d1214;color:#eaf3f3;font:16px system-ui,sans-serif;text-align:center;padding:40px 16px">
+<p>Bu sayfa kaldırıldı. <a href="./" style="color:#36e5d3">Ana sayfaya git →</a></p>
 </body>
 </html>
