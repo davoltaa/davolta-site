@@ -11,8 +11,8 @@
   const G = () => window.DV_GIRIS;
   const lc = (s) => String(s || "").toLowerCase();
   const T = {
-    tr: { h: "Kamp.", gir: "🏕️ Kampa gir →", p: "Kampın ateşi yanıyor. Karakterini oluşturan herkes burada; yayın açılınca ekran başına toplanıyoruz.", olustur: "🎮 Karakterini oluştur", duzenle: "Karakterini düzenle", izle: "Kick'te izle →", sayi: (n) => "🟢 " + n + " kişi şu an kampta", bos: "Şu an kimse kampta değil. Gir, ateşi yakan sen ol!", cadir: "⛺ Çadırda uyuyanlar" },
-    en: { h: "The Camp.", gir: "🏕️ Enter the camp →", p: "The campfire is lit. Everyone who made a character hangs out here; when the stream starts, we gather at the screen.", olustur: "🎮 Create your character", duzenle: "Edit your character", izle: "Watch on Kick →", sayi: (n) => "🟢 " + n + " at the camp now", bos: "Nobody at the camp right now. Come light the fire!", cadir: "⛺ Asleep in the tents" },
+    tr: { h: "Canlı Kamp.", gir: "🏕️ Kampa gir →", p: "Kampın ateşi yanıyor. Karakterini oluşturan herkes burada; yayın açılınca ekran başına toplanıyoruz.", olustur: "🎮 Karakterini oluştur", duzenle: "Karakterini düzenle", izle: "Kick'te izle →", sayi: (n) => "🟢 " + n + " kişi şu an kampta", bos: "Şu an kimse kampta değil. Gir, ateşi yakan sen ol!", cadir: "⛺ Çadırda uyuyanlar" },
+    en: { h: "Live Camp.", gir: "🏕️ Enter the camp →", p: "The campfire is lit. Everyone who made a character hangs out here; when the stream starts, we gather at the screen.", olustur: "🎮 Create your character", duzenle: "Edit your character", izle: "Watch on Kick →", sayi: (n) => "🟢 " + n + " at the camp now", bos: "Nobody at the camp right now. Come light the fire!", cadir: "⛺ Asleep in the tents" },
   };
   const t = () => T[document.documentElement.lang === "en" ? "en" : "tr"];
 
