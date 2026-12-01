@@ -2,11 +2,11 @@
 //   POST /kick/webhook   Kick → (imza RSA-SHA256 + tazelik + tekrar engeli) → olay/sıra yaz → kick-oyun tüneline aktar
 //   POST /kick/tunel {url}   (kick-oyun, RELAY_SECRET ile) → bu yayının tünel adresini kaydet (sadece *.trycloudflare.com)
 //   POST /kamp/deneme {tur, ad, ...}   (yönetici) → deneme olayı (çizimleri test etmek için)
-// /aktifler yanıtına eklenen alanlar (aktif.js): sira [{ad, uid, t}] (son 30 takipçi), olaylar [{id, t, oyna, tur, ad, ...}] (son 3 dk)
+// /aktifler yanıtına eklenen alanlar (aktif.js): sira [{ad, uid, t}] (son 20 dk içinde yazan/takip eden, en çok 30), olaylar [{id, t, oyna, tur, ad, ...}] (son 3 dk)
 //   oyna = t + 15 sn: herkes ortak sunucu saatiyle aynı anda oynatsın (istemci 12 sn'de bir çekiyor).
 // Olay türleri: takip · abone {ay} · hediye {n} · ban · timeout {sn} · komut {komut: cay|dans|balik|selam} · raid {n} (ayrılmış)
 // Ban/timeout hiçbir kazanç vermez (coin, rozet yok); sadece Kick'in moderasyon olayı tetikler.
-export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 30, komutBekle: 60000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
+export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 30, siraAktif: 20 * 60000, komutBekle: 60000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
 import { arenaChat, yayinKisi, yayinKayit } from "./arena.js";
 import { odulIsle } from "./odul.js";
 const BOTLAR = new Set(["botrix", "kickbot", "fossabot", "nightbot", "streamelements", "sery_bot"]);
@@ -48,7 +48,7 @@ export async function olayYaz(env, tur, ad, ek = {}) {
 // /aktifler için (aktif.js çağırır)
 export async function kampAkis(env) {
   const now = Date.now();
-  const sira = ((await env.DB.prepare("SELECT ad, uid, t FROM sira ORDER BY t DESC, rowid DESC LIMIT ?").bind(OLAY.siraMax).all()).results || []).map((r) => ({ ad: r.ad, uid: r.uid, t: r.t }));
+  const sira = ((await env.DB.prepare("SELECT ad, uid, t FROM sira WHERE t >= ? ORDER BY t DESC, rowid DESC LIMIT ?").bind(now - OLAY.siraAktif, OLAY.siraMax).all()).results || []).map((r) => ({ ad: r.ad, uid: r.uid, t: r.t }));
   const olaylar = ((await env.DB.prepare("SELECT id, t, tur, ad, ek FROM kamp_olay WHERE t > ? ORDER BY id DESC LIMIT 40").bind(now - OLAY.pencere).all()).results || [])
     .map((r) => { let ek = {}; try { ek = JSON.parse(r.ek || "{}"); } catch {} return { ...ek, id: r.id, t: r.t, oyna: r.t + (r.tur === "duello_teklif" ? 0 : OLAY.gecikme), tur: r.tur, ad: r.ad }; });
   return { sira, olaylar };
@@ -81,7 +81,7 @@ export async function olayIsle(env, tip, d, mid) {
     if (sk.ad) await yayinKisi(env, sk.ad, true);                     // jenerik: bu yayındaki mesaj/aktif dakika
     // Chat'e yazabilen herkes takipçidir: karakteri yoksa bekleme sırasına al (botlar hariç; zaten sıradaysa yazma yok)
     if (sk.uid && sk.ad && !BOTLAR.has(sk.ad.toLowerCase()) && !(await karakterVar(env, sk.uid))) {
-      const r = await env.DB.prepare("INSERT INTO sira(uid, ad, ad_lc, t) VALUES (?,?,?,?) ON CONFLICT(uid) DO NOTHING").bind(sk.uid, sk.ad, sk.ad.toLowerCase(), Date.now()).run();
+      const r = await env.DB.prepare("INSERT INTO sira(uid, ad, ad_lc, t) VALUES (?,?,?,?) ON CONFLICT(uid) DO UPDATE SET t=excluded.t WHERE sira.t < excluded.t - 60000").bind(sk.uid, sk.ad, sk.ad.toLowerCase(), Date.now()).run();   // her mesajda tazele (dakikada en çok 1 yazım)
       if (r.meta && r.meta.changes) await env.DB.prepare("DELETE FROM sira WHERE uid NOT IN (SELECT uid FROM sira ORDER BY t DESC, rowid DESC LIMIT ?)").bind(OLAY.siraMax).run();
     }
     if (sk.uid && sk.ad && (await arenaChat(env, sk, d.content))) return;   // !düello, !kabul, !katıl

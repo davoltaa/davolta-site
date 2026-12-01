@@ -91,6 +91,12 @@ db.exec("UPDATE komut_son SET t=0");
 await Promise.all([1, 2, 3].map(() => webhook("chat.message.sent", sohbet(800, "Cayci", "!selam"))));
 ok(kSay() === k0 + 2, "aynı anda 3 komut → 1 olay");
 await webhook("chat.message.sent", sohbet(800, "Cayci", "selam millet")); ok(kSay() === k0 + 2, "normal mesaj olay değil");
+{ const eski = Date.now() - 21 * 60000; db.prepare("UPDATE sira SET t=? WHERE uid='999'").run(eski);
+  let ak = await aktifler(); ok(!ak.sira.some((x) => x.uid === "999"), "20 dk yazmayan chat'çi sıradan (görüntüden) düştü");
+  await webhook("chat.message.sent", sohbet(999, "Karaktersiz", "geri geldim")); ak = await aktifler();
+  ok(ak.sira.some((x) => x.uid === "999") && db.prepare("SELECT t FROM sira WHERE uid='999'").get().t > eski, "yeni mesajla t tazelendi, tekrar görünüyor");
+  const t1 = db.prepare("SELECT t FROM sira WHERE uid='999'").get().t; db.prepare("UPDATE sira SET t=? WHERE uid='999'").run(t1 - 30000);
+  await webhook("chat.message.sent", sohbet(999, "Karaktersiz", "bir daha")); ok(db.prepare("SELECT t FROM sira WHERE uid='999'").get().t === t1 - 30000, "1 dk içinde ikinci mesaj D1'e yazmıyor"); }
 const neg = db.prepare("SELECT SUM(miktar) t FROM hareket WHERE sebep='cay'").get().t; ok(neg === -5, "deftere -5 'cay' yazıldı (kazanılan coin'e sayılmaz)");
 
 console.log("\n5) Aktarma (kick-oyun tüneli)");
