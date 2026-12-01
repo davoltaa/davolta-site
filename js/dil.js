@@ -39,8 +39,9 @@ const nums=[...document.querySelectorAll("[data-n]")];nums.forEach(v=>v.dataset.
 function setLang(l){
   l=l==="en"?"en":"tr";
   document.documentElement.lang=l;
-  els.forEach(e=>e.innerHTML=(l==="en"&&EN[e.dataset.i18n])?EN[e.dataset.i18n]:e.dataset.tr);
-  nums.forEach(v=>v.textContent=l==="en"?(EN_N[v.dataset.tr]||v.dataset.tr):v.dataset.tr);
+  // Yalnızca değişeni yaz: açılışta TR->TR yeniden yazım, hero yazısını yeniden boyatıp LCP'yi geciktiriyordu
+  els.forEach(e=>{ const v=(l==="en"&&EN[e.dataset.i18n])?EN[e.dataset.i18n]:e.dataset.tr; if(e.innerHTML!==v) e.innerHTML=v; });
+  nums.forEach(v=>{ const x=l==="en"?(EN_N[v.dataset.tr]||v.dataset.tr):v.dataset.tr; if(v.textContent!==x) v.textContent=x; });
   document.querySelectorAll(".lang button").forEach(b=>{ const on=b.dataset.lang===l; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
   try{localStorage.setItem("lang",l)}catch(e){}
   // Dinamik bölümler (kürsü, topluluk, yayınlar, yıldızlar, canlı) bu olayla yeniden çizilir
