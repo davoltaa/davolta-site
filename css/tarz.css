@@ -237,7 +237,7 @@ section .head h2::after{content:"";display:block;width:64px;height:6px;margin-to
 .na-pop.on{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .16s,visibility 0s,left .18s cubic-bezier(.2,.7,.2,1)}
 .na-pop::before{content:"";position:absolute;top:-6px;left:50%;width:10px;height:10px;margin-left:-5px;background:var(--bg2);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
 .na-pop svg{display:block;width:60px;height:40px;shape-rendering:crispEdges;overflow:hidden}
-.na-pop g,.na-pop rect,.na-pop polyline{transform-box:fill-box}
+.na-pop g,.na-pop rect,.na-pop circle,.na-pop polyline{transform-box:fill-box}
 .na-blink{animation:na-blink 1s steps(1) infinite}
 .na-halo{transform-origin:center;animation:na-halo 1s ease-out infinite}
 .na-star{animation:na-blink 1.6s steps(1) infinite var(--d,0s)}
