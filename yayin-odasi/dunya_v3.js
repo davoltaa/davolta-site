@@ -123,41 +123,42 @@
     R(0, 0, W, H, '#7a5a1a'); R(2, 2, W - 4, H - 4, '#d4aa3c'); R(4, 4, W - 8, H - 8, '#9c7a26'); R(5, 5, W - 10, H - 10, '#3a2a12');
     // sepya zemin (hafif degrade)
     const ix = 6, iy = 6, iw = W - 12, ih = H - 12;
-    const zg = g.createLinearGradient(0, iy, 0, iy + ih); zg.addColorStop(0, '#d8c49a'); zg.addColorStop(1, '#b89c6c'); g.fillStyle = zg; g.fillRect(ix, iy, iw, ih);
-    // 22x28 piksel portre haritası (iç alana 2x ölçekle)
+    const zg = g.createLinearGradient(0, iy, 0, iy + ih); zg.addColorStop(0, '#9a8260'); zg.addColorStop(1, '#5e4a33'); g.fillStyle = zg; g.fillRect(ix, iy, iw, ih);
+    // 22x28 piksel portre haritası (iç alana 2x ölçekle): geriye taranmış saç, açık şakaklar, dışa doğru kalkan keskin kaşlar,
+    // açık mavi gözler, elmacık kemikleri ve çökük yanaklar, ince dudak, sivri çene; frak, beyaz gömlek, siyah papyon
     const P = {
-      h: '#4a3a28', H: '#6b553a', s: '#e6d0a8', S: '#c4a67a', d: '#a88a5e', b: '#3a2a1a', e: '#6f8a9a', E: '#f2ead8',
-      n: '#b0916a', m: '#7a5a40', c: '#f3ead8', C: '#d9ccb2', k: '#2a221c', K: '#40362c', t: '#1c1612', T: '#5a4a3c'
+      h: '#7d6a50', H: '#c2b192', s: '#ead6b2', S: '#c9ad84', d: '#9c8060', b: '#3e3024', e: '#6fb0d4', w: '#f4efe4', p: '#22201e',
+      n: '#b8996e', m: '#93705a', k: '#1c1916', K: '#3a322b', c: '#f3ecdb', t: '#0c0b0a', T: '#2c2622'
     };
     const L = [
       '......................',
-      '.......HHhhhhhH.......',
-      '.....HhhhhhhhhhhH.....',
-      '....Hhhhhhhhhhhhhh....',
-      '....hhhhhhhhhhhhhhh...',
-      '....hhsssssssssssshh..',
-      '....hssssssssssssssh..',
-      '....Sssssssssssssss...',
-      '....Sbbbbsssssbbbbs...',
-      '....SsbbsssssssbbsS...',
-      '....SsEesssnssEesSS...',
-      '....SssssssnsssssS....',
-      '.....Sssssnnnssssd....',
-      '.....SssssnnnsssS.....',
-      '.....SsssssssssS......',
-      '......SssmmmmssS......',
-      '......Sssssssssd......',
-      '.......SsssssSd.......',
-      '........dSSSSd........',
-      '.......cCssssCc.......',
-      '.....kKccCttCccKk.....',
-      '...kkkKKcCtTtCcKKkk...',
-      '..kkkkkKKcCtTCcKKkkk..',
-      '.kkkkkkkKKcttcKKkkkkk.',
-      '.kkkkkkkkKKttKKkkkkkk.',
-      'kkkkkkkkkkKttKkkkkkkkk',
-      'kkkkkkkkkkkKKkkkkkkkkk',
-      'kkkkkkkkkkkkkkkkkkkkkk',
+      '........hhHHHHhh......',
+      '......hHHHHHHHHHHh....',
+      '.....hHHHhHHHHHhHHh...',
+      '.....hHsssHHHHsssHh...',
+      '......SssssHHssssd....',
+      '......Sssssssssssd....',
+      '......Sbssssssssbd....',
+      '......Ssbbbssbbbsd....',
+      '......SsweSsnSewsd....',
+      '......SssSssnssSsd....',
+      '......Ssssssnssssd....',
+      '......SsSssndssSsd....',
+      '.......SsSsssssSd.....',
+      '.......SsSmmmmsSd.....',
+      '........SsssSssd......',
+      '.........dSssSd.......',
+      '.........cSddSc.......',
+      '......kkccTttTcckk....',
+      '.....kkkKccccccKkkk...',
+      '....kkkkKKccccKKkkkk..',
+      '...kkkkkKKccccKKkkkkk.',
+      '..kkkkkkkKccccKkkkkkkk',
+      '..kkkkkkkkKccKkkkkkkkk',
+      '..kkkkkkkkkKKkkkkkkkkk',
+      '..kkkkkkkkkkkkkkkkkkkk',
+      '..kkkkkkkkkkkkkkkkkkkk',
+      '..kkkkkkkkkkkkkkkkkkkk',
     ];
     const pw = iw / 22, ph = ih / 28;
     L.forEach((row, y) => { for (let x = 0; x < 22; x++) { const ch = row[x] || '.'; if (P[ch]) R(ix + Math.floor(x * pw), iy + Math.floor(y * ph), Math.ceil(pw), Math.ceil(ph), P[ch]); } });

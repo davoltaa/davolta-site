@@ -2,7 +2,7 @@
 // Tetik: ziyaretçi kaydırınca / dokununca, ilgili bölümler ekrana yaklaşınca ya da sayfa yüklendikten sonra tarayıcı boşta kalınca.
 // Sıra korunur (async=false). Kamp tarafına yeni dosya eklenirse ana sayfa için buraya eklenmeli.
 (function(){
-  const L=["yayin-odasi/karakter.js","yayin-odasi/avatar.js","yayin-odasi/sprites/meta.js","yayin-odasi/sahne.js?v=yb12","yayin-odasi/oda.js?v=yb12s","js/sira-karakter.js","js/kamp-saat.js"];
+  const L=["yayin-odasi/karakter.js","yayin-odasi/avatar.js","yayin-odasi/sprites/meta.js","yayin-odasi/sahne.js?v=yb13","yayin-odasi/oda.js?v=yb13","js/sira-karakter.js","js/kamp-saat.js"];
   let bitti, basladi=false;
   const p=new Promise(r=>bitti=r);
   window.dvGec=()=>{ yukle(); return p; };
