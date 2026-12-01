@@ -19,7 +19,7 @@
 
   async function karakterVarMi(){
     const G=window.DV_GIRIS, me=G&&G.me&&G.me(); if(!me) return false;
-    try{ const A=window.YOAvatar; return !!(A&&await A.getir(String(me.n||""))); }catch(e){ return false; }
+    try{ if(window.dvGec) await window.dvGec(); const A=window.YOAvatar; return !!(A&&await A.getir(String(me.n||""))); }catch(e){ return false; }
   }
   let kart=null;
   function ciz(){ if(!kart) return; const t=T();
