@@ -75,6 +75,10 @@ def period(raw, snaps, start, today):
     toplamı aylıkmış gibi sayılmasın diye)."""
     cands = sorted(d for d in snaps if start <= d < today)
     rows = []
+    if not cands and start >= today:
+        # dönem bugün başlıyor (ör. ayın 1'i): sıralama sıfırdan başlar, tüm zamanlar gösterilmez.
+        # Bugünkü görüntü yarınki çalıştırmada taban olur.
+        return {"ok": True, "since": today.isoformat(), "top": []}
     if not cands:
         for v in raw.values():
             s = puan(v["wm"], v["xp"], v["g"])

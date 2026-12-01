@@ -120,16 +120,17 @@ class Siralama(unittest.TestCase):
         rows = {r["name"]: r["hours"] for r in per["month"]["top"]}
         self.assertEqual(rows, {"Ali": 2.0, "Yeni": 1.0})  # Yeni 5 Aralık'tan beri, Hic hiç görünmedi
 
-    def test_ay_basi_goruntu_yoksa_ok_false(self):
+    def test_ay_basi_sifirdan_baslar(self):
         snaps = {D(2026, 11, 30): snap(Ali=(600, 0, 0))}
         _, _, per = G.build([bx("Ali", 660)], {}, D(2026, 12, 1), snaps)
-        self.assertFalse(per["month"]["ok"])  # Kasım görüntüsü Aralık tabanı olamaz
+        # Kasım görüntüsü Aralık tabanı olamaz; ayın 1'inde sıralama boş başlar (tüm zamanlar gösterilmez)
+        self.assertEqual((per["month"]["ok"], per["month"]["since"], per["month"]["top"]), (True, "2026-12-01", []))
 
     def test_ay_sonu_ocak(self):
         snaps = {D(2026, 12, 1): snap(Ali=(0, 0, 0)), D(2026, 12, 31): snap(Ali=(600, 0, 0))}
-        # 1 Ocak sabahı: Ocak'ın tabanı yok (bugünün görüntüsü taban olamaz) -> ok False
+        # 1 Ocak sabahı: Ocak'ın tabanı yok -> sıralama boş başlar
         _, _, per = G.build([bx("Ali", 900)], {}, D(2027, 1, 1), snaps)
-        self.assertFalse(per["month"]["ok"])
+        self.assertEqual((per["month"]["ok"], per["month"]["top"]), (True, []))
         # 2 Ocak: taban 1 Ocak
         snaps[D(2027, 1, 1)] = snap(Ali=(900, 0, 0))
         _, _, per = G.build([bx("Ali", 960)], {}, D(2027, 1, 2), snaps)
