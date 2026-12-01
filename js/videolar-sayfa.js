@@ -45,9 +45,9 @@
     else if(st.sira==="old") r=[...r].reverse();
     return r;
   }
-  function card(i){
+  function card(i,k){
     const img=safeUrl(i.img), dur=fd(i.dur), meta=[i.game?`<span class="g">${esc(i.game)}</span>`:"",i.views?`${fnum(i.views)} ${L.views}`:"",fdate(i.date)].filter(Boolean).join(" · ");
-    const th=img?`<div class="th"><img src="${esc(img)}" alt="" loading="lazy" decoding="async" width="320" height="180">`:`<div class="th ph"><span>KICK</span>`;
+    const th=img?`<div class="th"><img src="${esc(img)}" alt="" ${k<4?'fetchpriority="high"':'loading="lazy"'} decoding="async" width="320" height="180">`:`<div class="th ph"><span>KICK</span>`;
     return `<a class="vid" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${th}<span class="badge tl ${i.t}">${L.tag[i.t]}</span>${dur?`<span class="badge br">${dur}</span>`:""}</div><div class="t">${esc(i.title)||"—"}</div><div class="m">${meta}${i.t==="klip"&&i.by?` · ${L.by} ${esc(i.by)}`:""}</div></a>`;
   }
   function render(keepN){
