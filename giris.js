@@ -31,7 +31,7 @@
     const L=(D.loyal||[]), li=L.findIndex(eq), l=li>=0?L[li]:null;
     const M=(D.periods||{}).month||{}, mi=M.ok?(M.top||[]).findIndex(eq):-1;
     const g=(D.gifters||[]).find(eq);
-    const thisMonth=new Date().toISOString().slice(0,7), MU=(window.DAVOLTA_MSG&&window.DAVOLTA_MSG.month===thisMonth&&window.DAVOLTA_MSG.users)||{};
+    const thisMonth=new Date(Date.now()+3*3600e3).toISOString().slice(0,7)/* TR saati */, MU=(window.DAVOLTA_MSG&&window.DAVOLTA_MSG.month===thisMonth&&window.DAVOLTA_MSG.users)||{};
     const mk=Object.keys(MU).find(x=>x.toLowerCase()===k);
     const days=l&&l.since&&D.updated?Math.max(0,Math.round((new Date(D.updated+"T12:00:00")-new Date(l.since+"T12:00:00"))/864e5)):null;
     if(!l&&mi<0&&!g&&mk==null) return null;

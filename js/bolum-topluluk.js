@@ -9,12 +9,12 @@
 
   const T={tr:{crown:"Bir numara",place:"sıra",lvl:"Seviye",hrs:"saat izleme",gft:"hediye abone",h:"sa",d:"gün",sub:"abone",gm:"Bu ayın hediyecisi",gmNone:"Henüz yok, ilk sen ol",
       st:["saat izlendi (ilk 20)","XP kazanıldı","hediye abonelik","Kick takipçisi","sohbet mesajı"],
-      month:"Bu ayın en aktifleri.",subT:"İzleme + sohbet + hediye abonelik, hepsi tek puanda.",wait:"Bu ayın sayımı yarın sabah 06:00'da başlıyor. O zamana kadar tüm zamanların sıralaması görünüyor.",
+      month:"Bu ayın en aktifleri.",subT:"İzleme + sohbet + hediye abonelik, hepsi tek puanda.",wait:"Bu ayın sayımı {g} 06:00'da başlıyor. O zamana kadar tüm zamanların sıralaması görünüyor.",
       pts:"puan",dF:"gündür takipte",m:"mesaj",rest:"Diğerleri (4–20)",none:"Bu ay henüz kimse yok. Yayına gel, ilk sen ol!",
       views:"izlenme",dur:(h,m)=>`${h} sa ${m} dk`,upd:"Güncellendi"},
     en:{crown:"Most loyal",place:"place",lvl:"Level",hrs:"hours watched",gft:"gifted subs",h:"h",d:"days",sub:"subs",gm:"Gifter of the month",gmNone:"Nobody yet, be the first",
       st:["hours watched (top 20)","XP earned","gifted subs","Kick followers","chat messages"],
-      month:"Most active this month.",subT:"Watch time + chat + gifted subs, all in one score.",wait:"This month's count starts tomorrow at 06:00 (TRT). All-time ranking until then.",
+      month:"Most active this month.",subT:"Watch time + chat + gifted subs, all in one score.",wait:"This month's count starts {g} at 06:00 (TRT). All-time ranking until then.",
       pts:"pts",dF:"days following",m:"msgs",rest:"Everyone else (4–20)",none:"Nobody yet this month. Join the stream and be first!",
       views:"views",dur:(h,m)=>`${h}h ${m}m`,upd:"Updated"}};
   const L=()=>T[en()?"en":"tr"];
@@ -53,7 +53,8 @@
     const t=L(); $("ay_h").textContent=t.month;
     if(!DOK){ $("stage").innerHTML=veriYok(); $("rest").style.display="none"; $("ay_sub").textContent=""; return; }
     const P=get(D.periods,"month"), ok=!!(P&&P.ok), rows=ok?arr(P.top):LOYAL;
-    $("ay_sub").textContent=ok?t.subT:t.wait;
+    const trs=new Date(Date.now()+3*3600e3), sabah=trs.getUTCDate()>1&&trs.getUTCHours()<6; // ayın 2'si 00-06 TR: "bu sabah"
+    $("ay_sub").textContent=ok?t.subT:t.wait.replace("{g}",sabah?(en()?"this morning":"bu sabah"):(en()?"tomorrow":"yarın sabah"));
     $("stage").innerHTML='<span class="spark" style="left:8%;top:30%"></span><span class="spark" style="left:92%;top:18%"></span><span class="spark" style="left:70%;top:6%"></span><span class="spark" style="left:24%;top:4%"></span>'+
       (rows.length?order.map(i=>{ const x=rows[i]; if(!x) return "<div></div>";
         return `<div class="spot r${i+1}"><div class="who">${i===0?'<span class="crown" aria-hidden="true">👑</span>':""}${fig(hues[i])}<div class="nm">${esc(name(x))}</div><span class="cn-rz" data-cn="${esc(name(x))}" data-cn-s>—</span></div><div class="block"><span class="rk">${i+1}</span><span class="cnt"><b data-to="${int(x.xp)}">0</b> XP</span><span class="cnt sm"><b data-to="${int(x.hours)}">0</b> ${t.h}${int(x.gifts)?` · ${int(x.gifts)} 🎁`:""}</span></div></div>`; }).join("")
