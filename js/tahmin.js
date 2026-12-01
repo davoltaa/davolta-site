@@ -6,7 +6,7 @@
   const API = "https://davolta-giris.davolta.workers.dev";
   // Arama: ad + baş harfler (gta, cod, rdr2, nfs, lol, cs2 gibi kısaltmalar da bulunsun)
   const kisa = (n) => n.split(" ").map((w) => (/^\d+$/.test(w) ? w : w[0])).join("");
-  const LISTE = (window.TAHMIN_LISTE || []).map(([id, ad]) => { const n = norm(ad); return { id, ad, n, k: kisa(n) + " " + kisa(n.replace(/(the|of|a)/g, " ").replace(/\s+/g, " ").trim()) }; });
+  const LISTE = (window.TAHMIN_LISTE || []).map(([id, ad]) => { const n = norm(ad); return { id, ad, n, k: kisa(n) + " " + kisa(n.replace(/\b(the|of|a)\b/g, " ").replace(/\s+/g, " ").trim()) }; });
   const AD = Object.fromEntries(LISTE.map((o) => [o.id, o.ad]));
   const $ = (id) => document.getElementById(id);
   const cv = $("tCanvas"), ctx = cv.getContext("2d");
