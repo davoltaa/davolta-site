@@ -607,6 +607,20 @@
           else if (o.komut === 'selam') { this.mesaj(k.id, 'selam! 👋'); k.elSalla = now; }
           break;
         case 'duello': this._duelloKur(o, now, T); break;
+        case 'odul': {   // Kick sadakat puanı ödülleri
+          const kisa = (x, n = 60) => String(x || '').replace(/\s+/g, ' ').trim().slice(0, n);
+          const kim = (ms) => k || this._gecici('odul:' + o.id, ad, ad, ms);
+          if (o.kod === 'havai') { this._fisekBas = now; const h = kim(40000); h.etiket = { yazi: `🎆 ${ad} havai fişek attı!`, bit: now + 6000 }; }
+          else if (o.kod === 'cay') {
+            const h = kim(70000); h.etiket = { yazi: `🍵 ${ad} herkese çay ısmarladı!`, bit: now + 7000 };
+            for (const x of this.kisiler.values()) if (!x._sira && !x._duel && x.x < IX - 40 && !['olay', 'ucus', 'cikis', 'mola', 'mola_git', 'ban'].includes(x.durum)) x._komut = { plan: 'kafe', dukkan: 'cay', bas: T, bit: T + 60000 };
+            this.izleKontrol = 0;
+          }
+          else if (o.kod === 'tac') { const sn = Math.max(30, Math.min(1800, +o.sn || 600)), h = kim(sn * 1000 + 5000); h.tacBit = now + sn * 1000; h.parilti = now; h.etiket = { yazi: `👑 ${ad} ${Math.round(sn / 60)} dk taç taktı!`, bit: now + 6000 }; }
+          else if (o.kod === 'duyuru') { const m = kisa(o.metin); if (m) { const h = kim(30000); h.etiket = { yazi: `📣 ${ad}: ${m}`, bit: now + 9000 }; } }
+          else if (o.kod === 'davcoin') { if (k) k.etiket = { yazi: `+${Math.max(0, +o.coin || 0)} DavCoin`, bit: now + 3500 }; }
+          break;
+        }
         case 'cekilis': {   // çekiliş kazananı: havai fişek + taç + ateş başına davet + duyuru
           this._fisekBas = now;
           const h = k || this._gecici('cekilis:' + o.id, ad, ad, 70000);
