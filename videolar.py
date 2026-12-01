@@ -4,12 +4,16 @@ Kaynaklar:
   - YouTube uzun videolar + Shorts: yt-dlp --flat-playlist (yoksa kanalın RSS'i)
   - YouTube yayın tarihleri: kanalın RSS'i (son 15 video)
   - Kick yayın tekrarları ve klipleri: kick.com/api/v2
-Bir kaynak hata verirse o türün eski verisi korunur, dosya bozulmaz.
+Bir kaynak hata verirse o türün eski verisi korunur, dosya bozulmaz; durum "eski" olur (veri_ortak).
+Tarih: date = TÜRKİYE günü (YYYY-MM-DD), ts = ISO zaman (+03:00, varsa). Göreceli zamanı ön yüz ts/date'ten hesaplar.
+kanal.yt_abone = YouTube abone sayısı (yt-dlp), istatistik.py kullanır.
 Çalıştır:  uv run --python 3.12 --with yt-dlp python videolar.py
 GitHub Actions her gün çalıştırır (.github/workflows/guncelle.yml).
 """
 import json, pathlib, re, subprocess, sys, urllib.parse, urllib.request, datetime
 import xml.etree.ElementTree as ET
+
+import veri_ortak as V
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / "videolar.js"
@@ -61,11 +65,7 @@ def get_json(url):
 
 def eski():
     """Önceki videolar.js'i okur (bir kaynak çökerse onun verisi korunur)."""
-    try:
-        txt = OUT.read_text(encoding="utf-8")
-        return json.loads(txt[txt.index("=") + 1:].rstrip().rstrip(";")).get("items", [])
-    except Exception:
-        return []
+    return (V.oku(OUT) or {}).get("items", [])
 
 
 def rss():
@@ -79,8 +79,9 @@ def rss():
         for e in root.findall("a:entry", ns):
             vid = e.findtext("yt:videoId", default="", namespaces=ns)
             link = e.find("a:link", ns)
+            pub = e.findtext("a:published", default="", namespaces=ns)
             out[vid] = {
-                "date": (e.findtext("a:published", default="", namespaces=ns) or "")[:10],
+                "date": V.tr_tarih(pub), "ts": V.tr_iso(pub),
                 "title": e.findtext("a:title", default="", namespaces=ns),
                 "short": bool(link is not None and "/shorts/" in (link.get("href") or "")),
             }
@@ -95,18 +96,28 @@ def ytdlp(tab):
         r = subprocess.run(cmd, capture_output=True, timeout=180)
         if r.returncode != 0:
             raise RuntimeError(r.stderr.decode("utf-8", "replace")[-300:])
-        return json.loads(r.stdout.decode("utf-8")).get("entries") or []
+        d = json.loads(r.stdout.decode("utf-8"))
+        if d.get("channel_follower_count"):
+            KANAL["yt_abone"] = int(d["channel_follower_count"])
+        return d.get("entries") or []
     except Exception as ex:
         print(f"yt-dlp ({tab}) olmadı:", ex)
         return None
 
 
-def youtube():
+KANAL = {}
+
+
+def youtube(old=()):
+    """-> (öğeler, tam_mi). yt-dlp çökerse RSS'teki son 15 eski listeyle birleştirilir (tam_mi=False)."""
     dates = rss()
     items = []
+    tam = True
     for tab, typ in (("videos", "video"), ("shorts", "short")):
         ents = ytdlp(tab)
         if ents is None:
+            tam = False
+            items += [i for i in old if i.get("t") == typ]
             continue
         for e in ents:
             vid = e.get("id")
@@ -118,16 +129,19 @@ def youtube():
                 "url": f"https://www.youtube.com/{'shorts/' + vid if typ == 'short' else 'watch?v=' + vid}",
                 "img": f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg",
                 "dur": int(e.get("duration") or 0), "views": int(e.get("view_count") or 0),
-                "date": r.get("date", ""), "game": oyun_bul(e.get("title")),
+                "date": r.get("date", ""), "ts": r.get("ts"), "game": oyun_bul(e.get("title")),
             })
-    if not items and dates:  # yt-dlp tamamen çöktüyse en azından RSS'teki son 15
+    if not tam and dates:  # yt-dlp çöktüyse RSS'teki yeni videoları eski listeye ekle
+        have = {i["id"] for i in items}
         for vid, r in dates.items():
+            if vid in have:
+                continue
             typ = "short" if r["short"] else "video"
             items.append({"t": typ, "id": vid, "title": r["title"],
                           "url": f"https://www.youtube.com/{'shorts/' + vid if typ == 'short' else 'watch?v=' + vid}",
                           "img": f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg", "dur": 0, "views": 0,
-                          "date": r["date"], "game": oyun_bul(r["title"])})
-    return items
+                          "date": r["date"], "ts": r["ts"], "game": oyun_bul(r["title"])})
+    return items, tam
 
 
 def kick_vods():
@@ -144,7 +158,8 @@ def kick_vods():
             "url": f"https://kick.com/{KICK}/videos/{uid}",
             "img": f"vod/{uid}.jpg" if img.exists() else "",
             "dur": int(v["duration"] // 1000), "views": int(v.get("views") or 0),
-            "date": (v.get("start_time") or "")[:10], "game": cats[0]["name"] if cats else "",
+            "date": V.tr_tarih(v.get("start_time")), "ts": V.tr_iso(v.get("start_time")),
+            "game": cats[0]["name"] if cats else "",
         })
     return items
 
@@ -163,23 +178,28 @@ def kick_clips(limit=200):
                 "url": f"https://kick.com/{KICK}/clips/{c['id']}",
                 "img": c.get("thumbnail_url") or "",
                 "dur": int(c.get("duration") or 0), "views": int(c.get("views") or c.get("view_count") or 0),
-                "date": (c.get("created_at") or "")[:10], "game": (c.get("category") or {}).get("name", ""),
+                "date": V.tr_tarih(c.get("created_at")), "ts": V.tr_iso(c.get("created_at")),
+                "game": (c.get("category") or {}).get("name", ""),
                 "by": (c.get("creator") or {}).get("username", ""),
             })
         cursor = d.get("nextCursor") if isinstance(d, dict) else None
         if not cursor or not clips:
             break
+    KANAL["klip_tam"] = len(items) < limit  # limit'e takıldıysa toplam klip sayısı bundan fazla olabilir
     return items
 
 
 def main():
     old = eski()
+    old_meta = V.oku(OUT) or {}
     keep = lambda types: [i for i in old if i.get("t") in types]
     sonuc, durum = [], {}
 
-    yt = youtube()
+    yt, tam = youtube(old)
     if yt:
-        sonuc += yt; durum["youtube"] = True
+        sonuc += yt; durum["youtube"] = tam
+        if not tam:
+            print("yt-dlp eksik çalıştı, eski YouTube listesi + RSS kullanıldı")
     else:
         print("YouTube verisi yok, eskisi korunuyor"); sonuc += keep({"video", "short"}); durum["youtube"] = False
 
@@ -196,12 +216,22 @@ def main():
             sonuc += keep(types); durum[ad] = False
 
     if not sonuc:
-        print("Hiç veri yok, videolar.js değişmedi"); return
-    sonuc.sort(key=lambda i: i.get("date") or "", reverse=True)
-    data = {"updated": datetime.date.today().isoformat(), "ok": durum, "items": sonuc}
-    OUT.write_text("window.DAVOLTA_ALL=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+        print("Hiç veri yok, videolar.js'in yalnız durumu güncellendi")
+        V.yaz(OUT, "DAVOLTA_ALL", old_meta or {"items": []}, "videolar", durum="eski" if old else "hata",
+              hata="Hiçbir kaynak yanıt vermedi", indent=None)
+        return
+    sonuc.sort(key=lambda i: (i.get("ts") or i.get("date") or ""), reverse=True)
+    kanal = dict(old_meta.get("kanal") or {})
+    if KANAL.get("yt_abone"):
+        kanal["yt_abone"] = KANAL["yt_abone"]; kanal["yt_abone_tarih"] = V.bugun().isoformat()
+    if durum.get("klip"):
+        kanal["klip_tam"] = KANAL.get("klip_tam", True)
+    data = {"updated": V.bugun().isoformat(), "ok": durum, "kanal": kanal, "items": sonuc}
+    kaynaklar = {k: ("ok" if v else "eski") for k, v in durum.items()}
+    V.yaz(OUT, "DAVOLTA_ALL", data, "videolar", durum="ok" if all(durum.values()) else "eski",
+          kaynaklar=kaynaklar, guncellendi=V.iso(V.simdi()), indent=None)
     say = {t: sum(1 for i in sonuc if i["t"] == t) for t in ("video", "short", "yayin", "klip")}
-    print("videolar.js yazıldı:", say)
+    print("videolar.js yazıldı:", say, "| kanal:", kanal)
 
 
 if __name__ == "__main__":
