@@ -20,12 +20,12 @@ export const KAZANC = {
 };
 const gunlukMiktar = (seri) => KAZANC.gunluk[Math.min(seri, KAZANC.gunluk.length) - 1];
 const trGun = (ms) => new Date(ms + 3 * 3600e3).toISOString().slice(0, 10);   // TR takvim günü (00:00 sınırı)
-// Dükkân: setler sadece komple (5000). Kedi seti küçük olduğu için parçaları tek tek satılır.
+// Dükkân (kullanıcı kararı 1 Aralık gecesi: bütün fiyatlar ×10, kazançlar aynı). Setler sadece komple.
 export const FIYAT = {
-  "sapka:kedi": 300, "sirt:kuyruk": 300, "sapka:tilki": 300, "sac:ibik": 300,
-  "sapka:boynuz": 800, "gozluk:vizor": 800, "boyun:madalyon": 800, "el:kalkan": 800,
+  "sapka:kedi": 3000, "sirt:kuyruk": 3000, "sapka:tilki": 3000, "sac:ibik": 3000,
+  "sapka:boynuz": 8000, "gozluk:vizor": 8000, "boyun:madalyon": 8000, "el:kalkan": 8000,
 };
-export const SET_FIYAT = 5000;
+export const SET_FIYAT = 50000;
 export const SATILIK_SET = ["Aşçı", "Büyücü", "Şövalye", "Korsan"];
 
 const SITE = "https://davoltamedia.com";

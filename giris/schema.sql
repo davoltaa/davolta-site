@@ -50,3 +50,19 @@ CREATE TABLE IF NOT EXISTS acik_ad (ad_lc TEXT NOT NULL, parca TEXT NOT NULL, ka
 -- Günlük giriş ödülü: son alınan TR günü ve seri
 CREATE TABLE IF NOT EXISTS gunluk (uid TEXT PRIMARY KEY, ad_lc TEXT NOT NULL, son_gun TEXT NOT NULL, seri INTEGER NOT NULL DEFAULT 0, en_uzun INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS gunluk_gun ON gunluk(son_gun);
+
+-- Kamp işleri (balık/maden): durum (süre sunucuda), koleksiyon (adet = elde, toplam = şimdiye kadar çıkan)
+CREATE TABLE IF NOT EXISTS is_durum (uid TEXT PRIMARY KEY, ad_lc TEXT NOT NULL, tur TEXT, birikim INTEGER NOT NULL DEFAULT 0, son INTEGER NOT NULL DEFAULT 0, zar INTEGER NOT NULL DEFAULT 0, gun TEXT, satis INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS koleksiyon (uid TEXT NOT NULL, ad_lc TEXT NOT NULL, esya TEXT NOT NULL, adet INTEGER NOT NULL DEFAULT 0, toplam INTEGER NOT NULL DEFAULT 0, ilk TEXT, PRIMARY KEY(uid, esya));
+CREATE INDEX IF NOT EXISTS koleksiyon_ad ON koleksiyon(ad_lc);
+
+-- Pikselli oyun tahmini: günün oyunu (cevap + görsel tokenları yalnızca burada; repoda yok)
+CREATE TABLE IF NOT EXISTS tahmin_gun (gun TEXT PRIMARY KEY, no INTEGER NOT NULL, oyun INTEGER NOT NULL, ad TEXT NOT NULL, tok TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS tahmin_gun_oyun ON tahmin_gun(oyun);
+-- Girişli oyuncuların günlük oyunu (tahmin = JSON id listesi)
+CREATE TABLE IF NOT EXISTS tahmin_oyun (gun TEXT NOT NULL, uid TEXT NOT NULL, ad TEXT NOT NULL, tahmin TEXT NOT NULL, bitti INTEGER NOT NULL DEFAULT 0, bildi INTEGER NOT NULL DEFAULT 0, deneme INTEGER NOT NULL DEFAULT 0, puan INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL, PRIMARY KEY (gun, uid));
+CREATE INDEX IF NOT EXISTS tahmin_oyun_gun ON tahmin_oyun(gun, bildi, deneme, at);
+-- Ardışık bilme serisi
+CREATE TABLE IF NOT EXISTS tahmin_seri (uid TEXT PRIMARY KEY, ad TEXT NOT NULL, son_gun TEXT NOT NULL, seri INTEGER NOT NULL DEFAULT 0, en_uzun INTEGER NOT NULL DEFAULT 0);
+-- Girişsiz tahmin sınırı (IP'nin tuzlu özeti, ham IP tutulmaz)
+CREATE TABLE IF NOT EXISTS tahmin_ip (gun TEXT NOT NULL, ipk TEXT NOT NULL, tahmin TEXT NOT NULL, PRIMARY KEY (gun, ipk));

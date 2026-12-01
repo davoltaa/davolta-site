@@ -4,6 +4,7 @@
 //   GET  /saat (herkes) → {t} sunucu saati · POST /ayril (sendBeacon, gövde=belge) → anında çık. Aynı kişi 30 sn'den sık yazamaz.
 // Görünme gecikmesi: nabız 40 sn'de bir, pencere 90 sn; sayfa kapanınca /ayril ile anında çıkar. Liste 8 sn önbellekli.
 const PENCERE = 90 * 1000;
+import { isNabiz } from "./is.js";
 
 const json = (d, cors, s = 200, cache = "no-store") => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": cache, ...cors } });
 
@@ -22,8 +23,10 @@ export async function aktif(req, env, url, { verify, cors, okOrigin, secret, can
     const key = new Request("https://cache.davolta/aktifler");
     const hit = await caches.default.match(key);
     if (hit) return new Response(hit.body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=5", ...c } });
-    const rows = (await env.DB.prepare("SELECT ad FROM aktif WHERE son > ?").bind(Date.now() - PENCERE).all()).results || [];
-    const res = new Response(JSON.stringify({ items: rows.map((r) => r.ad) }), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=8" } });
+    const rows = (await env.DB.prepare("SELECT a.ad, i.tur FROM aktif a LEFT JOIN is_durum i ON i.uid = a.uid WHERE a.son > ?").bind(Date.now() - PENCERE).all()).results || [];
+    // isler: kim iskelede (balik) / mağarada (maden); listede olmayan izleme alanında/kampta
+    const isler = {}; rows.forEach((r) => { if (r.tur) isler[r.ad] = r.tur; });
+    const res = new Response(JSON.stringify({ items: rows.map((r) => r.ad), isler }), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=8" } });
     await caches.default.put(key, res.clone());
     return new Response(res.body, { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=5", ...c } });
   }
@@ -37,12 +40,14 @@ export async function aktif(req, env, url, { verify, cors, okOrigin, secret, can
     // Yayın açıksa ve önceki nabız 3 dakikadan yakınsa aradaki süre "sitede izleme" sayılır (DavCoin için, en fazla 2 dk)
     let canli = false;
     try { const hit = await caches.default.match(new Request("https://cache.davolta/canli")); canli = hit ? !!(await hit.json()).live : !!(await canliDurum(env)).live; } catch {}
-    const izle = canli && onceki && now - onceki < 3 * 60 * 1000 ? Math.min(120, Math.round((now - onceki) / 1000)) : 0;
+    // Kamp işi (balık/maden): süre ve zar sunucuda. Yayın açıkken işteki kişi "izleme" kazanmaz (izleme alanı en kârlı).
+    let is = null; try { is = await isNabiz(env, uid, String(s.n), now); } catch (e) { console.log("is:", String(e)); }
+    const izle = canli && !(is && is.tur) && onceki && now - onceki < 3 * 60 * 1000 ? Math.min(120, Math.round((now - onceki) / 1000)) : 0;
     await env.DB.prepare(`INSERT INTO aktif(uid, ad, son, izle_sn) VALUES (?,?,?,?)
       ON CONFLICT(uid) DO UPDATE SET ad=excluded.ad, son=excluded.son, izle_sn=aktif.izle_sn + excluded.izle_sn`).bind(uid, s.n, now, izle).run();
     // Yeni gelen hemen listede görünsün
     if (!onceki || now - onceki > PENCERE) await caches.default.delete(new Request("https://cache.davolta/aktifler"));
-    return json({ ok: true, canli, t: now }, c);
+    return json({ ok: true, canli, t: now, is }, c);
   }
   return json({ ok: false }, c, 404);
 }

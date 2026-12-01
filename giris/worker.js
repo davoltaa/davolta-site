@@ -4,6 +4,8 @@ import { yonetim, takipciCron } from "./yonetim.js";
 import { karakterApi } from "./karakter_api.js";
 import { aktif } from "./aktif.js";
 import { ekonomi, ekonomiCron } from "./ekonomi.js";
+import { tahmin } from "./tahmin.js";
+import { idle } from "./is.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -222,10 +224,14 @@ async function handle(req, env) {
     // 9) Yönetim paneli + site içeriği (takvim, yazılar)
     if (url.pathname === "/icerik" || url.pathname === "/takipci" || url.pathname.startsWith("/yonetim/")) return yonetim(req, env, url, helpers);
 
+    // 13) Pikselli oyun tahmini (günlük)
+    if (url.pathname.startsWith("/tahmin/")) return tahmin(req, env, url, { ...helpers, ip });
+
     // 12) DavCoin: cüzdan ve dükkân
     if (url.pathname === "/cuzdan" || url.pathname === "/satin-al" || url.pathname === "/coinler" || url.pathname === "/gunluk") return ekonomi(req, env, url, helpers);
 
     // 11) Sitede aktiflik (nabız) ve aktifler listesi
+    if (["/is", "/sat", "/koleksiyon"].includes(url.pathname)) return idle(req, env, url, helpers);
     if (["/nabiz", "/aktifler", "/saat", "/ayril"].includes(url.pathname)) return aktif(req, env, url, { ...helpers, canliDurum });
 
     // 10) Yayın Odası karakterleri

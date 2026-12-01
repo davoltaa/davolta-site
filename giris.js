@@ -73,7 +73,7 @@
   renderGiris();
   if(fresh&&me()&&onIndex) pan.hidden=false; // ilk girişte paneli aç (ana sayfada)
   // Nabız: giriş yapmış kişi sitedeyken (sekme görünürken) dakikada bir "buradayım" der → kampta aktif görünür
-  function nabiz(){ if(!me()||document.hidden) return; fetch(API+"/nabiz",{method:"POST",headers:{Authorization:"Bearer "+tok()}}).catch(()=>{}); }
+  function nabiz(){ if(!me()||document.hidden) return; fetch(API+"/nabiz",{method:"POST",headers:{Authorization:"Bearer "+tok()}}).then(r=>r.ok?r.json():null).then(j=>{ if(j) document.dispatchEvent(new CustomEvent("dv-nabiz",{detail:j})); }).catch(()=>{}); }
   setTimeout(nabiz,800); setInterval(nabiz,40000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) nabiz(); });
   // Sitenin son sekmesi kapanınca kamptan anında çık (diğer sekmeler açıksa nabızları geri getirir)
   window.addEventListener("pagehide",()=>{ if(me()&&navigator.sendBeacon) navigator.sendBeacon(API+"/ayril", new Blob([tok()],{type:"text/plain"})); });
