@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamp · Davolta</title>
+<meta name="description" content="Davolta kampı: karakterini oluşturan herkes burada. Yayın açılınca ekran başına toplanıyoruz.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#0a0d1a">
+<link rel="stylesheet" href="yayin-odasi/tema.css">
+<link rel="stylesheet" href="giris.css">
+<link rel="stylesheet" href="yayin-odasi/site.css">
+<style>
+  .kamp-govde{padding:18px 24px 40px;max-width:1400px;margin:0 auto}
+  .kamp-govde .head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+  .kamp-govde h2{margin:0;font:700 30px var(--piksel);color:var(--neon);text-shadow:3px 3px 0 #0b3b37,0 0 18px #36e5d366}
+  .kamp-govde .yo-alt{margin:0;color:var(--soluk)}
+  #yoSahne{height:calc(100vh - 250px)!important;min-height:300px;max-height:760px}
+  .yo-kutu{border-radius:0!important;box-shadow:inset 0 0 0 3px #222b57,0 0 40px rgba(54,229,211,.08)!important;border:0!important}
+  .yo-dugmeler .btn{text-decoration:none}
+  @media(max-width:700px){.kamp-govde{padding:12px 12px 30px}.kamp-govde h2{font-size:24px}#yoSahne{height:62vh!important}}
+</style>
+</head>
+<body>
+<header class="ka-top">
+  <a href="index.html" class="ka-logo">DAV<span>O</span>LTA</a>
+  <div class="ka-baslik"><b>KAMP</b><span>// bekleme odası</span></div>
+  <nav class="ka-nav"><a class="btn" href="index.html">← Siteye dön</a>
+    <button type="button" class="kg-btn" id="kgBtn"><span class="kg-k">K</span><span class="kg-tx">Kick ile giriş</span></button></nav>
+  <div class="kg-pan" id="kgPan" hidden></div>
+</header>
+<main class="kamp-govde">
+  <section id="yayin-odasi" data-mod="tam"></section>
+</main>
+<script src="data.js"></script>
+<script src="ortak.js"></script>
+<script src="giris.js"></script>
+<script src="yayin-odasi/karakter.js"></script>
+<script src="yayin-odasi/sprites/meta.js"></script>
+<script src="yayin-odasi/sahne.js"></script>
+<script src="yayin-odasi/oda.js"></script>
+</body>
+</html>

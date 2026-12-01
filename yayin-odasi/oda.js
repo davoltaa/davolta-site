@@ -1,4 +1,6 @@
-// Ana sayfadaki "Yayın Odası" bölümü: piksel kamp sahnesi.
+// Kamp: piksel sahne. İki mod:
+//   data-mod="tam" (kamp.html): tam ekran sahne
+//   varsayılan (ana sayfa #yayin-odasi): küçük "Kampa gir" kartı (kamptaki karakterlerin kafaları + sayı), sahne yüklenmez
 // Sahnede: karakter oluşturmuş kullanıcılar (son 40), giriş yaptıysan sen; ayın ilk 3'üne taç.
 // Sağdaki piksel ekran Kick'in canlı küçük resmini gösterir (/canli → kare); ikinci bir video açılmaz.
 // Gerekli: yayin-odasi/sprites/meta.js, karakter.js, sahne.js. Kap: <section id="yayin-odasi">.
@@ -9,11 +11,12 @@
   const G = () => window.DV_GIRIS;
   const lc = (s) => String(s || "").toLowerCase();
   const T = {
-    tr: { h: "Yayın Odası.", p: "Kampın ateşi yanıyor. Karakterini oluşturan herkes burada; yayın açılınca ekran başına toplanıyoruz.", olustur: "🎮 Karakterini oluştur", duzenle: "Karakterini düzenle", izle: "Kick'te izle →", sayi: (n) => n + " kişi kampta", bos: "Kamp henüz boş. İlk karakteri sen oluştur!" },
-    en: { h: "The Stream Room.", p: "The campfire is lit. Everyone who made a character hangs out here; when the stream starts, we gather at the screen.", olustur: "🎮 Create your character", duzenle: "Edit your character", izle: "Watch on Kick →", sayi: (n) => n + " at the camp", bos: "The camp is empty. Be the first to make a character!" },
+    tr: { h: "Kamp.", gir: "🏕️ Kampa gir →", p: "Kampın ateşi yanıyor. Karakterini oluşturan herkes burada; yayın açılınca ekran başına toplanıyoruz.", olustur: "🎮 Karakterini oluştur", duzenle: "Karakterini düzenle", izle: "Kick'te izle →", sayi: (n) => n + " kişi kampta", bos: "Kamp henüz boş. İlk karakteri sen oluştur!" },
+    en: { h: "The Camp.", gir: "🏕️ Enter the camp →", p: "The campfire is lit. Everyone who made a character hangs out here; when the stream starts, we gather at the screen.", olustur: "🎮 Create your character", duzenle: "Edit your character", izle: "Watch on Kick →", sayi: (n) => n + " at the camp", bos: "The camp is empty. Be the first to make a character!" },
   };
   const t = () => T[document.documentElement.lang === "en" ? "en" : "tr"];
 
+  if (kap.dataset.mod !== "tam") return ozet();
   kap.innerHTML = `<div class="wrap"><div class="head"><h2 id="yo_h"></h2><p id="yo_p" class="yo-alt"></p></div>
     <div class="yo-kutu"><canvas id="yoSahne" aria-label="Yayın Odası sahnesi"></canvas>
       <div class="yo-ust"><span class="yo-sayi" id="yoSayi"></span></div></div>
@@ -73,4 +76,26 @@
   io.observe(kap);
   document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setTimeout(() => yazilar(sahne ? sahne.kisiler.size : null), 0)));
   document.addEventListener("giris", () => yazilar(sahne ? sahne.kisiler.size : null));
+
+  // Ana sayfa kartı: son karakterlerin kafaları + sayı + "Kampa gir"
+  async function ozet() {
+    kap.innerHTML = `<div class="wrap"><a class="yo-kart" href="kamp.html"><div class="yo-kafalar" id="yoKafalar"></div><div class="yo-metin"><b id="yo_h"></b><span id="yo_p"></span></div><span class="btn yo-ana" id="yoGir"></span></a></div>`;
+    const st = document.createElement("style");
+    st.textContent = `.yo-kart{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 20px;border-radius:var(--r,18px);border:1px solid rgba(54,229,211,.35);background:radial-gradient(500px 200px at 0% 100%,rgba(255,138,42,.16),transparent 70%),linear-gradient(160deg,#141f2e,#0d1420);text-decoration:none;color:inherit;transition:transform .15s,box-shadow .2s}
+.yo-kart:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(54,229,211,.15)}
+.yo-kafalar{display:flex;gap:4px;flex-wrap:wrap;max-width:320px}.yo-kafalar canvas{width:36px;height:36px;image-rendering:pixelated;border-radius:8px;background:#0b1020;box-shadow:0 0 0 1px rgba(54,229,211,.4)}
+.yo-kafalar .bos{font-size:34px}
+.yo-metin{flex:1;min-width:220px;display:flex;flex-direction:column;gap:2px}.yo-metin b{font:700 24px var(--display)}.yo-metin span{color:var(--muted);font-size:14px}
+.yo-ana{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg)}`;
+    document.head.appendChild(st);
+    const yaz = (n) => { const x = t(); document.getElementById("yo_h").textContent = x.h; document.getElementById("yo_p").textContent = n == null ? x.p : (n ? x.sayi(n) + " · " + x.p : x.bos); document.getElementById("yoGir").textContent = x.gir; };
+    yaz(null);
+    let liste = [];
+    try { const r = await fetch(API + "/karakterler?son=40"); if (r.ok) liste = (await r.json()).items || []; } catch (e) {}
+    const kafalar = document.getElementById("yoKafalar");
+    if (window.YOAvatar && liste.length) liste.slice(0, 16).forEach((k) => { const c = document.createElement("canvas"); c.width = 32; c.height = 32; c.title = k.ad; c.getContext("2d").drawImage(window.YOAvatar.kafa(k.g), 0, 0); kafalar.append(c); });
+    else kafalar.innerHTML = '<span class="bos">🏕️</span>';
+    yaz(liste.length);
+    document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setTimeout(() => yaz(liste.length), 0)));
+  }
 })();

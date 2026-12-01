@@ -29,3 +29,8 @@ CREATE TABLE IF NOT EXISTS karakter (
 );
 CREATE INDEX IF NOT EXISTS karakter_ad ON karakter(ad_lc);
 CREATE INDEX IF NOT EXISTS karakter_at ON karakter(at);
+-- Açılmış kilitli parçalar (DavCoin ile alınan / ödül olarak kazanılan). parca = "alan:id", ör. "sapka:kask"
+CREATE TABLE IF NOT EXISTS acik (
+  uid TEXT NOT NULL, parca TEXT NOT NULL, kaynak TEXT NOT NULL, at TEXT NOT NULL,
+  PRIMARY KEY (uid, parca)
+);
