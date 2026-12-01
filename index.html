@@ -29,10 +29,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev https://api.davoltamedia.com https://clips.kick.com https://clips.kickbot.com https://kickbot-clip.s3.us-west-004.backblazeb2.com; frame-src https://player.kick.com https://kick.com https://www.youtube-nocookie.com; worker-src 'self'; manifest-src 'self'; media-src 'self' https: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" media="print" data-font>
-<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
-<link rel="preload" as="image" type="image/webp" imagesrcset="davolta-320.webp 320w, davolta.webp 520w" imagesizes="(max-width:860px) 200px, 260px" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" media="print" data-font>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" type="image/webp" imagesrcset="davolta-320.webp 320w, davolta.webp 520w" imagesizes="(max-width:860px) 140px, 300px" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="giris.css">
 <link rel="stylesheet" href="oyla.css">
@@ -40,6 +40,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="css/efektler.css">
 <link rel="stylesheet" href="css/oynatici.css">
+<link rel="stylesheet" href="css/tarz.css">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
@@ -48,10 +49,11 @@
   <div class="wrap">
     <a href="./" class="logo" aria-label="Davolta">DAV<span class="o">O</span>LTA</a>
     <nav class="nav">
-      <a href="#canli" data-i18n="nav_live">Canlı</a><a href="kamp.html">🏕️ Kamp</a>
-      <a href="#videolar" data-i18n="nav_ct">Videolar</a>
-      <a href="#klipler" data-i18n="nav_cl">Klipler</a>
-      <a href="#topluluk" data-i18n="nav_cm">Topluluk</a><a href="#oylama" data-oy-nav>Oylama</a>
+      <a href="#canli" data-i18n="nav_live">Canlı</a>
+      <a href="#yayin-odasi" data-i18n="nav_kamp">Kamp</a>
+      <a href="#ayin" data-i18n="nav_cm">Topluluk</a>
+      <a href="#oylama" data-oy-nav>Oylama</a>
+      <a href="#videolar" data-i18n="nav_ct">İçerik</a>
       <a href="#markalar" data-i18n="nav_br">İşbirliği</a>
       <a href="links.html" data-i18n="nav_links">Linkler</a>
       <div class="lang" role="group" aria-label="Dil / Language">
@@ -63,29 +65,69 @@
   </div>
   <div class="kg-pan" id="kgPan" hidden></div>
   <nav class="mnav" aria-label="Bölümler">
-    <a href="#ayin" data-i18n="m_ay">Ayın enleri</a><a href="#canli" data-i18n="nav_live">Canlı</a><a href="kamp.html">🏕️ Kamp</a><a href="#videolar" data-i18n="nav_ct">Videolar</a><a href="#tekrarlar" data-i18n="m_vod">Yayınlar</a><a href="#klipler" data-i18n="nav_cl">Klipler</a><a href="#topluluk" data-i18n="nav_cm">Topluluk</a><a href="#oylama" data-oy-nav>Oylama</a><a href="#markalar" data-i18n="nav_br">İşbirliği</a><a href="links.html" data-i18n="nav_links">Linkler</a>
+    <a href="#canli" data-i18n="nav_live">Canlı</a><a href="#yayin-odasi" data-i18n="nav_kamp">Kamp</a><a href="#ayin" data-i18n="m_ay">Ayın enleri</a><a href="#topluluk" data-i18n="m_sira">Sıralama</a><a href="#oylama" data-oy-nav>Oylama</a><a href="#videolar" data-i18n="m_vid">Videolar</a><a href="#tekrarlar" data-i18n="m_vod">Yayınlar</a><a href="#klipler" data-i18n="nav_cl">Klipler</a><a href="#markalar" data-i18n="nav_br">İşbirliği</a><a href="links.html" data-i18n="nav_links">Linkler</a>
   </nav>
 </header>
 <div class="scrollbar" id="sbar"></div>
 
 <main id="main" tabindex="-1">
 <div class="hero">
-  <div class="wrap">
-    <div>
+  <div class="wrap hero-ust">
+    <div class="photo">
+      <picture><source type="image/webp" srcset="davolta-320.webp 320w, davolta.webp 520w" sizes="(max-width:860px) 140px, 300px"><img src="davolta.jpg" alt="Davolta" width="800" height="800" fetchpriority="high" decoding="async"></picture>
+      <div class="tag"><b>3.600+</b><span data-i18n="tag">takipçi, 4 platform</span></div>
+    </div>
+    <div class="hero-txt">
       <span class="live" id="heroLive"><span class="dot"></span><span data-i18n="live">Her gün 22:00 · Kick'te canlı</span></span>
       <h1>Dav<em>o</em>lta</h1>
-      <p class="lead" data-i18n="lead">Kick hesabınla bağlan, karakterini oluştur, aramıza katıl!</p>
+      <p class="kim" data-i18n="kim">Her gün 22:00'de Kick'te canlı yayın yapan oyun yayıncısı.</p>
+      <p class="lead" data-i18n="lead">Burası sadece bir yayın değil, interaktif bir topluluk. Kick hesabınla bağlan, karakterini oluştur, aramıza katıl!</p>
       <div class="cta">
         <a class="btn kick" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="cta_watch">Yayına gel</a>
         <a class="btn ghost" href="karakter.html" data-i18n="cta_join">Karakterini oluştur</a>
       </div>
     </div>
-    <div class="photo">
-      <picture><source type="image/webp" srcset="davolta-320.webp 320w, davolta.webp 520w" sizes="(max-width:860px) 200px, 260px"><img src="davolta.jpg" alt="Davolta" width="800" height="800" fetchpriority="high" decoding="async"></picture>
-      <div class="tag"><b>3.600+</b><span data-i18n="tag">takipçi, 4 platform</span></div>
+  </div>
+  <div class="wrap">
+    <p class="px-etiket" data-i18n="yap_h">Burada neler yapabilirsin?</p>
+    <div class="yaplar">
+      <a class="yap" href="karakter.html"><span class="yap-ic" aria-hidden="true">🎨</span><b data-i18n="y1">Karakterini oluştur</b><span data-i18n="y1p">Kendi piksel karakterini tasarla, her yerde seni temsil etsin.</span></a>
+      <a class="yap" href="#yayin-odasi"><span class="yap-ic" aria-hidden="true">🔥</span><b data-i18n="y2">Kampa katıl</b><span data-i18n="y2p">Karakterin kamp ateşinin başında yerini alır.</span></a>
+      <a class="yap" href="#topluluk"><span class="yap-ic" aria-hidden="true">🪙</span><b data-i18n="y3">DavCoin kazan</b><span data-i18n="y3p">Yayını izledikçe ve sohbet ettikçe DavCoin biriktir.</span></a>
+      <a class="yap" href="#oylama"><span class="yap-ic" aria-hidden="true">🗳️</span><b data-i18n="y4">Oyun öner, oyla</b><span data-i18n="y4p">Yayında sıradaki oyunu sen seç.</span></a>
+      <a class="yap" href="#oylama"><span class="yap-ic" aria-hidden="true">🎬</span><b data-i18n="y5">Ayın klibi</b><span data-i18n="y5p">En iyi anı oylarla birlikte seçiyoruz.</span></a>
+      <a class="yap" href="profil.html"><span class="yap-ic" aria-hidden="true">🏅</span><b data-i18n="y6">Rozet topla</b><span data-i18n="y6p">Takip süresi, izleme saati ve sohbetle rozet aç.</span></a>
+      <a class="yap" href="#ayin"><span class="yap-ic" aria-hidden="true">👑</span><b data-i18n="y7">Kürsüye çık</b><span data-i18n="y7p">Ayın en aktifleri kürsüye çıkar, taç kazanır.</span></a>
+      <a class="yap" href="#gunluk-oyun" data-bos-gizle hidden><span class="yap-ic" aria-hidden="true">🎮</span><b data-i18n="y8">Günlük oyun</b><span data-i18n="y8p">Her gün yeni bir oyun, yeni bir tahmin.</span></a>
     </div>
   </div>
 </div>
+
+<div class="grup" id="g-yayin"><div class="wrap"><span class="g-no">01</span><span class="g-ad" data-i18n="g1">Yayın</span><span class="g-alt" data-i18n="g1s">Canlı yayın ve kamp</span></div></div>
+
+<section id="canli">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="live_h">Yayın burada.</h2><a class="more" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="live_more">Kick'te aç →</a></div>
+    <div class="livebox">
+      <div class="lv-main">
+        <div class="player"><iframe data-src="https://player.kick.com/davoltaa?muted=true&autoplay=false" title="Davolta Kick" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><!-- sandbox Kick oynatıcısını bozuyor (sonsuz yükleme), bu yüzden yok --></div>
+        <div class="side">
+          <div class="clock" id="liveClock"><div class="big" id="liveBig">22:00</div><div><div class="sub" data-i18n="live_sub">Her gün, Türkiye saatiyle. Yayın kapalıysa son yayın görünür.</div><div class="cdl" id="liveInfo"></div></div></div>
+          <div class="row">
+            <a class="btn kick" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="follow">Takip et</a>
+            <a class="btn ghost" href="https://discord.gg/ePPK7vJ6" target="_blank" rel="noopener">Discord</a>
+            <a class="btn ghost" href="https://donate.bynogame.com/davolta" target="_blank" rel="noopener" data-i18n="donate">Bağış</a>
+          </div>
+        </div>
+      </div>
+      <div class="chatbox"><div class="chat-h"><span class="ldot"></span><span data-i18n="chat_h">Canlı sohbet</span></div><iframe data-src="https://kick.com/popout/davoltaa/chat" title="Davolta Kick sohbet" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-storage-access-by-user-activation"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section id="yayin-odasi"></section>
+
+<div class="grup" id="g-topluluk"><div class="wrap"><span class="g-no">02</span><span class="g-ad" data-i18n="g2">Topluluk</span><span class="g-alt" data-i18n="g2s">Sıralamalar, oylamalar ve oyunlar</span></div></div>
 
 <section class="ayin" id="ayin">
   <div class="wrap">
@@ -94,6 +136,95 @@
   </div>
   <div class="floor"></div>
   <div class="wrap"><details class="rest" id="rest"><summary id="rest_s">Diğerleri (4–20)</summary><ol id="rest_l" start="4"></ol></details></div>
+</section>
+
+<section id="topluluk">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="cm_h">En sıkı izleyiciler.</h2></div>
+    <div class="podium" id="podium"></div>
+    <div class="sumstrip" id="sumstrip"></div>
+    <div class="comm">
+      <div class="tbl">
+        <table>
+          <thead><tr><th>#</th><th data-i18n="th_user">Kullanıcı</th><th class="num" data-i18n="th_lvl">Seviye</th><th class="num" data-i18n="th_hrs">İzleme</th><th class="num hide-s">XP</th><th class="num hide-s" data-i18n="th_msg">Mesaj</th><th class="num hide-s" data-i18n="th_gift">Hediye abone</th><th class="num hide-s" data-i18n="th_since">Takipte</th><th class="num hide-s" data-i18n="th_coin" title="DavCoin">🪙 Bu ay</th><th class="num" data-i18n="th_score">Puan</th></tr></thead>
+          <tbody id="loyal"></tbody>
+        </table>
+      </div>
+      <div class="gift">
+        <h3 data-i18n="gift_h">En çok abonelik hediye edenler</h3>
+        <ol id="gifters"></ol>
+        <div class="month" id="gmonth"></div>
+      </div>
+    </div>
+    <p class="note" id="cnote" data-i18n="cm_note">Puan = izleme saati + sohbet XP'si + hediye abonelikler. Veriler Botrix ve Kick'ten.</p>
+  </div>
+</section>
+
+<section id="yildizlar" hidden>
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="sy_h">Son yayının yıldızları.</h2><p class="sy-meta" id="sy_meta"></p></div>
+    <div class="sy">
+      <div class="box"><h3><span data-i18n="sy_chat">Sohbetin en aktifleri</span><small id="sy_chat_n"></small></h3><ol class="chat" id="sy_chat"></ol></div>
+      <div class="sy-col" id="sy_side"></div>
+    </div>
+  </div>
+</section>
+
+<section id="oylama"></section>
+
+<section id="gunluk-oyun"></section>
+
+<div class="grup" id="g-icerik"><div class="wrap"><span class="g-no">03</span><span class="g-ad" data-i18n="g3">İçerik</span><span class="g-alt" data-i18n="g3s">Videolar, yayın tekrarları ve klipler</span></div></div>
+
+<section id="videolar">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="long_h">Yeni çıkanlar.</h2><a class="more" href="videolar.html" data-i18n="all_videos">Tüm videolar →</a></div>
+    <div class="grid4">
+      <a class="vid" href="https://www.youtube.com/watch?v=Fvrknf_1sls" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/Fvrknf_1sls/hqdefault.jpg"><span class="badge br">6:58</span></div><div class="t">Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme</div><div class="m" data-i18n="d1">143 izlenme · 2 gün önce</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=m4BNMGFhgVM" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/m4BNMGFhgVM/hqdefault.jpg"><span class="badge br">44:40</span></div><div class="t" data-i18n="l2">GTA 6 Türkçe altyazılı · Bölüm 1</div><div class="m" data-i18n="d2">37 izlenme · 11 gün önce</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=M5R8bby6OHw" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/M5R8bby6OHw/hqdefault.jpg"><span class="badge br">39:21</span></div><div class="t">Bu Dedeye Bulaşmayın! | Scary Game 2</div><div class="m" data-i18n="d3">56 izlenme · 13 gün önce</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=7eLVHSiftqI" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/7eLVHSiftqI/hqdefault.jpg"><span class="badge br">11:43:46</span></div><div class="t" data-i18n="l4">Escape The Backrooms · tüm sonlar, tek oturuş</div><div class="m" data-i18n="d4">234 izlenme · 2 ay önce</div></a>
+    </div>
+
+    <div class="head" style="margin-top:56px"><h2 data-i18n="top_h">En çok izlenenler.</h2><a class="more" href="videolar.html?tur=short" data-i18n="all_shorts">Tüm Shorts →</a></div>
+    <div class="grid4">
+      <a class="vid" href="https://www.youtube.com/shorts/fjsgs1Hrkkg" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/fjsgs1Hrkkg/hqdefault.jpg"><span class="views" data-n>53B</span></div><div class="t" data-i18n="v1">Tarayıcıda NFS 2 online</div><div class="m">Short</div></a>
+      <a class="vid" href="https://www.youtube.com/shorts/fLkiIBm-2ao" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/fLkiIBm-2ao/hqdefault.jpg"><span class="views" data-n>5B</span></div><div class="t" data-i18n="v2">Phasmophobia hayalet rehberi: Jinn</div><div class="m">Short</div></a>
+      <a class="vid" href="https://www.youtube.com/shorts/KHwq7imT6mM" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/KHwq7imT6mM/hqdefault.jpg"><span class="views" data-n>4,5B</span></div><div class="t" data-i18n="v3">Phasmophobia hayalet rehberi: Spirit</div><div class="m">Short</div></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=HwyoyySY8xw" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/HwyoyySY8xw/hqdefault.jpg"><span class="views" data-n>3,3B</span></div><div class="t" data-i18n="v4">Havit GK65 mikrofon incelemesi</div><div class="m" data-i18n="review">İnceleme</div></a>
+    </div>
+  </div>
+</section>
+
+<section id="tekrarlar">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="vod_h">Son yayınlar.</h2><a class="more" href="https://kick.com/davoltaa/videos" target="_blank" rel="noopener" data-i18n="all_vods">Tüm yayın tekrarları →</a></div>
+    <div class="grid4" id="vods"></div>
+    <a class="more" style="display:inline-block;margin-top:14px" href="videolar.html?tur=yayin" data-i18n="all_site_vods">Sitede tüm yayınlar ve klipler →</a>
+  </div>
+</section>
+
+<section id="klipler">
+  <div class="wrap">
+    <div class="head"><h2 data-i18n="clip_h">Klipler.</h2></div>
+    <div class="clipcols">
+      <div>
+        <h3><span class="ic" style="width:28px;height:28px;background:rgba(83,252,24,.12);color:var(--kick)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h6v5h2V6h2V4h2V3h6v6h-2v2h-2v2h2v2h2v6h-6v-1h-2v-2h-2v-2H9v5H3z"/></svg></span><span data-i18n="kick_clips">Kick'te en son alınanlar</span></h3>
+        <div class="grid2" id="kclips"></div>
+        <a class="more" style="display:inline-block;margin-top:14px" href="videolar.html?tur=klip" data-i18n="all_kclips">Tüm Kick klipleri →</a>
+      </div>
+      <div>
+        <h3><span class="ic" style="width:28px;height:28px;background:rgba(54,229,211,.14);color:var(--accent2)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg></span><span data-i18n="kb_clips">KickBot'ta son klipler</span></h3>
+        <div class="grid2">
+          <a class="vid" href="https://kickbot.com/clip/y2v2xf7leack" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/y2v2xf7leack/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb1">chrisjericho46 kırptı</div></a>
+          <a class="vid" href="https://kickbot.com/clip/maqphz7m2izd" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/maqphz7m2izd/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb2">Nerisssaa kırptı</div></a>
+          <a class="vid" href="https://kickbot.com/clip/pzbedxaltakp" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/pzbedxaltakp/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb2">Nerisssaa kırptı</div></a>
+          <a class="vid" href="https://kickbot.com/clip/rinuf2fnuk6u" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/rinuf2fnuk6u/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb4">SoniK0002 kırptı</div></a>
+        </div>
+        <a class="more" style="display:inline-block;margin-top:14px" href="https://kickbot.com/clips/Davoltaa" target="_blank" rel="noopener" data-i18n="all_clips">KickBot'taki tüm klipler →</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="kanallar">
@@ -124,134 +255,45 @@
   </div>
 </section>
 
-<section id="canli">
+<div class="grup" id="g-isbirligi"><div class="wrap"><span class="g-no">04</span><span class="g-ad" data-i18n="g4">İşbirliği</span><span class="g-alt" data-i18n="g4s">Markalar ve oyun stüdyoları için</span></div></div>
+
+<section id="markalar" class="sponsor">
   <div class="wrap">
-    <div class="head"><h2 data-i18n="live_h">Yayın burada.</h2><a class="more" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="live_more">Kick'te aç →</a></div>
-    <div class="livebox">
-      <div class="lv-main">
-        <div class="player"><iframe data-src="https://player.kick.com/davoltaa?muted=true&autoplay=false" title="Davolta Kick" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe><!-- sandbox Kick oynatıcısını bozuyor (sonsuz yükleme), bu yüzden yok --></div>
-        <div class="side">
-          <div class="clock" id="liveClock"><div class="big" id="liveBig">22:00</div><div><div class="sub" data-i18n="live_sub">Her gün, Türkiye saatiyle. Yayın kapalıysa son yayın görünür.</div><div class="cdl" id="liveInfo"></div></div></div>
-          <div class="row">
-            <a class="btn kick" href="https://kick.com/davoltaa" target="_blank" rel="noopener" data-i18n="follow">Takip et</a>
-            <a class="btn ghost" href="https://discord.gg/ePPK7vJ6" target="_blank" rel="noopener">Discord</a>
-            <a class="btn ghost" href="https://donate.bynogame.com/davolta" target="_blank" rel="noopener" data-i18n="donate">Bağış</a>
-          </div>
+    <div class="head"><h2 data-i18n="br_h">Sponsorluk ve iş birliği.</h2><p class="head-p" data-i18n="br_p">Markalar ve oyun stüdyoları için Kick, YouTube, Instagram ve TikTok'ta tanıtım.</p></div>
+    <div class="sp-ust">
+      <div class="sp-kitle">
+        <p class="px-etiket" data-i18n="sp_kitle">Kitle ve kanallar</p>
+        <div class="sp-sayi">
+          <div><b id="sp_top">3.600+</b><span data-i18n="sp_top">toplam takipçi, 4 platform</span></div>
+          <div><b id="sp_izl">280 B+</b><span data-i18n="sp_izl">YouTube toplam izlenme</span></div>
+          <div><b id="sp_ic">29 · 88</b><span data-i18n="sp_ic">uzun video · Short</span></div>
+          <div><b data-i18n="sp_canli_b">Her gün</b><span data-i18n="sp_canli">22:00'de Kick'te canlı yayın</span></div>
         </div>
+        <div class="sp-plat" id="sp_plat"></div>
       </div>
-      <div class="chatbox"><div class="chat-h"><span class="ldot"></span><span data-i18n="chat_h">Canlı sohbet</span></div><iframe data-src="https://kick.com/popout/davoltaa/chat" title="Davolta Kick sohbet" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-storage-access-by-user-activation"></iframe></div>
-    </div>
-  </div>
-</section>
-
-<section id="yayin-odasi"></section>
-
-<section id="videolar">
-  <div class="wrap">
-    <div class="head"><h2 data-i18n="long_h">Yeni çıkanlar.</h2><a class="more" href="videolar.html" data-i18n="all_videos">Tüm videolar →</a></div>
-    <div class="grid4">
-      <a class="vid" href="https://www.youtube.com/watch?v=Fvrknf_1sls" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/Fvrknf_1sls/hqdefault.jpg"><span class="badge br">6:58</span></div><div class="t">Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme</div><div class="m" data-i18n="d1">143 izlenme · 2 gün önce</div></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=m4BNMGFhgVM" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/m4BNMGFhgVM/hqdefault.jpg"><span class="badge br">44:40</span></div><div class="t" data-i18n="l2">GTA 6 Türkçe altyazılı · Bölüm 1</div><div class="m" data-i18n="d2">37 izlenme · 11 gün önce</div></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=M5R8bby6OHw" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/M5R8bby6OHw/hqdefault.jpg"><span class="badge br">39:21</span></div><div class="t">Bu Dedeye Bulaşmayın! | Scary Game 2</div><div class="m" data-i18n="d3">56 izlenme · 13 gün önce</div></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=7eLVHSiftqI" target="_blank" rel="noopener"><div class="th wide" data-bg="https://i.ytimg.com/vi/7eLVHSiftqI/hqdefault.jpg"><span class="badge br">11:43:46</span></div><div class="t" data-i18n="l4">Escape The Backrooms · tüm sonlar, tek oturuş</div><div class="m" data-i18n="d4">234 izlenme · 2 ay önce</div></a>
-    </div>
-
-    <div class="head" style="margin-top:56px"><h2 data-i18n="top_h">En çok izlenenler.</h2><a class="more" href="videolar.html?tur=short" data-i18n="all_shorts">Tüm Shorts →</a></div>
-    <div class="grid4">
-      <a class="vid" href="https://www.youtube.com/shorts/fjsgs1Hrkkg" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/fjsgs1Hrkkg/hqdefault.jpg"><span class="views" data-n>53B</span></div><div class="t" data-i18n="v1">Tarayıcıda NFS 2 online</div><div class="m">Short</div></a>
-      <a class="vid" href="https://www.youtube.com/shorts/fLkiIBm-2ao" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/fLkiIBm-2ao/hqdefault.jpg"><span class="views" data-n>5B</span></div><div class="t" data-i18n="v2">Phasmophobia hayalet rehberi: Jinn</div><div class="m">Short</div></a>
-      <a class="vid" href="https://www.youtube.com/shorts/KHwq7imT6mM" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/KHwq7imT6mM/hqdefault.jpg"><span class="views" data-n>4,5B</span></div><div class="t" data-i18n="v3">Phasmophobia hayalet rehberi: Spirit</div><div class="m">Short</div></a>
-      <a class="vid" href="https://www.youtube.com/watch?v=HwyoyySY8xw" target="_blank" rel="noopener"><div class="th tall" data-bg="https://i.ytimg.com/vi/HwyoyySY8xw/hqdefault.jpg"><span class="views" data-n>3,3B</span></div><div class="t" data-i18n="v4">Havit GK65 mikrofon incelemesi</div><div class="m" data-i18n="review">İnceleme</div></a>
-    </div>
-  </div>
-</section>
-
-<section id="tekrarlar">
-  <div class="wrap">
-    <div class="head"><h2 data-i18n="vod_h">Son yayınlar.</h2><a class="more" href="https://kick.com/davoltaa/videos" target="_blank" rel="noopener" data-i18n="all_vods">Tüm yayın tekrarları →</a></div>
-    <div class="grid4" id="vods"></div>
-    <a class="more" style="display:inline-block;margin-top:14px" href="videolar.html?tur=yayin" data-i18n="all_site_vods">Sitede tüm yayınlar ve klipler →</a>
-  </div>
-</section>
-
-<section id="yildizlar" hidden>
-  <div class="wrap">
-    <div class="head"><h2 data-i18n="sy_h">Son yayının yıldızları.</h2><p class="sy-meta" id="sy_meta"></p></div>
-    <div class="sy">
-      <div class="box"><h3><span data-i18n="sy_chat">Sohbetin en aktifleri</span><small id="sy_chat_n"></small></h3><ol class="chat" id="sy_chat"></ol></div>
-      <div class="sy-col" id="sy_side"></div>
-    </div>
-  </div>
-</section>
-
-<section id="klipler">
-  <div class="wrap">
-    <div class="head"><h2 data-i18n="clip_h">Klipler.</h2></div>
-    <div class="clipcols">
-      <div>
-        <h3><span class="ic" style="width:28px;height:28px;background:rgba(83,252,24,.12);color:var(--kick)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h6v5h2V6h2V4h2V3h6v6h-2v2h-2v2h2v2h2v6h-6v-1h-2v-2h-2v-2H9v5H3z"/></svg></span><span data-i18n="kick_clips">Kick'te en son alınanlar</span></h3>
-        <div class="grid2" id="kclips"></div>
-        <a class="more" style="display:inline-block;margin-top:14px" href="videolar.html?tur=klip" data-i18n="all_kclips">Tüm Kick klipleri →</a>
-      </div>
-      <div>
-        <h3><span class="ic" style="width:28px;height:28px;background:rgba(54,229,211,.14);color:var(--accent2)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6 20 18M8.6 16.4 20 6"/></svg></span><span data-i18n="kb_clips">KickBot'ta son klipler</span></h3>
-        <div class="grid2">
-          <a class="vid" href="https://kickbot.com/clip/y2v2xf7leack" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/y2v2xf7leack/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb1">chrisjericho46 kırptı</div></a>
-          <a class="vid" href="https://kickbot.com/clip/maqphz7m2izd" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/maqphz7m2izd/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb2">Nerisssaa kırptı</div></a>
-          <a class="vid" href="https://kickbot.com/clip/pzbedxaltakp" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/pzbedxaltakp/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb2">Nerisssaa kırptı</div></a>
-          <a class="vid" href="https://kickbot.com/clip/rinuf2fnuk6u" target="_blank" rel="noopener"><div class="th wide" data-bg="https://clips.kickbot.com/kickbot-hls/rinuf2fnuk6u/first_frame.jpg"><span class="badge br">0:30</span></div><div class="t" data-i18n="kb4">SoniK0002 kırptı</div></a>
-        </div>
-        <a class="more" style="display:inline-block;margin-top:14px" href="https://kickbot.com/clips/Davoltaa" target="_blank" rel="noopener" data-i18n="all_clips">KickBot'taki tüm klipler →</a>
+      <div class="sp-ornek">
+        <p class="px-etiket" data-i18n="sp_ornek">Örnek çalışmalar</p>
+        <a class="sp-o" href="https://www.youtube.com/watch?v=5Yxhaj7ohJU" target="_blank" rel="noopener"><span class="sp-th" data-bg="https://i.ytimg.com/vi/5Yxhaj7ohJU/hqdefault.jpg"></span><span><b data-i18n="sp_o1">Oyun ilk bakışı: Karahan Online</b><small><span id="sp_o1v" data-n>37B</span> <span data-i18n="sp_izlenme">izlenme</span></small></span></a>
+        <a class="sp-o" href="https://www.youtube.com/watch?v=HwyoyySY8xw" target="_blank" rel="noopener"><span class="sp-th" data-bg="https://i.ytimg.com/vi/HwyoyySY8xw/hqdefault.jpg"></span><span><b data-i18n="sp_o2">Ürün incelemesi: Havit GK65 mikrofon</b><small><span id="p1b" data-n>3,3B</span> <span data-i18n="sp_izlenme">izlenme</span></small></span></a>
+        <a class="sp-o" href="videolar.html?tur=short" ><span class="sp-th sp-th-px" aria-hidden="true">40+</span><span><b data-i18n="sp_o3">Phasmophobia rehber Short serisi</b><small data-i18n="sp_o3s">Kısa, aranan, kalıcı içerik</small></span></a>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="topluluk">
-  <div class="wrap">
-    <div class="head"><h2 data-i18n="cm_h">En sıkı izleyiciler.</h2></div>
-    <div class="podium" id="podium"></div>
-    <div class="sumstrip" id="sumstrip"></div>
-    <div class="comm">
-      <div class="tbl">
-        <table>
-          <thead><tr><th>#</th><th data-i18n="th_user">Kullanıcı</th><th class="num" data-i18n="th_lvl">Seviye</th><th class="num" data-i18n="th_hrs">İzleme</th><th class="num hide-s">XP</th><th class="num hide-s" data-i18n="th_msg">Mesaj</th><th class="num hide-s" data-i18n="th_gift">Hediye abone</th><th class="num hide-s" data-i18n="th_since">Takipte</th><th class="num hide-s" data-i18n="th_coin" title="DavCoin">🪙 Bu ay</th><th class="num" data-i18n="th_score">Puan</th></tr></thead>
-          <tbody id="loyal"></tbody>
-        </table>
-      </div>
-      <div class="gift">
-        <h3 data-i18n="gift_h">En çok abonelik hediye edenler</h3>
-        <ol id="gifters"></ol>
-        <div class="month" id="gmonth"></div>
-      </div>
-    </div>
-    <p class="note" id="cnote" data-i18n="cm_note">Puan = izleme saati + sohbet XP'si + hediye abonelikler. Veriler Botrix ve Kick'ten.</p>
-  </div>
-</section>
-
-<section id="oylama"></section>
-
-<section id="markalar">
-  <div class="wrap">
-    <div class="head"><h2 data-i18n="br_h">Ürününü gerçekten kullanan biri.</h2></div>
+    <p class="px-etiket" data-i18n="sp_tur">İş birliği türleri</p>
     <div class="offer">
-      <div class="card"><h3 data-i18n="o1h">Ürün incelemesi</h3><p data-i18n="o1p">Dürüst, sade bir inceleme videosu ve 2-3 Short. Kulaklık, mikrofon, klavye, yayın ekipmanı.</p></div>
-      <div class="card"><h3 data-i18n="o2h">Yayında tanıtım</h3><p data-i18n="o2p">Kick yayınlarında ürünü kullanma, sohbette anlatma, panel ve komutla link paylaşma.</p></div>
-      <div class="card"><h3 data-i18n="o3h">Oyun tanıtımı</h3><p data-i18n="o3p">Yeni ve indie oyunlar, özellikle korku ve co-op. Canlı ilk bakış ve öne çıkan anlardan klipler.</p></div>
-      <div class="card"><h3 data-i18n="o4h">Kısa video paketi</h3><p data-i18n="o4p">YouTube Shorts, Instagram Reels ve TikTok'ta aynı anda yayınlanan dikey videolar.</p></div>
-    </div>
-    <div class="proof">
-      <div><b id="p1b" data-i18n="p1b">3,3B</b><span data-i18n="p1s">kendi parasıyla aldığı Havit mikrofonun inceleme izlenmesi</span></div>
-      <div><b>40+</b><span data-i18n="p2s">Phasmophobia rehber Short'u</span></div>
-      <div><b data-i18n="p3b">Her gün</b><span data-i18n="p3s">22:00'de canlı yayın</span></div>
+      <div class="card"><span class="card-ic" aria-hidden="true">📡</span><h3 data-i18n="o1h">Yayın içi tanıtım</h3><p data-i18n="o1p">Kick yayınlarında marka görünürlüğü, sohbette tanıtım, panel ve sohbet komutuyla bağlantı paylaşımı.</p></div>
+      <div class="card"><span class="card-ic" aria-hidden="true">🎮</span><h3 data-i18n="o2h">Oyun sponsorluğu</h3><p data-i18n="o2p">Yeni ve indie oyunlar için canlı ilk bakış, oynanış videosu ve öne çıkan anlardan klipler.</p></div>
+      <div class="card"><span class="card-ic" aria-hidden="true">🎧</span><h3 data-i18n="o3h">Ürün yerleştirme ve inceleme</h3><p data-i18n="o3p">Yayın ekipmanı, çevre birimi ve yazılım için dürüst inceleme videosu ve yayında gerçek kullanım.</p></div>
+      <div class="card"><span class="card-ic" aria-hidden="true">📱</span><h3 data-i18n="o4h">Kısa video paketi</h3><p data-i18n="o4p">YouTube Shorts, Instagram Reels ve TikTok'ta aynı anda yayınlanan dikey videolar.</p></div>
+      <div class="card"><span class="card-ic" aria-hidden="true">🎁</span><h3 data-i18n="o5h">Topluluk kampanyası</h3><p data-i18n="o5p">İzleyicilerle çekiliş, yayın içi etkinlik ve sitedeki topluluk alanında marka görünürlüğü.</p></div>
+      <div class="card"><span class="card-ic" aria-hidden="true">📝</span><h3 data-i18n="o6h">Size özel paket</h3><p data-i18n="o6p">Hedefinize göre kapsam, süre ve teslim edilecekler birlikte belirlenir.</p></div>
     </div>
   </div>
 </section>
 
 <section class="contact">
   <div class="wrap">
-    <h2 data-i18n="c_h">Birlikte bir şey yapalım.</h2>
-    <p data-i18n="c_p">İş birliği, sponsorluk ve tanıtım için yaz.</p>
+    <h2 data-i18n="c_h">Birlikte çalışalım.</h2>
+    <p data-i18n="c_p">Sponsorluk, ürün tanıtımı ve oyun iş birlikleri için e-posta gönderin. Teklif ve ayrıntıları yazışarak netleştiririz.</p>
     <a class="mail" href="mailto:business@davoltamedia.com">business@davoltamedia.com</a>
   </div>
 </section>
@@ -291,5 +333,7 @@
 <canvas id="fx" aria-hidden="true"></canvas>
 <script src="js/efektler.js"></script>
 <script src="js/oynatici.js"></script>
+<script src="js/karsilama.js"></script>
+<script src="js/sira-karakter.js"></script>
 </body>
 </html>

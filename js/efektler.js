@@ -31,6 +31,11 @@
     // Hero (ilk ekran) bilerek yok: görünmez başlarsa LCP gecikiyor
     const groups=["section .head",".plats > *",".grid4 > *",".grid2 > *",".livebox > *",".podium > *",".comm > *",".offer > *",".proof > div",".contact .wrap > *",".clipcols h3",".note"];
     groups.forEach(sel=>document.querySelectorAll(sel).forEach((e,i)=>{ e.classList.add("rv"); e.style.setProperty("--d",(Math.min(i,7)*0.08)+"s"); }));
+    // Daha zengin geçişler: grup başlıkları piksel piksel açılır, kartlar zıplayarak, iki sütunlu bloklar yanlardan gelir
+    document.querySelectorAll(".grup").forEach(e=>e.classList.add("rv"));
+    [".yaplar > *",".offer > *",".plats > *",".grid4 > *",".grid2 > *"].forEach(sel=>document.querySelectorAll(sel).forEach(e=>{ e.classList.add("rv","rv-pop"); }));
+    document.querySelectorAll(".yaplar > *").forEach((e,i)=>e.style.setProperty("--d",(0.25+Math.min(i,7)*0.06)+"s"));
+    document.querySelectorAll(".sp-ust > *, .livebox > *, .clipcols > *, .comm > *").forEach(e=>{ e.classList.add("rv",e.previousElementSibling?"rv-sag":"rv-sol"); });
     const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.15,rootMargin:"0px 0px -40px 0px"});
     document.querySelectorAll(".rv, .ayin").forEach(e=>io.observe(e));
   }
@@ -54,6 +59,12 @@
     document.addEventListener("pointermove",e=>{ pend=e; if(!raf) raf=requestAnimationFrame(apply); },{passive:true});
     document.addEventListener("pointerout",e=>{ const el=e.target.closest&&e.target.closest(".tilt"); if(el&&!el.contains(e.relatedTarget)){ el.classList.remove("tilt"); if(curEl===el) curEl=null; } });
   }
+
+  // 4b) Gece gökyüzünde ara sıra kayan yıldız (zayıf cihazda yok, sekme gizliyken yok)
+  if(!weak){ const kay=()=>{ setTimeout(kay,9000+Math.random()*12000); if(document.hidden) return;
+      const m=document.createElement("i"); m.className="meteor"; m.style.left=(Math.random()*70)+"vw"; m.style.top=(Math.random()*35)+"vh";
+      document.body.appendChild(m); m.addEventListener("animationend",()=>m.remove(),{once:true}); setTimeout(()=>m.remove(),3000); };
+    setTimeout(kay,4000); }
 
   // 5) Arka planda süzülen kıvılcımlar: hazır parıltı resmi (shadowBlur yok), 30 fps, sekme gizliyken tamamen durur
   const cv=document.getElementById("fx"); if(!cv) return;

@@ -33,6 +33,17 @@
     // Markalar: Havit inceleme izlenmesi
     const havit=[...arr(Y.en_cok_izlenen),...arr(Y.en_cok_izlenen_tum),...arr(Y.en_cok_izlenen_short)].find(x=>x.id==="HwyoyySY8xw");
     const pb=document.getElementById("p1b"); if(pb&&havit&&int(havit.views)) pb.textContent=H.compact(havit.views);
+    // Sponsorluk bölümü: kitle özeti (yalnızca istatistik.js'teki gerçek sayılar, aşağı yuvarlanmış)
+    const asagi=n=>{ n=int(n); const st=n>=100000?10000:n>=10000?1000:n>=1000?100:n>=100?10:1; return Math.floor(n/st)*st; };
+    const set=(id,v)=>{ const e=document.getElementById(id); if(e&&v) e.textContent=v; };
+    if(tot) set("sp_top",fmt(asagi(tot))+(asagi(tot)<tot?"+":""));
+    const izl=int(Y.toplam_izlenme); if(izl){ const r=asagi(izl); set("sp_izl",H.compact(r)+(r<izl?"+":"")); }
+    if(int(Y.video_sayisi)||int(Y.short_sayisi)) set("sp_ic",`${int(Y.video_sayisi)} · ${int(Y.short_sayisi)}`);
+    const kar=[...arr(Y.en_cok_izlenen),...arr(Y.en_cok_izlenen_tum)].find(x=>x.id==="5Yxhaj7ohJU"); if(kar&&int(kar.views)) set("sp_o1v",H.compact(kar.views));
+    const spp=document.getElementById("sp_plat");
+    if(spp){ const L=[["kick","Kick","var(--kick)"],["youtube","YouTube","var(--yt)"],["instagram","Instagram","#ff5c8a"],["tiktok","TikTok","#25f4ee"]].map(([k,ad,c])=>({ad,c,n:int((get(TK,k)||{}).n)})).filter(x=>x.n);
+      const mx=Math.max(1,...L.map(x=>x.n));
+      spp.innerHTML=L.map(x=>`<div class="sp-bar"><span>${esc(x.ad)}</span><i style="--w:${(x.n/mx*100).toFixed(1)}%;--c:${x.c}"></i><b>${fmt(x.n)}</b></div>`).join(""); }
     H.durumNotu("istatistik",document.querySelector("#kanallar .wrap"));
   }
   try{ draw(); }catch(e){ console.warn("istatistik.js okunamadı",e); }
