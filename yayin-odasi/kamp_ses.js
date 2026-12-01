@@ -10,6 +10,8 @@
  *   ses.arayuz(eleman);                        // 🔈 düğmesi + ses kaydırıcısı
  *   ses.saatKaynagi(() => d.ortakZaman());      // ortak saat (gitar senkronu)
  *   ses.gitarKaynagi(() => d.gitarCaliyor());  // sahnede şu an gitar çalan var mı
+ *   ses.konumKaynagi((tur, o) => d.sesYakinlik(tur, o));   // yakın ses net, uzak ses kısık (kameraya göre)
+ *   Ateş çıtırtısı ve çaycıda bardak-kaşık şıngırtısı da sentez (v3).
  *   KampSes.ornek(saniye, {gitar:true}) → Promise<AudioBuffer>  // çevrimdışı örnek (test/önizleme)
  */
 (function () {
@@ -79,13 +81,16 @@
     g.dalgaFiltre = c.createBiquadFilter(); g.dalgaFiltre.type = 'lowpass'; g.dalgaFiltre.frequency.value = 260; g.dalgaFiltre.Q.value = 0.4;
     const ikinci = c.createBiquadFilter(); ikinci.type = 'lowpass'; ikinci.frequency.value = 900;
     g.dalga = c.createGain(); g.dalga.gain.value = 0.05;
-    kaynak.connect(g.dalgaFiltre).connect(ikinci).connect(g.dalga).connect(g.ana);
+    // yakınlık katmanları: kaynağın kameraya uzaklığına göre (1 = yanında)
+    const kat = () => { const k = c.createGain(); k.gain.value = 1; k.connect(g.ana); return k; };
+    g.dalgaKat = kat(); g.atesKat = kat(); g.cayKat = kat(); g.gitarKat = kat();
+    kaynak.connect(g.dalgaFiltre).connect(ikinci).connect(g.dalga).connect(g.dalgaKat);
     // çekilirken çok hafif köpük fısıltısı (dar, alçak bant; geniş hışırtı değil)
     const kb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), kd = kb.getChannelData(0); for (let i = 0; i < kd.length; i++) kd[i] = Math.random() * 2 - 1;
     const kopuk = c.createBufferSource(); kopuk.buffer = kb; kopuk.loop = true;
     const bant = c.createBiquadFilter(); bant.type = 'bandpass'; bant.frequency.value = 900; bant.Q.value = 1.2;
     g.kopuk = c.createGain(); g.kopuk.gain.value = 0;
-    kopuk.connect(bant).connect(g.kopuk).connect(g.ana);
+    kopuk.connect(bant).connect(g.kopuk).connect(g.dalgaKat);
     kaynak.start(); kopuk.start();
     // gitar zinciri: gövde rezonansı + yankı
     g.gitar = c.createGain(); g.gitar.gain.value = 0;
@@ -97,7 +102,18 @@
     const kuru = c.createGain(); kuru.gain.value = 0.8; const islak = c.createGain(); islak.gain.value = 0.28;
     const yanki = c.createConvolver(); yanki.buffer = yankiBuffer(c);
     parlak.connect(kuru).connect(g.gitar); parlak.connect(yanki).connect(islak).connect(g.gitar);
-    g.gitar.connect(g.ana);
+    g.gitar.connect(g.gitarKat);
+    // ateş: çok alçak, kısık uğultu (alev) + ayrı planlanan çıtırtılar
+    const ub = c.createBuffer(1, c.sampleRate * 3, c.sampleRate), ud = ub.getChannelData(0); let us = 0;
+    for (let i = 0; i < ud.length; i++) { us = (us + 0.02 * (Math.random() * 2 - 1)) / 1.02; ud[i] = us * 3; }
+    const ug = c.createBufferSource(); ug.buffer = ub; ug.loop = true;
+    const uf = c.createBiquadFilter(); uf.type = 'lowpass'; uf.frequency.value = 180;
+    g.ugultu = c.createGain(); g.ugultu.gain.value = 0.09;
+    ug.connect(uf).connect(g.ugultu).connect(g.atesKat); ug.start();
+    const cb = c.createBuffer(1, Math.floor(c.sampleRate * 0.03), c.sampleRate), cd = cb.getChannelData(0);
+    for (let i = 0; i < cd.length; i++) cd[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.004));
+    g.citir = cb;
+    g.citirFiltre = c.createBiquadFilter(); g.citirFiltre.type = 'highpass'; g.citirFiltre.frequency.value = 900; g.citirFiltre.connect(g.atesKat);
     g.tel = {}; for (const n of NOTALAR) if (!g.tel[n.m]) g.tel[n.m] = telBuffer(c, n.m);
     return g;
   }
@@ -116,7 +132,7 @@
       const t = ci.sonraki, darbe = 3 + (Math.random() < 0.3 ? 1 : 0);
       const o = c.createOscillator(), gg = c.createGain(), p = c.createStereoPanner ? c.createStereoPanner() : null;
       o.type = 'sine'; o.frequency.value = ci.f; gg.gain.value = 0;
-      for (let i = 0; i < darbe; i++) { const b = t + i * 0.055; gg.gain.setValueAtTime(0, b); gg.gain.linearRampToValueAtTime(0.03 * (durum.cirCarpan ?? 1), b + 0.008); gg.gain.linearRampToValueAtTime(0, b + 0.032); }
+      for (let i = 0; i < darbe; i++) { const b = t + i * 0.055; gg.gain.setValueAtTime(0, b); gg.gain.linearRampToValueAtTime(0.03 * (durum.cirCarpan ?? 1) * (durum.cirYakin ?? 1), b + 0.008); gg.gain.linearRampToValueAtTime(0, b + 0.032); }
       if (p) { p.pan.value = ci.pan; o.connect(gg).connect(p).connect(g.ana); } else o.connect(gg).connect(g.ana);
       o.start(t); o.stop(t + darbe * 0.055 + 0.05);
       ci.sonraki = t + 0.75 + Math.random() * 0.7 + (Math.random() < 0.12 ? 2.5 : 0);
@@ -132,10 +148,39 @@
         const b = t + i * 0.42, o = c.createOscillator(), gg = c.createGain(), f = c.createBiquadFilter();
         o.type = 'triangle'; f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 1.5;
         o.frequency.setValueAtTime(1650, b); o.frequency.exponentialRampToValueAtTime(980, b + 0.32);
-        gg.gain.setValueAtTime(0, b); gg.gain.linearRampToValueAtTime(0.035 * gun, b + 0.04); gg.gain.linearRampToValueAtTime(0, b + 0.34);
+        gg.gain.setValueAtTime(0, b); gg.gain.linearRampToValueAtTime(0.035 * gun * (durum.martiYakin ?? 1), b + 0.04); gg.gain.linearRampToValueAtTime(0, b + 0.34);
         o.connect(f).connect(gg).connect(g.ana); o.start(b); o.stop(b + 0.36);
       }
       durum.sonrakiMarti = t + 6 + Math.random() * 9;
+    }
+  }
+  // ateş çıtırtısı: düzensiz küçük patlamalar (bazen art arda)
+  function atesPlanla(c, g, bit, durum) {
+    if (durum.sonrakiCitir == null) durum.sonrakiCitir = c.currentTime + 0.3;
+    while (durum.sonrakiCitir < bit) {
+      const t = durum.sonrakiCitir, n = Math.random() < 0.25 ? 2 + Math.floor(Math.random() * 3) : 1;
+      for (let i = 0; i < n; i++) {
+        const s = c.createBufferSource(), v = c.createGain();
+        s.buffer = g.citir; s.playbackRate.value = 0.6 + Math.random() * 1.2; v.gain.value = 0.05 + Math.random() * 0.12;
+        s.connect(v).connect(g.citirFiltre); s.start(t + i * (0.03 + Math.random() * 0.08));
+      }
+      durum.sonrakiCitir = t + 0.12 + Math.random() * 0.6;
+    }
+  }
+  // çaycı: ince belli bardakta kaşık şıngırtısı (ara ara)
+  function cayPlanla(c, g, bit, durum) {
+    if (durum.sonrakiCay == null) durum.sonrakiCay = c.currentTime + 1.5;
+    while (durum.sonrakiCay < bit) {
+      const t = durum.sonrakiCay, n = 2 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < n; i++) {
+        const b = t + i * (0.11 + Math.random() * 0.05), f0 = 2900 + Math.random() * 500;
+        for (const [oran, v] of [[1, 0.02], [2.71, 0.008]]) {
+          const o = c.createOscillator(), gg = c.createGain(); o.type = 'sine'; o.frequency.value = f0 * oran;
+          gg.gain.setValueAtTime(0, b); gg.gain.linearRampToValueAtTime(v, b + 0.003); gg.gain.exponentialRampToValueAtTime(0.0001, b + 0.35);
+          o.connect(gg).connect(g.cayKat); o.start(b); o.stop(b + 0.37);
+        }
+      }
+      durum.sonrakiCay = t + 4 + Math.random() * 7;
     }
   }
   // ortak saatte [T0,T1) (sn) aralığına düşen notaları bağlam zamanına çevirip çal
@@ -156,7 +201,7 @@
       try { a = JSON.parse(localStorage.getItem(ANAHTAR) || '{}'); } catch (e) {}
       this.acik = !!a.acik; this.sev = a.seviye ?? 0.5;
       this.ctx = null; this.dinleyiciler = [];
-      this._saat = () => Date.now(); this._gitar = () => false; this._gun = () => null;
+      this._saat = () => Date.now(); this._gitar = () => false; this._gun = () => null; this._konum = null;
       document.addEventListener('visibilitychange', () => {
         if (!this.ctx) return;
         if (document.hidden) this.ctx.suspend(); else if (this.acik) { this.ctx.resume(); this._gitarSon = null; }
@@ -170,13 +215,17 @@
     gitarKaynagi(f) { this._gitar = f; }
     /** d.gunDurumu() bağlanır: gece cırcır, gündüz martı */
     gunKaynagi(f) { this._gun = f; }
-    /** kedi miyavı (ambiyans açıksa) */
-    miyav() {
+    /** (tur, o) => 0..1 yakınlık (d.sesYakinlik). Bağlanmazsa her ses tam düzeyde. */
+    konumKaynagi(f) { this._konum = f; }
+    _yakin(tur, o) { if (!this._konum) return 1; try { const v = +this._konum(tur, o); return isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; } catch (e) { return 1; } }
+    /** kedi miyavı (ambiyans açıksa); kd verilirse kediye yakınlığa göre */
+    miyav(kd) {
       const c = this.ctx; if (!c || !this.acik || c.state !== 'running') return;
+      const yk = this._yakin('miyav', kd); if (yk < 0.03) return;
       const t = c.currentTime + 0.02, o = c.createOscillator(), f = c.createBiquadFilter(), gg = c.createGain();
       o.type = 'sawtooth'; f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = 2.5;
       o.frequency.setValueAtTime(480, t); o.frequency.linearRampToValueAtTime(760, t + 0.22); o.frequency.linearRampToValueAtTime(430, t + 0.6);
-      gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(0.05, t + 0.06); gg.gain.linearRampToValueAtTime(0, t + 0.62);
+      gg.gain.setValueAtTime(0, t); gg.gain.linearRampToValueAtTime(0.05 * yk, t + 0.06); gg.gain.linearRampToValueAtTime(0, t + 0.62);
       o.connect(f).connect(gg).connect(this.g.ana); o.start(t); o.stop(t + 0.65);
     }
 
@@ -197,8 +246,17 @@
       let gd = null; try { gd = this._gun(); } catch (e) {}
       this.durum.cirCarpan = gd ? Math.min(1, gd.gece * 1.3) : 1;   // cırcır geceleri
       this.durum.gunCarpan = gd ? gd.isik : 0;                      // martı gündüzleri
+      // yakınlık: kameranın baktığı yere göre katmanları yumuşakça ayarla
+      const ct = c.currentTime;
+      this.g.atesKat.gain.setTargetAtTime(this._yakin('ates'), ct, 0.35);
+      this.g.gitarKat.gain.setTargetAtTime(Math.max(0.12, this._yakin('gitar')), ct, 0.35);
+      this.g.cayKat.gain.setTargetAtTime(this._yakin('cay'), ct, 0.35);
+      this.g.dalgaKat.gain.setTargetAtTime(0.35 + 0.65 * this._yakin('dalga'), ct, 0.5);
+      this.durum.cirYakin = this._yakin('cir'); this.durum.martiYakin = this._yakin('marti');
       cirPlanla(c, this.g, bit, this.durum);
       martiPlanla(c, this.g, bit, this.durum);
+      if (this.g.atesKat.gain.value > 0.02 || this._yakin('ates') > 0.02) atesPlanla(c, this.g, bit, this.durum); else this.durum.sonrakiCitir = null;
+      if (this._yakin('cay') > 0.04) cayPlanla(c, this.g, bit, this.durum); else this.durum.sonrakiCay = null;
       // gitar: sahnede çalan varsa ortak saate kilitli çal, yoksa yavaşça sus
       let calar = false; try { calar = !!this._gitar(); } catch (e) {}
       this.g.gitar.gain.setTargetAtTime(calar ? 0.55 : 0, c.currentTime, calar ? 0.6 : 1.2);
@@ -232,7 +290,7 @@
       const b = document.createElement('button'); b.className = 'btn'; b.type = 'button';
       const k = document.createElement('input'); k.type = 'range'; k.min = 0; k.max = 100; k.value = Math.round(this.sev * 100);
       k.setAttribute('aria-label', 'Ambiyans ses düzeyi'); k.style.cssText = 'width:110px;accent-color:#36e5d3';
-      const yenile = () => { b.textContent = this.acik ? '🔊 Dalga + cırcır (+ gitar)' : '🔈 Ambiyans sesi'; b.setAttribute('aria-pressed', this.acik); k.disabled = !this.acik; k.style.opacity = this.acik ? 1 : 0.4; };
+      const yenile = () => { b.textContent = this.acik ? '🔊 Kamp sesi açık' : '🔈 Kamp sesi'; b.setAttribute('aria-pressed', this.acik); k.disabled = !this.acik; k.style.opacity = this.acik ? 1 : 0.4; };
       b.onclick = () => { this.acik ? this.kapat() : this.ac(); };
       k.oninput = () => this.seviye(k.value / 100);
       this.dinleyiciler.push(yenile); yenile();

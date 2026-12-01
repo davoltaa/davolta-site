@@ -8,7 +8,7 @@
  *   İskelenin ucundan ayrı bir "İSKELE" sahnesine geçilir (balık tutma alanı). Kişi istediği an görünüm değiştirir.
  *
  * Kamera: fare tekerleği = yakınlaş/uzaklaş, sürükle = gez, telefonda iki parmak = yakınlaş. Sol üstte Kamp/İskele düğmesi.
- *   Seçenekler: kamera:false (tekerlek/sürükleme/±yok, sayfa kayar) · yakinlik: 1 (açılışta css px / dünya px; yoksa otomatik)
+ *   Seçenekler: kamera:false (tekerlek/sürükleme/±yok, sayfa kayar) · yakinlik: 2 (açılışta css px / dünya px; yoksa 2 = ateş başı yakın)
  *   d.gorunum('kamp'|'iskele') · d.kameraOdakla(x, y)
  * Gün döngüsü: Türkiye saatine göre gece / şafak / gündüz / akşam (hava durumu yok). d.gunDurumu() → { saat, faz, gece, isik }.
  *   Test: d.saatZorla = 21.5 (saat, ondalıklı) · null → gerçek saat.
@@ -34,7 +34,7 @@
   const ALT = 738;                                    // iskele sahnesindeki alt tahta yol
   const GIRIS = { x: IX + 380, y: 744 };              // iskele sahnesine giriş noktası
   const KOLLAR = [{ x: IX + 220, ty: 250 }, { x: IX + 540, ty: 250 }];   // iskele kolları (dikey) + üstte T
-  const ETKINLIK_MS = 60000, YURUYUS_MS = 9000, SOSYAL_MS = 60000, KEDI_MS = 12000;
+  const ETKINLIK_MS = 60000, YURUYUS_MS = 9000, SOSYAL_MS = 60000, KEDI_MS = 20000, KEDI_HIZ = 20, KEDI_ALAN = 230;   // kedi: dünya px/sn (insan ~29), dolaşma yarıçapı
 
   // ---------------------------------------------------------------- yardımcılar (dunya.js ile aynı hash)
   function hashSayi(metin) {
@@ -120,11 +120,11 @@
 
   // kedi türleri
   const KEDILER = [
-    { id: 'pamuk', g: '#f4f2ec', k: '#cfcac0', goz: '#6cc4ff' },
-    { id: 'kara', g: '#2a2730', k: '#18161c', goz: '#ffd23f' },
-    { id: 'tekir', g: '#e3923c', k: '#b96a24', desen: 'serit', d: '#97521a', goz: '#7bf04a' },
-    { id: 'duman', g: '#8d96a6', k: '#6a7282', goz: '#ffd23f' },
-    { id: 'uc_renk', g: '#f2efe6', k: '#d0c8b8', desen: 'yama', d: ['#e3923c', '#2a2622'], goz: '#7bf04a' },
+    { id: 'pamuk', g: '#f4f2ec', k: '#cfcac0', goz: '#6cc4ff', ev: { x: 200, y: 330 } },
+    { id: 'kara', g: '#2a2730', k: '#18161c', goz: '#ffd23f', ev: { x: 590, y: 330 } },
+    { id: 'tekir', g: '#e3923c', k: '#b96a24', desen: 'serit', d: '#97521a', goz: '#7bf04a', ev: { x: 240, y: 460 } },
+    { id: 'duman', g: '#8d96a6', k: '#6a7282', goz: '#ffd23f', ev: { x: 990, y: 340 } },
+    { id: 'uc_renk', g: '#f2efe6', k: '#d0c8b8', desen: 'yama', d: ['#e3923c', '#2a2622'], goz: '#7bf04a', ev: { x: 820, y: 560 } },
     { id: 'smokin', g: '#25262d', k: '#16171b', desen: 'smokin', d: '#f2f2ee', goz: '#7bf04a', iskele: true },
   ];
 
@@ -165,19 +165,18 @@
     _bolgeSinir() { return this.kam.bolge === 'iskele' ? [IX, TW] : [0, DW]; }
     // dar/dikey ekran (telefon): olabildiğince geniş aç
     _dar() { return this.c.clientWidth < 640 || this.c.height > this.c.width * 1.05; }
-    // açılışta bakılacak yer: iskelede balık tutanların ortası, kampta ateş + meydan
+    // açılışta bakılacak yer: iskelede balık tutanların ortası, kampta ateşin başı (samimi, yakın açılış)
     _odak(bolge) {
       if (bolge === 'iskele') {
         let sx = 0, sy = 0, n = 0; for (const k of this.kisiler.values()) if (k.x > IX) { sx += k.x; sy += k.serit; n++; }
         return n ? { x: sx / n, y: sy / n } : { x: IX + IW / 2, y: 450 };
       }
-      return this._dar() ? { x: 360, y: 400 } : { x: 600, y: 360 };
+      return { x: ATES.x, y: ATES.y - 4 };
     }
     _kameraVarsayilan(ilk) {
       const k = this.kam, zmin = this._zMin();
-      // masaüstünde tüm genişlik, telefonda en geniş görünüm (ateş ve insanlar birlikte görünsün)
-      const z = this.yakinlik != null ? sinir(this.yakinlik * (this.dpr || 1), zmin, this._zMax())
-        : this._dar() ? zmin : Math.max(zmin, Math.min(this._zMax(), 1.25 * (this.dpr || 1)));
+      // açılış: ateş başında yakın (yaklaşık 2×), karakterlerin yüzü ve kıyafeti seçilsin; tekerlek / iki parmakla uzaklaşınca harita yine tümüyle görünür
+      const z = sinir((this.yakinlik != null ? this.yakinlik : 2) * (this.dpr || 1), zmin, this._zMax());
       if (ilk || !k.z) { k.z = z; const m = this._odak(k.bolge); k.x = m.x - this.c.width / z / 2; k.y = m.y - this.c.height / z / 2; k.ayarli = true; }
       else k.z = sinir(k.z, zmin, this._zMax());
     }
@@ -372,7 +371,7 @@
       const r = tohum(k.id + ':e:' + dilim);
       let tur;
       if (this.ekranDurum.canli && tohum(k.id + ':s:' + dilim) < 0.42) tur = 'izle';
-      else tur = r < 0.27 ? 'kafe' : r < 0.43 ? 'sahil' : r < 0.6 ? 'ates' : r < 0.64 ? 'gitar' : 'yuru';
+      else tur = r < 0.22 ? 'kafe' : r < 0.34 ? 'sahil' : r < 0.62 ? 'ates' : r < 0.67 ? 'gitar' : 'yuru';   // ateş başı kampın kalbi (samimiyet)
       return { tur, bas, tercih: tohum(k.id + ':k:' + dilim), dilim };
     }
 
@@ -509,6 +508,25 @@
     }
     gitarCaliyor() { for (const k of this.kisiler.values()) if (k.durum === 'izle' && this._koltukTur(k) === 'gitar') return true; return false; }
     kediDinle(fn) { this._kediDinleyici.push(fn); }
+    /** Ses yakınlığı (0..1): kameranın baktığı yere ve zoom'a göre. Yakın ses net, uzak ses kısık.
+     *  tur: 'ates' | 'gitar' | 'cay' | 'dalga' | 'marti' | 'cir' | 'miyav' (o = kedi {x,y}) */
+    sesYakinlik(tur, o) {
+      const k = this.kam; if (!k || !k.z || !this.c.width) return 1;
+      const vw = this.c.width / k.z, vh = this.c.height / k.z, cx = k.x + vw / 2, cy = k.y + vh / 2;
+      const zc = k.z / (this.dpr || 1), zoom = 0.45 + 0.55 * sinir((zc - 0.4) / 1.6, 0, 1);   // uzaklaşınca her şey biraz kısılır
+      const ref = 120 + 0.35 * vw, yak = (x, y) => 1 / (1 + (Math.hypot(x - cx, y - cy) / ref) ** 2);
+      const iskelede = cx > IX;
+      let f;
+      switch (tur) {
+        case 'ates': f = iskelede ? 0 : yak(ATES.x, ATES.y); break;
+        case 'gitar': f = iskelede ? 0 : yak(ATES.x - 62, ATES.y - 22); break;
+        case 'cay': f = iskelede ? 0 : yak(990, 190); break;
+        case 'dalga': case 'marti': f = iskelede ? 1 : yak(cx, Math.max(cy, DENIZ + 20)); if (tur === 'marti') f = 0.35 + 0.65 * f; break;
+        case 'miyav': f = o ? yak(o.x, o.y) : 0.5; break;
+        default: f = 1;   // cırcır her yerde
+      }
+      return sinir(f * zoom, 0, 1);
+    }
 
     // ================================================================ gün döngüsü (Türkiye saati)
     gunDurumu(T = this.ortakZaman()) {
@@ -1171,25 +1189,44 @@
     // ================================================================ kediler (ortak saatle dolaşır)
     _kediNokta(kd, seg) {
       const R = tohumUret('kedi:' + kd.id + ':' + seg), r = R();
-      if (kd.iskele) return { x: KOLLAR[0].x + 2, y: Math.round(290 + R() * (ALT - 290)) };   // hep aynı kolun üstünde (suya basmasın)
-      if (r < 0.34 && this.masalar.length) { const m = this.masalar[Math.floor(R() * this.masalar.length)], i = R() < 0.5 ? 0 : 1, s = this.koltuklar[m.koltuklar[i]]; return { x: s.x + (i ? 6 : -6), y: s.serit + 3, masa: m.koltuklar[i] }; }
-      if (r < 0.56) { const ids = [...this.kisiler.keys()].sort(); if (ids.length) return { kisi: ids[Math.floor(R() * ids.length)] }; }
-      return this._rastgeleNokta(R);
+      if (kd.iskele) return { x: KOLLAR[0].x + 2, y: Math.round(420 + R() * (ALT - 420)) };   // hep aynı kolun üstünde (suya basmasın)
+      // her kedinin bir mahallesi var (ev çevresi): hedefler hep yakın, kedi yürüyerek gider, koşmaz
+      const ev = kd.ev || MEYDAN, yakin = (x, y) => Math.hypot(x - ev.x, y - ev.y) < KEDI_ALAN;
+      const masalar = this.masalar.filter(m => yakin(m.x, m.y));
+      if (r < 0.3 && masalar.length) { const m = masalar[Math.floor(R() * masalar.length)], i = R() < 0.5 ? 0 : 1, s = this.koltuklar[m.koltuklar[i]]; return { x: s.x + (i ? 6 : -6), y: s.serit + 3, masa: m.koltuklar[i] }; }
+      if (r < 0.62) { const ids = [...this.kisiler.keys()].sort().filter(id => { const k = this.kisiler.get(id); return k && yakin(k.x, k.serit); }); if (ids.length) return { kisi: ids[Math.floor(R() * ids.length)] }; }
+      for (let i = 0; i < 10; i++) { const n = this._rastgeleNokta(R); if (yakin(n.x, n.y)) return n; }
+      return { x: ev.x, y: ev.y };
     }
     _kediGuncelle(now) {
       const T = this.ortakZaman(), liste = [];
       this.kediler = this.kediler || KEDILER.map((kd, i) => ({ ...kd, faz: i * 2300, x: 0, y: 0, poz: 'yuru', yon: 1 }));
       for (const kd of this.kediler) {
-        const tt = T + kd.faz, seg = Math.floor(tt / KEDI_MS), p = (tt - seg * KEDI_MS) / KEDI_MS;
-        const coz = n => { if (n.kisi) { const k = this.kisiler.get(n.kisi); if (k && !this._kediYasak(k)) return { x: k.x + 9, y: k.serit + 2, kisi: k }; return this._rastgeleNokta(tohumUret('kd2:' + kd.id + seg)); } return n; };
-        const a = coz(this._kediNokta(kd, seg - 1)), b = coz(this._kediNokta(kd, seg));
-        const yuru = Math.min(1, p / 0.5), e = yuru * yuru * (3 - 2 * yuru);
-        kd.x = a.x + (b.x - a.x) * e; kd.y = a.y + (b.y - a.y) * e; kd.yon = b.x >= a.x ? 1 : -1;
-        kd.poz = p < 0.5 ? 'yuru' : 'otur'; kd.olay = null;
-        if (p >= 0.5) {
-          if (b.masa != null) { const s = this.koltuklar[b.masa]; if (s && s.dolu) { kd.poz = 'ye'; kd.olay = { tur: 'mama', kisi: this.kisiler.get(s.dolu), t: (p - 0.5) * KEDI_MS }; } else kd.poz = 'yat'; }
-          else if (b.kisi) { kd.poz = 'otur'; kd.olay = { tur: 'sev', kisi: b.kisi, t: (p - 0.5) * KEDI_MS }; kd.yon = b.kisi.x > kd.x ? 1 : -1; }
-          else if (p > 0.75) kd.poz = 'yat';
+        const tt = T + kd.faz, seg = Math.floor(tt / KEDI_MS), ms = tt - seg * KEDI_MS;
+        const coz = n => { if (!n.kisi) return n; const k = this.kisiler.get(n.kisi); return k && !this._kediYasak(k) ? { x: k.x + 9, y: k.serit + 2, kisi: k } : null; };
+        // hedef segment başında bir kez seçilir (sonradan kişi listesi değişse de kedi sıçramaz)
+        if (kd._seg !== seg) {
+          if (kd._seg == null) {   // ilk kare: önceki durağa koy, bu segmentte yürüdüğü kadar ilerlet
+            const a = coz(this._kediNokta(kd, seg - 1)) || this._rastgeleNokta(tohumUret('kd2:' + kd.id + seg)); kd.x = a.x; kd.y = a.y; kd._ilk = ms;
+          }
+          kd._seg = seg; kd._hedef = this._kediNokta(kd, seg); kd._sabit = null; kd._varis = null;
+        }
+        let b = coz(kd._hedef);
+        if (b) kd._sabit = { x: b.x, y: b.y }; else b = kd._sabit || { x: kd.x, y: kd.y };   // kişi gittiyse son yerinde kalır
+        // sabit, sakin yürüyüş: kare başına en çok KEDI_HIZ (px/sn); varınca oturur / sevilir / yemek bekler / yatar
+        const dt = kd._ilk != null ? kd._ilk : kd._son != null ? Math.min(1000, Math.max(0, now - kd._son)) : 0; kd._ilk = null; kd._son = now;
+        const dx = b.x - kd.x, dy = b.y - kd.y, uz = Math.hypot(dx, dy), adim = KEDI_HIZ * dt / 1000;
+        kd.olay = null;
+        if (kd._varis != null && uz < 14) { /* vardı; kişi azıcık kıpırdadıysa yerinde kalsın */ }
+        else if (uz > Math.max(0.5, adim)) { kd.x += dx / uz * adim; kd.y += dy / uz * adim; kd.yon = dx >= 0 ? 1 : -1; kd.poz = 'yuru'; kd._varis = kd._varis != null && uz < 14 ? kd._varis : null; }
+        else { kd.x = b.x; kd.y = b.y; }
+        if (kd._varis == null && uz <= Math.max(0.5, adim)) kd._varis = ms;
+        if (kd._varis != null) {
+          const t = Math.max(0, ms - kd._varis), h = kd._hedef;
+          kd.poz = 'otur';
+          if (h.masa != null) { const s = this.koltuklar[h.masa]; if (s && s.dolu) { kd.poz = 'ye'; kd.olay = { tur: 'mama', kisi: this.kisiler.get(s.dolu), t }; } else kd.poz = 'yat'; }
+          else if (b.kisi) { kd.olay = { tur: 'sev', kisi: b.kisi, t }; kd.yon = b.kisi.x > kd.x ? 1 : -1; }
+          else if (t > (KEDI_MS - kd._varis) * 0.45) kd.poz = 'yat';
           if (kd.olay && kd._miyavSeg !== seg) { kd._miyavSeg = seg; const g = this._ga; if (g && kd.x > g.x0 && kd.x < g.x1 && kd.y > g.y0 && kd.y < g.y1) this._kediDinleyici.forEach(f => { try { f(kd); } catch (x) {} }); }
           if (kd.olay && kd.olay.tur === 'sev' && kd.olay.kisi) kd.olay.kisi._sevT = now;
         }
@@ -1203,7 +1240,7 @@
       const X = dx => yon > 0 ? x + dx : x - dx - 1;
       const R = (dx, dy, w, h, col) => { c.fillStyle = col; const xx = yon > 0 ? x + dx : x - dx - w; c.fillRect(xx, y + dy, w, h); };
       c.fillStyle = 'rgba(20,30,20,.22)'; c.beginPath(); c.ellipse(x, y + 1, 6, 1.5, 0, 0, Math.PI * 2); c.fill();
-      const ad = az ? 0 : Math.floor(now / 160) % 2, kuyruk = az ? 0 : Math.round(Math.sin(now / 300) * 1);
+      const ad = az ? 0 : Math.floor(now / 220) % 2, kuyruk = az ? 0 : Math.round(Math.sin(now / 300) * 1);
       if (kd.poz === 'yuru') {
         R(-5, -6, 9, 4, kd.g); R(-5, -3, 9, 1, kd.k);
         R(-4, -2, 1, 2 - ad, kd.k); R(-2, -2, 1, 1 + ad, kd.g); R(1, -2, 1, 2 - ad, kd.k); R(3, -2, 1, 1 + ad, kd.g);

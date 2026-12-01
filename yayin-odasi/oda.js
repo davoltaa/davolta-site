@@ -85,7 +85,7 @@
     await saatAl();
     const [atlas, efekt] = await Promise.all([resim("yayin-odasi/sprites/karakterler.png"), resim("yayin-odasi/sprites/efektler.png")]);
     const Sinif = ((TAM || anaV3) && window.KampDunyasi) || window.YayinSahnesi;
-    const sec = { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false, tema: TEMA || (TAM || anaV3 ? "v3" : null), ...(anaV3 ? { kamera: false, yakinlik: matchMedia("(max-width: 700px)").matches ? 0.5 : 0.7, fpsMax: HAFIF ? 15 : 24 } : {}), saatFarki: SAAT_FARK };
+    const sec = { meta: window.YO_META, atlas, efekt, adlar: true, aktifIsaret: false, tema: TEMA || (TAM || anaV3 ? "v3" : null), ...(anaV3 ? { kamera: false, yakinlik: matchMedia("(max-width: 700px)").matches ? 1.7 : 2.4, fpsMax: HAFIF ? 15 : 24 } : {}), saatFarki: SAAT_FARK };
     // Kamp sayfası varsayılanı büyük kamp v3 (eskisi: ?tema=v1 / ?tema=v2). Tema fabrikası (?tema=v2 ve dunya_v2.js yüklüyse v2, değilse v1). Ana sayfa küçük sahne.
     sahne = (TAM || anaV3) && window.KampDunyasi && typeof window.KampDunyasi.yeni === "function" ? window.KampDunyasi.yeni(document.getElementById("yoSahne"), sec) : new Sinif(document.getElementById("yoSahne"), sec);
     // Ambiyans sesi (WebAudio, dosya yok; varsayılan kapalı): sadece kamp sayfasında
@@ -95,7 +95,9 @@
       if (typeof ses.saatKaynagi === "function" && typeof sahne.ortakZaman === "function") ses.saatKaynagi(() => sahne.ortakZaman());
       if (typeof ses.gitarKaynagi === "function" && typeof sahne.gitarCaliyor === "function") ses.gitarKaynagi(() => sahne.gitarCaliyor());
       if (typeof ses.gunKaynagi === "function" && typeof sahne.gunDurumu === "function") ses.gunKaynagi(() => sahne.gunDurumu());
-      if (typeof sahne.kediDinle === "function" && typeof ses.miyav === "function") sahne.kediDinle(() => ses.miyav());
+      if (typeof sahne.kediDinle === "function" && typeof ses.miyav === "function") sahne.kediDinle((kd) => ses.miyav(kd));
+      // Yakındaki sesler öne çıkar: kameranın baktığı yere ve zoom'a göre (ateş, gitar, çaycı, dalga, martı, miyav)
+      if (typeof sahne.sesYakinlik === "function" && typeof ses.konumKaynagi === "function") ses.konumKaynagi((t, o) => sahne.sesYakinlik(t, o));
     } catch (e) {} }
     window.YO_SAHNE = sahne;
     if (anaV3) {
