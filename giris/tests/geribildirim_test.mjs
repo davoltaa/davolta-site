@@ -31,6 +31,8 @@ ok(j.ok && r1.mesaj === "Balık çok az çıkıyor" && r1.konu === "kamp" && r1.
 ok(!/1\.1\.1\.1/.test(JSON.stringify(r1)), "ham IP tutulmadı");
 j = await ist(env, "ali", "/geribildirim", { konu: "hack", mesaj: "Site güzel olmuş" }); const r2 = db.prepare("SELECT * FROM geribildirim ORDER BY id DESC").get();
 ok(j.ok && r2.ad === "Ali" && r2.konu === "diger", "girişliyse Kick adı eklendi, bilinmeyen konu → diger");
+j = await ist(env, null, "/geribildirim", { konu: "hata", mesaj: "İsimsiz hata bildirimi" }); const r3 = db.prepare("SELECT * FROM geribildirim ORDER BY id DESC").get();
+ok(j.ok && r3.konu === "hata" && r3.uid === null && r3.ad === null, "isimsiz (Authorization yok): kimlik/ad kaydedilmedi, konu hata");
 j = await ist(env, null, "/geribildirim", { konu: "site", mesaj: "x".repeat(5000) }); ok(j.s === 413, "4 KB üstü gövde reddedildi");
 j = await ist(env, null, "/geribildirim", { konu: "site", mesaj: "y".repeat(1500) }); ok(j.ok && db.prepare("SELECT length(mesaj) l FROM geribildirim ORDER BY id DESC").get().l === GB.maks, "1000 karaktere kırpıldı");
 j = await ist(env, null, "/geribildirim", { mesaj: "a" }); ok(!j.ok && j.err === "kisa", "çok kısa reddedildi");

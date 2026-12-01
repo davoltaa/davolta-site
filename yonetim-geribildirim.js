@@ -4,7 +4,7 @@
   const API = "https://davolta-giris.davolta.workers.dev";
   const G = () => window.DV_GIRIS, app = document.getElementById("app"); if (!app) return;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const KON = { site: "🌐 Site", kamp: "🏕️ Kamp", diger: "💬 Diğer" };
+  const KON = { oneri: "💡 Öneri", gorus: "💬 Görüş", hata: "🐞 Hata", site: "🌐 Site", kamp: "🏕️ Kamp", diger: "💬 Diğer" };
   let L = null, dc = false, filtre = "yeni", hata = "";
   const kart = document.createElement("section"); kart.className = "card"; kart.id = "ytGb";
   const istek = async (yol, govde) => {

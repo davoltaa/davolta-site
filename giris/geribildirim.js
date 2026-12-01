@@ -1,10 +1,11 @@
 // Geri bildirim: sitedeki ve kamptaki "💬 Geri bildirim" formundan gelen mesajlar.
-//   POST /geribildirim {konu: site|kamp|diger, mesaj ≤1000, sayfa?, gen?, web(tuzak)}  (girişsiz de olur; giriş varsa Kick adı eklenir)
+// İsimsiz: istemci Authorization göndermez → kimlik/ad hiç kaydedilmez (sınır yine IP özetiyle).
+//   POST /geribildirim {konu: oneri|gorus|hata (eski: site|kamp|diger), mesaj ≤1000, sayfa?, gen?, web(tuzak)}  (girişsiz de olur; giriş varsa Kick adı eklenir)
 //   GET  /geribildirim/liste            (yönetici) → son 200 mesaj
 //   POST /geribildirim/okundu {id, okundu}  · /geribildirim/sil {id}   (yönetici)
 // Sınır: IP (tuzlu özet, ham IP tutulmaz) ve kişi başı saatte 5. Gövde ≤4 KB. Metin temizlenir.
 // Discord: DISCORD_GERIBILDIRIM_WEBHOOK secret'ı varsa oraya da gider (hiçbir etiket/ping çalışmaz). Yoksa sadece D1 + panel.
-export const GB = { maks: 1000, saatlik: 5, govde: 4096, konular: ["site", "kamp", "diger"] };
+export const GB = { maks: 1000, saatlik: 5, govde: 4096, konular: ["oneri", "gorus", "hata", "site", "kamp", "diger"] };
 
 const json = (d, cors, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors } });
 
@@ -19,8 +20,8 @@ async function ozet(metin, tuz) {
 // Discord'da ping/etiket ve link önizlemesi çalışmasın
 export function discordGovde(k) {
   const etkisiz = (s) => String(s).replace(/@/g, "@​").replace(/<(#|@|:)/g, "<​$1").replace(/https?:\/\//gi, (m) => m.replace("://", ":​//"));
-  const KON = { site: "🌐 Site", kamp: "🏕️ Kamp", diger: "💬 Diğer" };
-  const ust = `**${KON[k.konu] || k.konu}** · ${k.ad ? "Kick: " + etkisiz(k.ad) : "girişsiz"}${k.sayfa ? " · " + etkisiz(k.sayfa) : ""}${k.gen ? " · " + k.gen + "px" : ""}`;
+  const KON = { oneri: "💡 Öneri", gorus: "💬 Görüş", hata: "🐞 Hata", site: "🌐 Site", kamp: "🏕️ Kamp", diger: "💬 Diğer" };
+  const ust = `**${KON[k.konu] || k.konu}** · ${k.ad ? "Kick: " + etkisiz(k.ad) : "İsimsiz"}${k.sayfa ? " · " + etkisiz(k.sayfa) : ""}${k.gen ? " · " + k.gen + "px" : ""}`;
   return { content: (ust + "\n" + etkisiz(k.mesaj)).slice(0, 1900), allowed_mentions: { parse: [] }, flags: 4 }; // 4 = SUPPRESS_EMBEDS
 }
 
