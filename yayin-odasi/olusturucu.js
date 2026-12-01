@@ -47,6 +47,7 @@ const SEKMELER = [
   { id: 'boyun', ad: 'Boyun', alan: 'boyun', renkler: [['boyunR', 'Renk', ['#ffc83d', '#d9dbe6', '#d8384c', '#36e5d3', '#3a6ff0', '#16131c']]] },
   { id: 'sirt', ad: 'Sırt', alan: 'sirt', renkler: [['sirtR', 'Renk', YK.PALET.kiyafet]] },
   { id: 'el', ad: 'Elde', alan: 'el', aciklama: 'Asa, kılıç, kepçe… Elinde ne taşısın?' },
+  { id: 'silah', ad: '⚔ Düello', alan: 'silah', aciklama: 'Düello silahın. Kampta görünmez, sadece düelloda eline alırsın. Güç vermez, tamamen şekil 😄' },
 ];
 let aktif = new URLSearchParams(location.search).get('sekme') || localStorage.getItem('yo_sekme') || 'set';
 const sekmeDiv = document.getElementById('sekmeler'), panel = document.getElementById('panel');
@@ -104,10 +105,12 @@ function panelKur() {
       b.onclick = () => {
         if (!acikMi(s.alan, id)) { const od = odulMetni(s.alan, id); bildir(od ? '🏆 Ödül: ' + od + ' verilir, satılmaz' : '🔒 Kilitli: DavCoin dükkânından ya da rozetle açılır'); return; }
         degistir({ [s.alan]: id });
+        if (s.alan === 'silah') animSec('duello');
       };
       d.append(b);
       yenileyiciler.push(() => {
-        kucukResim(c, { ...g, [s.alan]: id }, s.alan === 'el' ? YK.ANIM.sevin[1] : {});
+        if (s.alan === 'silah') { const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); YK.kare({ ...g, silah: id }, YK.DUELLO.zafer).yaz(x, Math.floor((c.width - 56) / 2), c.height - 32); }
+        else kucukResim(c, { ...g, [s.alan]: id }, s.alan === 'el' ? YK.ANIM.sevin[1] : {});
         b.setAttribute('aria-pressed', g[s.alan] === id);
         const kl = kilitliMi(s.alan, id), ac = acikMi(s.alan, id);
         b.classList.toggle('kilitli', kl); b.classList.toggle('kapali', kl && !ac); b.classList.toggle('acildi', kl && ac);
@@ -179,11 +182,12 @@ document.getElementById('bKaydet').onclick = () => (window.YO_KAYDET ? window.YO
 document.getElementById('bKopya').onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(g)); bildir('Kopyalandı'); } catch {} };
 
 // animasyon düğmeleri
-const AD = { bekle: 'Bekle', yuru: 'Yürü', sevin: 'Zıpla', uyu: 'Uyu', tekayak: 'Mola' };
+const AD = { bekle: 'Bekle', yuru: 'Yürü', sevin: 'Zıpla', uyu: 'Uyu', tekayak: 'Mola', duello: '⚔ Düello' };
 const animDiv = document.getElementById('animDugme');
+function animSec(id) { anim = id; [...animDiv.children].forEach(x => x.classList.toggle('aktif', x.dataset.a === id)); }
 Object.entries(AD).forEach(([id, yazi]) => {
   const b = document.createElement('button'); b.className = 'btn' + (id === anim ? ' aktif' : ''); b.textContent = yazi; b.dataset.a = id;
-  b.onclick = () => { anim = id; [...animDiv.children].forEach(x => x.classList.toggle('aktif', x.dataset.a === id)); };
+  b.onclick = () => animSec(id);
   animDiv.append(b);
 });
 const yb = document.createElement('button'); yb.className = 'btn'; yb.textContent = '↔'; yb.title = 'Yön çevir'; yb.onclick = () => yon *= -1; animDiv.append(yb);
@@ -207,6 +211,15 @@ function sahneCiz(now) {
   c.fillStyle = isik; c.fillRect(0, 30, 80, 60);
   if (efekt.complete && efekt.naturalWidth && window.YO_META) { const e = YO_META.efekt.ates, f = azHareket ? 0 : Math.floor(now / 140) % e.n; c.drawImage(efekt, e.x + f * e.w, e.y, e.w, e.h, 6, 50, e.w, e.h); }
   if (!sheetC) return;
+  if (anim === 'duello') {   // gösteri: hazır → kaldır → vur → hazır → zafer
+    const D = ['hazir', 'hazir2', 'hazir', 'kaldir', 'vur', 'vur', 'hazir', 'hazir2', 'zafer', 'zafer2', 'zafer', 'zafer2'];
+    const ad = azHareket ? 'zafer' : D[Math.floor(now / 230) % D.length], i = YK.DUELLO_SIRA.indexOf(ad), dc = YK.duelloSheet(g);
+    const x = 58, y = 80 - 31;
+    c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(x + 9, 80, 14, 2);
+    c.save(); if (yon < 0) { c.translate(x + 44, y); c.scale(-1, 1); c.drawImage(dc, i * 56, 0, 56, 32, 0, 0, 56, 32); }
+    else c.drawImage(dc, i * 56, 0, 56, 32, x - 12, y, 56, 32);
+    c.restore(); return;
+  }
   const a = anim, n = YK.ANIM[a].length;
   const fr = azHareket ? 0 : Math.floor(now / HIZ[a]) % n;
   const dy = a === 'sevin' && !azHareket ? YK.SEVIN_DY[fr] : 0;

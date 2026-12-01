@@ -64,6 +64,7 @@ ${g}
 <script src="yayin-odasi/olusturucu.js"></script>
 <script src="yayin-odasi/kayit.js"></script>
 <script src="yayin-odasi/dukkan.js"></script>
+<script src="karakter-kart.js"></script>
 </body>
 </html>
 `;

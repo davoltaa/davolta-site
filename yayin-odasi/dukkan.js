@@ -22,7 +22,11 @@ details.dk-ac>summary{cursor:pointer;font-family:var(--piksel);margin-top:10px;c
   function resim(parcalar) {
     const g = { ...(window.YO_EDITOR ? window.YO_EDITOR.al() : YK.VARSAYILAN) };
     parcalar.forEach((p) => { const [a, i] = p.split(":"); g[a] = i; });
-    const c = document.createElement("canvas"); c.width = 32; c.height = 32; YK.kare(g, YK.ANIM.bekle[0]).yaz(c.getContext("2d"), 0, 0); return c;
+    const c = document.createElement("canvas"); c.width = 32; c.height = 32;
+    // düello silahı kampta görünmez: dükkânda silahı elinde (zafer pozu, 56 geniş karenin ortası) göster
+    if (parcalar.some((p) => p.startsWith("silah:")) && YK.DUELLO) YK.kare(g, YK.DUELLO.zafer).yaz(c.getContext("2d"), -12, 0);
+    else YK.kare(g, YK.ANIM.bekle[0]).yaz(c.getContext("2d"), 0, 0);
+    return c;
   }
   let V = null;
   async function yukle() {

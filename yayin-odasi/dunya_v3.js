@@ -61,6 +61,7 @@
     N: '101111111111101', O: '010101101101010', P: '110101110100100', R: '110101110101101', S: '011100010001110', Ş: '011100010001110',
     T: '111010010010010', U: '101101101101111', V: '101101101101010', Y: '101101010010010', ' ': '000000000000000',
     '→': '000001111001000', '0': '111101101101111', '1': '010110010010111', '2': '111001111100111', '3': '111001111001111',
+    '!': '010010010000010', '+': '000010111010000', 'G': '011100101101011', 'Ü': '101000101101111', 'Z': '111001010100111',
     '4': '101101111001001', '5': '111100111001111', '6': '111100111101111', '7': '111001010010010', '8': '111101111101111', '9': '111101111001111',
   };
   function yaz(g, s, x, y, renk) {
@@ -597,6 +598,7 @@
           else if (o.komut === 'dans') k._dansBit = now + 8000;
           else if (o.komut === 'selam') { this.mesaj(k.id, 'selam! 👋'); k.elSalla = now; }
           break;
+        case 'duello': this._duelloKur(o, now, T); break;
         case 'raid': { const n = Math.max(1, Math.min(12, +o.n || 6));
           for (let i = 0; i < n; i++) setTimeout(() => { const h = this._gecici('raid:' + o.id + ':' + i, i ? ad + ' ekibi' : ad, ad + ':' + i, 55000); h._komut = { plan: 'dinle', bas: T, bit: T + 50000 }; this.izleKontrol = 0; if (!i) h.etiket = { yazi: `${ad} baskın yaptı! (${n})`, bit: now + 7000 }; }, i * 260);
           break; }
@@ -617,6 +619,157 @@
         k.durum = 'sevin'; k.anBas = now; k._dansSon = now;
       }
       this._siraGuncelle(dt, now);
+      this._duelloGuncelle(dt, now, T);
+    }
+
+    // ================================================================ düello (sunucu sonucu + tohum verir, herkeste aynı anda oynar)
+    // Zaman çizelgesi (oyna'dan itibaren): 0-4,5 sn meydana yürüyüş + halka · 4,5-5,5 hazır · n×1,2 sn vuruşlar · 3,5 sn zafer
+    _duelloKur(o, now, T) {
+      const a = String(o.ad || '?'), b = String(o.rakip || '?');
+      if (a.toLowerCase() === b.toLowerCase()) return;
+      const R = tohumUret('duello:' + (o.tohum != null ? o.tohum : o.id)), n = 3 + Math.floor(R() * 3);
+      const kz = String(o.kazanan || a).toLowerCase() === b.toLowerCase() ? 1 : 0;   // 0: ad, 1: rakip kazandı
+      const vurus = []; for (let i = 0; i < n - 1; i++) vurus.push(R() < 0.5 ? 0 : 1); vurus.push(kz);   // son vuruş kazananın
+      const d = { o, a, b, kz, vurus, coin: Math.max(0, +o.coin || 0), T0: o.oyna || o.t || T, seyirci: [] };
+      d.bit = d.T0 + 5500 + n * 1200 + 3800;
+      this._duelloKuyruk = this._duelloKuyruk || []; this._duelloKuyruk.push(d);
+    }
+    _duelloBasla(d, now, T) {
+      const cx = MEYDAN.x, cy = MEYDAN.y + 70, ek = d.bit - d.T0 + 25000;
+      d.cx = cx; d.cy = cy;
+      const savasci = (ad, g, i) => {
+        let k = this._adla(ad);
+        if (k && ['ban', 'mola', 'mola_git', 'ucus', 'cikis'].includes(k.durum)) k = null;
+        if (!k) { k = this._gecici('duello:' + d.o.id + ':' + i, ad, ad, ek, g && typeof g === 'object' ? { gorunum: g } : {}); k.x = cx + (i ? 190 : -190); k.serit = cy + (i ? -6 : 6); }
+        return k;
+      };
+      d.k = [savasci(d.a, d.o.ga, 0), savasci(d.b, d.o.gb, 1)];
+      if (d.k[0] === d.k[1]) return false;
+      d.yer = [{ x: cx - 20, y: cy }, { x: cx + 20, y: cy }];
+      // izleyiciler: meydana en yakın 8 kişi halka olur
+      const serbest = k => !d.k.includes(k) && !k._sira && !k._duel && k.x < IX - 40 && !['olay', 'ucus', 'cikis', 'mola', 'mola_git', 'ban'].includes(k.durum);
+      const aday = [...this.kisiler.values()].filter(serbest).map(k => ({ k, u: Math.hypot(k.x - cx, k.serit - cy) })).filter(x => x.u < 420).sort((x, y) => x.u - y.u || (x.k.id < y.k.id ? -1 : 1)).slice(0, 8);
+      const acilar = [250, 290, 215, 325, 35, 145, 190, 350];   // çoğu arkada (dövüşü kapatmasın), ikisi önde yanlarda
+      aday.forEach((x, i) => { const r = acilar[i] * Math.PI / 180; d.seyirci.push(x.k); x.k._duelYer = { x: cx + Math.cos(r) * 66, y: cy + 2 + Math.sin(r) * 30 }; });
+      const hepsi = [...d.k, ...d.seyirci];
+      d.k.forEach((k, i) => { k._duelYer = d.yer[i]; });
+      for (const k of hepsi) {
+        this._koltukBirak(k); k.durum = 'olay'; k._duel = d; k.balon = null; k._komut = null; k._dansBit = 0;
+        if (k.x > IX - 40) { k.x = cx + (k.x > cx ? 180 : -180); k.serit = cy; }
+        const u = Math.hypot(k._duelYer.x - k.x, k._duelYer.y - k.serit);
+        if (u > 230) { const f = 230 / u; k.x = k._duelYer.x + (k.x - k._duelYer.x) * f; k.serit = k._duelYer.y + (k.serit - k._duelYer.y) * f; }
+        k._duelHiz = Math.max(28, Math.hypot(k._duelYer.x - k.x, k._duelYer.y - k.serit) / 3.6);
+      }
+      d.k[0].etiket = { yazi: `${d.a} ⚔ ${d.b}`, bit: now + 4200 };
+      d.basladi = true;
+      return true;
+    }
+    _duelloBitir(d, now) {
+      for (const k of [...(d.k || []), ...d.seyirci]) {
+        if (!this.kisiler.has(k.id) || k._duel !== d) continue;
+        k._duel = null; k._duelYer = null; k._duelKare = null; k._duelDy = 0;
+        if (k.durum === 'olay') { k.durum = 'bekle'; k.bekleBit = now + 600; k.kos = false; }
+      }
+      this.izleKontrol = 0; this._duello = null;
+    }
+    _duelloGuncelle(dt, now, T) {
+      let d = this._duello;
+      if (!d && this._duelloKuyruk && this._duelloKuyruk.length) {
+        // sıradaki düello öncekinin bitişini bekler (herkeste aynı: bitiş zamanı ortak saatten)
+        const q = this._duelloKuyruk; q.sort((x, y) => x.T0 - y.T0);
+        for (let i = 1; i < q.length; i++) if (q[i].T0 < q[i - 1].bit) { const kay = q[i - 1].bit + 1500 - q[i].T0; q[i].T0 += kay; q[i].bit += kay; }
+        while (q.length && T > q[0].bit - 3000) q.shift();   // çok geç kalmış: atla
+        if (q.length && T >= q[0].T0) { d = q.shift(); if (this._duelloBasla(d, now, T)) this._duello = d; else d = null; }
+      }
+      if (!d) return;
+      if (T >= d.bit) { this._duelloBitir(d, now); return; }
+      const u = T - d.T0, az = this.azHareket;
+      // yürüme
+      for (const k of [...d.k, ...d.seyirci]) {
+        if (!this.kisiler.has(k.id)) continue;
+        k.durum = 'olay';
+        if (d.k.includes(k) && u >= 4500) continue;
+        const h = k._duelYer, dx = h.x - k.x, dy = h.y - k.serit, uz = Math.hypot(dx, dy), adim = (az ? 1e4 : k._duelHiz) * dt / 1000;
+        if (uz > adim) { k.x += dx / uz * adim; k.serit += dy / uz * adim; k.yon = dx >= 0 ? 1 : -1; k.kos = true; }
+        else { k.x = h.x; k.serit = h.y; k.kos = false; k.yon = d.k.includes(k) ? (k === d.k[0] ? 1 : -1) : (h.x < d.cx ? 1 : -1); }
+        if (!d.k.includes(k) && u > 5500 && !az) {   // seyirci: vuruşlarda tezahürat
+          const v = Math.floor((u - 5500) / 1200), uu = (u - 5500) % 1200;
+          if (uu > 380 && uu < 450 && tohum(k.id + ':tz:' + v) < 0.45) k.elSalla = now;
+          if (u > d.bit - d.T0 - 3800 && (!k.elSalla || now - k.elSalla > 1700)) k.elSalla = now;
+        }
+      }
+      // dövüş
+      const [A, B] = d.k, n = d.vurus.length, kaz = d.k[d.kz], kay = d.k[1 - d.kz];
+      const kare = (k, ad) => { k._duelKare = ad; };
+      if (u < 4500) { A._duelKare = B._duelKare = null; return; }
+      for (const [i, k] of [[0, A], [1, B]]) { k.yon = i ? -1 : 1; k.kos = false; k._duelDy = 0; }
+      const hazir = k => kare(k, Math.floor((T + (k === B ? 300 : 0)) / 300) % 2 ? 'hazir2' : 'hazir');
+      if (u < 5500) { for (const [i, k] of [[0, A], [1, B]]) { k.x = d.yer[i].x; k.serit = d.yer[i].y; hazir(k); } return; }
+      const fu = u - 5500, e = Math.floor(fu / 1200), eu = fu % 1200;
+      if (e >= n) {   // zafer
+        const zt = fu - n * 1200;
+        kare(kaz, Math.floor(T / 260) % 2 ? 'zafer2' : 'zafer'); kare(kay, 'yerde');
+        kaz.x = d.yer[d.kz].x; kaz.serit = d.yer[d.kz].y;
+        if (!d.zaferYazi) { d.zaferYazi = 1; kaz.etiket = { yazi: d.coin ? `${kaz.ad} kazandı! +${d.coin} DavCoin` : `${kaz.ad} kazandı!`, bit: now + 3600 }; kaz.parilti = now; }
+        if (zt > 2600) kare(kay, 'darbe');   // kalkıyor
+        return;
+      }
+      const sv = d.k[d.vurus[e]], df = d.k[1 - d.vurus[e]], yn = sv === A ? 1 : -1, son = e === n - 1;
+      const si = d.k.indexOf(sv), di = 1 - si;
+      d.etki = { e, eu, df, yn, son };
+      // saldıran: kalkar → hamle → vuruş → geri çekilir
+      const ileri = eu < 300 ? eu / 300 * 4 : eu < 650 ? 10 : eu < 1000 ? 10 * (1 - (eu - 650) / 350) : 0;
+      sv.x = d.yer[si].x + yn * ileri; sv.serit = d.yer[si].y;
+      kare(sv, eu < 330 ? 'kaldir' : eu < 650 ? 'vur' : null); if (!sv._duelKare) hazir(sv);
+      // savunan: darbe + geri savrulma
+      if (son && eu >= 380) {
+        const p = Math.min(1, (eu - 380) / 420);
+        df.x = d.yer[di].x + yn * (6 + 14 * p); df.serit = d.yer[di].y; df._duelDy = -Math.round(Math.sin(p * Math.PI) * 9);
+        kare(df, p < 0.6 ? 'darbe' : 'yerde');
+      } else {
+        const g = eu < 380 ? 0 : eu < 700 ? 6 * (eu - 380) / 320 : 6 * Math.max(0, 1 - (eu - 700) / 400);
+        df.x = d.yer[di].x + yn * g; df.serit = d.yer[di].y;
+        if (eu >= 380 && eu < 820) kare(df, 'darbe'); else hazir(df);
+      }
+    }
+    _kisiOzel(k, now) {   // sahne.js çizim kancası: düellodaki savaşçı silahlı 56 geniş kareyle çizilir
+      if (!k._duel || !k._duelKare || !window.YOKarakter || !window.YOKarakter.duelloSheet) return null;
+      const YK = window.YOKarakter, i = YK.DUELLO_SIRA.indexOf(k._duelKare); if (i < 0) return null;
+      const g = k.gorunum || (k._otoG = k._otoG || this._otoGorunum(k.id));
+      return { c: YK.duelloSheet(g), sx: i * 56, w: 56, dy: k._duelDy || 0 };
+    }
+    _duelloEfekt(now) {   // dünya uzayı: halka çizgisi, POF bulutu, dönen yıldızlar, coin
+      const d = this._duello; if (!d || !d.k) return;
+      const c = this.ctx, T = this.ortakZaman(), u = T - d.T0, az = this.azHareket, Z = this.Z || 0;
+      if (u > 3000) {   // yere tebeşirle halka
+        c.globalAlpha = Math.min(1, (u - 3000) / 800) * 0.55; c.fillStyle = '#e8e4d8';
+        for (let i = 0; i < 40; i++) { if (i % 2) continue; const a = i / 40 * Math.PI * 2; c.fillRect(Math.round(d.cx + Math.cos(a) * 40), Math.round(Z + d.cy + 3 + Math.sin(a) * 13), 2, 1); }
+        c.globalAlpha = 1;
+      }
+      const yildiz = (x, y, t) => { for (let i = 0; i < 3; i++) { const a = t / 260 + i * 2.1, sx = Math.round(x + Math.cos(a) * 7), sy = Math.round(y + Math.sin(a) * 2.5);
+        c.fillStyle = '#ffd23f'; c.fillRect(sx, sy - 1, 1, 3); c.fillRect(sx - 1, sy, 3, 1); c.fillStyle = '#fff6c0'; c.fillRect(sx, sy, 1, 1); } };
+      const e = d.etki;
+      if (e && u - 5500 < d.vurus.length * 1200 && e.eu >= 330 && e.eu < 900) {
+        const p = (e.eu - 330) / 570, x = e.df.x - e.yn * 6, y = Z + e.df.serit - 16;
+        if (!az) {   // pof bulutu
+          c.globalAlpha = 1 - p;
+          for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.4, r = 3 + p * 9, bx = Math.round(x + Math.cos(a) * r), by = Math.round(y + Math.sin(a) * r * 0.7), s = Math.max(2, Math.round(5 - p * 3));
+            c.fillStyle = '#c9cdd8'; c.fillRect(bx - 1, by - 1, s + 2, s + 2); c.fillStyle = '#f2f5f7'; c.fillRect(bx, by, s, s); }
+          c.globalAlpha = 1;
+        }
+        if (e.eu < 760) { const yz = ['POF!', 'PAT!', 'BAM!', 'ÇAT!'][(e.e + (d.o.tohum | 0)) & 3], w = yaziW(yz) * 2 + 4, tx = Math.round(x - w / 2), ty = Math.round(y - 20 - p * 6);
+          c.fillStyle = '#0a0f1c'; c.fillRect(tx - 1, ty - 1, w + 2, 16); c.fillStyle = e.son ? '#ff6a4a' : '#ffd23f'; c.fillRect(tx, ty, w, 14); this._buyukYaz(c, yz, tx + 2, ty + 1, '#0a0f1c'); }
+        if (!az) yildiz(e.df.x, Z + e.df.serit - 30, now);
+      }
+      const fu = u - 5500 - d.vurus.length * 1200;
+      if (fu >= 0) {
+        const kay = d.k[1 - d.kz], kaz = d.k[d.kz];
+        if (fu < 2600) yildiz(kay.x + (kay.yon < 0 ? -9 : 9), Z + kay.serit - 12, az ? 0 : now);
+        if (d.coin && fu < 3600) {   // kazananın üstünde yükselen coin
+          const y = Math.round(Z + kaz.serit - 46 - Math.min(8, fu / 120)), x = Math.round(kaz.x - 3);
+          c.fillStyle = '#0a0f1c'; c.fillRect(x - 1, y - 1, 9, 9); c.fillStyle = '#ffc83d'; c.fillRect(x, y, 7, 7); c.fillStyle = '#fff1b0'; c.fillRect(x + 1, y + 1, 2, 2); c.fillStyle = '#c4901a'; c.fillRect(x + 3, y + 2, 1, 3);
+        }
+      }
     }
     _siraGuncelle(dt, now) {
       const liste = this._siraListe || [], ids = new Set();
@@ -1207,6 +1360,7 @@
     }
 
     _ustKatman(now) {
+      if (this._duello) this._duelloEfekt(now);
       const c = this.ctx, ga = this._ga, gd = this._gd, ton = this._ton, az = this.azHareket, t = az ? 0 : now / 1000, T = this.ortakZaman();
       // gün/gece tonu (çarparak)
       if (gd.gece > 0.02 || gd.altin > 0.02) {
@@ -1707,7 +1861,7 @@
     }
 
     _aksesuar(k, x, y, now, anim, fx) {   // eldeki eşyaya küçük işlev
-      const el = k.gorunum && k.gorunum.el; if (!el || el === 'yok' || this.azHareket) return;
+      const el = k.gorunum && k.gorunum.el; if (!el || el === 'yok' || this.azHareket || k._duelKare) return;
       const c = this.ctx, otur = anim === 'otur' || anim === 'uyu', oy = otur ? 6 : 0, faz = (now + k.faz * 13) % 5000;
       if (el === 'asa' && faz < 900) { const p = faz / 900; c.fillStyle = ['#ffffff', '#36e5d3', '#ffd23f'][Math.floor(p * 3)]; c.fillRect(fx(23 + Math.round(Math.cos(p * 6) * 2)), y + 8 + oy - Math.round(p * 5), 1, 1); c.fillRect(fx(23 - Math.round(Math.cos(p * 6) * 2)), y + 10 + oy - Math.round(p * 3), 1, 1); }
       else if (el === 'kilic' && faz < 500) { c.fillStyle = '#ffffff'; c.fillRect(fx(23), y + 14 + oy - Math.round(faz / 500 * 7), 1, 2); }

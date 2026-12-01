@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jenerik örneği — kamp karakterleri</title>
+<style>html,body{margin:0;background:#070912;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="c"></canvas>
+<!-- Jenerik için gereken tek şey karakter.js (meta.js isteğe bağlı). API:
+     YOKarakter.jenerikCiz(ctx, g, x, y, { olcek, hal: 'yuru'|'salla'|'bekle'|'sevin', t, yon: 1|-1, ad, adRenk, font })
+       (x, y) = ayakların ortası, ekran pikseli. t = ms (animasyon karesi buradan). ad verilirse altına yazılır.
+     YOKarakter.jenerikKare(g, hal, i) → 32x32 canvas (tek kare)
+     g = /karakterler'den gelen karakter JSON'u (eksik/eski alanlar dogrula() ile tamamlanır). -->
+<script src="karakter.js"></script>
+<script>
+const YK = YOKarakter, c = document.getElementById('c'), x = c.getContext('2d');
+const q = new URLSearchParams(location.search);
+const ADLAR = ['kanki', 'davoltafan', 'zeyno', 'mert41', 'pikselci', 'gececi', 'kahveci', 'burak_tr', 'elifx', 'neonkedi', 'sarp', 'tuna', 'ilkay', 'yagmur', 'oyuncu35', 'kebapci'];
+const kisiler = ADLAR.map((ad, i) => ({ ad, g: YK.rastgele(false, 'jenerik:' + ad), satir: i % 3, gecikme: Math.floor(i / 3) * 2600 + (i % 3) * 700 }));
+function boyut() { const d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; }
+addEventListener('resize', boyut); boyut();
+function ciz(now) {
+  const W = c.width, H = c.height, o = Math.max(3, Math.round(H / 180));
+  x.fillStyle = '#070912'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#36e5d3'; x.font = `bold ${o * 7}px "Press Start 2P", monospace`; x.textAlign = 'center'; x.fillText('BU YAYINDA KAMPTAYDIK', W / 2, H * 0.16);
+  x.fillStyle = '#1a1236'; for (let s = 0; s < 3; s++) x.fillRect(0, H * (0.42 + s * 0.2) + 2 * o, W, o);   // zemin çizgileri
+  for (const k of kisiler) {
+    const t = now - k.gecikme; if (t < 0) continue;
+    const hiz = W / 11000, px = -20 * o + t * hiz, y = H * (0.42 + k.satir * 0.2);
+    if (px > W + 20 * o) continue;
+    const orta = Math.abs(px - W / 2) < W * 0.06;            // ortadan geçerken el sallar
+    YK.jenerikCiz(x, k.g, px, y, { olcek: o, hal: orta ? 'salla' : 'yuru', t: now, yon: 1, ad: k.ad });
+  }
+  requestAnimationFrame(ciz);
+}
+requestAnimationFrame(ciz);
+</script></body></html>

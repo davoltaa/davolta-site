@@ -605,8 +605,12 @@
         if (kol && kol.minder) { c.fillStyle = '#0a0f1c'; c.fillRect(x + 9, y + 29 + kol.yuk, 12, 3); c.fillStyle = (k.koltuk % 2) ? '#1f9e93' : '#d8384c'; c.fillRect(x + 10, y + 29 + kol.yuk, 10, 2); }
         const kaynak = k.sheet || this.atlas;
         const sx = f * K, sy = (k.sheet ? 0 : k.ki * M.sheet.h) + a.satir * K;
+        const oz = this._kisiOzel ? this._kisiOzel(k, now) : null;   // dunya_v3: düello karesi (56 geniş, silahlı)
         if (k.anonim) c.filter = 'grayscale(1) brightness(0.55)';
-        if (k.yon < 0) { c.save(); c.translate(x + K, y); c.scale(-1, 1); c.drawImage(kaynak, sx, sy, K, K, 0, 0, K, K); c.restore(); }
+        if (oz) { const W = oz.w, ox = (W - K) / 2, oy = oz.dy || 0;
+          if (k.yon < 0) { c.save(); c.translate(x + K + ox, y + oy); c.scale(-1, 1); c.drawImage(oz.c, oz.sx, 0, W, K, 0, 0, W, K); c.restore(); }
+          else c.drawImage(oz.c, oz.sx, 0, W, K, x - ox, y + oy, W, K); }
+        else if (k.yon < 0) { c.save(); c.translate(x + K, y); c.scale(-1, 1); c.drawImage(kaynak, sx, sy, K, K, 0, 0, K, K); c.restore(); }
         else c.drawImage(kaynak, sx, sy, K, K, x, y, K, K);
         if (k.anonim) c.filter = 'none';
         if (this._ekCiz) this._ekCiz(k, x, y, now, anim);   // KampDunyasi: fincan, gitar

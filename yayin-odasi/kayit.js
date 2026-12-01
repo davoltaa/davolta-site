@@ -49,8 +49,10 @@
     const me = G() && G().me();
     if (!me) { bildir("Tarayıcıya kaydedildi. Hesabına kaydetmek için Kick ile bağlan."); bantGoster(); kayitli = JSON.stringify(g); return true; }
     try {
-      const r = await fetch(API + "/karakter", { method: "PUT", headers: { Authorization: "Bearer " + G().tok(), "Content-Type": "application/json" }, body: JSON.stringify({ g }) });
-      const j = await r.json().catch(() => ({}));
+      const gonder = (x) => fetch(API + "/karakter", { method: "PUT", headers: { Authorization: "Bearer " + G().tok(), "Content-Type": "application/json" }, body: JSON.stringify({ g: x }) });
+      let r = await gonder(g), j = await r.json().catch(() => ({}));
+      // sunucu yeni bir alanı (ör. düello silahı) henüz tanımıyorsa o alan olmadan bir kez daha dene
+      if (!r.ok && j.err === "alan" && j.alan && j.alan in g) { const x = { ...g }; delete x[j.alan]; r = await gonder(x); j = await r.json().catch(() => ({})); }
       if (r.status === 401) { G().logout(); bildir(HATA.giris); return false; }
       if (!r.ok || !j.ok) { bildir(HATA[j.err] || "Kaydedilemedi, tekrar dene."); return false; }
       kayitli = JSON.stringify(E().al());

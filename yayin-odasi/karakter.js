@@ -47,6 +47,9 @@
     boyun: [['yok', 'Yok'], ['kolye', 'Kolye'], ['papyon', 'Papyon'], ['atki', 'Atkı'], ['madalyon', 'Neon madalyon', 1], ['kamp_atki', 'Kamp atkısı', 1, '20 saat izleyene']],
     sirt: [['yok', 'Yok'], ['canta', 'Sırt çantası'], ['pelerin', 'Pelerin', 1], ['kuyruk', 'Kuyruk', 1], ['efsane_pelerin', 'Efsane kamp pelerini', 1, '100 saat izleyene']],
     yuz: [['yok', 'Yok'], ['allik', 'Allık'], ['cil', 'Çil'], ['biyik', 'Bıyık'], ['kirli', 'Kirli sakal'], ['keci', 'Keçi sakal'], ['sakal', 'Gür sakal']],
+    // Düello silahı: kampta görünmez, sadece düelloda elde. Kozmetik, güç vermez.
+    silah: [['tahta_kilic', 'Tahta kılıç'], ['terlik', 'Anne terliği'], ['oklava', 'Oklava'],
+      ['tava', 'Tava', 1], ['balik', 'Balık', 1], ['semsiye', 'Şemsiye', 1], ['altin_terlik', 'Altın terlik', 1]],
   };
 
   // Tek tıkla takım: sadece kıyafet alanlarını değiştirir; ten, saç ve göz kalır.
@@ -69,7 +72,7 @@
     v: 1, ten: '#e8b48a', goz: '#141826', sac: 'kisa', sacR: '#3a2a22',
     ust: 'kapson', ustR: '#1fb8a8', ust2R: '#f2fbfa', alt: 'pantolon', altR: '#2b3350', ayak: 'spor', ayakR: '#e9eef5',
     sapka: 'yok', sapkaR: '#d8384c', gozluk: 'yok', gozlukR: '#20263a', boyun: 'yok', boyunR: '#ffc83d',
-    sirt: 'yok', sirtR: '#d68b3a', yuz: 'yok', el: 'yok',
+    sirt: 'yok', sirtR: '#d68b3a', yuz: 'yok', el: 'yok', silah: 'tahta_kilic',
   };
 
   function dogrula(g) {
@@ -118,9 +121,9 @@
 
   // ------------------------------------------------------------ piksel tuvali
   class Tuval {
-    constructor(w = S, h = S) { this.w = w; this.h = h; this.p = new Array(w * h).fill(null); }
-    px(x, y, c) { if (c && x >= 0 && y >= 0 && x < this.w && y < this.h) this.p[y * this.w + x] = c; }
-    sil(x, y) { if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.p[y * this.w + x] = null; }
+    constructor(w = S, h = S, ox = 0) { this.w = w; this.h = h; this.ox = ox; this.p = new Array(w * h).fill(null); }
+    px(x, y, c) { x += this.ox; if (c && x >= 0 && y >= 0 && x < this.w && y < this.h) this.p[y * this.w + x] = c; }
+    sil(x, y) { x += this.ox; if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.p[y * this.w + x] = null; }
     rect(x0, y0, x1, y1, c) { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) this.px(x, y, c); }
     kontur() {
       const ek = [];
@@ -634,8 +637,40 @@
     }
   }
 
+  // ------------------------------------------------------------ düello silahları
+  // Dik çizim (uç yukarıda, sap aşağıda); [satırlar, renkler, tutma noktası]. Elde açıyla döndürülür.
+  const SILAH = {
+    tahta_kilic: [['..a..', '.aba.', '.aba.', '.aba.', '.aba.', '.aba.', '.aba.', '.aba.', 'ccccc', '..d..', '..d..', '..e..'],
+      { a: '#a8783e', b: '#d6a866', c: '#6b4a2b', d: '#4a2f1c', e: '#6b4a2b' }, [2, 9]],
+    terlik: [['.aaa.', 'abbba', 'abbba', 'aaaaa', '.aaa.', '.aaa.', '.aaa.', '..a..'],
+      { a: '#3a6ff0', b: '#f2f5f7' }, [2, 7]],
+    oklava: [['a', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'a'],
+      { a: '#c89a5a', b: '#ead2a0' }, [0, 10]],
+    tava: [['.aaaaa.', 'aabbbaa', 'abbbbba', 'abbcbba', 'abbbbba', 'aabbbaa', '.aaaaa.', '...d...', '...d...', '...d...', '...d...', '...e...'],
+      { a: '#4a505e', b: '#23262f', c: '#5a6070', d: '#6b4a2b', e: '#4a2f1c' }, [3, 9]],
+    balik: [['..a..', '.aaa.', '.eaa.', '.aba.', '.aba.', '.aba.', '..a..', '..a..', '.c.c.', 'c...c'],
+      { a: '#7ec8f0', b: '#cfe8f5', c: '#3a8ac0', e: '#141826' }, [2, 7]],
+    semsiye: [['.a.', '.b.', 'bcb', 'bcb', 'bcb', 'bcb', 'bcb', 'bcb', '.b.', '.d.', '.d.', '.d.', '.dd', '..d'],
+      { a: '#9aa4b8', b: '#d8384c', c: '#a82838', d: '#3a2a22' }, [1, 10]],
+    altin_terlik: [['.aaa.', 'abcba', 'abbba', 'aaaaa', '.aaa.', '.aca.', '.aaa.', '..a..'],
+      { a: '#ffc83d', b: '#fff1b0', c: '#36e5d3' }, [2, 7]],
+  };
+  Object.values(SILAH).forEach(v => { v[1] = Object.fromEntries(Object.entries(v[1]).map(([h, c]) => [h, hx(c)])); });
+  // (x, y): tutan el; aci: 0 yukarı, 90 ileri (sağa), 45 çapraz. Ters eşlemeyle döndürülür, delik kalmaz.
+  function silahCiz(t, ad, x, y, aci) {
+    const v = SILAH[ad] || SILAH.tahta_kilic, [sat, renk, [gx, gy]] = v;
+    const r = aci * Math.PI / 180, cs = Math.cos(r), sn = Math.sin(r), R = 15;
+    for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+      const sx = Math.round(dx * cs + dy * sn) + gx, sy = Math.round(-dx * sn + dy * cs) + gy;
+      const ch = sat[sy] && sat[sy][sx];
+      if (ch && ch !== '.') t.px(x + dx, y + dy, renk[ch]);
+    }
+  }
+  // Silahı tutan elin yeri (onKol'daki el pikseliyle aynı)
+  const SILAH_EL = { one: [26, 2], yukari: [22, -7], yana: [27, 2], yukari2: [25, -8], capraz: [27, -5], normal: [21, 6] };
+
   function kare(k, poz) {
-    const t = new Tuval();
+    const t = poz.silah ? new Tuval(56, S, 12) : new Tuval();
     const dy = poz.dy || 0, bob = poz.bob || 0, otur = !!poz.oturma, ke = poz.kafa_dy || 0;
     let by, hy, ly;
     if (otur) { by = 23 + dy; hy = 10 + dy + ke; ly = 28 + dy; }
@@ -653,14 +688,26 @@
     }
     if (k.gozluk !== 'yok' && !(TAM_KAFA.includes(k.sapka) && k.gozluk !== 'bant')) gozluk(t, k, hy);
     boyun(t, k, by);
-    elEsya(t, k, by, poz.kolO || poz.kollar || 'normal', poz.kol_dy || [0, 0]);
+    if (poz.silah) {
+      const kol = poz.kolO || poz.kollar || 'normal', e = SILAH_EL[kol] || SILAH_EL.normal;
+      if (poz.silahAci != null) silahCiz(t, k.silah, e[0], by + e[1], poz.silahAci);
+    } else elEsya(t, k, by, poz.kolO || poz.kollar || 'normal', poz.kol_dy || [0, 0]);
     t.kontur();
     if (poz.dx || poz.ayna) {   // dans: yana kayma ve ayna (dönme)
-      const yeni = new Array(S * S).fill(null), dx = poz.dx || 0;
+      const W = t.w, yeni = new Array(W * t.h).fill(null), dx = poz.dx || 0;
+      for (let y = 0; y < t.h; y++) for (let x = 0; x < W; x++) {
+        const c = t.p[y * W + x]; if (!c) continue;
+        let nx = poz.ayna ? W - 1 - x : x; nx += dx;
+        if (nx >= 0 && nx < W) yeni[y * W + nx] = c;
+      }
+      t.p = yeni;
+    }
+    if (poz.yat) {   // yere düşmüş: 90° döner (ayak solda, kafa sağda), yere oturur
+      const W = t.w, yeni = new Array(W * t.h).fill(null);
       for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-        const c = t.p[y * S + x]; if (!c) continue;
-        let nx = poz.ayna ? 31 - x : x; nx += dx;
-        if (nx >= 0 && nx < S) yeni[y * S + nx] = c;
+        const c = t.p[y * W + x + t.ox]; if (!c) continue;
+        const nx = 31 - y + t.ox + 4, ny = x + 3;
+        if (nx >= 0 && nx < W && ny < t.h) yeni[ny * W + nx] = c;
       }
       t.p = yeni;
     }
@@ -724,6 +771,75 @@
   const BPM = 128, VURUS_MS = 60000 / BPM;
   Object.values(DANS).forEach(d => { d.n = d.kare.length; d.dy = d.dy || d.kare.map(() => 0); d.vurus = d.n / 2; d.ms = VURUS_MS / 2; });
   const DANSLAR = Object.keys(DANS);
+
+  // Düello: 56x32 kareler (karakter ortada, x=12..43). Sırası DUELLO_SIRA ile aynı.
+  const DUELLO = {
+    hazir: { silah: 1, kolO: 'one', silahAci: 40 },
+    hazir2: { silah: 1, kolO: 'one', silahAci: 35, bob: 1 },
+    kaldir: { silah: 1, kolO: 'yukari', silahAci: -25, ifade: 'kirp', sol: [-1, 0] },
+    vur: { silah: 1, kolO: 'yana', silahAci: 95, dx: 2, sag: [1, 0], ifade: 'mutlu' },
+    darbe: { silah: 1, kolO: 'yana2', kolA: 'yana', silahAci: 125, dx: -2, ifade: 'uyku', kafa_dy: 1 },
+    zafer: { silah: 1, kolO: 'yukari2', kolA: 'yana', silahAci: 0, ifade: 'mutlu' },
+    zafer2: { silah: 1, kolO: 'yukari2', kolA: 'yana2', silahAci: 10, ifade: 'mutlu', bob: 1, sol: [0, 1], sag: [0, 1] },
+    yerde: { silah: 1, ifade: 'uyku', yat: 1 },
+  };
+  const DUELLO_SIRA = Object.keys(DUELLO);
+  const duelloOnbellek = new Map();
+  /** Düello şeridi: (DUELLO_SIRA.length × 56) × 32 canvas. Kare i → drawImage(c, i*56, 0, 56, 32, x-28·ö, y-31·ö, 56·ö, 32·ö) */
+  function duelloSheet(g) {
+    const anahtar = JSON.stringify(dogrula(g));
+    if (duelloOnbellek.has(anahtar)) return duelloOnbellek.get(anahtar);
+    const k = hazirla(g);
+    const c = document.createElement('canvas'); c.width = DUELLO_SIRA.length * 56; c.height = S;
+    const ctx = c.getContext('2d');
+    DUELLO_SIRA.forEach((ad, i) => kare(k, DUELLO[ad]).yaz(ctx, i * 56, 0));
+    if (duelloOnbellek.size > 60) duelloOnbellek.delete(duelloOnbellek.keys().next().value);
+    duelloOnbellek.set(anahtar, c);
+    return c;
+  }
+
+  // Jenerik (yayın sonu kapanışı) için tek karakter çizimi: yürü / el salla / bekle
+  const JENERIK = {
+    yuru: { ms: 140, kare: ANIM.yuru },
+    salla: { ms: 220, kare: [{ kolO: 'yukari2', ifade: 'mutlu' }, { kolO: 'capraz', ifade: 'mutlu', bob: 1 }, { kolO: 'yukari2', ifade: 'mutlu' }, { kolO: 'capraz', ifade: 'mutlu', bob: 1 }] },
+    bekle: { ms: 300, kare: ANIM.bekle },
+    sevin: { ms: 120, kare: ANIM.sevin, dy: [0, -5, -8, -1] },
+  };
+  const jenerikOnbellek = new Map();
+  function jenerikSheet(g, hal) {
+    const j = JENERIK[hal] || JENERIK.yuru, anahtar = hal + JSON.stringify(dogrula(g));
+    if (jenerikOnbellek.has(anahtar)) return jenerikOnbellek.get(anahtar);
+    const k = hazirla(g);
+    const c = document.createElement('canvas'); c.width = j.kare.length * S; c.height = S;
+    const ctx = c.getContext('2d');
+    j.kare.forEach((poz, i) => kare(k, poz).yaz(ctx, i * S, 0));
+    if (jenerikOnbellek.size > 200) jenerikOnbellek.delete(jenerikOnbellek.keys().next().value);
+    jenerikOnbellek.set(anahtar, c);
+    return c;
+  }
+  /** Jenerik çizimi: (x, y) = ayakların ortası (ekran pikseli). o: { olcek=4, hal:'yuru'|'salla'|'bekle'|'sevin', t (ms), yon: 1 sağa | -1 sola,
+   *  ad: altına yazılacak isim, adRenk, font }. Bağımlılıksız; sadece karakter.js yeterli. */
+  function jenerikCiz(ctx, g, x, y, o = {}) {
+    const hal = JENERIK[o.hal] ? o.hal : 'yuru', j = JENERIK[hal], olc = o.olcek || 4, n = j.kare.length;
+    const i = Math.floor((o.t || 0) / j.ms) % n, dy = j.dy ? j.dy[i] : 0;
+    const c = jenerikSheet(g, hal);
+    ctx.save(); ctx.imageSmoothingEnabled = false;
+    const px = Math.round(x - 16 * olc), py = Math.round(y - 31 * olc + dy * olc);
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(Math.round(x - 7 * olc), Math.round(y), 14 * olc, Math.max(2, olc));
+    if (o.yon < 0) { ctx.translate(px + 32 * olc, py); ctx.scale(-1, 1); ctx.drawImage(c, i * S, 0, S, S, 0, 0, S * olc, S * olc); }
+    else ctx.drawImage(c, i * S, 0, S, S, px, py, S * olc, S * olc);
+    ctx.restore();
+    if (o.ad) {
+      ctx.save();
+      const fs = Math.max(10, Math.round(olc * 3));
+      ctx.font = o.font || `bold ${fs}px "Press Start 2P", "Silkscreen", monospace`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const ty = Math.round(y + olc * 2 + 4);
+      ctx.lineWidth = Math.max(3, Math.round(fs / 3)); ctx.lineJoin = 'round'; ctx.strokeStyle = '#0a0f1c'; ctx.strokeText(o.ad, x, ty);
+      ctx.fillStyle = o.adRenk || '#f2fbfa'; ctx.fillText(o.ad, x, ty);
+      ctx.restore();
+    }
+  }
 
   const yumusak = x => 0.5 - 0.5 * Math.cos(Math.PI * x);   // ease-in-out
   /** Yumuşak dans durumu: t (ms, tercihen ortak saat) → { i: kare, dy: yumuşatılmış dikey kayma (piksel, ondalıklı),
@@ -809,5 +925,9 @@
     DANS, DANSLAR, dansSheet, dansAt, BPM,
     dansKare: (g, ad, i) => { const d = DANS[ad]; return d ? kare(hazirla(g), d.kare[((i % d.n) + d.n) % d.n]) : null; },
     kare: (g, poz, mahkum = false) => kare(hazirla(g, mahkum), poz),
+    SILAH, DUELLO, DUELLO_SIRA, duelloSheet,
+    JENERIK, jenerikSheet, jenerikCiz,
+    /** 32x32 canvas: tek jenerik karesi */
+    jenerikKare: (g, hal = 'yuru', i = 0) => { const j = JENERIK[hal] || JENERIK.yuru, c = document.createElement('canvas'); c.width = c.height = S; kare(hazirla(g), j.kare[((i % j.kare.length) + j.kare.length) % j.kare.length]).yaz(c.getContext('2d'), 0, 0); return c; },
   };
 })();
