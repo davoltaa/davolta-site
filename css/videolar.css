@@ -65,3 +65,5 @@ footer a:hover{color:var(--text)}
 .hd h1{min-height:1.05em}
 .hd p{min-height:3.2em}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#grid{min-height:110vh}
+#grid:has(.empty){min-height:0}
