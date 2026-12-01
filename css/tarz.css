@@ -269,3 +269,10 @@ section .head h2::after{content:"";display:block;width:64px;height:6px;margin-to
 .lv-head-r{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .btn.sinema-btn{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg);font-weight:700}
 .btn.sinema-btn:hover{box-shadow:0 0 22px rgba(54,229,211,.45)}
+/* Sosyal medya kartları: her platform kendi renginde (Kick yeşil, YouTube kırmızı, Instagram pembe, TikTok turkuaz, Discord mor) */
+.plat.renkli{background:linear-gradient(155deg,color-mix(in srgb,var(--pc) 22%,var(--bg2)) 0%,color-mix(in srgb,var(--pc) 6%,var(--bg2)) 60%,var(--bg2) 100%);border-color:color-mix(in srgb,var(--pc) 38%,transparent)}
+.plat.renkli .ic{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--pc);color:var(--pi);box-shadow:0 6px 18px -6px color-mix(in srgb,var(--pc) 70%,transparent)}
+.plat.renkli .ic svg{width:22px;height:22px}
+.plat.renkli .hd{color:color-mix(in srgb,var(--pc) 75%,#fff)}
+.plat.renkli:hover{border-color:var(--pc)!important;box-shadow:0 12px 32px -12px color-mix(in srgb,var(--pc) 60%,transparent)!important}
+#topluluk h2 .tz{color:var(--muted,#9db1b1);font-weight:600;font-size:.55em;letter-spacing:.02em;white-space:nowrap}
