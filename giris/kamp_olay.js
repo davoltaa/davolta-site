@@ -2,12 +2,12 @@
 //   POST /kick/webhook   Kick → (imza RSA-SHA256 + tazelik + tekrar engeli) → olay/sıra yaz → kick-oyun tüneline aktar
 //   POST /kick/tunel {url}   (kick-oyun, RELAY_SECRET ile) → bu yayının tünel adresini kaydet (sadece *.trycloudflare.com)
 //   POST /kamp/deneme {tur, ad, ...}   (yönetici) → deneme olayı (çizimleri test etmek için)
-// /aktifler yanıtına eklenen alanlar (aktif.js): sira [{ad, uid, t, uyku}] — yayın açıkken yayın başından (−10 dk) beri yazan/takip eden herkes,
-//   kapalıyken son 3 saat; en çok 60. t = son mesaj/takip zamanı, uyku = 20 dk'dır bir şey yazmadı. Süresiz ban → sıradan silinir, bir daha eklenmez (kamp_ban)., olaylar [{id, t, oyna, tur, ad, ...}] (son 3 dk)
+// /aktifler yanıtına eklenen alanlar (aktif.js): sira [{ad, uid, t}] — yayın açıkken yayın başından (−10 dk) beri yazan/takip eden herkes,
+//   kapalıyken son 3 saat; en çok 100 (en son yazanlar). Hareketsizlikle kimse düşmez. t = son mesaj/takip zamanı. Süresiz ban → sıradan silinir, bir daha eklenmez (kamp_ban)., olaylar [{id, t, oyna, tur, ad, ...}] (son 3 dk)
 //   oyna = t + 15 sn: herkes ortak sunucu saatiyle aynı anda oynatsın (istemci 12 sn'de bir çekiyor).
 // Olay türleri: takip · abone {ay} · hediye {n} · ban · timeout {sn} · komut {komut: cay|dans|balik|selam} · raid {n} (ayrılmış)
 // Ban/timeout hiçbir kazanç vermez (coin, rozet yok); sadece Kick'in moderasyon olayı tetikler.
-export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 60, siraAktif: 20 * 60000, siraPay: 10 * 60000, siraKapali: 3 * 3600e3, komutBekle: 60000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
+export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 100, siraPay: 10 * 60000, siraKapali: 3 * 3600e3, komutBekle: 60000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
 import { arenaChat, yayinKisi, yayinKayit } from "./arena.js";
 import { odulIsle } from "./odul.js";
 const BOTLAR = new Set(["botrix", "kickbot", "fossabot", "nightbot", "streamelements", "sery_bot"]);
@@ -51,7 +51,7 @@ export async function kampAkis(env) {
   const now = Date.now();
   let bas = null; try { bas = await env.DB.prepare("SELECT bas FROM yayin WHERE bit IS NULL ORDER BY id DESC LIMIT 1").first("bas"); } catch {}
   const den = bas ? bas - OLAY.siraPay : now - OLAY.siraKapali;
-  const sira = ((await env.DB.prepare("SELECT ad, uid, t FROM sira WHERE t >= ? ORDER BY t DESC, rowid DESC LIMIT ?").bind(den, OLAY.siraMax).all()).results || []).map((r) => ({ ad: r.ad, uid: r.uid, t: r.t, uyku: r.t < now - OLAY.siraAktif }));
+  const sira = ((await env.DB.prepare("SELECT ad, uid, t FROM sira WHERE t >= ? ORDER BY t DESC, rowid DESC LIMIT ?").bind(den, OLAY.siraMax).all()).results || []).map((r) => ({ ad: r.ad, uid: r.uid, t: r.t }));
   const olaylar = ((await env.DB.prepare("SELECT id, t, tur, ad, ek FROM kamp_olay WHERE t > ? ORDER BY id DESC LIMIT 40").bind(now - OLAY.pencere).all()).results || [])
     .map((r) => { let ek = {}; try { ek = JSON.parse(r.ek || "{}"); } catch {} return { ...ek, id: r.id, t: r.t, oyna: r.t + (r.tur === "duello_teklif" ? 0 : OLAY.gecikme), tur: r.tur, ad: r.ad }; });
   return { sira, olaylar };

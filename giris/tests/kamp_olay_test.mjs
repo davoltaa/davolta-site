@@ -56,7 +56,7 @@ ok(!db.prepare("SELECT 1 FROM sira WHERE uid='700'").get(), "karakteri olan sır
 for (let i = 0; i < OLAY.siraMax + 5; i++) await webhook("channel.followed", { follower: { user_id: 1000 + i, username: "T" + i } });
 let a = await aktifler();
 ok(a.sira.length === OLAY.siraMax && a.sira[0].ad === "T" + (OLAY.siraMax + 4) && !a.sira.some((x) => x.ad === "T0"), "sıra en fazla " + OLAY.siraMax + ", eskiler düştü", a.sira.length + " · ilk " + a.sira[0].ad);
-ok(Object.keys(a.sira[0]).sort().join() === "ad,t,uid,uyku", "sırada sadece ad/uid/t/uyku var");
+ok(Object.keys(a.sira[0]).sort().join() === "ad,t,uid", "sırada sadece ad/uid/t var");
 const { karakterApi } = await al("karakter_api.js");
 const kreq = new Request("https://w/karakter", { method: "PUT", headers: { Origin: "https://davoltamedia.com", Authorization: "Bearer t" }, body: JSON.stringify({ g: {} }) });
 await karakterApi(kreq, env, new URL(kreq.url), { verify: async () => ({ id: 1034, n: "T34" }), cors: () => ({}), okOrigin: () => true, secret: "x", adminId: "1" });
@@ -97,15 +97,15 @@ await Promise.all([1, 2, 3].map(() => webhook("chat.message.sent", sohbet(800, "
 ok(kSay() === k0 + 2, "aynı anda 3 komut → 1 olay");
 await webhook("chat.message.sent", sohbet(800, "Cayci", "selam millet")); ok(kSay() === k0 + 2, "normal mesaj olay değil");
 { const eski = Date.now() - 21 * 60000; db.prepare("UPDATE sira SET t=? WHERE uid='999'").run(eski);
-  let ak = await aktifler(); let k = ak.sira.find((x) => x.uid === "999"); ok(k && k.uyku === true, "20 dk yazmayan chat'çi listede kalır, uyku: true");
+  let ak = await aktifler(); let k = ak.sira.find((x) => x.uid === "999"); ok(k, "20 dk yazmayan chat'çi listede kalır");
   await webhook("chat.message.sent", sohbet(999, "Karaktersiz", "geri geldim")); ak = await aktifler(); k = ak.sira.find((x) => x.uid === "999");
-  ok(k && k.uyku === false && db.prepare("SELECT t FROM sira WHERE uid='999'").get().t > eski, "yeni mesajla t tazelendi, uyandı");
+  ok(k && db.prepare("SELECT t FROM sira WHERE uid='999'").get().t > eski, "yeni mesajla t tazelendi");
   const t1 = db.prepare("SELECT t FROM sira WHERE uid='999'").get().t; db.prepare("UPDATE sira SET t=? WHERE uid='999'").run(t1 - 30000);
   await webhook("chat.message.sent", sohbet(999, "Karaktersiz", "bir daha")); ok(db.prepare("SELECT t FROM sira WHERE uid='999'").get().t === t1 - 30000, "1 dk içinde ikinci mesaj D1'e yazmıyor");
   db.prepare("UPDATE sira SET t=? WHERE uid='999'").run(Date.now() - 4 * 3600e3);
   ok(!(await aktifler()).sira.some((x) => x.uid === "999"), "yayın kapalıyken 3 saatten eski kişi listede yok");
   db.prepare("INSERT INTO yayin(bas, bit, son_canli) VALUES (?, NULL, ?)").run(Date.now() - 5 * 3600e3, Date.now());
-  k = (await aktifler()).sira.find((x) => x.uid === "999"); ok(k && k.uyku === true, "yayın açıkken yayın başından beri yazan herkes kalır (4 saat önce yazan uyuyor)");
+  k = (await aktifler()).sira.find((x) => x.uid === "999"); ok(k, "yayın açıkken yayın başından beri yazan herkes kalır (4 saat önce yazan da)");
   db.prepare("DELETE FROM yayin").run(); }
 const neg = db.prepare("SELECT SUM(miktar) t FROM hareket WHERE sebep='cay'").get().t; ok(neg === -5, "deftere -5 'cay' yazıldı (kazanılan coin'e sayılmaz)");
 
