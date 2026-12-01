@@ -65,17 +65,19 @@
     if(F&&F.clips&&F.clips.length&&F.clips[0].votes>0){
       const p=F.clips.slice(0,3), ord=[p[1],p[0],p[2]];
       pod=`<div class="oy-pod-h">🏆 ${esc(ayAd(F.ay))} ${x.pod}</div><div class="oy-pod">${ord.map((c,i)=>{ if(!c) return "<div></div>"; const r=[2,1,3][i];
-        return `<div class="p r${r}"><a class="th" href="${clipUrl(c)}" target="_blank" rel="noopener" style="background-image:url('${esc(c.thumb)}')" aria-label="${esc(c.title)}"></a><div class="pt">${esc(c.title||"—")}</div><div class="pm">${x.clipby} <span>${esc(c.by)}</span> · ${f(c.votes)} ${x.cv}</div><div class="blk">${r}</div></div>`; }).join("")}</div>`;
+        return `<div class="p r${r}"><a class="th" href="${clipUrl(c)}" target="_blank" rel="noopener" data-kbg="${esc(c.thumb)}" aria-label="${esc(c.title)}"></a><div class="pt">${esc(c.title||"—")}</div><div class="pm">${x.clipby} <span>${esc(c.by)}</span> · ${f(c.votes)} ${x.cv}</div><div class="blk">${r}</div></div>`; }).join("")}</div>`;
     }
     const tabs=R.map((r,i)=>`<button type="button" data-tab="${i}" class="${i===tab?"on":""}">${esc(ayAd(r.ay))} · ${r.open?(i===0?x.open:`${x.until} ${new Date(r.until).toLocaleDateString(loc(),{day:"numeric",month:"long"})}`):x.closed}</button>`).join("");
-    const clips=cur&&cur.clips.length?`<div class="oy-clips">${cur.clips.map((c,i)=>`<div class="oy-clip${i===0&&c.votes>0?" top":""}"><a class="th" href="${clipUrl(c)}" target="_blank" rel="noopener" style="background-image:url('${esc(c.thumb)}')" aria-label="${x.watch}: ${esc(c.title)}"><span class="du">${dur(c.dur)}</span></a>
+    const clips=cur&&cur.clips.length?`<div class="oy-clips">${cur.clips.map((c,i)=>`<div class="oy-clip${i===0&&c.votes>0?" top":""}"><a class="th" href="${clipUrl(c)}" target="_blank" rel="noopener" data-kbg="${esc(c.thumb)}" ><span class="du">${dur(c.dur)}</span><span class="oy-sr">${x.watch}: ${esc(c.title)}</span></a>
         <div class="bd"><div class="tt">${esc(c.title||"—")}</div><div class="mt">${x.clipby} <span>${esc(c.by)}</span> · ${new Date(c.at).toLocaleDateString(loc(),{day:"numeric",month:"short"})}</div>
         <div class="ft"><b>${f(c.votes)} <small style="font:500 12px var(--body);color:var(--muted)">${x.cv}</small></b>${cur.open?`<button type="button" class="oy-b${cur.mine===c.id?" on":""}" data-clip="${esc(c.id)}">${cur.mine===c.id?x.mine:x.vote}</button>`:""}</div></div></div>`).join("")}</div>`
       :`<div class="oy-empty">${x.noclip}</div>`;
     box.innerHTML=`<h3>🎬 ${x.clip_h}</h3><div class="oy-s">${x.clip_s}</div>${pod?`<div style="margin-top:16px">${pod}</div>`:""}<div class="oy-tabs">${tabs}</div>${clips}${!me()?`<div class="oy-s" style="margin-top:10px">${x.login}</div>`:""}`;
+    bgs(box);
     box.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{ tab=+b.dataset.tab; renderClip(); });
     box.querySelectorAll("[data-clip]").forEach(b=>b.onclick=async()=>{ if(needLogin()||busy) return; busy=true; const id=b.dataset.clip, un=cur.mine===id; const r=await call("/klip-oy",{ay:cur.ay,id:un?"":id}); busy=false; if(r.ok) await load(); });
   }
+  function bgs(root){ root.querySelectorAll("[data-kbg]").forEach(e=>{ const u=e.getAttribute("data-kbg"); if(/^https:\/\/[a-z0-9.-]+\.kick\.com\/[^'"()\\\s<>]+$/i.test(u)) e.style.backgroundImage='url("'+u+'")'; e.removeAttribute("data-kbg"); }); }
   function render(){
     const x=t();
     document.getElementById("oy_h").textContent=x.h; document.getElementById("oy_sub").textContent=x.sub;

@@ -60,3 +60,4 @@
 @media(max-width:960px){.oy-clips{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.oy-game{grid-template-columns:1fr}.oy-cand{min-height:0}}
 @media(max-width:480px){.oy-card{padding:16px}.oy-clips{gap:8px}.oy-pod{gap:6px}.oy-pod .pt{font-size:11.5px}}
+.oy-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
