@@ -1,9 +1,9 @@
-// Kamp işleri (idle): karakteri İSKELEYE (balık) ya da MAĞARAYA (maden) gönder; site sekmesi açık ve görünürken çalışır.
+// Kamp işleri (idle): karakteri İSKELEYE (balık) gönder ya da "dertli takıl" (coin yok); mağara 2 Aralık'ta kaldırıldı; site sekmesi açık ve görünürken çalışır.
 // Süreyi SUNUCU sayar: nabız (POST /nabiz, ~40 sn'de bir) geldikçe en fazla 60 sn eklenir; 2 dakikadan uzun boşluk sayılmaz
 // (sekme gizli/kapalı = nabız yok = süre durur). Her 300 sn'de bir sunucu zar atar (crypto) → ganimet koleksiyona girer.
 // Coin azdır: ganimet sadece NPC'ye satılınca coin olur, günlük satış tavanı var. Yayın izlemek her zaman daha kârlı kalır.
 //   GET  /is              (giriş) → durum, envanter, tablo, bugünkü satış hakkı
-//   POST /is  {tur}       (giriş) → "balik" | "maden" | null (izleme alanı / kamp)
+//   POST /is  {tur}       (giriş) → "balik" | "dertli" | null (izleme alanı / kamp)
 //   POST /sat {esya, adet}(giriş) → NPC'ye sat (adet sayı ya da "hepsi"); günlük tavanı aşmaz
 //   GET  /koleksiyon?u=ad (herkes) → {balik:{id:toplam}, maden:{...}} profil için (60 sn önbellek)
 //   /aktifler içinde "akis": son 3 dakikadaki ganimetler [{ad, tur, id, nadir, t}] (kampta başkalarınınki buradan)
@@ -37,7 +37,10 @@ export const GANIMET = {
     { id: "elmas", ad: "Elmas", en: "Diamond", agirlik: 12, deger: 25, nadir: 3 },
   ],
 };
-const TURLER = Object.keys(GANIMET);
+const TURLER = Object.keys(GANIMET);   // ganimet tabloları (satış ve koleksiyon için; maden eşyaları satılabilir kalır)
+// Seçilebilir durumlar (kullanıcı kararı 2 Aralık: mağara kaldırıldı). "dertli" = denize bakıp sigara: coin/ganimet yok, yayında izleme de kazanmaz.
+export const SECILEBILIR = ["balik", "dertli"];
+const GANIMETLI = ["balik"];
 const BUL = (esya) => { const [t, i] = String(esya).split(":"); return (GANIMET[t] || []).find((x) => x.id === i) || null; };
 const trGun = (ms) => new Date(ms + 3 * 3600e3).toISOString().slice(0, 10);
 
@@ -52,7 +55,8 @@ export function zarAt(tur, rnd) {
 // Nabızdan: süre ekle, dilim dolduysa zar at. Paralel sekme/çift istek: "son" üzerinden iyimser kilit, yalnız biri yazar.
 export async function isNabiz(env, uid, ad, now) {
   const d = await env.DB.prepare("SELECT tur, birikim, son, zar FROM is_durum WHERE uid=?").bind(uid).first();
-  if (!d || !d.tur || !GANIMET[d.tur]) return null;
+  if (!d || !d.tur) return null;
+  if (!GANIMETLI.includes(d.tur)) return { tur: d.tur, birikim: 0, dilim: IS.dilim, ganimet: [] };   // dertli vb.: süre sayılmaz
   const gecen = (now - (d.son || 0)) / 1000;
   const kredi = d.son && gecen > 0 && gecen <= IS.bosluk ? Math.min(IS.krediMax, Math.floor(gecen)) : 0;
   let birikim = d.birikim + kredi, zar = 0;
@@ -106,7 +110,7 @@ export async function idle(req, env, url, { verify, cors, okOrigin, secret }) {
 
   if (p === "/is" && m === "POST") {
     const tur = b.tur == null ? null : String(b.tur);
-    if (tur !== null && !TURLER.includes(tur)) return json({ ok: false, err: "tur" }, c, 400);
+    if (tur !== null && !SECILEBILIR.includes(tur)) return json({ ok: false, err: "tur" }, c, 400);
     // İş değişince birikim sıfırlanır; süre bir SONRAKİ nabızdan itibaren sayılır
     await env.DB.prepare(`INSERT INTO is_durum(uid, ad_lc, tur, birikim, son, zar, gun, satis) VALUES (?,?,?,0,?,0,?,0)
       ON CONFLICT(uid) DO UPDATE SET ad_lc=excluded.ad_lc, tur=excluded.tur, birikim=CASE WHEN is_durum.tur IS excluded.tur THEN is_durum.birikim ELSE 0 END, son=excluded.son`).bind(uid, ad, tur, now, bugun).run();

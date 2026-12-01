@@ -273,7 +273,7 @@ main{padding:40px 0 70px}
       return `<h3 style="margin:14px 0 8px;font:700 15px var(--display)">${baslik} <small style="font:500 12px var(--body);color:var(--muted)">· ${bul}/${l.length} ${x.kbul}</small></h3><div class="kol">${l.map(e=>v[e.id]
         ?`<div class="ko n${e.nadir}" title="${esc(E?e.en:e.ad)}">${kIkon(tur,e.id)}<b>${esc(E?e.en:e.ad)}</b><small>× ${Number(v[e.id]).toLocaleString(loc)}</small></div>`
         :`<div class="ko yok"><span>❔</span><b>???</b></div>`).join("")}</div>`; };
-    const html=blok("balik",x.kb)+blok("maden",x.km); if(!html) return;
+    const html=blok("balik",x.kb); if(!html) return;   // mağara kaldırıldı: maden koleksiyonu kayıtlı ama gizli
     const sec=document.createElement("div"); sec.className="sec"; sec.id="kolsec"; sec.setAttribute("data-nopn",""); sec.innerHTML=html;
     const once=document.querySelector("#app .sec"); (once||document.querySelector("#app .card")).after(sec);
   }

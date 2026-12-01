@@ -44,16 +44,16 @@ console.log("\n1) Normal: iskelede 1 saat, nabız 40 sn'de bir");
   ok(Object.values(k.balik).reduce((a, b) => a + b, 0) === 12 && !Object.keys(k.maden).length, "profil koleksiyonu: 12 balık, 0 maden"); }
 
 console.log("\n1b) Son ganimetler akışı = envantere yazılan");
-{ const { db, env } = ortam(); await nabiz(env); await isYap(env, "/is", "POST", { tur: "maden" });
+{ const { db, env } = ortam(); await nabiz(env); await isYap(env, "/is", "POST", { tur: "balik" });
   for (let i = 0; i < 9; i++) { SIMDI += 40000; await nabiz(env); }
   const ak = await (await aktif(istek("/aktifler"), env, new URL("https://w/aktifler"), H)).json();
   const kol = db.prepare("SELECT esya, toplam FROM koleksiyon").all();
   const say = {}; (ak.akis || []).forEach((x) => { say[x.tur + ":" + x.id] = (say[x.tur + ":" + x.id] || 0) + 1; });
   ok(ak.akis && ak.akis.length === 1 && kol.length === 1 && say[kol[0].esya] === kol[0].toplam, "akıştaki ganimet = koleksiyondaki", JSON.stringify(ak.akis));
-  ok(ak.isler && ak.isler.Balikci === "maden", "aktifler: Balikci mağarada"); }
+  ok(ak.isler && ak.isler.Balikci === "balik", "aktifler: Balikci iskelede"); }
 
 console.log("\n2) Hile: saniyede bir nabız (10 dk)");
-{ const { db, env } = ortam(); await nabiz(env); await isYap(env, "/is", "POST", { tur: "maden" });
+{ const { db, env } = ortam(); await nabiz(env); await isYap(env, "/is", "POST", { tur: "balik" });
   for (let i = 0; i < 600; i++) { SIMDI += 1000; await nabiz(env); }
   ok(zarSay(db) <= 2, "10 dk'da en fazla 2 zar (süreden fazla değil)", "zar=" + zarSay(db)); }
 
@@ -111,6 +111,16 @@ console.log("\n8) Günlük giriş ödülü (önceki iş): aynı gün ikinci kez 
   const p = await Promise.all([g(), g(), g()]);
   ok(p.filter((x) => x.alindi).length === 1, "3 paralel istek → 1 ödeme");
   SIMDI += 86400000; const j = await g(); ok(j.alindi && j.seri === 2 && j.miktar === 6, "ertesi gün seri 2, 6 coin"); }
+
+console.log("\n9) Mağara kapalı, dertli takıl: ganimet yok, yayında izleme yok");
+{ const { db, env } = ortam(true); await nabiz(env);
+  let j = await isYap(env, "/is", "POST", { tur: "maden" }); ok(!j.ok && j.err === "tur", "maden artık seçilemez");
+  j = await isYap(env, "/is", "POST", { tur: "dertli" }); ok(j.ok && j.tur === "dertli", "dertli seçildi");
+  for (let i = 0; i < 30; i++) { SIMDI += 40000; await nabiz(env); }
+  ok(zarSay(db) === 0 && !db.prepare("SELECT COUNT(*) n FROM koleksiyon").get().n, "20 dk dertli: ganimet 0");
+  ok(db.prepare("SELECT izle_sn FROM aktif").get().izle_sn === 0, "dertliyken yayın izleme coin'i yok");
+  db.exec("INSERT INTO koleksiyon VALUES ('111','balikci','maden:altin',3,3,'x')");
+  j = await isYap(env, "/sat", "POST", { esya: "maden:altin", adet: 3 }); ok(j.ok && j.coin === 18, "eski maden eşyası hâlâ satılır (3 altın = 18)"); }
 
 console.log(hata ? `\n✗ ${hata} test başarısız` : "\n✓ hepsi geçti");
 process.exit(hata ? 1 : 0);

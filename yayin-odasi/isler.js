@@ -1,4 +1,5 @@
-// Kamp işleri paneli (kamp.html): karakterini İSKELEYE (🎣 balık) ya da MAĞARAYA (⛏️ maden) gönder, ya da izleme alanında kal.
+// Kamp işleri paneli (kamp.html): karakterini İSKELEYE (🎣 balık) gönder, "dertli takıl" (🚬, coin yok) ya da izleme alanında kal.
+// Mağara 2 Aralık'ta kaldırıldı; eski maden eşyaları çantada satılabilir kalır.
 // Süre ve ganimet SUNUCUDA (Worker /is, /sat, nabız). Bu dosya sadece gösterir: çanta, sonraki zara kalan, NPC'ye satış.
 // İkonlar: window.YOGanimet.ikon(tur, id) varsa piksel ikon, yoksa emoji.
 (function () {
@@ -27,13 +28,13 @@
   const EMO = { hamsi: "🐟", istavrit: "🐟", uskumru: "🐟", levrek: "🐟", cupra: "🐠", altin_balik: "🐠", neon_balik: "✨",
     komur: "⚫", demir: "🔩", gumus: "🥈", altin: "🥇", elmas: "💎" };
   const T = {
-    tr: { h: "Kamp işleri", alt: "Karakterini bir işe gönder. Sekme açıkken çalışır, her 5 dakikada bir ne çıkacağı belli olmaz. Yayın açıkken izleme alanı her zaman daha çok kazandırır.",
-      izle: "📺 İzleme alanı", balik: "🎣 İskele (balık)", maden: "⛏️ Mağara (maden)", sonraki: (s) => "Sonraki av: ~" + s, bosta: "İzleme alanındasın. Yayın açıkken izlemek coin kazandırır.",
-      canta: "Çanta", bos: "Çanta boş. İskeleye ya da mağaraya git!", sat: "Sat", hepsi: "Hepsi", kalan: (n, t) => `Bugün NPC'ye satıştan kalan hak: ${n} / ${t} 🪙`,
+    tr: { h: "Kamp işleri", alt: "Karakterini iskeleye gönder: sekme açıkken balık tutar, her 5 dakikada bir ne çıkacağı belli olmaz. Yayın açıkken izleme alanı her zaman daha çok kazandırır.",
+      izle: "📺 İzleme alanı", balik: "🎣 İskele (balık)", dertli: "🚬 Dertli takıl", dertliD: "Denize bakıp dertleniyorsun. Coin yok, sadece huzur.", sonraki: (s) => "Sonraki av: ~" + s, bosta: "İzleme alanındasın. Yayın açıkken izlemek coin kazandırır.",
+      canta: "Çanta", bos: "Çanta boş. İskeleye git!", sat: "Sat", hepsi: "Hepsi", kalan: (n, t) => `Bugün NPC'ye satıştan kalan hak: ${n} / ${t} 🪙`,
       giris: "Kamp işleri için Kick ile giriş yap.", cikti: "Çıktı:", tavan: "Bugünkü satış hakkın doldu", ok: (n, c) => `${n} sattın: +${c} 🪙`, adet: (a, t) => `elde ${a} · toplam ${t}` },
-    en: { h: "Camp jobs", alt: "Send your character to a job. It works while the tab is open; every 5 minutes, who knows what you'll get. While live, the watching area always earns more.",
-      izle: "📺 Watching area", balik: "🎣 Dock (fishing)", maden: "⛏️ Cave (mining)", sonraki: (s) => "Next catch: ~" + s, bosta: "You're in the watching area. Watching while live earns coins.",
-      canta: "Bag", bos: "Bag is empty. Go to the dock or the cave!", sat: "Sell", hepsi: "All", kalan: (n, t) => `NPC sales left today: ${n} / ${t} 🪙`,
+    en: { h: "Camp jobs", alt: "Send your character to the dock: it fishes while the tab is open; every 5 minutes, who knows what you'll get. While live, the watching area always earns more.",
+      izle: "📺 Watching area", balik: "🎣 Dock (fishing)", dertli: "🚬 Brood by the sea", dertliD: "Staring at the sea, brooding. No coins, just peace.", sonraki: (s) => "Next catch: ~" + s, bosta: "You're in the watching area. Watching while live earns coins.",
+      canta: "Bag", bos: "Bag is empty. Go to the dock!", sat: "Sell", hepsi: "All", kalan: (n, t) => `NPC sales left today: ${n} / ${t} 🪙`,
       giris: "Log in with Kick to do camp jobs.", cikti: "Got:", tavan: "Today's sales limit reached", ok: (n, c) => `Sold ${n}: +${c} 🪙`, adet: (a, t) => `held ${a} · total ${t}` },
   };
   const t = () => T[en() ? "en" : "tr"];
@@ -55,7 +56,7 @@
     if (!V) return;
     const x = t();
     kutu.innerHTML = `<h3>${x.h}</h3><p class="alt">${x.alt}</p>
-      <div class="ki-sec">${[[null, x.izle], ["balik", x.balik], ["maden", x.maden]].map(([k, a]) => `<button type="button" class="btn${V.tur === k ? " secili" : ""}" data-tur="${k || ""}">${a}</button>`).join("")}</div>
+      <div class="ki-sec">${[[null, x.izle], ["balik", x.balik], ["dertli", x.dertli]].map(([k, a]) => `<button type="button" class="btn${V.tur === k ? " secili" : ""}" data-tur="${k || ""}">${a}</button>`).join("")}</div>
       <div class="ki-ilerle"${V.tur ? "" : " hidden"}><i id="kiBar"></i></div><div class="ki-durum" id="kiDurum"></div>
       <h3 style="font-size:16px;margin-top:14px">${x.canta}</h3><div class="ki-canta" id="kiCanta"></div><div class="ki-not" id="kiKalan"></div>`;
     kutu.querySelectorAll(".ki-sec button").forEach((b) => b.onclick = () => isSec(b.dataset.tur || null));
@@ -77,6 +78,7 @@
   function tik() {
     const bar = kutu.querySelector("#kiBar"), du = kutu.querySelector("#kiDurum"); if (!bar || !V) return;
     if (!V.tur) { du.textContent = t().bosta; return; }
+    if (V.tur === "dertli") { du.textContent = t().dertliD; bar.parentNode.hidden = true; return; }
     const sn = Math.min(V.dilim, sayac + (document.hidden ? 0 : Math.min(60, (Date.now() - sonNabiz) / 1000)));
     bar.style.width = `calc(${(sn / V.dilim) * 100}% - 4px)`;
     const k = Math.max(0, Math.round(V.dilim - sn)); du.textContent = t().sonraki(Math.floor(k / 60) + ":" + String(k % 60).padStart(2, "0"));
