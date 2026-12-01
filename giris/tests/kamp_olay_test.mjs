@@ -84,8 +84,13 @@ db.exec("INSERT INTO karakter(uid, ad, ad_lc, json, at) VALUES ('800','Cayci','c
 db.exec("INSERT INTO cuzdan VALUES ('cayci', 12, 12), ('fakir', 3, 3)");
 const kSay = () => db.prepare("SELECT COUNT(*) n FROM kamp_olay WHERE tur='komut'").get().n;
 let k0 = kSay();
+await webhook("chat.message.sent", sohbet(999, "Karaktersiz", "!cay"));
+ok(kSay() === k0, "karakteri olmayanın !çay komutu yok sayıldı");
 await webhook("chat.message.sent", sohbet(999, "Karaktersiz", "!dans"));
-ok(kSay() === k0, "karakteri olmayanın komutu yok sayıldı");
+ok(kSay() === k0 + 1 && JSON.parse(db.prepare("SELECT ek FROM kamp_olay WHERE tur='komut' ORDER BY id DESC").get().ek).komut === "dans", "karakteri olmayan chat'çi (sırada) !dans yapabilir");
+await webhook("chat.message.sent", sohbet(999, "Karaktersiz", "!dans"));
+ok(kSay() === k0 + 1, "!dans 20 sn bekleme: hemen ikinci dans düşmedi");
+k0 = kSay();
 await webhook("chat.message.sent", sohbet(800, "Cayci", "!Çay lütfen"));
 ok(kSay() === k0 + 1 && db.prepare("SELECT bakiye FROM cuzdan WHERE ad_lc='cayci'").get().bakiye === 7, "!Çay: olay düştü, 5 DavCoin harcandı");
 await webhook("chat.message.sent", sohbet(800, "Cayci", "!dans"));
