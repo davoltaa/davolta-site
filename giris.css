@@ -29,3 +29,6 @@
 @media(max-width:420px){.kg-btn:not(.in) .kg-tx{font-size:12px}.top .wrap{padding:0 14px}}
 .kg-prof{display:block;margin-top:12px;text-align:center;font:600 13px var(--body);color:var(--accent2);background:rgba(54,229,211,.07);border:1px solid rgba(54,229,211,.3);border-radius:999px;padding:8px 12px}
 .kg-prof:hover{background:rgba(54,229,211,.15);color:#fff}
+.kg-info{font-size:13px;line-height:1.5;color:var(--muted);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:2px 0 12px}
+.kg-go{width:100%;background:var(--kick);color:#06140a;border:0;border-radius:12px;font:700 14px var(--body);padding:11px;cursor:pointer}
+.kg-go:hover{filter:brightness(1.08)}

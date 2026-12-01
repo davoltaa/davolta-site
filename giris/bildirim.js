@@ -62,7 +62,7 @@ export async function bildirimCron(env, canliDurum) {
   }
 }
 
-export async function bildirim(req, env, url, { cors, okOrigin }) {
+export async function bildirim(req, env, url, { cors, okOrigin, izin }) {
   const h = { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors(req) };
   const out = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: h });
   if (url.pathname === "/bildirim/anahtar") return out({ key: env.VAPID_PUBLIC });
@@ -84,6 +84,7 @@ export async function bildirim(req, env, url, { cors, okOrigin }) {
   if (url.pathname === "/bildirim/dene") {
     // Sadece kendi aboneliğine deneme bildirimi (abone değilse gönderilmez)
     if (!(await env.RENK.get(key))) return out({ ok: false }, 404);
+    if (!(await izin(env, "RL_DENE", key))) return out({ ok: false, err: "yavas" }, 429);
     const st = await gonder(env, ep).catch(() => 0);
     return out({ ok: st >= 200 && st < 300, st });
   }

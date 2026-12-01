@@ -11,10 +11,10 @@ import { yonetim, takipciCron } from "./yonetim.js";
 // Secret'lar (wrangler secret put): KICK_CLIENT_SECRET, SESSION_SECRET
 // Değişken (wrangler.toml): KICK_CLIENT_ID
 
-const ORIGINS = ["https://davoltamedia.com", "https://www.davoltamedia.com"];
-const okOrigin = (o) => ORIGINS.includes(o) || /^http:\/\/localhost:\d{2,5}$/.test(o || "");
+const ORIGINS = ["https://davoltamedia.com"];
+const okOrigin = (o) => ORIGINS.includes(o);
 const SCOPE = "user:read";
-const SESSION_DAYS = 30;
+const SESSION_DAYS = 14;
 // İsim renkleri: okunur neon palet (serbest renk yok)
 const PALET = ["#36e5d3", "#9af5ec", "#53fc18", "#b6ff5c", "#ffd25a", "#ff9a4d", "#ff5c7a", "#ff7ad9", "#c38bff", "#7aa8ff", "#5cd2ff", "#f2f6f7"];
 
@@ -71,14 +71,54 @@ function cors(req) {
     : {};
 }
 
+const SEC = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+  "X-Frame-Options": "DENY",
+  "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+  "Strict-Transport-Security": "max-age=31536000",
+  "Cross-Origin-Resource-Policy": "cross-origin",
+};
+const ip = (req) => req.headers.get("CF-Connecting-IP") || "?";
+// Cloudflare rate limiting binding'i yoksa (ör. yerel test) serbest bırak
+async function izin(env, name, key) {
+  try { return env[name] ? (await env[name].limit({ key })).success : true; } catch { return true; }
+}
+const cok = (req) => new Response('{"ok":false,"err":"yavas"}', { status: 429, headers: { "Content-Type": "application/json", "Retry-After": "60", ...cors(req) } });
+
 export default {
   // Dakikada bir: yayın açıldıysa abonelere bildirim
   async scheduled(event, env, ctx) {
     if (event.cron === "0 4 * * *") ctx.waitUntil(takipciCron(env));
     else ctx.waitUntil(bildirimCron(env, canliDurum));
   },
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
+    let res;
+    try { res = await handle(req, env, ctx); }
+    catch (e) {
+      console.log("hata:", e && e.name, e && String(e.message).slice(0, 120)); // iç ayrıntı istemciye gitmez
+      res = new Response('{"ok":false,"err":"sunucu"}', { status: 500, headers: { "Content-Type": "application/json", ...cors(req) } });
+    }
+    const h = new Headers(res.headers);
+    for (const [k, v] of Object.entries(SEC)) if (!h.has(k)) h.set(k, v);
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+  },
+};
+
+async function handle(req, env) {
     const url = new URL(req.url);
+    // Oturum doğrulama: imza + süre + çıkışta iptal edilmiş mi
+    const verifySess = async (t) => {
+      const s = await verify(t, env.SESSION_SECRET);
+      if (!s || !s.n) return null;
+      if (s.sid && await env.RENK.get("rv:" + s.sid)) return null;
+      return s;
+    };
+    const bearer = () => (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+    const helpers = { verify: (t) => verifySess(t), cors, okOrigin, secret: env.SESSION_SECRET, adminId: String(env.ADMIN_ID || "") };
+    // Hız sınırları: giriş uçları ve tüm yazma (POST) istekleri IP başına
+    if ((url.pathname === "/login" || url.pathname === "/callback") && !(await izin(env, "RL_GIRIS", ip(req)))) return new Response("Çok fazla deneme, 1 dakika sonra tekrar dene.", { status: 429, headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "60" } });
+    if (req.method === "POST" && !(await izin(env, "RL_YAZ", ip(req)))) return cok(req);
     const callback = url.origin + "/callback";
 
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(req) });
@@ -103,7 +143,9 @@ export default {
       const challenge = b64u(await crypto.subtle.digest("SHA-256", enc.encode(verifier)));
       const p = url.searchParams.get("p") || "/";
       const path = /^\/(?!\/)[\w.\-\/?=&%]*$/.test(p) ? p : "/";
-      const tx = await sign({ s: state, v: verifier, r: back, p: path, exp: Math.floor(Date.now() / 1000) + 600 }, env.SESSION_SECRET);
+      const nn = url.searchParams.get("n") || "";
+      const nonce = /^[A-Za-z0-9_-]{16,64}$/.test(nn) ? nn : "";
+      const tx = await sign({ s: state, v: verifier, r: back, p: path, n: nonce, exp: Math.floor(Date.now() / 1000) + 600 }, env.SESSION_SECRET);
       const q = new URLSearchParams({
         response_type: "code", client_id: env.KICK_CLIENT_ID, redirect_uri: callback, scope: SCOPE,
         code_challenge: challenge, code_challenge_method: "S256", state,
@@ -131,7 +173,7 @@ export default {
           client_secret: env.KICK_CLIENT_SECRET, redirect_uri: callback, code_verifier: tx.v,
         }),
       });
-      if (!tr.ok) return fail("token", tr.status + " " + (await tr.text()).slice(0, 200));
+      if (!tr.ok) return fail("token", tr.status);
       const tok = await tr.json();
 
       const ur = await fetch("https://api.kick.com/public/v1/users", { headers: { Authorization: "Bearer " + tok.access_token } });
@@ -146,31 +188,40 @@ export default {
       if (!u || !u.name) return fail("kullanici", ur.status);
       // Sadece ad + avatar + Kick kimlik no. E-posta alınmaz.
       const session = await sign({
-        id: u.user_id, n: u.name, a: u.profile_picture || "",
+        id: u.user_id, n: u.name, a: /^https:\/\//.test(u.profile_picture || "") ? u.profile_picture : "", sid: rand(12),
         exp: Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400,
       }, env.SESSION_SECRET);
       // Profil sayfaları için avatarı hatırla (sadece herkese açık Kick avatarı)
-      if (env.RENK && u.profile_picture) await env.RENK.put("a:" + u.name.toLowerCase(), u.profile_picture).catch(() => {});
-      return redirect(`${back}${(tx.p || "/").split("#")[0]}#kick=${session}`, { "Set-Cookie": clearTx });
+      if (env.RENK && /^https:\/\//.test(u.profile_picture || "")) await env.RENK.put("a:" + u.name.toLowerCase(), u.profile_picture).catch(() => {});
+      // Not: Kick'in cevabındaki e-posta alanı hiçbir yere yazılmaz/loglanmaz; sadece id, ad, avatar kullanılır.
+      return redirect(`${back}${(tx.p || "/").split("#")[0]}#kick=${session}&n=${tx.n || ""}`, { "Set-Cookie": clearTx });
     }
 
     // 3) Site oturum belgesini doğrulatır
     if (url.pathname === "/me") {
       const h = { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors(req) };
-      const s = await verify((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), env.SESSION_SECRET);
+      const s = await verifySess(bearer());
       if (!s) return new Response('{"ok":false}', { status: 401, headers: h });
       return new Response(JSON.stringify({ ok: true, id: s.id, name: s.n, avatar: s.a }), { headers: h });
     }
+    // Çıkış: bu oturum belgesini sunucuda da geçersiz kıl
+    if (url.pathname === "/cikis" && req.method === "POST") {
+      const h = { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors(req) };
+      if (!okOrigin(req.headers.get("Origin"))) return new Response('{"ok":false}', { status: 403, headers: h });
+      const s = await verifySess(bearer());
+      if (s && s.sid) await env.RENK.put("rv:" + s.sid, "1", { expirationTtl: Math.max(60, Math.ceil(s.exp - Date.now() / 1000)) });
+      return new Response('{"ok":true}', { headers: h });
+    }
 
     // 9) Yönetim paneli + site içeriği (takvim, yazılar)
-    if (url.pathname === "/icerik" || url.pathname.startsWith("/yonetim/")) return yonetim(req, env, url, { verify, cors, okOrigin, secret: env.SESSION_SECRET });
+    if (url.pathname === "/icerik" || url.pathname.startsWith("/yonetim/")) return yonetim(req, env, url, helpers);
 
     // 8) Web Push abonelikleri
-    if (url.pathname.startsWith("/bildirim/")) return bildirim(req, env, url, { cors, okOrigin });
+    if (url.pathname.startsWith("/bildirim/")) return bildirim(req, env, url, { cors, okOrigin, izin });
 
     // 6) Oyun önerileri + oylama, 7) Ayın klibi oylaması
     if (["/oyunlar", "/oyun", "/oy", "/oyun-sil", "/klipler", "/klip-oy"].includes(url.pathname)) {
-      return oylama(req, env, url, { verify, cors, okOrigin, secret: env.SESSION_SECRET });
+      return oylama(req, env, url, helpers);
     }
 
     // 4) İsim renkleri: herkes okur, sadece giriş yapan kişi KENDİ rengini değiştirir
@@ -194,7 +245,7 @@ export default {
     if (url.pathname === "/renk" && req.method === "POST") {
       const h = { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors(req) };
       if (!okOrigin(req.headers.get("Origin"))) return new Response('{"ok":false}', { status: 403, headers: h });
-      const s = await verify((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), env.SESSION_SECRET);
+      const s = await verifySess(bearer());
       if (!s) return new Response('{"ok":false}', { status: 401, headers: h });
       const body = await req.json().catch(() => ({}));
       const c = String(body.c || "").toLowerCase();
@@ -212,6 +263,7 @@ export default {
       if (!/^[a-z0-9_]{2,25}$/.test(n)) return new Response('{"a":""}', { headers: h });
       let a = await env.RENK.get("a:" + n);
       if (!a) {
+        if (!(await izin(env, "RL_GIRIS", "av:" + ip(req)))) return new Response('{"a":""}', { headers: h });
         a = await kanalAvatar(n).catch(() => "");
         if (a) await env.RENK.put("a:" + n, a, { expirationTtl: 7 * 86400 });
       }
@@ -220,8 +272,7 @@ export default {
 
     if (url.pathname === "/") return new Response("davolta-giris çalışıyor", { headers: { "Content-Type": "text/plain; charset=utf-8" } });
     return new Response("yok", { status: 404 });
-  },
-};
+}
 
 // ---- Canlı yayın durumu ----
 // Önce Kick'in resmi API'si (uygulama token'ı ile, sadece okuma), olmazsa eski v2 ucu.

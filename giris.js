@@ -7,12 +7,19 @@
   if(!btn||!pan) return;
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const dec=t=>{try{const b=t.split(".")[0].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b+"===".slice((b.length+3)%4)),c=>c.charCodeAt(0))));}catch(e){return null;}};
-  const T={tr:{login:"Kick ile giriş",sub:"Kick hesabınla bağlısın",mrank:"Bu ay sıran",arank:"Genel sıran",lvl:"Seviye",xp:"XP",hrs:"Saat izleme",msg:"Mesaj (bu ay)",gift:"Hediye abone",days:"Gündür takipte",none_h:"Henüz sıralamada değilsin",none_p:"Yayına gel, sohbete katıl; ilk 20'ye girince burada görünürsün.",go:"Yayına git",out:"Çıkış",upd:"Veriler her gün 06:00'da güncellenir",err:"Giriş olmadı, bir daha dener misin?",prof:"Profil sayfam →"},
-           en:{login:"Log in with Kick",sub:"Connected with Kick",mrank:"This month",arank:"All-time",lvl:"Level",xp:"XP",hrs:"Hours watched",msg:"Messages (month)",gift:"Gifted subs",days:"Days following",none_h:"You're not ranked yet",none_p:"Come to the stream and chat; once you're in the top 20 you'll show up here.",go:"Go to stream",out:"Log out",upd:"Data updates daily at 06:00",err:"Login didn't work, mind trying again?",prof:"My profile page →"}};
+  const T={tr:{login:"Kick ile giriş",sub:"Kick hesabınla bağlısın",mrank:"Bu ay sıran",arank:"Genel sıran",lvl:"Seviye",xp:"XP",hrs:"Saat izleme",msg:"Mesaj (bu ay)",gift:"Hediye abone",days:"Gündür takipte",none_h:"Henüz sıralamada değilsin",none_p:"Yayına gel, sohbete katıl; ilk 20'ye girince burada görünürsün.",go:"Yayına git",out:"Çıkış",upd:"Veriler her gün 06:00'da güncellenir",err:"Giriş olmadı, bir daha dener misin?",prof:"Profil sayfam →",
+              info_h:"Kick ile giriş",info_p:"Sadece Kick kullanıcı adın ve avatarın alınır. Şifren bize hiç gelmez.",info_mail:"Kick'in onay ekranında \"e-posta\" izni de yazar: bu, Kick'in tek okuma izninin parçası. E-postanı kullanmıyor, hiçbir yere kaydetmiyoruz.",info_go:"Kick ile devam et"},
+           en:{login:"Log in with Kick",sub:"Connected with Kick",mrank:"This month",arank:"All-time",lvl:"Level",xp:"XP",hrs:"Hours watched",msg:"Messages (month)",gift:"Gifted subs",days:"Days following",none_h:"You're not ranked yet",none_p:"Come to the stream and chat; once you're in the top 20 you'll show up here.",go:"Go to stream",out:"Log out",upd:"Data updates daily at 06:00",err:"Login didn't work, mind trying again?",prof:"My profile page →",
+              info_h:"Log in with Kick",info_p:"We only take your Kick username and avatar. Your password never reaches us.",info_mail:"Kick's consent screen also lists \"email\": it is part of Kick's single read permission. We don't use your email or store it anywhere.",info_go:"Continue with Kick"}};
   const t=()=>T[document.documentElement.lang==="en"?"en":"tr"];
   // Girişten dönüş
-  const h=location.hash, fresh=h.startsWith("#kick=");
-  if(fresh){ put(h.slice(6)); history.replaceState(null,"",location.pathname+location.search); }
+  const h=location.hash; let fresh=false;
+  if(h.startsWith("#kick=")){
+    const q=new URLSearchParams(h.slice(1)), tk=q.get("kick")||"", n=q.get("n")||"";
+    let want=null; try{ want=sessionStorage.getItem("kg_n"); sessionStorage.removeItem("kg_n"); }catch(e){}
+    if(tk&&n&&want&&n===want){ put(tk); fresh=true; }
+    history.replaceState(null,"",location.pathname+location.search);
+  }
   else if(h.startsWith("#kick_err")){ history.replaceState(null,"",location.pathname+location.search); setTimeout(()=>{const d=document.createElement("div");d.className="kg-toast";d.textContent=t().err;document.body.appendChild(d);setTimeout(()=>d.remove(),5000);},300); }
   const tok=()=>{try{return localStorage.getItem(KEY)||mem}catch(e){return mem}};
   const me=()=>{const x=tok()&&dec(tok()); return x&&x.n&&(!x.exp||x.exp>Date.now()/1000)?x:null;};
@@ -41,16 +48,28 @@
       <div><b>${f(s.msg)}</b><span>${x.msg}</span></div><div><b>${f(s.gifts)}</b><span>${x.gift}</span></div><div><b>${f(s.days)}</b><span>${x.days}</span></div></div>`
       :`<div class="kg-none"><b>${x.none_h}</b>${x.none_p}<br><a href="${onIndex?"#canli":"index.html#canli"}">${x.go}</a></div>`;
     pan.innerHTML=`<div class="kg-hd"><img src="${esc(av(u))}" alt="" referrerpolicy="no-referrer"><div><b>${esc(u.n)}</b><small>${x.sub}</small></div></div>${body}<a class="kg-prof" href="${profUrl(u.n)}">${x.prof}</a><div class="kg-ft"><span>${x.upd}</span><button type="button" id="kgOut">${x.out}</button></div>`;
-    document.getElementById("kgOut").onclick=e=>{e.stopPropagation(); put(null); renderGiris();};
+    document.getElementById("kgOut").onclick=e=>{e.stopPropagation(); cikis();};
     const go=pan.querySelector(".kg-none a"); if(go) go.onclick=()=>{pan.hidden=true;};
     document.dispatchEvent(new Event("giris"));
   };
-  btn.onclick=e=>{ e.stopPropagation(); if(!me()){ location.href=API+"/login?r="+encodeURIComponent(location.origin)+"&p="+encodeURIComponent(location.pathname+location.search); return; } pan.hidden=!pan.hidden; };
+  function cikis(){ const t=tok(); if(t) fetch(API+"/cikis",{method:"POST",headers:{Authorization:"Bearer "+t}}).catch(()=>{}); put(null); renderGiris(); }
+  function git(){
+    const n=Array.from(crypto.getRandomValues(new Uint8Array(18)),b=>b.toString(16).padStart(2,"0")).join("");
+    try{ sessionStorage.setItem("kg_n",n); }catch(e){}
+    location.href=API+"/login?r="+encodeURIComponent(location.origin)+"&p="+encodeURIComponent(location.pathname+location.search)+"&n="+n;
+  }
+  function bilgi(){
+    const x=t();
+    pan.innerHTML=`<div class="kg-hd"><span class="kg-k" style="width:40px;height:40px;font-size:20px;border-radius:12px">K</span><div><b>${x.info_h}</b><small>${x.info_p}</small></div></div><p class="kg-info">🔒 ${x.info_mail}</p><button type="button" class="kg-go" id="kgGo">${x.info_go}</button>`;
+    document.getElementById("kgGo").onclick=e=>{ e.stopPropagation(); git(); };
+    pan.hidden=false;
+  }
+  btn.onclick=e=>{ e.stopPropagation(); if(!me()){ if(pan.hidden) bilgi(); else pan.hidden=true; return; } pan.hidden=!pan.hidden; };
   document.addEventListener("click",e=>{ if(!pan.hidden&&!pan.contains(e.target)) pan.hidden=true; });
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") pan.hidden=true; });
   document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>renderGiris()));
   // Profil sayfası gibi başka betikler için
-  window.DV_GIRIS={me, tok, stats, av, login:()=>btn.click(), logout:()=>{put(null); renderGiris();}};
+  window.DV_GIRIS={me, tok, stats, av, login:()=>{ if(!me()) setTimeout(()=>{ bilgi(); window.scrollTo({top:0,behavior:"smooth"}); },0); }, logout:()=>{ put(null); renderGiris(); }};
   renderGiris();
   if(fresh&&me()&&onIndex) pan.hidden=false; // ilk girişte paneli aç (ana sayfada)
   // Oturum belgesini arka uçta doğrulat (sahteyse çıkış yap)

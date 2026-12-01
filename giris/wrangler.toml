@@ -17,3 +17,19 @@ id = "4706fbb14cf2492fa6645d1861932df1"
 
 [triggers]
 crons = ["* * * * *", "0 4 * * *"]
+
+# Hız sınırları (IP başına): giriş uçları, yazma istekleri, deneme bildirimi
+[[ratelimits]]
+name = "RL_GIRIS"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "RL_YAZ"
+namespace_id = "1002"
+simple = { limit = 20, period = 60 }
+
+[[ratelimits]]
+name = "RL_DENE"
+namespace_id = "1003"
+simple = { limit = 2, period = 60 }

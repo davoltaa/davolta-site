@@ -5,7 +5,6 @@
 //   lim:<kullanıcı>      öneri sınırı (12 saatte 1)
 // Yazma işlemleri imzalı oturum belgesi ister (giriş). Yayıncı (davoltaa) önerileri silebilir.
 
-const ADMINS = ["davoltaa"];
 const KUFUR = ["amk", "aq", "amq", "amına", "amina", "aminako", "orospu", "oç", "siktir", "sikerim", "sikik", "sik ", "yarrak", "yarak", "piç", "pic ", "göt", "ananı", "anani", "kahpe", "pezevenk", "ibne", "gavat", "salak", "gerizekalı",
   "fuck", "shit", "bitch", "cunt", "nigger", "nigga", "faggot", "dick", "pussy", "whore", "slut", "porn", "porno", "sex"];
 const TR_OFF = 3 * 3600 * 1000;
@@ -65,7 +64,8 @@ async function kickKlipleri(env) {
     cursor = j.nextCursor;
   }
   const clips = all.map((c) => ({
-    id: c.id, title: c.title || "", thumb: c.thumbnail_url || "", dur: c.duration || 0,
+    id: String(c.id || "").replace(/[^\w-]/g, ""), title: String(c.title || "").slice(0, 120),
+    thumb: /^https:\/\/[a-z0-9.-]+\.kick\.com\/[^'"()\\\s<>]+$/i.test(c.thumbnail_url || "") ? c.thumbnail_url : "", dur: c.duration || 0,
     views: c.views || c.view_count || 0, game: (c.category || {}).name || "", by: (c.creator || {}).username || "",
     at: c.created_at || "", ay: ayOf(new Date(c.created_at)),
   }));
@@ -108,10 +108,11 @@ function oyunListesi(env) {
   });
 }
 
-export async function oylama(req, env, url, { verify, cors, okOrigin, secret }) {
+export async function oylama(req, env, url, { verify, cors, okOrigin, secret, adminId }) {
   const c = cors(req);
   const s = await verify((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), secret);
   const user = s ? String(s.n).toLowerCase() : null;
+  const admin = !!(s && adminId && String(s.id) === adminId);
   const p = url.pathname;
 
   if (req.method === "POST") {
@@ -123,7 +124,7 @@ export async function oylama(req, env, url, { verify, cors, okOrigin, secret }) 
   if (p === "/oyunlar") {
     const items = await oyunListesi(env);
     const mine = user ? await env.RENK.get("goy:" + user) : null;
-    return out({ items, mine, admin: !!(user && ADMINS.includes(user)), me: user }, c);
+    return out({ items, mine, admin, me: user }, c);
   }
 
   if (p === "/oyun") {
@@ -131,7 +132,7 @@ export async function oylama(req, env, url, { verify, cors, okOrigin, secret }) 
     if (ad.length < 2 || ad.length > 60) return out({ ok: false, err: "uzunluk" }, c, 400);
     if (/https?:|www\.|\.com|\.net|discord\.gg/i.test(ad)) return out({ ok: false, err: "link" }, c, 400);
     if (kufurlu(ad)) return out({ ok: false, err: "kufur" }, c, 400);
-    const isAdmin = ADMINS.includes(user);
+    const isAdmin = admin;
     if (!isAdmin && await env.RENK.get("lim:" + user)) return out({ ok: false, err: "sinir" }, c, 429);
     const games = await listAll(env, "oyun:");
     const n = norm(ad);
@@ -159,7 +160,7 @@ export async function oylama(req, env, url, { verify, cors, okOrigin, secret }) 
   }
 
   if (p === "/oyun-sil") {
-    if (!ADMINS.includes(user)) return out({ ok: false, err: "yetki" }, c, 403);
+    if (!admin) return out({ ok: false, err: "yetki" }, c, 403);
     const id = String(body.id || "");
     await env.RENK.delete("oyun:" + id);
     // Bu oyuna verilen oyları da temizle
