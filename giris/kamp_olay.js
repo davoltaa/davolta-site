@@ -9,6 +9,7 @@
 export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 30, komutBekle: 60000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
 import { arenaChat, yayinKisi, yayinKayit } from "./arena.js";
 import { odulIsle } from "./odul.js";
+const BOTLAR = new Set(["botrix", "kickbot", "fossabot", "nightbot", "streamelements", "sery_bot"]);
 const KOMUT = { "!çay": "cay", "!cay": "cay", "!dans": "dans", "!balık": "balik", "!balik": "balik", "!selam": "selam" };
 const AKT = "https://cache.davolta/aktifler";
 const json = (d, cors = {}, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors } });
@@ -78,6 +79,11 @@ export async function olayIsle(env, tip, d, mid) {
   if (tip === "chat.message.sent") {
     const sk = kul(d.sender);
     if (sk.ad) await yayinKisi(env, sk.ad, true);                     // jenerik: bu yayındaki mesaj/aktif dakika
+    // Chat'e yazabilen herkes takipçidir: karakteri yoksa bekleme sırasına al (botlar hariç; zaten sıradaysa yazma yok)
+    if (sk.uid && sk.ad && !BOTLAR.has(sk.ad.toLowerCase()) && !(await karakterVar(env, sk.uid))) {
+      const r = await env.DB.prepare("INSERT INTO sira(uid, ad, ad_lc, t) VALUES (?,?,?,?) ON CONFLICT(uid) DO NOTHING").bind(sk.uid, sk.ad, sk.ad.toLowerCase(), Date.now()).run();
+      if (r.meta && r.meta.changes) await env.DB.prepare("DELETE FROM sira WHERE uid NOT IN (SELECT uid FROM sira ORDER BY t DESC, rowid DESC LIMIT ?)").bind(OLAY.siraMax).run();
+    }
     if (sk.uid && sk.ad && (await arenaChat(env, sk, d.content))) return;   // !düello, !kabul, !katıl
     const ilk = String(d.content || "").trim().split(/\s+/)[0].toLocaleLowerCase("tr");
     const komut = KOMUT[ilk]; if (!komut) return;
