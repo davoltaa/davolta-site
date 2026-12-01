@@ -23,6 +23,7 @@ function acikMi(alan, id) {
   return a instanceof Set ? a.has(anahtar) : Array.isArray(a) ? a.includes(anahtar) : false;
 }
 const parcaAdi = (alan, id) => ((YK.SECENEK[alan] || []).find(x => x[0] === id) || [id, id])[1];
+const odulMetni = (alan, id) => ((YK.SECENEK[alan] || []).find(x => x[0] === id) || [])[3] || null;   // satılmaz, kazanılır
 // Kayıttan önce açılmamış kilitli parçaları varsayılana çevirir (sunucu zaten reddeder)
 function kilitTemizle() {
   const cikan = [];
@@ -101,7 +102,7 @@ function panelKur() {
       const c = document.createElement('canvas'); c.width = 36; c.height = 36;
       b.append(c); b.insertAdjacentHTML('beforeend', `<span>${ad}</span>`);
       b.onclick = () => {
-        if (!acikMi(s.alan, id)) { bildir('🔒 Kilitli: rozet ya da coin ile açılır'); return; }
+        if (!acikMi(s.alan, id)) { const od = odulMetni(s.alan, id); bildir(od ? '🏆 Ödül: ' + od + ' verilir, satılmaz' : '🔒 Kilitli: DavCoin dükkânından ya da rozetle açılır'); return; }
         degistir({ [s.alan]: id });
       };
       d.append(b);
@@ -114,7 +115,10 @@ function panelKur() {
         let rozet = b.querySelector('.kilit');
         if (kl && !rozet) { b.insertAdjacentHTML('beforeend', '<span class="kilit etiket"></span>'); rozet = b.querySelector('.kilit'); }
         if (!kl && rozet) rozet.remove();
-        if (rozet) { rozet.textContent = ac ? '🔓' : '🔒'; rozet.title = ac ? 'Açtın, senin' : 'Kilitli: rozet ya da coin ile açılır'; }
+        const od = odulMetni(s.alan, id);
+        if (rozet) { rozet.textContent = od ? '🏆' : (ac ? '🔓' : '🔒'); rozet.title = od ? 'Ödül: ' + od + (ac ? ' (kazandın!)' : '') : (ac ? 'Açtın, senin' : 'Kilitli: DavCoin dükkânından ya da rozetle açılır'); }
+        b.classList.toggle('odul', !!od);
+        if (od && !b.querySelector('.odul-yazi')) b.insertAdjacentHTML('beforeend', `<small class="odul-yazi">🏆 ${od}</small>`);
       });
     });
     panel.append(d);

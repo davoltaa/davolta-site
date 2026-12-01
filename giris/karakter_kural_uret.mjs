@@ -11,6 +11,8 @@ const kural = {
   kilitli: Object.fromEntries(Object.entries(Y.SECENEK).map(([k, l]) => [k, l.filter((s) => s[2]).map((s) => s[0])])),
   renk: JSON.parse(renk.replace(/'/g, '"')),
   varsayilan: Y.VARSAYILAN,
+  // Ödül parçaları (satılmaz): "alan:id" → kime verilir metni
+  odul: Object.fromEntries(Object.entries(Y.SECENEK).flatMap(([k, l]) => l.filter((s) => s[3]).map((s) => [k + ":" + s[0], s[3]]))),
   // Takımlar: sadece içindeki kilitli parçalar (dükkânda komple satılır)
   setler: Object.fromEntries(Object.entries(Y.SET).map(([ad, p]) => [ad, Object.entries(p).filter(([alan, id]) => typeof id === "string" && !id.startsWith("#") && (Y.SECENEK[alan] || []).some((x) => x[0] === id && x[2])).map(([alan, id]) => alan + ":" + id)])),
 };

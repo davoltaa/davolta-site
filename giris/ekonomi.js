@@ -53,6 +53,8 @@ async function siteJs(yol) {
   const r = await fetch(SITE + "/" + yol + "?t=" + Date.now(), { headers: { "Cache-Control": "no-cache" } });
   return r.ok ? ilkDeger(await r.text()) : null;
 }
+// Toplam izleme dakikası (ödül parçaları için)
+const izlemeEkle = (env, ad, dk) => env.DB.prepare("INSERT INTO izleme(ad_lc, dk) VALUES (?,?) ON CONFLICT(ad_lc) DO UPDATE SET dk=dk+excluded.dk").bind(String(ad).toLowerCase(), dk).run();
 const durumAl = async (env, k) => JSON.parse((await env.DB.prepare("SELECT deger FROM eko WHERE anahtar=?").bind(k).first("deger")) || "null");
 const durumYaz = (env, k, v) => env.DB.prepare("INSERT INTO eko(anahtar, deger) VALUES (?,?) ON CONFLICT(anahtar) DO UPDATE SET deger=excluded.deger").bind(k, JSON.stringify(v)).run();
 
@@ -85,12 +87,33 @@ export async function ekonomiCron(env) {
     if (ay < "2026-12") continue;
     for (let i = 0; i < Math.min(3, l.length); i++) if (await coinYaz(env, l[i], KAZANC.ay[i], "ayin" + (i + 1), `ay:${ay}:${String(l[i]).toLowerCase()}`)) rapor.yazilan++;
   }
-  // 4) Sitede izleme: aktif.izle_sn her 600 sn = 5 coin; kalan saniye taşınır
+  // 4a) Kick'te izleme: kick-oyun yayın sonunda aktif.js yazar (sohbette aktif dakika: her mesajdan sonra 10 dk, birleşik)
+  const ak = await siteJs("aktif.js");
+  for (const y of (ak && ak.yayinlar) || []) {
+    if (!y.yayin || Date.parse(y.basladi) < BASLANGIC) continue;
+    for (const [ad, u] of Object.entries(y.users || {})) {
+      const dk = Math.max(0, Math.floor(+u.aktif_dk || 0)); if (!dk) continue;
+      const coin = Math.floor(dk / 10) * KAZANC.izle10dk;
+      if (await coinYaz(env, ad, coin, "kick-izleme", `kizle:${y.yayin}:${ad.toLowerCase()}`)) { rapor.yazilan++; await izlemeEkle(env, ad, dk); }
+    }
+  }
+  // 4b) Sitede izleme: aktif.izle_sn her 600 sn = 5 coin; kalan saniye taşınır
   const rows = (await env.DB.prepare("SELECT uid, ad, izle_sn FROM aktif WHERE izle_sn >= 600").all()).results || [];
   for (const r of rows) {
     const dilim = Math.floor(r.izle_sn / 600);
     await env.DB.prepare("UPDATE aktif SET izle_sn = izle_sn - ? WHERE uid=?").bind(dilim * 600, r.uid).run();
-    if (await coinYaz(env, r.ad, dilim * KAZANC.izle10dk, "izleme", `izle:${gun}:${r.uid}:${Date.now()}`)) rapor.yazilan++;
+    if (await coinYaz(env, r.ad, dilim * KAZANC.izle10dk, "izleme", `izle:${gun}:${r.uid}:${Date.now()}`)) { rapor.yazilan++; await izlemeEkle(env, r.ad, dilim * 10); }
+  }
+  // 5) Ödül parçaları (satılmaz): izleme saati (2 Aralık sonrası) ve ayın 1-2-3'ü
+  const odulVer = (ad, parca, kaynak) => env.DB.prepare("INSERT OR IGNORE INTO acik_ad(ad_lc, parca, kaynak, at) VALUES (?,?,?,?)").bind(String(ad).toLowerCase(), parca, kaynak, new Date().toISOString()).run();
+  for (const [esik, parca] of [[1200, "boyun:kamp_atki"], [3000, "ust:kamp_ceket"], [6000, "sirt:efsane_pelerin"]]) {
+    const r = (await env.DB.prepare("SELECT ad_lc FROM izleme WHERE dk >= ?").bind(esik).all()).results || [];
+    for (const x of r) await odulVer(x.ad_lc, parca, "izleme" + esik / 60);
+  }
+  for (const [ay, l] of Object.entries((rz && rz.ay_sira) || {})) {
+    if (ay < "2026-12") continue;
+    const taclar = ["sapka:tac_altin", "sapka:tac_gumus", "sapka:tac_bronz"];
+    for (let i = 0; i < 3; i++) if (l[i]) await odulVer(l[i], taclar[i], "ay:" + ay);
   }
   console.log("ekonomi:", JSON.stringify(rapor));
   return rapor;
@@ -101,13 +124,14 @@ export async function ekonomi(req, env, url, { verify, cors, okOrigin, secret, a
   const s = await verify((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), secret);
   if (!s || !s.id) return json({ ok: false, err: "giris" }, c, 401);
   const uid = String(s.id), ad = String(s.n).toLowerCase(), hepsi = !!adminId && uid === adminId;
-  const acik = new Set(((await env.DB.prepare("SELECT parca FROM acik WHERE uid=?").bind(uid).all()).results || []).map((r) => r.parca));
+  const acik = new Set(((await env.DB.prepare("SELECT parca FROM acik WHERE uid=? UNION SELECT parca FROM acik_ad WHERE ad_lc=?").bind(uid, ad).all()).results || []).map((r) => r.parca));
   const cuz = async () => (await env.DB.prepare("SELECT bakiye, toplam FROM cuzdan WHERE ad_lc=?").bind(ad).first()) || { bakiye: 0, toplam: 0 };
 
   if (url.pathname === "/cuzdan" && req.method === "GET") {
     const son = (await env.DB.prepare("SELECT miktar, sebep, at FROM hareket WHERE ad_lc=? ORDER BY at DESC LIMIT 15").bind(ad).all()).results || [];
     const setler = SATILIK_SET.map((n) => ({ ad: n, parcalar: KURAL.setler[n] || [], fiyat: SET_FIYAT }));
-    return json({ ok: true, ...(await cuz()), son, fiyat: FIYAT, setler, acik: hepsi ? "hepsi" : [...acik], kazanc: KAZANC, baslangic: BASLANGIC }, c);
+    const izDk = (await env.DB.prepare("SELECT dk FROM izleme WHERE ad_lc=?").bind(ad).first("dk")) || 0;
+    return json({ ok: true, ...(await cuz()), izleme_dk: izDk, son, fiyat: FIYAT, setler, acik: hepsi ? "hepsi" : [...acik], kazanc: KAZANC, baslangic: BASLANGIC }, c);
   }
   if (url.pathname === "/satin-al" && req.method === "POST") {
     if (!okOrigin(req.headers.get("Origin"))) return json({ ok: false }, c, 403);

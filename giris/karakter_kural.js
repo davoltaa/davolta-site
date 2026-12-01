@@ -26,7 +26,8 @@ export const KURAL = {
    "tulum",
    "asci",
    "cubbe",
-   "zirh"
+   "zirh",
+   "kamp_ceket"
   ],
   "alt": [
    "pantolon",
@@ -67,7 +68,10 @@ export const KURAL = {
    "korsan",
    "asci",
    "buyucu",
-   "kask"
+   "kask",
+   "tac_altin",
+   "tac_gumus",
+   "tac_bronz"
   ],
   "gozluk": [
    "yok",
@@ -82,13 +86,15 @@ export const KURAL = {
    "kolye",
    "papyon",
    "atki",
-   "madalyon"
+   "madalyon",
+   "kamp_atki"
   ],
   "sirt": [
    "yok",
    "canta",
    "pelerin",
-   "kuyruk"
+   "kuyruk",
+   "efsane_pelerin"
   ],
   "yuz": [
    "yok",
@@ -107,7 +113,8 @@ export const KURAL = {
   "ust": [
    "asci",
    "cubbe",
-   "zirh"
+   "zirh",
+   "kamp_ceket"
   ],
   "alt": [
    "kareli",
@@ -130,18 +137,23 @@ export const KURAL = {
    "korsan",
    "asci",
    "buyucu",
-   "kask"
+   "kask",
+   "tac_altin",
+   "tac_gumus",
+   "tac_bronz"
   ],
   "gozluk": [
    "vizor",
    "bant"
   ],
   "boyun": [
-   "madalyon"
+   "madalyon",
+   "kamp_atki"
   ],
   "sirt": [
    "pelerin",
-   "kuyruk"
+   "kuyruk",
+   "efsane_pelerin"
   ],
   "yuz": []
  },
@@ -181,6 +193,14 @@ export const KURAL = {
   "sirtR": "#d68b3a",
   "yuz": "yok",
   "el": "yok"
+ },
+ "odul": {
+  "ust:kamp_ceket": "50 saat izleyene",
+  "sapka:tac_altin": "ayın 1.'sine",
+  "sapka:tac_gumus": "ayın 2.'sine",
+  "sapka:tac_bronz": "ayın 3.'süne",
+  "boyun:kamp_atki": "20 saat izleyene",
+  "sirt:efsane_pelerin": "100 saat izleyene"
  },
  "setler": {
   "Aşçı": [

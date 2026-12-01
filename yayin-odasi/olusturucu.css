@@ -48,6 +48,9 @@
   .slot.kapali span:not(.kilit), .set-kart.kapali b { opacity:.6; }
   .slot.acildi .kilit { background:var(--neon); color:#052520; }
   .set-kart .kilit { position:absolute; top:6px; right:6px; }
+  .slot .odul-yazi { font-family:system-ui; font-size:10px; color:var(--altin); line-height:1.2; }
+  .slot.odul { box-shadow:inset 0 0 0 3px #8a6a1a, inset 4px 4px 0 0 #070a18, 0 0 12px #ffc83d33; }
+  .slot.odul .kilit { background:linear-gradient(180deg,#ffe27a,#ffc83d); }
   .set-kart { position:relative; }
 
   .setler { display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:16px; }

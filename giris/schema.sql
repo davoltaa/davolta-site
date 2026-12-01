@@ -42,3 +42,7 @@ CREATE TABLE IF NOT EXISTS cuzdan (ad_lc TEXT PRIMARY KEY, bakiye INTEGER NOT NU
 CREATE TABLE IF NOT EXISTS hareket (ref TEXT PRIMARY KEY, ad_lc TEXT NOT NULL, miktar INTEGER NOT NULL, sebep TEXT NOT NULL, at TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS hareket_ad ON hareket(ad_lc, at);
 CREATE TABLE IF NOT EXISTS eko (anahtar TEXT PRIMARY KEY, deger TEXT);
+-- Toplam izleme dakikası (2 Aralık sonrası; Kick sohbette aktif + sitede izleme). 20/50/100 saat ödülleri buradan.
+CREATE TABLE IF NOT EXISTS izleme (ad_lc TEXT PRIMARY KEY, dk INTEGER NOT NULL DEFAULT 0);
+-- Kick adına açılan parçalar (ödüller; kişi siteye hiç girmemiş olabilir, girince hesabında hazır bulur)
+CREATE TABLE IF NOT EXISTS acik_ad (ad_lc TEXT NOT NULL, parca TEXT NOT NULL, kaynak TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (ad_lc, parca));

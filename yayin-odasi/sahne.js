@@ -67,6 +67,7 @@
       this.banKiyafet = o.banKiyafet ?? 'mahkum';   // 'mahkum': banlanan çizgili takım + top-zincir giyer · 'kendi': olduğu gibi
       this.isimGoster = o.isimGoster ?? true;
       this.adlar = !!o.adlar;              // her karakterin üstünde sürekli ad etiketi
+      this.aktifIsaret = o.aktifIsaret ?? true;   // false: yeşil nokta yok (herkesin aktif olduğu sahnede), "geldi" efekti yine çalışır
       document.fonts?.addEventListener?.('loadingdone', () => this.kisiler.forEach(k => { k._adFont = null; }));   // yazı tipi gelince genişlikleri yeniden ölç   // kullanıcı kararı (2026-12-01): ad herkese görünsün. false: "Biri banlandı!" + gri gölge
       this.banKuyruk = []; this.olay = null; this.yazilar = [];
       this.ekranDurum = { canli: false, kare: null };
@@ -608,7 +609,7 @@
         else if (k.kalici) { this._efekt('tac_kucuk', 0, x + 12, basY - 5); if (!az) this._efekt('parilti', Math.floor((now + k.faz) / 160), x + 20 + (Math.floor((now + k.faz) / 640) % 2) * -14, basY - 4); }
         if (anim === 'uyu') this._efekt('zzz', az ? 2 : Math.floor((now + k.faz) / 600) % 3, x + 18, y - 2);
         if (k.parilti && !az) { const t = now - k.parilti; if (t < 1200) { this._efekt('parilti', Math.floor(t / 120), x + 4, basY - 2); this._efekt('parilti', Math.floor(t / 120) + 2, x + 22, basY + 4); } else k.parilti = 0; }
-        if (k.aktif && !this.adlar && !k.balon && !k.etiket) { c.fillStyle = '#0a0f1c'; c.fillRect(x + 15, basY - 6, 4, 4); c.fillStyle = '#3ddc84'; c.fillRect(x + 16, basY - 5, 2, 2); }
+        if (k.aktif && this.aktifIsaret && !this.adlar && !k.balon && !k.etiket) { c.fillStyle = '#0a0f1c'; c.fillRect(x + 15, basY - 6, 4, 4); c.fillStyle = '#3ddc84'; c.fillRect(x + 16, basY - 5, 2, 2); }
         if (k.balon || k.etiket) ustler.push({ k, x: x + 16, y: basY - 4 });
         else if (this.adlar) adEtiketleri.push({ k, x: x + 16, y: basY - 1 - (k.tacBit > now ? 7 : k.kalici ? 6 : 0) });
       }
@@ -656,7 +657,7 @@
           const ad = k.ad.length > 12 ? k.ad.slice(0, 12) + '…' : k.ad;
           k._adYazi = ad; k._adW = Math.ceil(c.measureText(ad).width) + padX * 2; k._adFont = font;
         }
-        const nokta = k.aktif ? fs * 0.5 + padX * 0.6 : 0;   // aktifse adın solunda yeşil nokta
+        const nokta = k.aktif && this.aktifIsaret ? fs * 0.5 + padX * 0.6 : 0;   // aktifse adın solunda yeşil nokta
         const w = k._adW + Math.round(nokta);
         let x = Math.round(e.x * s - w / 2), y = Math.round(e.y * s - h);
         x = Math.max(2, Math.min(this.c.width - w - 2, x));

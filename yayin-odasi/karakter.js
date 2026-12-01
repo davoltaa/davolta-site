@@ -15,10 +15,12 @@
   const acik = (c, k = 0.35) => c.map(v => Math.round(v + (255 - v) * k));
   const parlaklik = c => 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
   const OUT = hx('#0a0f1c'), NEON = hx('#36e5d3'), BEYAZ = hx('#f2fbfa'), GOZ = hx('#141826');
+  const NEON_K = hx('#1f9e93'), KAMP_LACI = hx('#1b2440');
   const MAHKUM_B = hx('#e8ecef'), MAHKUM_S = hx('#1a1d26'), TOP = hx('#3a3f4d'), ZINCIR = hx('#9aa4b8');
 
   // ------------------------------------------------------------ seçenekler
-  // kilit:true → "ileride kilitli olabilir" (DavCoin ile açılabilir). Fiyat/ekonomi kararı burada YOK.
+  // [id, ad, kilit, odul] — kilit:1 → kilitli (DavCoin dükkânı / rozet). odul: metin varsa SATILMAZ, sadece kazanılır
+  // (editörde "🏆 Ödül: <metin>" olarak görünür). Fiyatlar burada değil, Worker'da.
   const SECENEK = {
     sac: [
       ['kel', 'Kel'], ['kisa', 'Kısa'], ['kakul', 'Kaküllü'], ['duz', 'Düz uzun'], ['kut', 'Küt'],
@@ -29,6 +31,7 @@
     ust: [
       ['tisort', 'Tişört'], ['atlet', 'Atlet'], ['kapson', 'Kapüşonlu'], ['ceket', 'Ceket'], ['kazak', 'Kazak'],
       ['elbise', 'Elbise'], ['tulum', 'Tulum'], ['asci', 'Aşçı ceketi + önlük', 1], ['cubbe', 'Büyücü cüppesi', 1], ['zirh', 'Şövalye zırhı', 1],
+      ['kamp_ceket', 'Gece kampı ceketi', 1, '50 saat izleyene'],
     ],
     alt: [['pantolon', 'Pantolon'], ['sort', 'Şort'], ['etek', 'Etek'], ['kareli', 'Kareli aşçı pantolonu', 1], ['zirhalt', 'Zırh dizlik', 1]],
     ayak: [['spor', 'Spor ayakkabı'], ['kundura', 'Kundura'], ['bot', 'Bot'], ['sivri', 'Sivri büyücü pabucu', 1], ['demir', 'Demir çizme', 1]],
@@ -38,10 +41,11 @@
       ['bandana', 'Bandana'], ['cicek', 'Çiçek toka'], ['kulaklik', 'Kulaklık'], ['kapuson', 'Kapüşon'],
       ['kedi', 'Kedi kulağı', 1], ['tilki', 'Tilki kapüşonu', 1], ['boynuz', 'Boynuz', 1], ['korsan', 'Korsan', 1],
       ['asci', 'Aşçı şapkası', 1], ['buyucu', 'Büyücü şapkası', 1], ['kask', 'Şövalye kaskı', 1],
+      ['tac_altin', 'Altın taç', 1, "ayın 1.'sine"], ['tac_gumus', 'Gümüş taç', 1, "ayın 2.'sine"], ['tac_bronz', 'Bronz taç', 1, "ayın 3.'süne"],
     ],
     gozluk: [['yok', 'Yok'], ['yuvarlak', 'Yuvarlak'], ['kare', 'Kare'], ['gunes', 'Güneş gözlüğü'], ['vizor', 'Neon vizör', 1], ['bant', 'Göz bandı', 1]],
-    boyun: [['yok', 'Yok'], ['kolye', 'Kolye'], ['papyon', 'Papyon'], ['atki', 'Atkı'], ['madalyon', 'Neon madalyon', 1]],
-    sirt: [['yok', 'Yok'], ['canta', 'Sırt çantası'], ['pelerin', 'Pelerin', 1], ['kuyruk', 'Kuyruk', 1]],
+    boyun: [['yok', 'Yok'], ['kolye', 'Kolye'], ['papyon', 'Papyon'], ['atki', 'Atkı'], ['madalyon', 'Neon madalyon', 1], ['kamp_atki', 'Kamp atkısı', 1, '20 saat izleyene']],
+    sirt: [['yok', 'Yok'], ['canta', 'Sırt çantası'], ['pelerin', 'Pelerin', 1], ['kuyruk', 'Kuyruk', 1], ['efsane_pelerin', 'Efsane kamp pelerini', 1, '100 saat izleyene']],
     yuz: [['yok', 'Yok'], ['allik', 'Allık'], ['cil', 'Çil'], ['biyik', 'Bıyık'], ['kirli', 'Kirli sakal'], ['keci', 'Keçi sakal'], ['sakal', 'Gür sakal']],
   };
 
@@ -90,7 +94,8 @@
     const sec = a => a[Math.floor(R() * a.length)];
     const o = { v: 1 };
     for (const alan of Object.keys(SECENEK)) {
-      let l = SECENEK[alan].filter(s => (!sadeceUcretsiz || !s[2]) && (!izin || izin(alan, s[0])));
+      // ödül parçaları sadece izin verilmişse (kazanılmışsa) rastgele gelebilir
+      let l = SECENEK[alan].filter(s => (!sadeceUcretsiz || !s[2]) && (!izin || izin(alan, s[0])) && (!s[3] || izin));
       // aksesuarlar çoğu zaman "yok" olsun, kalabalık durmasın
       if (['gozluk', 'boyun', 'sirt', 'yuz', 'sapka'].includes(alan) && R() < 0.5) l = l.filter(s => s[0] === 'yok');
       o[alan] = sec(l)[0];
@@ -332,6 +337,15 @@
         t.rect(9, hy + 2, 22, hy + 2, hx('#d6e2e0')); t.px(12, hy - 4, hx('#d6e2e0')); t.px(16, hy - 3, hx('#d6e2e0')); t.px(20, hy - 4, hx('#d6e2e0'));
         t.rect(9, hy + 3, 22, hy + 3, c);
         break;
+      case 'tac_altin': case 'tac_gumus': case 'tac_bronz': {
+        const [a, ak, ac] = { tac_altin: ['#ffc83d', '#c98a14', '#fff0a8'], tac_gumus: ['#d9dbe6', '#8a93a8', '#ffffff'], tac_bronz: ['#d08a4a', '#8a5228', '#f0c08a'] }[sp].map(hx);
+        t.rect(10, hy - 2, 21, hy, a); t.rect(10, hy, 21, hy, ak);
+        for (const x of [10, 13, 16, 19, 21]) { t.px(x, hy - 3, a); t.px(x, hy - 4, a); }
+        t.px(16, hy - 5, a); t.px(16, hy - 6, ac);
+        t.rect(11, hy - 2, 12, hy - 2, ac);
+        t.px(13, hy - 1, hx('#ff4a6a')); t.px(16, hy - 1, NEON); t.px(19, hy - 1, hx('#7b5cff'));
+        break;
+      }
       case 'cicek': {
         const p = c, m = hx('#ffd23f');
         t.px(20, hy, p); t.px(19, hy + 1, p); t.px(21, hy + 1, p); t.px(20, hy + 2, p); t.px(20, hy + 1, m);
@@ -414,6 +428,13 @@
       case 'madalyon': t.px(14, by, c); t.px(15, by + 1, c); t.px(17, by + 1, c); t.px(18, by, c); t.rect(15, by + 2, 17, by + 3, c); t.px(16, by + 2, NEON); t.px(16, by + 3, NEON); break;
       case 'papyon': t.rect(14, by, 15, by + 1, c); t.rect(17, by, 18, by + 1, c); t.px(16, by, koyu(c)); t.px(16, by + 1, koyu(c)); break;
       case 'atki': t.rect(10, by, 21, by + 2, c); for (let x = 11; x < 21; x += 3) t.px(x, by + 1, koyu(c)); break;
+      case 'kamp_atki': {   // ödül: turuncu-turkuaz ekose
+        const tu = hx('#e8833a'), tk = hx('#c4561a');
+        t.rect(10, by, 21, by + 2, tu);
+        for (let x = 11; x <= 21; x += 4) t.rect(x, by, x, by + 2, NEON);
+        t.rect(10, by + 1, 21, by + 1, tk); for (let x = 11; x <= 21; x += 4) t.px(x, by + 1, NEON_K);
+        break;
+      }
     }
   }
 
@@ -421,10 +442,20 @@
     const c = k.sirtRR;
     switch (k.sirt) {
       case 'pelerin': t.rect(8, by, 12, by + 9, c); t.rect(7, by + 4, 8, by + 10, c); t.rect(8, by + 1, 8, by + 9, koyu(c)); break;
+      case 'efsane_pelerin': {   // ödül: sırttan dökülen mor→turkuaz pelerin, yıldız ışıltılı, altın yakalı
+        const renk = ['#3b1d80', '#4a2a9a', '#3a4ab8', '#2a6ab8', '#1f9e93', '#36e5d3'].map(hx);
+        for (let i = 0; i <= 10; i++) { const x0 = i <= 3 ? 8 : i <= 7 ? 7 : 6; t.rect(x0, by + i, 12, by + i, renk[Math.min(5, Math.floor(i / 2))]); }
+        t.px(5, by + 9, renk[5]); t.px(5, by + 10, renk[5]);
+        t.rect(5, by + 10, 10, by + 10, NEON);
+        for (const [x, y] of [[9, 1], [8, 4], [10, 6], [7, 8], [9, 9]]) t.px(x, by + y, (x + y) % 2 ? BEYAZ : hx('#ffd23f'));
+        t.rect(9, by - 1, 12, by, hx('#ffc83d'));
+        break;
+      }
       case 'canta': t.rect(6, by + 1, 10, by + 7, c); t.rect(6, by + 3, 10, by + 3, koyu(c)); t.px(8, by + 5, NEON); break;
       case 'kuyruk': t.rect(5, by + 4, 9, by + 6, c); t.rect(3, by + 2, 6, by + 4, c); t.rect(3, by + 1, 4, by + 2, k.sapka === 'tilki' ? BEYAZ : acik(c, 0.3)); break;
     }
     if (k.boyun === 'atki') { const a = k.boyunRR; t.rect(7, by + 2, 9, by + 6, a); t.px(8, by + 4, koyu(a)); }
+    if (k.boyun === 'kamp_atki') { t.rect(7, by + 2, 9, by + 7, hx('#e8833a')); t.rect(8, by + 2, 8, by + 7, NEON); t.rect(7, by + 7, 9, by + 7, hx('#c4561a')); }
   }
 
   // Kol pozları: normal · yukari · yana · yana2 · one (öne uzanık) · bukuk (robot) · capraz (yukarı çapraz, disko)
@@ -454,7 +485,8 @@
 
   function govde(t, k, by, kollar, kolDy, otur, kolA, kolO) {
     kolA = kolA || kollar; kolO = kolO || kollar;
-    const c = k.ustRR, ck = koyu(c), c2 = k.ust2RR, ten = k.tenR, st = k.ust;
+    const st = k.ust;
+    const c = st === 'kamp_ceket' ? KAMP_LACI : k.ustRR, ck = koyu(c), c2 = st === 'kamp_ceket' ? NEON : k.ust2RR, ten = k.tenR;
     let alt = by + 6;
     if (st === 'cubbe') alt = by + (otur ? 7 : 9);
     const kol = st === 'atlet' ? ten : (st === 'zirh' ? koyu(c, 0.9) : c);
@@ -482,6 +514,12 @@
         t.px(13, by + 3, c2); t.px(18, by + 3, c2);
         break;
       }
+      case 'kamp_ceket':   // ödül: lacivert ceket, neon fermuar ve kenar, göğüste ateş arması
+        t.rect(16, by, 16, alt - 1, NEON); t.rect(11, alt, 20, alt, NEON_K);
+        t.rect(13, by, 14, by, hx('#2b3866')); t.rect(18, by, 19, by, hx('#2b3866'));
+        t.px(18, by + 2, hx('#ffd23f')); t.px(19, by + 2, hx('#ff8a2a')); t.px(18, by + 3, hx('#ff8a2a')); t.px(19, by + 3, hx('#e8452c'));
+        t.px(13, by + 4, hx('#5a6690'));
+        break;
       case 'mahkum':   // gizli parça: siyah-beyaz yatay çizgili takım (editörde yok)
         for (let y = by + 1; y <= alt; y += 2) t.rect(11, y, 20, y, MAHKUM_S);
         t.rect(14, by + 2, 16, by + 2, hx('#ff8a2a'));   // küçük turuncu numara bandı

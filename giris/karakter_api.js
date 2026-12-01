@@ -36,8 +36,8 @@ export function dogrulaSunucu(g, acik = new Set(), hepsi = false) {
 
 const json = (d, cors, s = 200, cache = "no-store") => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": cache, ...cors } });
 
-async function aciklar(env, uid) {
-  const r = (await env.DB.prepare("SELECT parca FROM acik WHERE uid=?").bind(uid).all()).results || [];
+export async function aciklar(env, uid, ad) {
+  const r = (await env.DB.prepare("SELECT parca FROM acik WHERE uid=? UNION SELECT parca FROM acik_ad WHERE ad_lc=?").bind(uid, String(ad || "").toLowerCase()).all()).results || [];
   return new Set(r.map((x) => x.parca));
 }
 
@@ -76,13 +76,13 @@ export async function karakterApi(req, env, url, { verify, cors, okOrigin, secre
   if (m === "GET") {
     const j = await env.DB.prepare("SELECT json FROM karakter WHERE uid=?").bind(uid).first("json");
     // Editör kilitleri göstersin: kilitli parçalar listesi + bu kişinin açtıkları (yayıncıda hepsi açık)
-    return json({ ok: true, g: j ? JSON.parse(j) : null, kilitli: KURAL.kilitli, acik: hepsi ? "hepsi" : [...(await aciklar(env, uid))] }, c);
+    return json({ ok: true, g: j ? JSON.parse(j) : null, kilitli: KURAL.kilitli, acik: hepsi ? "hepsi" : [...(await aciklar(env, uid, s.n))] }, c);
   }
   if (m === "PUT" || m === "POST") {
     const txt = await req.text();
     if (txt.length > MAX_BAYT + 64) return json({ ok: false, err: "buyuk" }, c, 413);
     let body; try { body = JSON.parse(txt); } catch { return json({ ok: false, err: "bicim" }, c, 400); }
-    const d = dogrulaSunucu(body && body.g, hepsi ? undefined : await aciklar(env, uid), hepsi);
+    const d = dogrulaSunucu(body && body.g, hepsi ? undefined : await aciklar(env, uid, s.n), hepsi);
     if (!d.ok) return json({ ok: false, err: d.hata, alan: d.alan, parca: d.parca }, c, 400);
     await env.DB.prepare("INSERT INTO karakter(uid, ad, ad_lc, json, at) VALUES (?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET ad=excluded.ad, ad_lc=excluded.ad_lc, json=excluded.json, at=excluded.at")
       .bind(uid, s.n, String(s.n).toLowerCase(), JSON.stringify(d.ok), new Date().toISOString()).run();
