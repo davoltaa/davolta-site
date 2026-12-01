@@ -1476,9 +1476,21 @@
         if (a.x < ga.x0 - 2 || a.x > ga.x1 + 2) continue;
         const on = az || (adim + a.i) % 3 !== 0;   // sırayla kayan yanıp sönme (ortak saat → herkeste aynı)
         c.fillStyle = a.col; c.globalAlpha = on ? 1 : (yan ? 0.3 : 0.6); c.fillRect(a.x, a.y, a.b, a.b);
-        if (on && yan) { c.fillStyle = '#ffffff'; c.fillRect(a.x, a.y, 1, 1); }
+        if (on) { c.fillStyle = '#ffffff'; c.globalAlpha = yan ? 1 : 0.7; c.fillRect(a.x, a.y, 1, 1); }
       }
-      c.globalAlpha = 1;
+      // her yanan ışığın etrafında küçük renkli parıltı (yılbaşı ağacındakiyle aynı aile; gece güçlü, gündüz hafif)
+      const guc = 0.3 + 0.55 * Math.min(1, gece / 0.5);
+      c.globalCompositeOperation = 'lighter';
+      for (const a of Y.amp) {
+        if (a.x < ga.x0 - 6 || a.x > ga.x1 + 6 || !(az || (adim + a.i) % 3 !== 0)) continue;
+        this._isilti(c, a.x + a.b / 2, a.y + a.b / 2, a.col, a.b * 4, guc);
+      }
+      c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+    }
+    _isilti(c, x, y, col, boy, alfa) {   // küçük renkli parıltı (ekleyici çizimde)
+      const m = this._isiltiS || (this._isiltiS = new Map());
+      let sp = m.get(col); if (!sp) { const h = parseInt(col.slice(1), 16); sp = parlakSprite(h >> 16, (h >> 8) & 255, h & 255); m.set(col, sp); }
+      c.globalAlpha = alfa; c.drawImage(sp, x - boy / 2, y - boy / 2, boy, boy);
     }
     _ustKatman(now) {
       if (this._duello) this._duelloEfekt(now);
@@ -1491,6 +1503,7 @@
         // yılbaşı ağacının ampulleri ve yıldızı akşam/gece kararmasın (sadece kendi pikselleri, etrafa ışık yok)
         if (this._yilbasiAmp && gd.gece > 0.15) {
           for (const p of this._yilbasiAmp) if (p.on) { c.fillStyle = p.col; c.fillRect(p.x, p.y, 2, 2); c.fillStyle = '#ffffff'; c.fillRect(p.x, p.y, 1, 1); }
+          c.globalCompositeOperation = 'lighter'; for (const p of this._yilbasiAmp) if (p.on && /^#[0-9a-f]{6}$/i.test(p.col)) this._isilti(c, p.x + 1, p.y + 1, p.col, 9, 0.75); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
           const ys = this._yilbasiYildiz; if (ys) { c.fillStyle = '#ffd23f'; c.fillRect(ys.x - 1, ys.y - 3, 3, 7); c.fillRect(ys.x - 3, ys.y - 1, 7, 3); c.fillStyle = '#fff1b0'; c.fillRect(ys.x, ys.y, 1, 1); }
         }
       }
