@@ -77,7 +77,7 @@
 
 // DavCoin kazanç tablosu (herkese açık, Worker /coinler, 5 dk önbellek). Tek istek, sayfa başına bir kez.
 // Sayfada data-cn="kickadi" taşıyan her öğeye bu ay kazanılan coin yazılır (data-cn-t="top" → toplam).
-// Sayım 2 Aralık 2026 sabahı başlar; o zamana kadar ve veri gelmezse "—" kalır (asla uydurma 0 yok).
+// Sayım 1 Aralık 2026'da başladı (coinler her sabah 07:00'de yazılır); o zamana kadar ve veri gelmezse "—" kalır (asla uydurma 0 yok).
 (function(){
   const API="https://davolta-giris.davolta.workers.dev", lc=s=>String(s||"").trim().toLowerCase();
   let V=null, P=null;
@@ -88,7 +88,7 @@
     (kok||document).querySelectorAll("[data-cn]").forEach(el=>{
       const top=el.dataset.cnT==="top", v=deger(el.dataset.cn,top);
       el.textContent=v==null?"—":v.toLocaleString(loc)+(el.dataset.cnS!=null?" 🪙":"");
-      el.title=v==null?(en?"DavCoin counting starts 2 Dec 2026":"DavCoin sayımı 2 Aralık 2026'da başlıyor"):(top?(en?"DavCoin earned in total":"Toplam kazanılan DavCoin"):(en?"DavCoin earned this month":"Bu ay kazanılan DavCoin"));
+      el.title=v==null?(en?"DavCoin counting starts 1 Dec 2026":"DavCoin sayımı 1 Aralık 2026'da başlıyor"):(top?(en?"DavCoin earned in total":"Toplam kazanılan DavCoin"):(en?"DavCoin earned this month":"Bu ay kazanılan DavCoin"));
     });
   }
   window.DV_COIN={al,doldur,deger,veri:()=>V};

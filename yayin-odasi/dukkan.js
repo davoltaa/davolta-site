@@ -41,7 +41,7 @@ details.dk-ac>summary{cursor:pointer;font-family:var(--piksel);margin-top:10px;c
         <span>💬 Yayında mesaj başına <b>${K.mesaj}</b> (günde en fazla ${K.mesajTavan})</span><span>✋ Yayında ${K.yoklamaMin}+ mesaj: <b>+${K.yoklama}</b></span>
         <span>📺 Yayın açıkken sitede izle: 10 dk'da <b>${K.izle10dk}</b></span><span>⭐ Abone ol: <b>+${K.abone}</b></span><span>🎁 Hediye abonelik: <b>+${K.hediye}</b> (her biri)</span>
         <span>🥇 Ayın 1-2-3'ü: <b>${K.ay.join(" / ")}</b></span><span>👋 İlk karakter: <b>+${K.hosgeldin}</b></span></div>
-        <div class="dk-not">Coin'ler her sabah 07:00'de hesaplanır. Sadece 2 Aralık 2026'dan sonrası sayılır.</div></details>
+        <div class="dk-not">Coin'ler her sabah 07:00'de hesaplanır. 1 Aralık 2026'dan itibaren sayılır; geçmiş sayılmaz.</div></details>
       <div class="dk-l" id="dkL"></div>`;
     const L = kutu.querySelector("#dkL");
     const ekle = (parcalar, baslik, fiyat, istek, set) => {

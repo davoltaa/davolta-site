@@ -1,4 +1,4 @@
-// DavCoin ekonomisi. Kural: SADECE 2 Aralık 2026 06:00 (TR) sonrası kazanılır; geçmişe coin/parça yok.
+// DavCoin ekonomisi. Kural: SADECE 1 Aralık 2026 00:00 (TR) sonrası kazanılır; geçmişe coin/parça yok.
 // Cüzdan Kick adına (küçük harf) tutulur: kazanç kaynakları (sohbet, abonelik, sıralama) adla gelir.
 //   GET  /coinler      (herkes) → kazanılan coin tablosu (toplam + bu ay), 5 dk önbellek
 //   GET  /cuzdan       (giriş) → bakiye, son hareketler, dükkân (fiyatlar, setler, sahip olunanlar)
@@ -6,7 +6,8 @@
 //   ekonomiCron(env)   (her sabah) → siteden günlük verileri okuyup coin yazar. Her kazanç "ref" ile bir kez yazılır.
 import { KURAL } from "./karakter_kural.js";
 
-export const BASLANGIC = Date.parse("2026-12-02T03:00:00Z");   // 2 Aralık 06:00 TR
+export const BASLANGIC = Date.parse("2026-11-30T21:00:00Z");   // 1 Aralık 2026 00:00 TR (kullanıcı kararı: 1 Aralık yayınından itibaren)
+const BASLANGIC_AY = "2026-12";   // bu ay ve sonrası tamamen başlangıçtan sonra
 export const KAZANC = {
   mesaj: 1, mesajTavan: 30,        // sohbet: mesaj başına 1, günde en fazla 30
   yoklama: 10, yoklamaMin: 3,      // o gün en az 3 mesaj → +10
@@ -66,9 +67,12 @@ export async function ekonomiCron(env) {
   const msg = await siteJs("mesajlar.js");
   if (msg && msg.month && msg.users) {
     const anahtar = "msg:" + msg.month, onceki = await durumAl(env, anahtar);
-    if (onceki) {   // ayın ilk görüntüsü sadece taban olur (geçmiş sayılmaz)
+    // Ayın ilk görüntüsü: başlangıç ayı ve sonrasıysa ay başından beri hepsi sayılır (ay 1 Aralık 00:00'da başlıyor);
+    // daha eski bir ayın ilk görüntüsü sadece taban olur (geçmiş sayılmaz). Yayın gece yarısını geçse de mesajlar başladığı güne/aya yazılır, bölünmez.
+    const taban = onceki || (msg.month >= BASLANGIC_AY ? {} : null);
+    if (taban) {
       for (const [ad, n] of Object.entries(msg.users)) {
-        const fark = (+n || 0) - (+onceki[ad.toLowerCase()] || 0);
+        const fark = (+n || 0) - (+taban[ad.toLowerCase()] || 0);
         if (fark <= 0) continue;
         if (await coinYaz(env, ad, Math.min(fark, KAZANC.mesajTavan) * KAZANC.mesaj, "sohbet", `msg:${gun}:${ad.toLowerCase()}`)) rapor.yazilan++;
         if (fark >= KAZANC.yoklamaMin && await coinYaz(env, ad, KAZANC.yoklama, "yoklama", `yok:${gun}:${ad.toLowerCase()}`)) rapor.yazilan++;
@@ -76,7 +80,7 @@ export async function ekonomiCron(env) {
     }
     await durumYaz(env, anahtar, Object.fromEntries(Object.entries(msg.users).map(([a, n]) => [a.toLowerCase(), +n || 0])));
   }
-  // 2) Abonelik ve hediye: son yayın özeti (yayın başına bir kez, başlama zamanı 2 Aralık sonrası olmalı)
+  // 2) Abonelik ve hediye: son yayın özeti (yayın başına bir kez, başlama zamanı başlangıçtan sonra olmalı)
   const sy = await siteJs("yildizlar.js");
   if (sy && sy.basladi && sy.basladi * 1000 >= BASLANGIC) {
     for (const a of sy.aboneler || []) if (a.kullanici && await coinYaz(env, a.kullanici, KAZANC.abone, "abone", `abone:${sy.basladi}:${a.kullanici.toLowerCase()}`)) rapor.yazilan++;
@@ -89,23 +93,25 @@ export async function ekonomiCron(env) {
     for (let i = 0; i < Math.min(3, l.length); i++) if (await coinYaz(env, l[i], KAZANC.ay[i], "ayin" + (i + 1), `ay:${ay}:${String(l[i]).toLowerCase()}`)) rapor.yazilan++;
   }
   // 4a) Kick'te izleme: kick-oyun yayın sonunda aktif.js yazar (sohbette aktif dakika: her mesajdan sonra 10 dk, birleşik)
-  const ak = await siteJs("aktif.js");
+  const ak = await siteJs("aktif.js"), kickDk = {};   // bu çalışmada Kick'ten sayılan dakika (sitedekiyle çift sayılmasın)
   for (const y of (ak && ak.yayinlar) || []) {
     if (!y.yayin || Date.parse(y.basladi) < BASLANGIC) continue;
     for (const [ad, u] of Object.entries(y.users || {})) {
       const dk = Math.max(0, Math.floor(+u.aktif_dk || 0)); if (!dk) continue;
       const coin = Math.floor(dk / 10) * KAZANC.izle10dk;
-      if (await coinYaz(env, ad, coin, "kick-izleme", `kizle:${y.yayin}:${ad.toLowerCase()}`)) { rapor.yazilan++; await izlemeEkle(env, ad, dk); }
+      if (await coinYaz(env, ad, coin, "kick-izleme", `kizle:${y.yayin}:${ad.toLowerCase()}`)) { rapor.yazilan++; await izlemeEkle(env, ad, dk); kickDk[ad.toLowerCase()] = (kickDk[ad.toLowerCase()] || 0) + dk; }
     }
   }
-  // 4b) Sitede izleme: aktif.izle_sn her 600 sn = 5 coin; kalan saniye taşınır
+  // 4b) Sitede izleme: aktif.izle_sn her 600 sn = 5 coin; kalan saniye taşınır.
+  //     Aynı kişi Kick sohbetinde de aktif sayıldıysa o dakikalar düşülür: aynı süre iki kez kazandırmaz (büyük olan sayılır).
   const rows = (await env.DB.prepare("SELECT uid, ad, izle_sn FROM aktif WHERE izle_sn >= 600").all()).results || [];
   for (const r of rows) {
-    const dilim = Math.floor(r.izle_sn / 600);
-    await env.DB.prepare("UPDATE aktif SET izle_sn = izle_sn - ? WHERE uid=?").bind(dilim * 600, r.uid).run();
+    const net = Math.max(0, r.izle_sn - (kickDk[String(r.ad).toLowerCase()] || 0) * 60), dilim = Math.floor(net / 600);
+    await env.DB.prepare("UPDATE aktif SET izle_sn = ? WHERE uid=?").bind(net % 600, r.uid).run();
+    if (!dilim) continue;
     if (await coinYaz(env, r.ad, dilim * KAZANC.izle10dk, "izleme", `izle:${gun}:${r.uid}:${Date.now()}`)) { rapor.yazilan++; await izlemeEkle(env, r.ad, dilim * 10); }
   }
-  // 5) Ödül parçaları (satılmaz): izleme saati (2 Aralık sonrası) ve ayın 1-2-3'ü
+  // 5) Ödül parçaları (satılmaz): izleme saati (başlangıçtan sonra) ve ayın 1-2-3'ü
   const odulVer = (ad, parca, kaynak) => env.DB.prepare("INSERT OR IGNORE INTO acik_ad(ad_lc, parca, kaynak, at) VALUES (?,?,?,?)").bind(String(ad).toLowerCase(), parca, kaynak, new Date().toISOString()).run();
   for (const [esik, parca] of [[1200, "boyun:kamp_atki"], [3000, "ust:kamp_ceket"], [6000, "sirt:efsane_pelerin"]]) {
     const r = (await env.DB.prepare("SELECT ad_lc FROM izleme WHERE dk >= ?").bind(esik).all()).results || [];
