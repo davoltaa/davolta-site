@@ -325,3 +325,9 @@ footer a:hover{color:var(--text)}
 .clock.on .sub[data-i18n]{display:none}
 .side .big.on{color:var(--kick);text-shadow:0 0 18px rgba(83,252,24,.55);font-size:36px;letter-spacing:.04em}
 @media(max-width:600px){.livet{max-width:100%}.live.on .lx .g{display:none}}
+
+/* erişilebilirlik: klavye odağı ve içeriğe geç bağlantısı */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+main:focus{outline:none}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--accent-bg);color:var(--on-accent);font-weight:700;padding:10px 16px;border-radius:10px;transition:top .15s}
+.skip:focus{top:12px}
