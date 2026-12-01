@@ -1449,13 +1449,17 @@
         else if (d.tur === 'pub') { const cat = d.ust - 26; diziler.push([[d.x0 - 5, d.ust + 1], [d.x0 + w / 2, cat + 1], [d.x1 + 5, d.ust + 1]]); diziler.push(sarkik(d.x0 + 4, d.x1 - 4, d.ust + 4, 48, 3)); }
         else if (d.tur === 'cay') diziler.push(sarkik(d.x0 - 11, d.x1 + 11, d.ust + 8, 41, 3));
       }
+      for (const d of diziler) d.b = 2, d.ara = 6;   // çatılar: 2x2 ampul, 6 px aralık
+      // tahta gezinti yolundaki fenerlerin arası (açılış kamerasında görünen sıra): 3x3 ampul, sarkık tel
+      const PL = []; for (let x = 40; x < DW; x += 150) PL.push(x);
+      for (let i = 0; i < PL.length - 1; i++) { const p = sarkik(PL[i] + 2, PL[i + 1] - 2, PROM0 - 25, 300, 9); p.b = 3; p.ara = 9; diziler.push(p); }
       const tel = [], amp = []; let k = 0;
       for (const p of diziler) {
-        let kalan = 0;
+        let kalan = 0; const B = p.b, ARA = p.ara;
         for (let i = 0; i < p.length - 1; i++) {
           const [ax, ay] = p[i], [bx, by] = p[i + 1], L = Math.hypot(bx - ax, by - ay);
           for (let s = 0; s < L; s += 1) tel.push([Math.round(ax + (bx - ax) * s / L), Math.round(ay + (by - ay) * s / L)]);
-          for (let s = kalan; s < L; s += 7) { amp.push({ x: Math.round(ax + (bx - ax) * s / L), y: Math.round(ay + (by - ay) * s / L) + 1, col: RENK[k % RENK.length], i: k }); k++; kalan = s + 7 - L; }
+          for (let s = kalan; s < L; s += ARA) { amp.push({ x: Math.round(ax + (bx - ax) * s / L) - (B >> 1), y: Math.round(ay + (by - ay) * s / L) + 1, b: B, col: RENK[k % RENK.length], i: k }); k++; kalan = s + ARA - L; }
           if (kalan < 0) kalan = 0;
         }
       }
@@ -1471,7 +1475,7 @@
       for (const a of Y.amp) {
         if (a.x < ga.x0 - 2 || a.x > ga.x1 + 2) continue;
         const on = az || (adim + a.i) % 3 !== 0;   // sırayla kayan yanıp sönme (ortak saat → herkeste aynı)
-        c.fillStyle = a.col; c.globalAlpha = on ? 1 : (yan ? 0.25 : 0.55); c.fillRect(a.x, a.y, 2, 2);
+        c.fillStyle = a.col; c.globalAlpha = on ? 1 : (yan ? 0.3 : 0.6); c.fillRect(a.x, a.y, a.b, a.b);
         if (on && yan) { c.fillStyle = '#ffffff'; c.fillRect(a.x, a.y, 1, 1); }
       }
       c.globalAlpha = 1;
