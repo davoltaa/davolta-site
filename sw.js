@@ -13,6 +13,13 @@ self.addEventListener("push", (e) => {
     try {
       const r = await fetch(API + "/canli", { cache: "no-store" });
       const d = await r.json();
+      if (!d.live) {
+        // Yayın kapalıyken gelen push = abonelik denemesi
+        return self.registration.showNotification(tr ? "Bildirimler açık ✓" : "Notifications on ✓", {
+          body: tr ? "Davolta yayına girince haber vereceğiz." : "We'll tell you when Davolta goes live.",
+          icon: "/favicon.png", tag: "davolta-canli", data: { url: "https://davoltamedia.com/" },
+        });
+      }
       const parts = [d.title, d.game].filter(Boolean);
       if (parts.length) body = parts.join(" · ");
       else if (!tr) body = "Live on Kick now, come hang out!";

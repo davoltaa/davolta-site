@@ -380,6 +380,8 @@ footer a:hover{color:var(--text)}
 </style>
 <link rel="stylesheet" href="giris.css">
 <link rel="stylesheet" href="oyla.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style id="cafcaf">
 /* arka plan: yavaş süzülen neon kıvılcımlar + ince ızgara */
 #fx{position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -834,6 +836,7 @@ setLang(saved || ((navigator.language||"tr").toLowerCase().startsWith("tr") ? "t
 <script src="ortak.js"></script>
 <script src="giris.js"></script>
 <script src="oyla.js"></script>
+<script src="bildirim.js"></script>
 <script>
 // Canlı yayın durumu + sonraki yayına geri sayım. Veri: Worker /canli (Kick API, 45 sn önbellek).
 (function(){
