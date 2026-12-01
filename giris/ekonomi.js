@@ -1,7 +1,8 @@
 // DavCoin ekonomisi. Kural: SADECE 1 Aralık 2026 00:00 (TR) sonrası kazanılır; geçmişe coin/parça yok.
 // Cüzdan Kick adına (küçük harf) tutulur: kazanç kaynakları (sohbet, abonelik, sıralama) adla gelir.
 //   GET  /coinler      (herkes) → kazanılan coin tablosu (toplam + bu ay), 5 dk önbellek
-//   POST /gunluk       (giriş) → günlük giriş ödülü + seri (TR günü, günde bir kez)
+//   GET  /gunluk       (giriş) → 30 günlük ödül takvimi + kişinin ilerlemesi (bugün alındı mı, kaçıncı gün)
+//   POST /gunluk       (giriş) → bugünkü ödülü al (tıklayınca; TR günü, günde bir kez). Tutarı sunucu belirler.
 //   GET  /cuzdan       (giriş) → bakiye, son hareketler, dükkân (fiyatlar, setler, sahip olunanlar)
 //   POST /satin-al     (giriş) → {parca:"alan:id"} ya da {set:"Aşçı"}; bakiye yeterliyse düşer, parçalar açılır
 //   ekonomiCron(env)   (her sabah) → siteden günlük verileri okuyup coin yazar. Her kazanç "ref" ile bir kez yazılır.
@@ -16,9 +17,13 @@ export const KAZANC = {
   abone: 300, hediye: 150,         // abone / yeniden abone, hediye abonelik başına
   ay: [1000, 600, 400],            // ayın 1., 2., 3.'sü
   hosgeldin: 100,                  // ilk karakter kaydı
-  gunluk: [5, 6, 7, 8, 9, 10, 15], // günlük giriş: serinin 1.–7. günü; 7. gün ve sonrası 15 (haftada ~60, 2 saat izlemeden az)
 };
-const gunlukMiktar = (seri) => KAZANC.gunluk[Math.min(seri, KAZANC.gunluk.length) - 1];
+// Günlük ödül takvimi (kullanıcı kararı 2 Aralık): tıklayarak alınır, 30 gün boyunca artar, 7/14/21/30. gün sandık.
+// Gün kaçırılırsa ceza yok: kaldığı günden devam eder (adim = toplam alınan gün). 30'dan sonra takvim başa döner.
+// Ay toplamı ≈ 955 coin (eski otomatik ödül ≈ 405; dükkân fiyatları ×10 olduğu için 1 parça ≈ 3 ay ödül).
+export const GUNLUK_TAKVIM = [5, 6, 7, 8, 9, 10, 50, 11, 12, 13, 14, 15, 16, 80, 17, 18, 19, 20, 21, 22, 120, 23, 24, 25, 26, 27, 28, 29, 30, 250];
+export const GUNLUK_OZEL = { 7: "sandik", 14: "sandik", 21: "buyuk", 30: "efsane" };
+const takvimGunu = (adim) => (adim % GUNLUK_TAKVIM.length) + 1;   // adim tane alınmışsa sıradaki gün (1..30)
 const trGun = (ms) => new Date(ms + 3 * 3600e3).toISOString().slice(0, 10);   // TR takvim günü (00:00 sınırı)
 // Dükkân (kullanıcı kararı 1 Aralık gecesi: bütün fiyatlar ×10, kazançlar aynı). Setler sadece komple.
 export const FIYAT = {
@@ -155,23 +160,28 @@ export async function ekonomi(req, env, url, { verify, cors, okOrigin, secret, a
   const acik = new Set(((await env.DB.prepare("SELECT parca FROM acik WHERE uid=? UNION SELECT parca FROM acik_ad WHERE ad_lc=?").bind(uid, ad).all()).results || []).map((r) => r.parca));
   const cuz = async () => (await env.DB.prepare("SELECT bakiye, toplam FROM cuzdan WHERE ad_lc=?").bind(ad).first()) || { bakiye: 0, toplam: 0 };
 
-  // Günlük giriş ödülü: istemci tetikler, tutarı ve seriyi sunucu belirler. Günde bir kez (TR 00:00), ref ile ikinci kez yazılamaz.
-  //   POST /gunluk → { ok, alindi:bool, miktar, seri, en_uzun }
-  if (url.pathname === "/gunluk" && req.method === "POST") {
+  // Günlük ödül (tıklayarak): istemci sadece "al" der; gün, tutar ve ilerlemeyi sunucu belirler.
+  //   GET  /gunluk → { ok, takvim:[30 tutar], ozel:{gün:tür}, adim, gun (bugün alınacak/alınan gün 1..30), alindi_bugun, seri, en_uzun, bakiye }
+  //   POST /gunluk → { ok, alindi:bool, miktar, gun, adim, seri, en_uzun, bakiye }  (aynı gün ikinci kez: alindi:false)
+  if (url.pathname === "/gunluk") {
+    const bugun = trGun(Date.now()), dun = trGun(Date.now() - 864e5);
+    const oku = async () => (await env.DB.prepare("SELECT son_gun, seri, en_uzun, adim FROM gunluk WHERE uid=?").bind(uid).first()) || null;
+    const durum = (g, ek = {}) => { const adim = g ? g.adim || 0 : 0, alindi = !!g && g.son_gun === bugun;
+      return { ok: true, takvim: GUNLUK_TAKVIM, ozel: GUNLUK_OZEL, adim, gun: alindi ? ((adim - 1) % GUNLUK_TAKVIM.length) + 1 : takvimGunu(adim), alindi_bugun: alindi,
+        seri: g && (g.son_gun === bugun || g.son_gun === dun) ? g.seri : 0, en_uzun: g ? g.en_uzun : 0, ...ek }; };
+    if (req.method === "GET") return json({ ...durum(await oku()), bakiye: (await cuz()).bakiye, baslamadi: Date.now() < BASLANGIC }, c);
+    if (req.method !== "POST") return json({ ok: false }, c, 405);
     if (!okOrigin(req.headers.get("Origin"))) return json({ ok: false }, c, 403);
     if (Date.now() < BASLANGIC) return json({ ok: true, alindi: false, baslamadi: true }, c);
-    const bugun = trGun(Date.now()), dun = trGun(Date.now() - 864e5);
-    const g = await env.DB.prepare("SELECT son_gun, seri, en_uzun FROM gunluk WHERE uid=?").bind(uid).first();
-    if (g && g.son_gun === bugun) return json({ ok: true, alindi: false, miktar: 0, seri: g.seri, en_uzun: g.en_uzun }, c);
-    const seri = g && g.son_gun === dun ? g.seri + 1 : 1, enUzun = Math.max(seri, (g && g.en_uzun) || 0), miktar = gunlukMiktar(seri);
-    // Önce defter: aynı gün iki sekme aynı anda gelirse yalnız biri yazar
-    if (!(await coinYaz(env, s.n, miktar, "gunluk", `gun:${bugun}:${uid}`))) {
-      const g2 = await env.DB.prepare("SELECT seri, en_uzun FROM gunluk WHERE uid=?").bind(uid).first();
-      return json({ ok: true, alindi: false, miktar: 0, seri: g2 ? g2.seri : seri, en_uzun: g2 ? g2.en_uzun : enUzun }, c);
-    }
-    await env.DB.prepare(`INSERT INTO gunluk(uid, ad_lc, son_gun, seri, en_uzun) VALUES (?,?,?,?,?)
-      ON CONFLICT(uid) DO UPDATE SET ad_lc=excluded.ad_lc, son_gun=excluded.son_gun, seri=excluded.seri, en_uzun=excluded.en_uzun`).bind(uid, ad, bugun, seri, enUzun).run();
-    return json({ ok: true, alindi: true, miktar, seri, en_uzun: enUzun }, c);
+    const g = await oku();
+    if (g && g.son_gun === bugun) return json({ ...durum(g), alindi: false, miktar: 0, bakiye: (await cuz()).bakiye }, c);
+    const adim = (g ? g.adim || 0 : 0) + 1, gun = takvimGunu(adim - 1), miktar = GUNLUK_TAKVIM[gun - 1];
+    const seri = g && g.son_gun === dun ? g.seri + 1 : 1, enUzun = Math.max(seri, (g && g.en_uzun) || 0);
+    // Önce defter (tekil ref): aynı gün iki sekme/çift tık aynı anda gelirse yalnız biri yazar
+    if (!(await coinYaz(env, s.n, miktar, "gunluk", `gun:${bugun}:${uid}`))) return json({ ...durum(await oku()), alindi: false, miktar: 0, bakiye: (await cuz()).bakiye }, c);
+    await env.DB.prepare(`INSERT INTO gunluk(uid, ad_lc, son_gun, seri, en_uzun, adim) VALUES (?,?,?,?,?,?)
+      ON CONFLICT(uid) DO UPDATE SET ad_lc=excluded.ad_lc, son_gun=excluded.son_gun, seri=excluded.seri, en_uzun=excluded.en_uzun, adim=excluded.adim WHERE gunluk.son_gun <> excluded.son_gun`).bind(uid, ad, bugun, seri, enUzun, adim).run();
+    return json({ ...durum(await oku()), alindi: true, miktar, bakiye: (await cuz()).bakiye }, c);
   }
   if (url.pathname === "/cuzdan" && req.method === "GET") {
     const son = (await env.DB.prepare("SELECT miktar, sebep, at FROM hareket WHERE ad_lc=? ORDER BY at DESC LIMIT 15").bind(ad).all()).results || [];

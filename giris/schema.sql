@@ -48,7 +48,7 @@ CREATE TABLE IF NOT EXISTS izleme (ad_lc TEXT PRIMARY KEY, dk INTEGER NOT NULL D
 CREATE TABLE IF NOT EXISTS acik_ad (ad_lc TEXT NOT NULL, parca TEXT NOT NULL, kaynak TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (ad_lc, parca));
 
 -- Günlük giriş ödülü: son alınan TR günü ve seri
-CREATE TABLE IF NOT EXISTS gunluk (uid TEXT PRIMARY KEY, ad_lc TEXT NOT NULL, son_gun TEXT NOT NULL, seri INTEGER NOT NULL DEFAULT 0, en_uzun INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS gunluk (uid TEXT PRIMARY KEY, ad_lc TEXT NOT NULL, son_gun TEXT NOT NULL, seri INTEGER NOT NULL DEFAULT 0, en_uzun INTEGER NOT NULL DEFAULT 0, adim INTEGER NOT NULL DEFAULT 0);   -- adim: alınan toplam günlük ödül (takvim ilerlemesi, kaçırınca sıfırlanmaz)
 CREATE INDEX IF NOT EXISTS gunluk_gun ON gunluk(son_gun);
 
 -- Kamp işleri (balık/maden): durum (süre sunucuda), koleksiyon (adet = elde, toplam = şimdiye kadar çıkan)

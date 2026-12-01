@@ -77,22 +77,8 @@
   setTimeout(nabiz,800); setInterval(nabiz,40000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) nabiz(); });
   // Sitenin son sekmesi kapanınca kamptan anında çık (diğer sekmeler açıksa nabızları geri getirir)
   window.addEventListener("pagehide",()=>{ if(me()&&navigator.sendBeacon) navigator.sendBeacon(API+"/ayril", new Blob([tok()],{type:"text/plain"})); });
-  // Günlük giriş ödülü: günde bir kez (TR günü) sunucuya sor; tutarı ve seriyi sunucu belirler. Alındıysa küçük bildirim.
-  function gunluk(){
-    const u=me(); if(!u||document.hidden) return;
-    const gun=new Date(Date.now()+3*3600e3).toISOString().slice(0,10), k="kg_gun_"+u.id;
-    try{ if(localStorage.getItem(k)===gun) return; }catch(e){}
-    fetch(API+"/gunluk",{method:"POST",headers:{Authorization:"Bearer "+tok()}}).then(r=>r.ok?r.json():null).then(j=>{
-      if(!j||!j.ok||j.baslamadi) return;
-      try{ localStorage.setItem(k,gun); }catch(e){}
-      if(!j.alindi) return;
-      const en=document.documentElement.lang==="en", el=document.createElement("div"); el.className="kg-odul"; el.setAttribute("role","status");
-      el.innerHTML=`<b>${en?"Daily reward":"Günlük ödül"}: +${j.miktar} 🪙</b><span>${en?"streak":"seri"}: ${j.seri} ${en?(j.seri>1?"days":"day"):"gün"} 🔥${j.seri<7?` · ${en?"come back tomorrow for more":"yarın gel, ödül artsın"}`:""}</span>`;
-      document.body.append(el); requestAnimationFrame(()=>el.classList.add("on"));
-      setTimeout(()=>{ el.classList.remove("on"); setTimeout(()=>el.remove(),400); },6500);
-    }).catch(()=>{});
-  }
-  setTimeout(gunluk,1500); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) gunluk(); }); document.addEventListener("giris",()=>setTimeout(gunluk,500));
+  // Günlük ödül: artık otomatik verilmez. 30 günlük takvim paneli açılır, kişi tıklayarak alır (gunluk-odul.js)
+  try{ const gs=document.createElement("script"); gs.src="gunluk-odul.js"; gs.defer=true; document.head.appendChild(gs); }catch(e){}
   // Oturum belgesini arka uçta doğrulat (sahteyse çıkış yap)
   if(tok()) fetch(API+"/me",{headers:{Authorization:"Bearer "+tok()}}).then(r=>{ if(r.status===401){ put(null); renderGiris(); } }).catch(()=>{});
   // Anonim ziyaret sayacı (ziyaret.js: OBS/yönetim sayfalarını kendisi atlar)

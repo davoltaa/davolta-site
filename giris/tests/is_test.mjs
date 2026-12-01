@@ -110,7 +110,19 @@ console.log("\n8) Günlük giriş ödülü (önceki iş): aynı gün ikinci kez 
   const g = async () => (await ekonomi(istek("/gunluk", "POST"), env, new URL("https://w/gunluk"), H)).json();
   const p = await Promise.all([g(), g(), g()]);
   ok(p.filter((x) => x.alindi).length === 1, "3 paralel istek → 1 ödeme");
-  SIMDI += 86400000; const j = await g(); ok(j.alindi && j.seri === 2 && j.miktar === 6, "ertesi gün seri 2, 6 coin"); }
+  SIMDI += 86400000; const j = await g(); ok(j.alindi && j.seri === 2 && j.miktar === 6, "ertesi gün seri 2, 6 coin");
+  const { GUNLUK_TAKVIM: TK } = await al("ekonomi.js");
+  const d = async () => (await ekonomi(istek("/gunluk", "GET"), env, new URL("https://w/gunluk"), H)).json();
+  let s = await d(); ok(s.ok && s.takvim.length === 30 && s.alindi_bugun && s.gun === 2 && s.adim === 2 && s.ozel[7], "GET: takvim 30 gün, bugün alındı (2. gün), özel günler");
+  ok(TK.every((v, i) => !i || v >= TK[i - 1] || TK[i - 1] >= 50), "ödüller giderek artıyor (sandık günleri hariç)");
+  SIMDI += 3 * 86400000; s = await d(); ok(!s.alindi_bugun && s.gun === 3 && s.seri === 0, "2 gün kaçırdı: seri bitti ama takvim kaldığı günden (3. gün)");
+  let k = await g(); ok(k.alindi && k.miktar === TK[2] && k.gun === 3 && k.seri === 1, "3. gün ödülü alındı, ceza yok", JSON.stringify([k.miktar, k.gun, k.seri]));
+  const r2 = await g(); ok(!r2.alindi && r2.miktar === 0, "aynı gün ikinci tık ödeme yapmaz");
+  for (let i = 4; i <= 7; i++) { SIMDI += 86400000; k = await g(); }
+  ok(k.alindi && k.gun === 7 && k.miktar === 50, "7. gün sandık: 50 coin");
+  db.prepare("UPDATE gunluk SET adim = 30").run(); SIMDI += 86400000; k = await g(); ok(k.alindi && k.gun === 1 && k.miktar === TK[0] && k.adim === 31, "30 günden sonra takvim başa döner");
+  SIMDI += 86400000; k = await (await ekonomi(istek("/gunluk", "POST", { miktar: 99999, gun: 30 }), env, new URL("https://w/gunluk"), H)).json();
+  ok(k.alindi && k.gun === 2 && k.miktar === TK[1], "istemci miktar/gün gönderse de sunucu kendi tutarını kullanır", JSON.stringify([k.gun, k.miktar])); }
 
 console.log("\n9) Mağara kapalı, dertli takıl: ganimet yok, yayında izleme yok");
 { const { db, env } = ortam(true); await nabiz(env);
