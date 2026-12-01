@@ -29,6 +29,7 @@
     if(don.length) side.push(box(T.don,`<ol class="plain">${don.slice(0,6).join("")}</ol>`));
     if(fl.length) side.push(box(T.fol,`<div class="chips2">${fl.slice(0,12).map(u=>`<span>${esc(u.slice(0,40))}</span>`).join("")}${fl.length>12?`<span>+${fl.length-12} ${T.more}</span>`:""}</div>`,`${fl.length} ${T.people}`));
     document.getElementById("sy_side").innerHTML=side.join("");
+    H.durumNotu("yildizlar",sec.querySelector(".wrap"));
   }
   window.renderSY=function(){ try{ draw(); }catch(e){ sec.hidden=true; console.warn("yildizlar.js okunamadı",e); } };
   renderSY();

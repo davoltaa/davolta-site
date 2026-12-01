@@ -41,6 +41,7 @@
     const m=GMON[0];
     $("gmonth").innerHTML=`<small>${t.gm}</small>`+(m?`<b>${esc(name(m))}</b> · ${int(m.n)} ${t.sub}`:`<span>${t.gmNone}</span>`);
     H.durumNotu("data",$("topluluk").querySelector(".wrap"));
+    H.durumNotu("mesajlar",$("topluluk").querySelector(".wrap"));
     const n=$("cnoteUpd"); if(n) n.textContent=H.isDate(D.updated)?`⟳ ${t.upd}: ${date(D.updated,{day:"numeric",month:"long",year:"numeric"})}`:"";
   }
 
