@@ -13,7 +13,7 @@ const KAYNAK = "D:/AI-Tools/yayin-odasi";
 const HEDEF = path.resolve("yayin-odasi");
 const kopya = (a, b = a) => { fs.mkdirSync(path.dirname(path.join(HEDEF, b)), { recursive: true }); fs.copyFileSync(path.join(KAYNAK, a), path.join(HEDEF, b)); };
 
-for (const f of ["karakter.js", "sahne.js", "tema.css", "sprites/meta.js", "sprites/meta.json", "sprites/karakterler.png", "sprites/efektler.png"]) kopya(f);
+for (const f of ["karakter.js", "sahne.js", "dunya.js", "tema.css", "sprites/meta.js", "sprites/meta.json", "sprites/karakterler.png", "sprites/efektler.png"]) kopya(f);
 
 const html = fs.readFileSync(path.join(KAYNAK, "olusturucu.html"), "utf8").replace(/\r\n/g, "\n");
 const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];

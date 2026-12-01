@@ -18,6 +18,8 @@
  *
  * Seçenek: new YayinSahnesi(canvas, { adlar: true }) → her karakterin üstünde ad etiketi
  *   (balon/etiket varken gizlenir, çakışan etiketler yukarı kayar). ekle({..., ben: true}) → kendi adı altın renkte.
+ * s.aktif(id, true|false): kişi şu an sitede mi. Aktif olan adının yanında yeşil nokta taşır, uyumaz,
+ *   daha sık dolaşır, ara sıra el sallar; true olduğu an bir kez el sallar + parıltı.
  *
  * Bilgisayar yormasın diye:
  *   - en fazla 30 fps (fpsMax), kare zamanlayıcıyla (her ekran yenilemesinde uyanmaz)
@@ -241,7 +243,7 @@
       if (!this.azHareket) {
         if (k.durum !== 'izle') { this._koltukBirak(k); k.durum = 'sevin'; k.anBas = now; } else k.hop = now;
         for (let i = 0; i < 60; i++) this.parcacik.push({
-          x: k.x, y: this.Z + k.serit - 30, vx: (Math.random() - .5) * 90, vy: -60 - Math.random() * 70,
+          x: k.x, y: this.Z + k.serit - 30, zemin: this.Z + k.serit + 3, vx: (Math.random() - .5) * 90, vy: -60 - Math.random() * 70,
           r: i % this.M.konfeti_renk.length, bit: now + 1800 + Math.random() * 900, f: Math.random() * 200,
         });
         if (this.parcacik.length > 400) this.parcacik.splice(0, this.parcacik.length - 400);
@@ -249,6 +251,18 @@
     }
 
     ilkUc(idler) { this.kisiler.forEach(k => { k.kalici = idler.includes(k.id); }); }
+
+    /** Sitede şu an aktif mi (oda.js /aktifler'den çağırır). */
+    aktif(id, acik) {
+      const k = this.kisiler.get(id); if (!k) return;
+      const once = !!k.aktif; k.aktif = !!acik;
+      if (k.aktif && !once) {
+        const now = performance.now();
+        k.sonMesaj = Math.max(k.sonMesaj, now);
+        if (k.durum === 'otur' || k.durum === 'uyu') { this._koltukBirak(k); k.durum = 'bekle'; k.bekleBit = now + 200; }   // uyuyorsa uyanır
+        k.elSalla = now; k.parilti = now; k.sonSalla = now;
+      }
+    }
 
     /** Kick UserBannedEvent (kalıcı ban). banGecikme kadar bekler; bu sürede banKaldir gelirse olmaz. */
     ban(id, { ad } = {}) {
@@ -291,7 +305,7 @@
       k.balon = null; k.hop = 0; k.etiket = { yazi: this.isimGoster ? `${k.ad} banlandı!` : 'Biri banlandı!', bit: now + 60000, renk: '#ff6a8a' };   // olay boyunca kalır
       k.anonim = !this.isimGoster;
       if (this.azHareket) { k.durum = 'cikis'; k.cikisBit = now + 2500; return; }   // az hareket: kavga yok, sessizce çıkar
-      const cx = this.olayCx, serit = 15;
+      const cx = this.olayCx, serit = this.olaySerit ?? 15;
       k.durum = 'olay'; k.rol = 'sanik'; k.hx = cx; k.hs = serit;
       const adaylar = [...this.kisiler.values()]
         .filter(o => o !== k && !['olay', 'ucus', 'cikis', 'mola', 'mola_git', 'giris'].includes(o.durum))
@@ -386,9 +400,15 @@
       if (this.yazilar.length) this.yazilar = this.yazilar.filter(y => now - y.t0 < 650);
       const silinecek = [];
 
-      // izleme alanı yöneticisi: saniyede bir, 5-10 kişiyi ekran başına çağır
-      if (this.genis && now > this.izleKontrol) {
-        this.izleKontrol = now + 1000;
+      // etkinlik yöneticisi (saniyede bir). KampDunyasi bunu kendi etkinlikleriyle değiştirir.
+      if (now > this.izleKontrol) { this.izleKontrol = now + 1000; this._etkinlikYonet(now, az); }
+      const silinecek2 = silinecek;
+      this._kisileriGuncelle(sn, now, az, silinecek2);
+    }
+
+    // izleme alanı yöneticisi: 5-10 kişiyi ekran başına çağır
+    _etkinlikYonet(now, az) {
+      if (this.genis) {
         if (now > this.hedefYenile) {
           this.izleHedef = this.ekranDurum.canli ? 5 + Math.floor(Math.random() * 6) : Math.floor(Math.random() * 3);
           this.hedefYenile = now + 40000 + Math.random() * 30000;
@@ -400,7 +420,17 @@
           if (k) { if (az) { if (this._koltukAl(k, 'izle', now, 'izle')) { const s = this.koltuklar[k.koltuk]; k.x = s.x; k.serit = s.serit; k.durum = 'izle'; k.izleBit = now + 30000 + Math.random() * 60000; } } else this._koltukAl(k, 'izle', now, 'izle'); }
         }
       }
+    }
 
+    // gezinme hedefi (KampDunyasi üzerine yazar: x ve hedefSerit)
+    _gezHedef(k) {
+      const sinir = this.genis ? this.ekranX - 70 : this.W - 8;
+      k.hedef = Math.max(8, Math.min(sinir, k.x + (Math.random() - .5) * 140));
+      if (Math.abs(k.hedef - this.atesX) < 14) k.hedef += k.hedef < this.atesX ? -16 : 16;
+      k.hedefSerit = null;
+    }
+
+    _kisileriGuncelle(sn, now, az, silinecek) {
       this.kisiler.forEach(k => {
         if (k.balon && now > k.balon.bit) k.balon = null;
         if (k.etiket && now > k.etiket.bit) k.etiket = null;
@@ -411,7 +441,8 @@
           return;
         }
         if (k.durum === 'cikis') { if (now > k.cikisBit) silinecek.push(k.id); return; }
-        const sessiz = now - k.sonMesaj > this.uykuMs && k.durum !== 'mola' && k.durum !== 'mola_git';
+        if (k.aktif && k.durum === 'bekle' && !az && now - (k.sonSalla || 0) > 22000 + (k.faz % 1) * 18000) { k.elSalla = now; k.sonSalla = now; k.bekleBit = Math.max(k.bekleBit, now + 1700); }
+        const sessiz = !k.aktif && now - k.sonMesaj > this.uykuMs && k.durum !== 'mola' && k.durum !== 'mola_git';
         const ateste = (k.durum === 'koltuga_git' && k.sonra === 'otur') || k.durum === 'otur' || k.durum === 'uyu';
         if (sessiz && !ateste && k.durum !== 'giris') {
           if (az) { this._koltukBirak(k); k.durum = 'uyu'; }
@@ -421,7 +452,7 @@
           case 'mola_git': {
             const m = this.molaSlot[k.molaSlot], fark = k.hedef - k.x;
             k.yon = fark >= 0 ? 1 : -1;
-            k.serit += Math.sign(m.serit - k.serit) * Math.min(Math.abs(m.serit - k.serit), sn * 12);
+            k.serit += Math.sign(m.serit - k.serit) * Math.min(Math.abs(m.serit - k.serit), sn * 22);
             if (Math.abs(fark) <= 22 * sn) { k.x = k.hedef; k.serit = m.serit; k.durum = 'mola'; k.yon = -1; }
             else k.x += k.yon * 22 * sn;
             if (now > k.molaBit) { this._molaBirak(k); k.durum = 'bekle'; }
@@ -431,27 +462,22 @@
             if (now > k.molaBit) { this._molaBirak(k); k.durum = 'sevin'; k.anBas = now; k.sonMesaj = now; }
             break;
           case 'gez': case 'giris': case 'koltuga_git': {
-            const hiz = k.durum === 'giris' ? 55 : 16;
-            const fark = k.hedef - k.x;
-            k.yon = fark >= 0 ? 1 : -1;
-            if (k.durum === 'koltuga_git') { const s = this.koltuklar[k.koltuk]; k.serit += Math.sign(s.serit - k.serit) * Math.min(Math.abs(s.serit - k.serit), sn * 12); }
-            if (Math.abs(fark) <= hiz * sn) {
-              k.x = k.hedef;
+            const hiz = (k.durum === 'giris' ? 55 : 16) * (this.hizCarpan || 1);
+            const hs = k.durum === 'koltuga_git' ? this.koltuklar[k.koltuk].serit : (k.hedefSerit ?? k.serit);
+            const fx = k.hedef - k.x, fy = hs - k.serit, mesafe = Math.hypot(fx, fy);
+            if (Math.abs(fx) > 0.5) k.yon = fx >= 0 ? 1 : -1;
+            if (mesafe <= hiz * sn) {
+              k.x = k.hedef; k.serit = hs; k.hedefSerit = null;
               if (k.durum === 'koltuga_git') {
                 const s = this.koltuklar[k.koltuk]; k.serit = s.serit; k.yon = s.yon;
                 k.durum = k.sonra; k.anBas = now;
                 if (k.sonra === 'izle') k.izleBit = now + 30000 + Math.random() * 60000;
-              } else { k.durum = 'bekle'; k.bekleBit = now + 1500 + Math.random() * 5000; }
-            } else k.x += k.yon * hiz * sn;
+              } else { k.durum = 'bekle'; k.bekleBit = now + (k.aktif ? 500 + Math.random() * 2000 : 1500 + Math.random() * 5000); }
+            } else { k.x += fx / mesafe * hiz * sn; k.serit += fy / mesafe * hiz * sn; }
             break;
           }
           case 'bekle':
-            if (!az && now > k.bekleBit) {
-              k.durum = 'gez';
-              const sinir = this.genis ? this.ekranX - 70 : this.W - 8;
-              k.hedef = Math.max(8, Math.min(sinir, k.x + (Math.random() - .5) * 140));
-              if (Math.abs(k.hedef - this.atesX) < 14) k.hedef += k.hedef < this.atesX ? -16 : 16;
-            }
+            if (!az && now > k.bekleBit) { k.durum = 'gez'; this._gezHedef(k); }
             break;
           case 'sevin':
             if (now - k.anBas > this.M.anim.sevin.ms * this.M.anim.sevin.n * 2) { k.durum = 'bekle'; k.bekleBit = now + 1000 + Math.random() * 3000; }
@@ -467,7 +493,7 @@
       silinecek.forEach(id => this.cikar(id));
       if (this.parcacik.length) {
         this.parcacik = this.parcacik.filter(p => now < p.bit);
-        for (const p of this.parcacik) { p.vy += 140 * sn; p.vx *= 0.985; p.x += p.vx * sn; p.y += p.vy * sn; if (p.y > this.Z + SERIT + 4) { p.y = this.Z + SERIT + 4; p.vy = 0; p.vx = 0; } }
+        for (const p of this.parcacik) { const zm = p.zemin ?? (this.Z + SERIT + 4); p.vy += 140 * sn; p.vx *= 0.985; p.x += p.vx * sn; p.y += p.vy * sn; if (p.y > zm) { p.y = zm; p.vy = 0; p.vx = 0; } }
       }
     }
 
@@ -534,6 +560,7 @@
       c.setTransform(s, 0, 0, s, 0, this.oy);
       c.imageSmoothingEnabled = false;
       c.drawImage(this.arka, 0, 0);
+      if (this._canliZemin) this._canliZemin(now);   // KampDunyasi: deniz dalgaları vb.
       if (this.genis) this._ekranCiz(now);
       this._molaLevha(now);
 
@@ -556,10 +583,13 @@
           case 'uyu': anim = 'uyu'; break;
           default: anim = 'bekle';
         }
+        const sallar = k.elSalla && now - k.elSalla < 1600 && anim === 'bekle' && !az;
+        if (sallar) anim = 'sevin';
         const a = M.anim[anim];
         const hizBol = k.durum === 'giris' ? 0.6 : 1;
-        const f = az ? 0 : Math.floor((anim === 'sevin' ? now - k.anBas : now + k.faz) / (a.ms * hizBol)) % a.n;
-        let dy = anim === 'sevin' && !az ? M.sevin_dy[f] : 0;
+        let f = az ? 0 : Math.floor((anim === 'sevin' ? now - k.anBas : now + k.faz) / (a.ms * hizBol)) % a.n;
+        if (sallar) f = 1 + (Math.floor((now - k.elSalla) / 220) % 2);
+        let dy = anim === 'sevin' && !az && !sallar ? M.sevin_dy[f] : 0;
         const kol = k.koltuk != null && (k.durum === 'izle' || k.durum === 'otur' || k.durum === 'uyu') ? this.koltuklar[k.koltuk] : null;
         if (kol) dy -= kol.yuk;
         if (k.hop && !az) { const t = now - k.hop; if (t < 320) dy -= Math.round(Math.sin(t / 320 * Math.PI) * 3); else k.hop = 0; }
@@ -572,10 +602,13 @@
         if (k.yon < 0) { c.save(); c.translate(x + K, y); c.scale(-1, 1); c.drawImage(kaynak, sx, sy, K, K, 0, 0, K, K); c.restore(); }
         else c.drawImage(kaynak, sx, sy, K, K, x, y, K, K);
         if (k.anonim) c.filter = 'none';
+        if (this._ekCiz) this._ekCiz(k, x, y, now, anim);   // KampDunyasi: fincan, gitar
         const basY = y + (anim === 'otur' || anim === 'uyu' ? 6 : 1);
         if (k.tacBit > now) this._efekt('tac', 0, x + 10, basY - 6);
         else if (k.kalici) { this._efekt('tac_kucuk', 0, x + 12, basY - 5); if (!az) this._efekt('parilti', Math.floor((now + k.faz) / 160), x + 20 + (Math.floor((now + k.faz) / 640) % 2) * -14, basY - 4); }
         if (anim === 'uyu') this._efekt('zzz', az ? 2 : Math.floor((now + k.faz) / 600) % 3, x + 18, y - 2);
+        if (k.parilti && !az) { const t = now - k.parilti; if (t < 1200) { this._efekt('parilti', Math.floor(t / 120), x + 4, basY - 2); this._efekt('parilti', Math.floor(t / 120) + 2, x + 22, basY + 4); } else k.parilti = 0; }
+        if (k.aktif && !this.adlar && !k.balon && !k.etiket) { c.fillStyle = '#0a0f1c'; c.fillRect(x + 15, basY - 6, 4, 4); c.fillStyle = '#3ddc84'; c.fillRect(x + 16, basY - 5, 2, 2); }
         if (k.balon || k.etiket) ustler.push({ k, x: x + 16, y: basY - 4 });
         else if (this.adlar) adEtiketleri.push({ k, x: x + 16, y: basY - 1 - (k.tacBit > now ? 7 : k.kalici ? 6 : 0) });
       }
@@ -623,7 +656,8 @@
           const ad = k.ad.length > 12 ? k.ad.slice(0, 12) + '…' : k.ad;
           k._adYazi = ad; k._adW = Math.ceil(c.measureText(ad).width) + padX * 2; k._adFont = font;
         }
-        const w = k._adW;
+        const nokta = k.aktif ? fs * 0.5 + padX * 0.6 : 0;   // aktifse adın solunda yeşil nokta
+        const w = k._adW + Math.round(nokta);
         let x = Math.round(e.x * s - w / 2), y = Math.round(e.y * s - h);
         x = Math.max(2, Math.min(this.c.width - w - 2, x));
         // çakışma: üst üste binen etiketi biraz yukarı kaydır (en fazla 3 kez)
@@ -637,8 +671,13 @@
         c.fillStyle = k.ben ? 'rgba(48,32,0,.78)' : 'rgba(7,11,18,.62)';
         c.fillRect(x, y, w, h);
         if (k.ben) { c.fillStyle = '#ffc83d'; c.fillRect(x, y + h - 1, w, 1); }
-        c.fillStyle = k.ben ? '#ffc83d' : '#d7e6ee';
-        c.fillText(k._adYazi, x + padX, y + h - 4);
+        if (nokta) {
+          const r0 = Math.max(2, Math.round(fs * 0.22)), cx = x + padX + r0, cy = y + Math.round(h / 2);
+          c.fillStyle = 'rgba(61,220,132,.28)'; c.fillRect(cx - r0 - 1, cy - r0 - 1, r0 * 2 + 2, r0 * 2 + 2);
+          c.fillStyle = '#3ddc84'; c.fillRect(cx - r0, cy - r0, r0 * 2, r0 * 2);
+        }
+        c.fillStyle = k.ben ? '#ffc83d' : (k.aktif ? '#e9fff2' : '#d7e6ee');
+        c.fillText(k._adYazi, x + padX + Math.round(nokta), y + h - 4);
       }
     }
 
