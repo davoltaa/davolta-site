@@ -23,7 +23,10 @@
       const r = await fetch(API + "/karakter", { headers: { Authorization: "Bearer " + G().tok() }, cache: "no-store" });
       if (r.status === 401) { G().logout(); return; }
       const j = await r.json();
-      if (j.ok && j.g) E().koy(j.g);   // hesabındaki karakter, bu tarayıcıdaki taslaktan önceliklidir
+      if (j.ok && j.g) { E().koy(j.g); return; }   // hesabındaki karakter, bu tarayıcıdaki taslaktan önceliklidir
+      // Hesapta karakter yok ama bu tarayıcıda girişten önce yapılmış bir taslak var → hesaba aktar
+      let taslak = null; try { taslak = JSON.parse(localStorage.getItem("yo_karakter_v1") || "null"); } catch (e) {}
+      if (j.ok && !j.g && taslak) { E().koy(taslak); await window.YO_KAYDET(E().al(), (m) => E().bildir(m.startsWith("Kaydedildi") ? "Tarayıcıdaki karakterin hesabına aktarıldı ✓" : m)); }
     } catch (e) {}
   }
 
