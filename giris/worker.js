@@ -2,6 +2,7 @@ import { oylama } from "./oylama.js";
 import { bildirim, bildirimCron } from "./bildirim.js";
 import { yonetim, takipciCron } from "./yonetim.js";
 import { karakterApi } from "./karakter_api.js";
+import { aktif } from "./aktif.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -219,6 +220,9 @@ async function handle(req, env) {
 
     // 9) Yönetim paneli + site içeriği (takvim, yazılar)
     if (url.pathname === "/icerik" || url.pathname === "/takipci" || url.pathname.startsWith("/yonetim/")) return yonetim(req, env, url, helpers);
+
+    // 11) Sitede aktiflik (nabız) ve aktifler listesi
+    if (url.pathname === "/nabiz" || url.pathname === "/aktifler") return aktif(req, env, url, { ...helpers, canliDurum });
 
     // 10) Yayın Odası karakterleri
     if (url.pathname === "/karakter" || url.pathname === "/karakterler") return karakterApi(req, env, url, helpers);

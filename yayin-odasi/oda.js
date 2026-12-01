@@ -16,17 +16,17 @@
   };
   const t = () => T[document.documentElement.lang === "en" ? "en" : "tr"];
 
-  if (kap.dataset.mod !== "tam") return ozet();
+  const TAM = kap.dataset.mod === "tam";   // kamp.html: büyük dünya; ana sayfa: küçük kamp + "Kampa gir"
   kap.innerHTML = `<div class="wrap"><div class="head"><h2 id="yo_h"></h2><p id="yo_p" class="yo-alt"></p></div>
     <div class="yo-kutu"><canvas id="yoSahne" aria-label="Yayın Odası sahnesi"></canvas>
-      <div class="yo-ust"><span class="yo-sayi" id="yoSayi"></span></div></div>
-    <div class="yo-dugmeler"><a class="btn ghost yo-ana" id="yoOlustur" href="karakter.html"></a><a class="btn ghost" id="yoIzle" href="https://kick.com/davoltaa" target="_blank" rel="noopener"></a></div></div>`;
+      <div class="yo-ust"><span class="yo-sayi" id="yoSayi"></span><span class="yo-sayi yo-aktif" id="yoAktif"></span></div></div>
+    <div class="yo-dugmeler">${TAM ? "" : '<a class="btn ghost yo-ana" id="yoGir" href="kamp.html"></a>'}<a class="btn ghost${TAM ? " yo-ana" : ""}" id="yoOlustur" href="karakter.html"></a><a class="btn ghost" id="yoIzle" href="https://kick.com/davoltaa" target="_blank" rel="noopener"></a></div></div>`;
   const st = document.createElement("style");
   st.textContent = `.yo-kutu{position:relative;border-radius:var(--r,18px);overflow:hidden;border:1px solid var(--line);box-shadow:0 0 40px rgba(54,229,211,.08)}
 #yoSahne{display:block;width:100%;height:clamp(220px,34vw,360px);image-rendering:pixelated;background:#0b0f1e}
 .yo-ust{position:absolute;left:12px;top:10px;display:flex;gap:8px;pointer-events:none}
 .yo-sayi{font:600 12.5px var(--body);background:rgba(10,13,26,.75);color:var(--accent2);padding:4px 10px;border-radius:999px;border:1px solid rgba(54,229,211,.35)}
-.yo-sayi:empty{display:none}.yo-alt{color:var(--muted);max-width:60ch}
+.yo-sayi:empty{display:none}.yo-aktif{color:#7bf04a;border-color:rgba(123,240,74,.45);max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.yo-alt{color:var(--muted);max-width:60ch}
 .yo-dugmeler{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .yo-ana{background:var(--accent-bg);color:var(--on-accent);border-color:var(--accent-bg)}`;
   document.head.appendChild(st);
@@ -40,6 +40,7 @@
     document.getElementById("yo_p").textContent = x.p;
     document.getElementById("yoOlustur").textContent = me && kendim ? x.duzenle : x.olustur;
     document.getElementById("yoIzle").textContent = x.izle;
+    const gir = document.getElementById("yoGir"); if (gir) gir.textContent = x.gir;
     if (n != null) document.getElementById("yoSayi").textContent = n ? x.sayi(n) : x.bos;
   }
   yazilar();
@@ -47,7 +48,8 @@
   const resim = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
   async function kur() {
     const [atlas, efekt] = await Promise.all([resim("yayin-odasi/sprites/karakterler.png"), resim("yayin-odasi/sprites/efektler.png")]);
-    sahne = new window.YayinSahnesi(document.getElementById("yoSahne"), { meta: window.YO_META, atlas, efekt, adlar: true });
+    const Sinif = (TAM && window.KampDunyasi) || window.YayinSahnesi;
+    sahne = new Sinif(document.getElementById("yoSahne"), { meta: window.YO_META, atlas, efekt, adlar: true });
     window.YO_SAHNE = sahne;
     let liste = [];
     try { const r = await fetch(API + "/karakterler?son=40"); if (r.ok) liste = (await r.json()).items || []; } catch (e) {}
@@ -67,6 +69,21 @@
     if (ilk.length) sahne.ilkUc(ilk);
     yazilar(sahne.kisiler.size);
     ekran(); setInterval(ekran, 60000);
+    aktifler(); setInterval(aktifler, 30000);
+  }
+  // Sitede o an aktif olanlar: sahnede belirgin (motor destekliyorsa sahne.aktif), üstte yeşil şerit
+  let aktifSet = new Set();
+  async function aktifler() {
+    let adlar = [];
+    try { const r = await fetch(API + "/aktifler"); if (r.ok) adlar = (await r.json()).items || []; } catch (e) { return; }
+    const yeni = new Set(adlar.map(lc));
+    if (sahne && typeof sahne.aktif === "function") {
+      for (const k of yeni) if (!aktifSet.has(k)) sahne.aktif("u:" + k, true);
+      for (const k of aktifSet) if (!yeni.has(k)) sahne.aktif("u:" + k, false);
+    }
+    aktifSet = yeni;
+    const el = document.getElementById("yoAktif");
+    if (el) el.textContent = adlar.length ? (document.documentElement.lang === "en" ? "🟢 Online now: " : "🟢 Şu an sitede: ") + adlar.slice(0, 8).join(", ") + (adlar.length > 8 ? " +" + (adlar.length - 8) : "") : "";
   }
   async function ekran() {
     try { const r = await fetch(API + "/canli"); const d = await r.json(); sahne && sahne.ekran({ canli: !!d.live, kare: d.kare || null }); } catch (e) {}

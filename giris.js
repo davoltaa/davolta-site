@@ -72,6 +72,9 @@
   window.DV_GIRIS={me, tok, stats, av, login:()=>{ if(!me()) setTimeout(()=>{ bilgi(); window.scrollTo({top:0,behavior:"smooth"}); },0); }, logout:()=>{ put(null); renderGiris(); }};
   renderGiris();
   if(fresh&&me()&&onIndex) pan.hidden=false; // ilk girişte paneli aç (ana sayfada)
+  // Nabız: giriş yapmış kişi sitedeyken (sekme görünürken) dakikada bir "buradayım" der → kampta aktif görünür
+  function nabiz(){ if(!me()||document.hidden) return; fetch(API+"/nabiz",{method:"POST",headers:{Authorization:"Bearer "+tok()}}).catch(()=>{}); }
+  setTimeout(nabiz,1500); setInterval(nabiz,60000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) nabiz(); });
   // Oturum belgesini arka uçta doğrulat (sahteyse çıkış yap)
   if(tok()) fetch(API+"/me",{headers:{Authorization:"Bearer "+tok()}}).then(r=>{ if(r.status===401){ put(null); renderGiris(); } }).catch(()=>{});
 })();

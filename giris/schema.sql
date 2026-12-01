@@ -34,3 +34,6 @@ CREATE TABLE IF NOT EXISTS acik (
   uid TEXT NOT NULL, parca TEXT NOT NULL, kaynak TEXT NOT NULL, at TEXT NOT NULL,
   PRIMARY KEY (uid, parca)
 );
+-- Sitede aktiflik (nabız) + yayın açıkken sitede izleme süresi (saniye, birikimli; DavCoin hesabı buradan okur)
+CREATE TABLE IF NOT EXISTS aktif (uid TEXT PRIMARY KEY, ad TEXT NOT NULL, son INTEGER NOT NULL, izle_sn INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS aktif_son ON aktif(son);
