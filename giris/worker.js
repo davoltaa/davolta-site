@@ -9,6 +9,7 @@ import { soru } from "./soru.js";
 import { geribildirim } from "./geribildirim.js";
 import { kampOlay, kickAbonelik } from "./kamp_olay.js";
 import { arena, yayinCron } from "./arena.js";
+import { odulHttp, tokSakla } from "./odul.js";
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -192,6 +193,12 @@ async function handle(req, env, ctx) {
       const ur = await fetch("https://api.kick.com/public/v1/users", { headers: { Authorization: "Bearer " + tok.access_token } });
       const u = ur.ok ? ((await ur.json()).data || [])[0] : null;
 
+      // Yayıncı yetkisi akışı (sadakat ödülleri): sadece ADMIN_ID hesabı; token şifreli saklanır, iptal edilmez
+      if (tx.y) {
+        if (!u || String(u.user_id) !== String(env.ADMIN_ID || "")) { await fetch(`https://id.kick.com/oauth/revoke?token=${encodeURIComponent(tok.access_token)}&token_hint_type=access_token`, { method: "POST" }).catch(() => {}); return fail("yayinci"); }
+        await tokSakla(env, tok);
+        return redirect(`${back}/yonetim.html#yayinci=ok`, { "Set-Cookie": clearTx });
+      }
       // Kick token'ına artık ihtiyacımız yok: saklamıyoruz, iptal ediyoruz.
       const revoke = (t, h) => fetch(`https://id.kick.com/oauth/revoke?token=${encodeURIComponent(t)}&token_hint_type=${h}`, {
         method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -237,6 +244,17 @@ async function handle(req, env, ctx) {
     // 11) Sitede aktiflik (nabız) ve aktifler listesi
     if (["/is", "/sat", "/koleksiyon"].includes(url.pathname)) return idle(req, env, url, helpers);
     if (["/yayin-ozet", "/arena", "/duello/istatistik", "/cekilis"].includes(url.pathname) || url.pathname.startsWith("/cekilis/")) return arena(req, env, url, helpers);
+    // Kick sadakat ödülleri (ODUL_AKTIF=1 değilse 404): yayıncı yetkisi + ödül kurulumu
+    if (url.pathname.startsWith("/yayinci/") || url.pathname.startsWith("/odul/")) return odulHttp(req, env, url, helpers, {
+      bilet: (p) => sign(p, env.SESSION_SECRET), dogrula: (b) => verify(b, env.SESSION_SECRET),
+      basla: async (scope) => {
+        const state = rand(16), verifier = rand(48);
+        const challenge = b64u(await crypto.subtle.digest("SHA-256", enc.encode(verifier)));
+        const tx = await sign({ s: state, v: verifier, r: ORIGINS[0], p: "/yonetim.html", n: "", y: 1, exp: Math.floor(Date.now() / 1000) + 600 }, env.SESSION_SECRET);
+        const q = new URLSearchParams({ response_type: "code", client_id: env.KICK_CLIENT_ID, redirect_uri: callback, scope, code_challenge: challenge, code_challenge_method: "S256", state });
+        return redirect("https://id.kick.com/oauth/authorize?" + q, { "Set-Cookie": `${TX}=${tx}; Path=/callback; Max-Age=600; HttpOnly; Secure; SameSite=Lax` });
+      },
+    });
     if (url.pathname.startsWith("/kamp/")) return kampOlay(req, env, url, helpers, ctx);
     if (url.pathname === "/geribildirim" || url.pathname.startsWith("/geribildirim/")) return geribildirim(req, env, url, { ...helpers, ip });
     if (url.pathname === "/soru" || url.pathname.startsWith("/soru/")) return soru(req, env, url, helpers);

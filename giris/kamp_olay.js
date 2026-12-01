@@ -8,6 +8,7 @@
 // Ban/timeout hiçbir kazanç vermez (coin, rozet yok); sadece Kick'in moderasyon olayı tetikler.
 export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 30, komutBekle: 60000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
 import { arenaChat, yayinKisi, yayinKayit } from "./arena.js";
+import { odulIsle } from "./odul.js";
 const KOMUT = { "!çay": "cay", "!cay": "cay", "!dans": "dans", "!balık": "balik", "!balik": "balik", "!selam": "selam" };
 const AKT = "https://cache.davolta/aktifler";
 const json = (d, cors = {}, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors } });
@@ -73,6 +74,7 @@ export async function olayIsle(env, tip, d, mid) {
     if (Number.isFinite(bit)) return olayYaz(env, "timeout", b.ad, { sn: Math.max(1, Math.min(86400, Math.round((bit - bas) / 1000))) });
     return olayYaz(env, "ban", b.ad);
   }
+  if (tip === "channel.reward.redemption.updated") return odulIsle(env, d);
   if (tip === "chat.message.sent") {
     const sk = kul(d.sender);
     if (sk.ad) await yayinKisi(env, sk.ad, true);                     // jenerik: bu yayındaki mesaj/aktif dakika
@@ -181,7 +183,7 @@ export async function kickAbonelik(env, appToken) {
   try {
     const tok = await appToken(env), H = { Authorization: "Bearer " + tok, Accept: "application/json" };
     const var_ = new Set((((await (await fetch("https://api.kick.com/public/v1/events/subscriptions", { headers: H })).json()).data) || []).map((x) => x.event));
-    const eksik = ISTENEN.filter((e) => !var_.has(e));
+    const eksik = [...ISTENEN, ...(String(env.ODUL_AKTIF || "") === "1" ? ["channel.reward.redemption.updated"] : [])].filter((e) => !var_.has(e));
     const sonuc = { var: [...var_], eklendi: [], hata: [] };
     if (eksik.length) {
       const kanal = ((await (await fetch("https://api.kick.com/public/v1/channels?slug=davoltaa", { headers: H })).json()).data || [])[0];

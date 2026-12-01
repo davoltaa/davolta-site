@@ -100,3 +100,7 @@ CREATE TABLE IF NOT EXISTS duello (id INTEGER PRIMARY KEY AUTOINCREMENT, a_uid T
 CREATE INDEX IF NOT EXISTS duello_r ON duello(r_uid, durum);
 CREATE TABLE IF NOT EXISTS cekilis (id INTEGER PRIMARY KEY AUTOINCREMENT, odul TEXT NOT NULL, durum TEXT NOT NULL, bas INTEGER NOT NULL, bit INTEGER NOT NULL, ek INTEGER NOT NULL DEFAULT 0, fiyat INTEGER NOT NULL DEFAULT 50, maxb INTEGER NOT NULL DEFAULT 5, kazanan TEXT, kazanan_ad TEXT, bitti_at INTEGER);
 CREATE TABLE IF NOT EXISTS cekilis_bilet (cekilis_id INTEGER NOT NULL, uid TEXT NOT NULL, ad TEXT NOT NULL, ad_lc TEXT NOT NULL, bilet INTEGER NOT NULL DEFAULT 1, PRIMARY KEY(cekilis_id, uid));
+
+-- Kick sadakat ödülleri: bizim kurduğumuz ödüllerin Kick kimlikleri ve kullanımlar (tekrar engeli + günlük sınır)
+CREATE TABLE IF NOT EXISTS odul (kod TEXT PRIMARY KEY, kick_id TEXT NOT NULL, cost INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS odul_kullanim (id TEXT PRIMARY KEY, kod TEXT NOT NULL, uid TEXT, ad TEXT NOT NULL, t INTEGER NOT NULL, durum TEXT NOT NULL, gun TEXT);
