@@ -39,11 +39,19 @@
     const x = c.getContext("2d");
     if (!sh) {   // siluet
       x.fillStyle = "rgba(157,177,177,.55)"; x.beginPath(); x.arc(16, 11, 6, 0, 7); x.fill(); x.fillRect(10, 18, 12, 10); x.fillRect(11, 28, 4, 3); x.fillRect(17, 28, 4, 3);
-    } else tuvaller.push({ c, sh, satir, faz: Math.floor(Math.random() * 4) });
+    } else tuvaller.push({ c, g, sh, satir, hal: satir === 2 ? "sevin" : "salla", faz: Math.floor(Math.random() * 1000) });
     return c;
   }
   let kareNo = 0;
-  setInterval(() => { kareNo++; for (const t of tuvaller) { if (!t.c.isConnected) continue; const x = t.c.getContext("2d"); x.clearRect(0, 0, 32, 32); x.drawImage(t.sh, ((kareNo + t.faz) % 4) * 32, t.satir * 32, 32, 32, 0, 0, 32, 32); } }, 220);
+  // Kamp çizicisinin jenerik API'si (YOKarakter.jenerikCiz) varsa onunla (silah dahil), yoksa sprite sayfasından
+  setInterval(() => {
+    kareNo++; const YK = window.YOKarakter, now = performance.now();
+    for (const t of tuvaller) {
+      if (!t.c.isConnected) continue; const x = t.c.getContext("2d"); x.clearRect(0, 0, 32, 32);
+      if (YK && YK.jenerikCiz) { try { YK.jenerikCiz(x, t.g, 16, 31, { olcek: 1, hal: t.hal, t: now + t.faz }); continue; } catch (e) {} }
+      x.drawImage(t.sh, ((kareNo + Math.floor(t.faz / 250)) % 4) * 32, t.satir * 32, 32, 32, 0, 0, 32, 32);
+    }
+  }, 120);
 
   // ------------------------------------------------ jenerik kur
   const akis = document.getElementById("akis");
