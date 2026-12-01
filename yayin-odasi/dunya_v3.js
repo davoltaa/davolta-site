@@ -29,6 +29,7 @@
   const KUM0 = 572, DENIZ = 660;         // sahil ve deniz
   const ATES = { x: 220, y: 410 };
   const MEYDAN = { x: 615, y: 405 };
+  const OLAY_GECIKME = 4000;   // olay → ekranda: sunucu yazdıktan 4 sn sonra (istemciler 4 sn'de bir çekiyor)
   const EKR = { x: 960, y: 262, w: 128, h: 72 };   // sinema ekranı
   const ISK = { x: 640, y0: 642, y1: 748 };          // kamp iskelesi (sahilden denize)
   const ALT = 738;                                    // iskele sahnesindeki alt tahta yol
@@ -622,7 +623,11 @@
     /** Yayın olayları: [{id, t, oyna, tur, ad, ...}]. Ortak saatle oyna anında oynar (60 sn'den eskiler atlanır). */
     olaylar(liste) {
       this._olayGoruldu = this._olayGoruldu || new Set(); this._olayBekleyen = this._olayBekleyen || [];
-      for (const o of liste || []) if (o && o.id != null && !this._olayGoruldu.has(o.id)) { this._olayGoruldu.add(o.id); this._olayBekleyen.push(o); }
+      for (const o0 of liste || []) if (o0 && o0.id != null && !this._olayGoruldu.has(o0.id)) {
+        this._olayGoruldu.add(o0.id);
+        const o = { ...o0 }; if (o.t) o.oyna = Math.min(o.oyna || o.t, o.t + OLAY_GECIKME);   // gecikme: sunucu t+15 sn diyor, biz t+4 sn'de oynatıyoruz (herkeste aynı formül)
+        this._olayBekleyen.push(o);
+      }
       this._olayBekleyen.sort((a, b) => (a.oyna || a.t || 0) - (b.oyna || b.t || 0));
     }
     _gecici(id, ad, tohumAd, sureMs, ek = {}) {   // olay için geçici karakter (kenardan girer, süre sonunda ayrılır)
@@ -758,6 +763,68 @@
           k._cesme = true; this.banGecikme = 0; this.ban(k.id, { ad: k.ad }); this._ense = null;
         }
       }
+    }
+    // ================================================================ uzun meydan dayağı (~3 dk): dayak → kaçar → kovalanır → yakalanır → dayak … → uçar
+    dayakDinle(fn) { (this._dayakDinleyici = this._dayakDinleyici || []).push(fn); }
+    _dayakSes(tur, x, y) {
+      const g = this._ga; if (!g || x < g.x0 - 80 || x > g.x1 + 80 || y < g.y0 - 80 || y > g.y1 + 80) return;   // sadece ekrandaysa / yakınsa
+      (this._dayakDinleyici || []).forEach(f => { try { f(tur, { x, y }); } catch (e) {} });
+    }
+    _olayGuncelle(sn, now) {
+      const o = this.olay, k = o && this.kisiler.get(o.id);
+      if (!o || !k || this.azHareket) return super._olayGuncelle(sn, now);
+      if (!o.uzun) o.uzun = { bitis: o.t0 + 180000, R: tohumUret('dayak:' + o.id), tur: 0 };
+      const U = o.uzun, R = U.R, uyeler = [k, ...o.ekip.map(id => this.kisiler.get(id)).filter(Boolean)];
+      if (o.faz === 'toplan') { const f0 = o.faz; super._olayGuncelle(sn, now); if (o.faz === 'kavga' && f0 !== 'kavga') { U.kavgaBit = now + 5000 + R() * 4000; this._dayakSes('yumruk', o.cx, o.serit); } return; }
+      if (o.faz === 'kavga') {
+        if (now - (o.sonYazi || 0) > 340) {
+          o.sonYazi = now;
+          const kel = ['PAT!', 'KÜT!', 'ŞAP!', 'POW!', 'BAM!', 'TEKME!', 'BONK!', 'ÇAT!'], i = Math.floor(R() * kel.length);
+          this.yazilar.push({ yazi: kel[i], x: o.cx + (R() - .5) * 44, y: this.Z + o.serit - 22 - R() * 18, t0: now, aci: (R() - .5) * 0.5 });
+          (this._dEf = this._dEf || []).push({ e: R() < 0.5 ? '💥' : '⭐', x: o.cx + (R() - .5) * 40, y: o.serit - 14 - R() * 16, t0: now });
+          this._sarsBit = now + 160;
+          this._dayakSes(i === 2 || i === 5 ? 'tokat' : 'yumruk', o.cx, o.serit);
+        }
+        if (now >= U.kavgaBit) {
+          if (now >= U.bitis || o.ekip.length === 0) { o.t1 = now - 4000; return super._olayGuncelle(sn, now); }   // süre doldu: sahne.js'teki gibi uçur
+          // kaçış: bulut dağılır, sanık bir yöne koşar, ekip kovalar
+          uyeler.forEach(u => { u.gizli = false; });
+          const a = R() * Math.PI * 2, uz = 90 + R() * 90;
+          U.hedef = { x: sinir(o.cx + Math.cos(a) * uz, 60, DW - 60), y: sinir(o.serit + Math.sin(a) * uz * 0.6, PROM1 + 30, KUM0 - 24) };
+          U.kacBit = now + 3200 + R() * 2200; U.tur++;
+          o.faz = 'kac'; k.etiket = { yazi: `${k.ad} kaçıyor!`, bit: now + 60000, renk: '#ff6a8a' };
+          this._dayakSes('ciglik', k.x, k.serit);
+        }
+        return;
+      }
+      if (o.faz === 'kac') {
+        const git = (u, h, hiz) => { const dx = h.x - u.x, dy = h.y - u.serit, d = Math.hypot(dx, dy), ad = hiz * sn; if (d > ad) { u.x += dx / d * ad; u.serit += dy / d * ad; u.yon = dx >= 0 ? 1 : -1; u.kos = true; return false; } u.x = h.x; u.serit = h.y; u.kos = false; return true; };
+        const vardi = git(k, U.hedef, 64);
+        if (vardi) { const a = R() * Math.PI * 2; U.hedef = { x: sinir(k.x + Math.cos(a) * 70, 60, DW - 60), y: sinir(k.serit + Math.sin(a) * 40, PROM1 + 30, KUM0 - 24) }; }   // zikzak
+        let yakin = false;
+        o.ekip.forEach((id, i) => { const u = this.kisiler.get(id); if (!u) return; git(u, { x: k.x + (i % 2 ? 7 : -7), y: k.serit + (i % 3 - 1) * 4 }, 55 + (i % 3) * 3); if (Math.hypot(u.x - k.x, u.serit - k.serit) < 9) yakin = true; });
+        if (now - (U.adimSes || 0) > 420) { U.adimSes = now; this._dayakSes('kos', k.x, k.serit); }
+        if (now >= U.kacBit || (yakin && now > U.kacBit - 1500)) {
+          o.faz = 'kavga'; o.cx = k.x; o.serit = k.serit; o.t1 = now; U.kavgaBit = now + 6000 + R() * 6000;
+          uyeler.forEach(u => { u.gizli = true; u.kos = false; });
+          k.etiket = { yazi: `${k.ad} yakalandı!`, bit: now + 60000, renk: '#ff6a8a' };
+          this.yazilar.push({ yazi: 'YAKALANDI!', x: o.cx, y: this.Z + o.serit - 40, t0: now, aci: 0 });
+          this._dayakSes('yumruk', o.cx, o.serit);
+        }
+        return;
+      }
+      return super._olayGuncelle(sn, now);
+    }
+    _dayakEfektCiz(now) {   // 💥 ⭐ yükselip kaybolur (dünya uzayı)
+      const L = this._dEf; if (!L || !L.length) return; const c = this.ctx;
+      for (let i = L.length - 1; i >= 0; i--) { const e = L[i], u = (now - e.t0) / 700; if (u >= 1) { L.splice(i, 1); continue; } c.globalAlpha = 1 - u * u; this._emojiYalin(c, e.x - 4, e.y - u * 10, e.e, 8 + u * 3); }
+      c.globalAlpha = 1;
+    }
+    _emojiYalin(c, x, y, e, boy) {
+      const r = Math.max(1, Math.min(8, Math.ceil(this.s || 2))), key = 'y' + e + '|' + r, m = this._emojiS || (this._emojiS = new Map());
+      let im = m.get(key);
+      if (!im) { im = document.createElement('canvas'); im.width = im.height = 12 * r; const g = im.getContext('2d'); g.font = `${10 * r}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 6 * r, 6.5 * r); m.set(key, im); }
+      c.drawImage(im, x, y, boy, boy);
     }
     _banBasla(bn, now) {   // çeşmeye atılan sanık: dayak çeşmenin içinde/başında olur
       const k = this.kisiler.get(bn.id);
@@ -987,7 +1054,7 @@
         case 'gitar': f = iskelede ? 0 : yak(ATES.x - 62, ATES.y - 22); break;
         case 'cay': f = iskelede ? 0 : yak(990, 190); break;
         case 'dalga': case 'marti': f = iskelede ? 1 : yak(cx, Math.max(cy, DENIZ + 20)); if (tur === 'marti') f = 0.35 + 0.65 * f; break;
-        case 'miyav': case 'kopek': f = o ? yak(o.x, o.y) : 0.5; break;
+        case 'miyav': case 'kopek': case 'dayak': f = o ? yak(o.x, o.y) : 0.5; break;
         default: f = this.kar ? 0.15 : 1;   // cırcır her yerde (karlıda neredeyse yok)
       }
       return sinir(f * zoom, 0, 1);
@@ -1364,6 +1431,7 @@
     _ciz(now) {
       const k = this.kam; this._kameraTakip(now); this._kameraSinirla();
       this.s = k.z; this.ox = -Math.round(k.x * k.z); this.oy = -Math.round(k.y * k.z);
+      if (this._sarsBit && performance.now() < this._sarsBit && !this.azHareket) { const a = performance.now() / 23; this.ox += Math.round(Math.sin(a) * 2 * (this.dpr || 1)); this.oy += Math.round(Math.cos(a * 1.3) * 2 * (this.dpr || 1)); }   // dayakta hafif sarsıntı
       this.yaziS = Math.min(k.z, 2.4 * (this.dpr || 1));
       this._ga = this._gorunurAlan();
       this._gd = this.gunDurumu();
@@ -1584,6 +1652,7 @@
     _ustKatman(now) {
       if (this._duello) this._duelloEfekt(now);
       if (this._sicrama) this._sicramaCiz(now);
+      if (this._dEf) this._dayakEfektCiz(now);
       const c = this.ctx, ga = this._ga, gd = this._gd, ton = this._ton, az = this.azHareket, t = az ? 0 : now / 1000, T = this.ortakZaman();
       // gün/gece tonu (çarparak)
       if (gd.gece > 0.02 || gd.altin > 0.02) {

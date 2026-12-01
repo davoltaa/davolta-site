@@ -298,7 +298,7 @@
     setTimeout(() => balon([...kisiler.values()][2], "🎉 zeyno abone oldu!", 30000), 500);
     if (q.get("ban") === "1") setTimeout(() => { const v = [...kisiler.values()]; dayakBasla(v[5], false); dayakBasla(v[1], true); }, 300);
     if (q.get("duello") === "1") setTimeout(() => { const v = [...kisiler.values()]; duelloBasla({ ad: v[3].ad, rakip: v[4].ad, kazanan: v[4].ad, vurus: ["a", "r", "a", "r", "r"], coin: 48 }, v[3], v[4]); }, 300);
-  } else { aktifler(); setInterval(aktifler, 10000); }
+  } else { aktifler(); setInterval(aktifler, 4000); }
   setTimeout(() => location.reload(), 4 * 3600 * 1000);   // uzun yayında tazele
   requestAnimationFrame(ciz);
 })();

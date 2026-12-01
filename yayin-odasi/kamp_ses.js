@@ -229,6 +229,23 @@
       o.connect(f).connect(gg).connect(this.g.ana); o.start(t); o.stop(t + 0.65);
     }
 
+    /** meydan dayağı sesleri (kısık): tokat · yumruk · kos (adım) · ciglik (kaçarken kısa çizgi film çığlığı); o = {x, y} yakınlık için */
+    dayak(tur, o) {
+      const c = this.ctx; if (!c || !this.acik || c.state !== 'running') return;
+      const yk = this._yakin('dayak', o) * 0.7; if (yk < 0.04) return;
+      const t = c.currentTime + 0.01, gg = c.createGain(); gg.connect(this.g.ana);
+      if (!this._gurultu) { const n = c.sampleRate * 0.4, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; this._gurultu = b; }
+      const gur = (dur, ftip, fhz, q, v) => { const s = c.createBufferSource(), f = c.createBiquadFilter(), g2 = c.createGain(); s.buffer = this._gurultu; f.type = ftip; f.frequency.value = fhz; f.Q.value = q;
+        g2.gain.setValueAtTime(v * yk, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(f).connect(g2).connect(gg); s.start(t, Math.random() * 0.2); s.stop(t + dur + 0.02); };
+      if (tur === 'tokat') gur(0.09, 'highpass', 1800, 0.8, 0.09);
+      else if (tur === 'yumruk') { gur(0.12, 'lowpass', 700, 1, 0.08); const os = c.createOscillator(), g2 = c.createGain(); os.type = 'sine'; os.frequency.setValueAtTime(140, t); os.frequency.exponentialRampToValueAtTime(48, t + 0.14);
+        g2.gain.setValueAtTime(0.09 * yk, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.16); os.connect(g2).connect(gg); os.start(t); os.stop(t + 0.18); }
+      else if (tur === 'kos') gur(0.05, 'bandpass', 420, 1.2, 0.04);
+      else if (tur === 'ciglik') { const os = c.createOscillator(), f = c.createBiquadFilter(), g2 = c.createGain(); os.type = 'square'; f.type = 'lowpass'; f.frequency.value = 2200;
+        os.frequency.setValueAtTime(620, t); os.frequency.linearRampToValueAtTime(980, t + 0.18); os.frequency.linearRampToValueAtTime(720, t + 0.45);
+        g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(0.025 * yk, t + 0.03); g2.gain.linearRampToValueAtTime(0, t + 0.48); os.connect(f).connect(g2).connect(gg); os.start(t); os.stop(t + 0.5); }
+    }
+
     /** köpek havlaması (kısık; o = köpek yuvası, yakınlığa göre) */
     havla(o) {
       const c = this.ctx; if (!c || !this.acik || c.state !== 'running') return;

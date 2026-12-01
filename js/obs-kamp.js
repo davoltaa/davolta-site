@@ -83,6 +83,7 @@
       if (typeof ses.gunKaynagi === "function" && typeof sahne.gunDurumu === "function") ses.gunKaynagi(() => sahne.gunDurumu());
       if (typeof sahne.kediDinle === "function" && typeof ses.miyav === "function") sahne.kediDinle((kd) => ses.miyav(kd));
       if (typeof sahne.kopekDinle === "function" && typeof ses.havla === "function") sahne.kopekDinle((o) => ses.havla(o));
+      if (typeof sahne.dayakDinle === "function" && typeof ses.dayak === "function") sahne.dayakDinle((t, o) => ses.dayak(t, o));
       if (typeof sahne.sesYakinlik === "function" && typeof ses.konumKaynagi === "function") ses.konumKaynagi((t, o) => sahne.sesYakinlik(t, o));
       const sv = parseFloat(q.get("seviye")); if (isFinite(sv)) ses.sev = Math.max(0, Math.min(1, sv));
       ses.ac();   // OBS tarayıcı kaynağı tıklama beklemeden ses çalabilir
@@ -90,7 +91,7 @@
 
     await aktifler();
     ekran();
-    setInterval(aktifler, 12000);
+    setInterval(() => { if (!document.hidden) aktifler(); }, 4000);   // olaylar ~4 sn içinde gelsin; gizli sekmede çekme yok
     setInterval(ekran, 60000);
     setInterval(saatAl, 30 * 60000);
   }
