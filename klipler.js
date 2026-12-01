@@ -7,17 +7,19 @@ window.DAVOLTA_CLIPS=[
   "views": 1,
   "game": "Just Chatting",
   "by": "Davoltaa",
-  "at": "2026-11-29"
+  "at": "2026-11-29",
+  "zaman": "2026-11-29T05:48:45+03:00"
  },
  {
   "id": "clip_01M8CG4XSZA8DA0V5CQXGNKRXJ",
   "title": "Maniac",
   "thumb": "https://clips.kick.com/clips/53/clip_01M8CG4XSZA8DA0V5CQXGNKRXJ/thumbnail.webp",
   "dur": 39,
-  "views": 1,
+  "views": 3,
   "game": "Just Chatting",
   "by": "Davoltaa",
-  "at": "2026-11-26"
+  "at": "2026-11-26",
+  "zaman": "2026-11-26T20:58:58+03:00"
  },
  {
   "id": "clip_01M7P6F68NMPTZE0XWMARFQMBP",
@@ -27,7 +29,8 @@ window.DAVOLTA_CLIPS=[
   "views": 9,
   "game": "Just Chatting",
   "by": "Davoltaa",
-  "at": "2026-11-18"
+  "at": "2026-11-18",
+  "zaman": "2026-11-18T05:07:16+03:00"
  },
  {
   "id": "clip_01M7NC3R56JKY2JSF9DGEHPB8H",
@@ -37,7 +40,8 @@ window.DAVOLTA_CLIPS=[
   "views": 3,
   "game": "Just Chatting",
   "by": "ZeynePUlaan",
-  "at": "2026-11-17"
+  "at": "2026-11-17",
+  "zaman": "2026-11-17T21:25:47+03:00"
  },
  {
   "id": "clip_01M7N5A6SWE6XG1PFW9VZNRY3H",
@@ -47,7 +51,8 @@ window.DAVOLTA_CLIPS=[
   "views": 2,
   "game": "Just Chatting",
   "by": "Davoltaa",
-  "at": "2026-11-17"
+  "at": "2026-11-17",
+  "zaman": "2026-11-17T19:27:28+03:00"
  },
  {
   "id": "clip_01M7AFYKZDXEW200RDR48KRT32",
@@ -57,7 +62,8 @@ window.DAVOLTA_CLIPS=[
   "views": 2,
   "game": "Wardogs",
   "by": "Davoltaa",
-  "at": "2026-11-13"
+  "at": "2026-11-13",
+  "zaman": "2026-11-13T16:01:57+03:00"
  },
  {
   "id": "clip_01M7391JHK3P8KKRTW3QFAV3R4",
@@ -67,7 +73,8 @@ window.DAVOLTA_CLIPS=[
   "views": 7,
   "game": "Wardogs",
   "by": "Davoltaa",
-  "at": "2026-11-10"
+  "at": "2026-11-10",
+  "zaman": "2026-11-10T20:46:30+03:00"
  },
  {
   "id": "clip_01M71GJYANPYET49YRTDCN3JNX",
@@ -77,6 +84,8 @@ window.DAVOLTA_CLIPS=[
   "views": 6,
   "game": "Wardogs",
   "by": "Davoltaa",
-  "at": "2026-11-10"
+  "at": "2026-11-10",
+  "zaman": "2026-11-10T04:19:17+03:00"
  }
 ];
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-01T04:02:44+03:00","denendi":"2026-12-01T04:02:44+03:00"};

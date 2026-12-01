@@ -167,9 +167,6 @@ window.DAVOLTA_ROZET={
   ],
   "zeynepulaan": [
    {
-    "id": "ayhediye"
-   },
-   {
     "id": "saat100"
    },
    {
@@ -306,3 +303,4 @@ window.DAVOLTA_ROZET={
   ]
  }
 };
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["rozetler"]={"durum":"ok","guncellendi":"2026-12-01T04:02:28+03:00","denendi":"2026-12-01T04:02:28+03:00","kaynaklar":{"data":"ok","klip":"ok"}};
