@@ -1,16 +1,20 @@
 // Kapanış jeneriği (OBS tarayıcı kaynağı, 1920x1080). Veri: Worker /yayin-ozet (açık yayın, yoksa son yayın).
-// Seçenekler: ?ses=0 müzik kapalı · ?bg=0 şeffaf arka plan · ?hiz=60 piksel/sn · ?en=1 İngilizce
+// Seçenekler: ?ses=0 bütün ses kapalı · ?bg=0 şeffaf arka plan · ?hiz=60 piksel/sn · ?en=1 İngilizce · ?ornek=1 örnek veri
+//   ?sohbet=0 sağdaki sohbet panelini kapatır (kaynak: kick-oyun ws://127.0.0.1:8780/ws)
+//   Müzik: varsayılan kendi sentezimiz. ?muzik=klasor → kick-oyun müzik klasörü karışık sırayla · ?muzik=DOSYA.mp3 → o dosya döngüde
+//          ?muzik=https://… → doğrudan adres · klasör boş/erişilemez ya da dosya çalmazsa sentez müziğe döner · ?seviye=0..1 (varsayılan 0.6)
 // Karakterler: YOKarakter.sheet (kamp çizicisi, salt okunur). Karakteri olmayana basit siluet.
 (function () {
   const API = "https://davolta-giris.davolta.workers.dev";
   const Q = new URLSearchParams(location.search);
-  const SES = Q.get("ses") !== "0", HIZ = Math.max(20, Math.min(300, +Q.get("hiz") || 70)), EN = Q.get("en") === "1";
+  const SES = Q.get("ses") !== "0", SEVIYE = (() => { const v = Q.get("seviye"); return v === null || v === "" || isNaN(+v) ? 0.6 : Math.max(0, Math.min(1, +v)); })(), HIZ = Math.max(20, Math.min(300, +Q.get("hiz") || 70)), EN = Q.get("en") === "1";
   if (Q.get("bg") === "0") document.body.classList.add("seffaf");
   if (EN) document.documentElement.lang = "en";
   const T = EN
     ? { bas: "Today at the camp", basP: (d, b) => `${d} · ${b}`, takip: "New followers", abone: "Subscribers", hediye: "Gifted subs", mesaj: "Most messages", izle: "Most active (minutes)", coin: "Top DavCoin earners", duello: "Duel champion", cekilis: "Giveaway winner", balik: "Rarest catch", rakam: "Tonight in numbers", rMesaj: "messages", rZirve: "peak viewers", rSure: "minutes live", rKisi: "campers", son: "Thank you!", sonP: "davoltamedia.com/kamp", g: "wins", dk: "min", bos: "The campfire is burning… 🔥", nadir: ["", "rare", "epic", "legendary"] }
     : { bas: "Bugün kampta olanlar", basP: (d, b) => `${d} · ${b}`, takip: "Yeni takipçiler", abone: "Aboneler", hediye: "Hediye abonelik", mesaj: "En çok mesaj atanlar", izle: "En çok izleyenler (dakika)", coin: "En çok DavCoin kazananlar", duello: "Düello şampiyonu", cekilis: "Çekiliş kazananı", balik: "En nadir balık", rakam: "Rakamlarla bu gece", rMesaj: "mesaj", rZirve: "izleyici zirvesi", rSure: "dakika yayın", rKisi: "kampçı", son: "Teşekkürler!", sonP: "davoltamedia.com/kamp", g: "galibiyet", dk: "dk", bos: "Kamp ateşi yanıyor… 🔥", nadir: ["", "nadir", "destansı", "efsanevi"] };
   const BALIK = { hamsi: "Hamsi", istavrit: "İstavrit", uskumru: "Uskumru", levrek: "Levrek", cupra: "Çupra", altin_balik: "Altın balık", neon_balik: "Neon balık" };
+  const MUZIK = { ac() {}, kapat() {} };   // aşağıda ses açıksa doldurulur
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fN = (n) => Number(n || 0).toLocaleString(EN ? "en-GB" : "tr-TR");
 
@@ -98,13 +102,16 @@
 
   // ------------------------------------------------ akış: aşağıdan yukarı, bitince veriyi tazeleyip baştan
   let y = 1080, son = 0, yukseklik = 0, bekle = 0;
-  async function tur() { const var_ = await kur(); y = 1080; yukseklik = akis.offsetHeight; if (!var_) setTimeout(tur, 30000); }
+  async function tur() { MUZIK.ac(); const var_ = await kur(); y = 1080; yukseklik = akis.offsetHeight; if (!var_) setTimeout(tur, 30000); }
   function kare(t) {
     const dt = son ? Math.min(0.1, (t - son) / 1000) : 0; son = t;
     if (yukseklik) {
       const sonY = 1080 / 2 - yukseklik + 260;   // son "Teşekkürler" ekranın ortasında durur
       if (y > sonY) y -= HIZ * dt;
-      else if ((bekle += dt) > 12) { bekle = 0; yukseklik = 0; tur(); }
+      else {
+        if (bekle < 6 && bekle + dt >= 6) MUZIK.kapat();   // "Teşekkürler" ekranında son 6 sn: müzik yumuşakça kısılır
+        if ((bekle += dt) > 12) { bekle = 0; yukseklik = 0; tur(); }
+      }
       akis.style.transform = `translateY(${Math.round(y)}px)`;
     }
     requestAnimationFrame(kare);
@@ -112,12 +119,28 @@
   document.fonts && document.fonts.ready.then(tur, tur);
   requestAnimationFrame(kare);
 
-  // ------------------------------------------------ sakin müzik (kendi sentezimiz, telifsiz). ?ses=0 kapatır.
+  // ------------------------------------------------ müzik. Varsayılan: kendi sentezimiz (telifsiz). ?ses=0 bütün sesi kapatır.
+  // ?muzik=klasor | DOSYA_ADI | https://… → kick-oyun müzik klasörü (yalnız bu bilgisayar) ya da doğrudan adres; olmazsa sentez.
+  // Her turun başında yumuşak açılış (3 sn), "Teşekkürler" ekranında yumuşak kapanış (5 sn). Ses düzeyi ?seviye (0..1).
   if (SES) {
-    let ctx = null;
-    const basla = () => {
-      if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; } const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      ctx = new AC(); const ana = ctx.createGain(); ana.gain.value = 0.18; ana.connect(ctx.destination);
+    const YEREL = "http://127.0.0.1:8780/muzik/", UZANTI = /\.(mp3|ogg|oga|m4a|aac|wav|opus|flac|webm)$/i;
+    const SECIM = String(Q.get("muzik") || "").trim();
+    let ctx = null, ana = null, ses = null, duzey = 0, solZ = null, sentezde = false;
+    const SENTEZ_KAT = 0.3;   // sentezin ana kazancı = 0.3 × seviye (varsayılan 0.6 → 0.18, eski ses düzeyi)
+
+    function solma(hedef, sn) {   // hedef 0..1 (seviye ile çarpılır)
+      duzey = hedef;
+      if (ana && ctx) { const t = ctx.currentTime; ana.gain.cancelScheduledValues(t); ana.gain.setValueAtTime(ana.gain.value, t); ana.gain.linearRampToValueAtTime(hedef * SEVIYE * SENTEZ_KAT, t + sn); }
+      if (ses) {
+        clearInterval(solZ); const bas = ses.volume, son = hedef * SEVIYE, t0 = performance.now();
+        solZ = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / (sn * 1000)); try { ses.volume = Math.max(0, Math.min(1, bas + (son - bas) * k)); } catch (e) {} if (k >= 1) clearInterval(solZ); }, 50);
+      }
+    }
+    function sentez() {
+      if (sentezde) return; sentezde = true;
+      if (ses) { try { ses.pause(); } catch (e) {} ses.removeAttribute("src"); ses = null; }
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ctx = new AC(); ana = ctx.createGain(); ana.gain.value = 0; ana.connect(ctx.destination);
       const yanki = ctx.createDelay(); yanki.delayTime.value = 0.32; const yg = ctx.createGain(); yg.gain.value = 0.28; yanki.connect(yg); yg.connect(yanki); yg.connect(ana);
       const telle = (f, t0, v = 0.5) => {   // kısa tel sesi: üçgen dalga + hızlı sönüm
         const o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter();
@@ -130,8 +153,73 @@
       const vur = 60 / 72 / 2; let t = ctx.currentTime + 0.2, i = 0;
       const planla = () => { while (t < ctx.currentTime + 2) { const a = AK[Math.floor(i / 8) % 4], d = [0, 1, 2, 3, 2, 1, 2, 3][i % 8]; telle(a[d], t, i % 8 === 0 ? 0.6 : 0.38); if (i % 8 === 0) telle(a[0] / 2, t, 0.45); t += vur; i++; } };
       planla(); setInterval(planla, 500);
+      solma(duzey, 2);
+    }
+    // Dosya çalar: liste sırayla (döngü), tek dosya döngüde. Üst üste her dosya hata verirse sentez.
+    function calar(liste) {
+      let i = 0, hataSay = 0;
+      ses = new Audio(); ses.preload = "auto"; ses.volume = 0; ses.loop = liste.length === 1;
+      const yukle = () => { ses.src = liste[i % liste.length]; ses.play().catch(() => {}); };
+      ses.addEventListener("ended", () => { i++; if (i % liste.length === 0 && liste.length > 2) karistir(liste); yukle(); });
+      ses.addEventListener("playing", () => { hataSay = 0; });
+      ses.addEventListener("error", () => { if (++hataSay >= liste.length) { sentez(); return; } i++; yukle(); });
+      yukle(); solma(duzey, 2);
+    }
+    const karistir = (a) => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+    const guvenliAd = (d) => typeof d === "string" && d.length <= 200 && !/[\/\\]|\.\./.test(d) && UZANTI.test(d);
+
+    async function basla() {
+      if (!SECIM || SECIM === "sentez") return sentez();
+      if (/^https:\/\//i.test(SECIM)) { try { const u = new URL(SECIM); if (u.protocol === "https:") return calar([u.href]); } catch (e) {} return sentez(); }
+      if (SECIM === "klasor") {
+        try {
+          const j = await (await fetch(YEREL, { cache: "no-store" })).json();
+          const d = (Array.isArray(j && j.dosyalar) ? j.dosyalar : []).filter(guvenliAd);
+          if (d.length) return calar(karistir(d.map((x) => YEREL + encodeURIComponent(x))));
+        } catch (e) {}
+        return sentez();
+      }
+      if (guvenliAd(SECIM)) return calar([YEREL + encodeURIComponent(SECIM)]);
+      sentez();
+    }
+    MUZIK.ac = () => solma(1, 3);
+    MUZIK.kapat = () => solma(0, 5);
+    basla();
+    // OBS tarayıcı kaynağı kendiliğinden çalar; normal tarayıcı ilk tıklamayı bekler
+    addEventListener("pointerdown", () => { if (ctx && ctx.state === "suspended") ctx.resume(); if (ses && ses.paused) ses.play().catch(() => {}); });
+  }
+
+  // ------------------------------------------------ sohbet paneli (sağda). Kaynak: bilgisayardaki kick-oyun WebSocket'i. ?sohbet=0 kapatır.
+  // Bağlanamazsa 5 sn'de bir sessizce yeniden dener. Metin yalnız textContent ile yazılır; Kick emotesi sadece sayısal id ile files.kick.com'dan.
+  if (Q.get("sohbet") !== "0") {
+    document.body.classList.add("sohbetli");
+    const kutu = document.getElementById("sohbet"), sh = document.getElementById("sh"), durum = document.getElementById("shDurum");
+    kutu.hidden = false;
+    const RENK = ["#36e5d3", "#ffc83d", "#ff7a9e", "#9af5ec", "#b58cff", "#7dff9a", "#ff9e4d", "#6fb8ff"];
+    const adRenk = (a) => { let h = 0; for (const ch of String(a)) h = (h * 31 + ch.charCodeAt(0)) | 0; return RENK[Math.abs(h) % RENK.length]; };
+    const ekle = (kim, mesaj) => {
+      kim = String(kim || "").slice(0, 40); mesaj = String(mesaj || ""); if (!kim || !mesaj.trim()) return;
+      const li = document.createElement("li"), b = document.createElement("b");
+      b.textContent = kim + ":"; b.style.color = adRenk(kim.toLowerCase()); li.append(b);
+      for (const p of mesaj.slice(0, 400).split(/(\[emote:\d{1,12}:[^\]]{0,80}\])/g)) {
+        const m = p.match(/^\[emote:(\d{1,12}):([^\]]{0,80})\]$/);
+        if (m) { const im = document.createElement("img"); im.className = "em"; im.alt = m[2]; im.src = "https://files.kick.com/emotes/" + m[1] + "/fullsize"; im.onerror = () => im.replaceWith(document.createTextNode(":" + m[2] + ":")); li.append(im); }
+        else if (p) li.append(document.createTextNode(p));
+      }
+      if (mesaj.trim().startsWith("!")) li.className = "k";
+      sh.append(li);
+      while (sh.children.length > 40 || (sh.scrollHeight > sh.clientHeight + 4 && sh.children.length > 1)) sh.firstChild.remove();
     };
-    basla();                                    // OBS tarayıcı kaynağı otomatik çalar
-    addEventListener("pointerdown", basla);   // normal tarayıcıda ilk tıklamada
+    window.JENERIK_SOHBET = ekle;   // önizleme/deneme için
+    const adres = Q.get("ws") || "ws://127.0.0.1:8780/ws";
+    const baglan = () => {
+      let ws; try { ws = new WebSocket(adres); } catch (e) { setTimeout(baglan, 5000); return; }
+      ws.onopen = () => { durum.textContent = "canlı"; durum.className = "acik"; };
+      ws.onmessage = (e) => { let m; try { m = JSON.parse(e.data); } catch (_) { return; } if (m && m.type === "chat") ekle(m.user, m.text); };
+      ws.onclose = () => { durum.textContent = "bağlanıyor…"; durum.className = ""; setTimeout(baglan, 5000); };
+      ws.onerror = () => { try { ws.close(); } catch (_) {} };
+    };
+    baglan();
+    if (Q.get("ornek") === "1") [["Nerisssaa", "harika yayındı 🔥"], ["KampciAli", "!çay"], ["GeceKusu", "görüşürüz [emote:37226:KEKW]"], ["Deniz", "iyi geceler herkese"]].forEach(([a, m], i) => setTimeout(() => ekle(a, m), 300 + i * 400));
   }
 })();

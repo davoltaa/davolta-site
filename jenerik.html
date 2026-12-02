@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=1920, height=1080">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://davolta-giris.davolta.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://files.kick.com; connect-src 'self' https://davolta-giris.davolta.workers.dev ws://127.0.0.1:8780 http://127.0.0.1:8780; media-src http://127.0.0.1:8780 https:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Kapanış jeneriği · Davolta</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@500;600&display=swap" rel="stylesheet">
@@ -38,6 +38,21 @@
   .bas p{font:600 34px Onest,sans-serif;color:#9db1b1;margin:14px 0 0}
   .son h1{font:700 120px 'Pixelify Sans',Onest,sans-serif;margin:0;color:#ffc83d}
   .son p{font:800 56px 'Bricolage Grotesque',sans-serif;color:#36e5d3;margin:20px 0 0}
+  /* sohbet paneli (sağda; açıkken jenerik soldaki alanda ortalanır) */
+  body.sohbetli #akis{right:500px}
+  body.sohbetli .bol{max-width:1320px}
+  body.sohbetli #bos{right:500px}
+  #sohbet{position:fixed;right:36px;top:60px;bottom:60px;width:430px;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;border:3px solid #36e5d3;background:rgba(13,18,33,.82);box-shadow:0 18px 40px -14px rgba(0,0,0,.75),0 0 40px -10px rgba(54,229,211,.35)}
+  #sohbet[hidden]{display:none}
+  #sohbet header{display:flex;align-items:center;gap:10px;padding:12px 18px;font:700 26px 'Pixelify Sans',Onest,sans-serif;color:#f2fbfa;background:rgba(20,28,56,.95);border-bottom:3px solid #36e5d3}
+  #sohbet header i{margin-left:auto;font:600 17px Onest,sans-serif;font-style:normal;color:#9db1b1}
+  #sohbet header i.acik{color:#36e5d3}
+  #sh{list-style:none;margin:0;padding:12px 16px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;overflow:hidden}
+  #sh li{font:600 22px/1.42 Onest,'Segoe UI Emoji','Noto Color Emoji',sans-serif;color:#eaf3f3;overflow-wrap:anywhere;animation:shg .35s ease-out}
+  #sh li img.em{height:30px;width:auto;vertical-align:middle;margin:0 2px}
+  #sh li b{font-weight:800;margin-right:8px}
+  #sh li.k{background:rgba(255,200,61,.09);border-left:4px solid #ffc83d;padding:2px 10px;border-radius:6px}
+  @keyframes shg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   #bos[hidden]{display:none}
   #bos{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 60px 'Pixelify Sans',sans-serif;color:#9db1b1}
 </style>
@@ -46,7 +61,8 @@
 <canvas id="gok" width="1920" height="1080"></canvas>
 <div id="akis"></div>
 <div id="bos" hidden>Kamp ateşi yanıyor… 🔥</div>
+<aside id="sohbet" hidden><header>💬 Sohbet <i id="shDurum">bağlanıyor…</i></header><ul id="sh"></ul></aside>
 <script src="yayin-odasi/karakter.js"></script>
-<script src="jenerik.js"></script>
+<script src="jenerik.js?v=2"></script>
 </body>
 </html>
