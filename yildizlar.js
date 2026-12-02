@@ -1,1 +1,2 @@
-window.SON_YAYIN=null; // kick-oyun yayın bitince doldurur
+window.SON_YAYIN={"basladi":1796151743.9377613,"sure_dk":441,"toplam_mesaj":873,"sohbetci_sayisi":14,"en_cok_yazanlar":[{"kullanici":"Nerisssaa","sayi":289},{"kullanici":"KIHUSHNA","sayi":258},{"kullanici":"PeaceKeeperY","sayi":84},{"kullanici":"arwin1","sayi":72},{"kullanici":"Yaman22ghhf","sayi":55}],"aboneler":[],"abonelik_hediye_edenler":[],"kicks":[],"kicks_toplam":0,"yeni_takipciler":["Kattenai"],"tiktok_hediye":[],"bynogame":[],"bynogame_toplam_tl":0,"bitti":1796178236.2215617,"tarih":"2026-12-01 22:02"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["yildizlar"]={"durum":"ok","guncellendi":"2026-12-02T05:23:57+03:00","denendi":"2026-12-02T05:23:57+03:00"};

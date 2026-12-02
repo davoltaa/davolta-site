@@ -1,10 +1,21 @@
 window.DAVOLTA_CLIPS=[
  {
+  "id": "clip_01M8SY92VW0ND50ZB19EV8HT8Z",
+  "title": "Drift işinde varız ",
+  "thumb": "https://clips.kick.com/clips/6f/clip_01M8SY92VW0ND50ZB19EV8HT8Z/thumbnail.webp",
+  "dur": 40,
+  "views": 0,
+  "game": "CarX Street",
+  "by": "Davoltaa",
+  "at": "2026-12-02",
+  "zaman": "2026-12-02T02:16:45+03:00"
+ },
+ {
   "id": "clip_01M8JK6BGAMR503YJSJ9AB7WVX",
   "title": "Pervane adam",
   "thumb": "https://clips.kick.com/clips/95/clip_01M8JK6BGAMR503YJSJ9AB7WVX/thumbnail.webp",
   "dur": 57,
-  "views": 1,
+  "views": 3,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-11-29",
@@ -75,17 +86,6 @@ window.DAVOLTA_CLIPS=[
   "by": "Davoltaa",
   "at": "2026-11-10",
   "zaman": "2026-11-10T20:46:30+03:00"
- },
- {
-  "id": "clip_01M71GJYANPYET49YRTDCN3JNX",
-  "title": "epic scene",
-  "thumb": "https://clips.kick.com/clips/af/clip_01M71GJYANPYET49YRTDCN3JNX/thumbnail.webp",
-  "dur": 20,
-  "views": 6,
-  "game": "Wardogs",
-  "by": "Davoltaa",
-  "at": "2026-11-10",
-  "zaman": "2026-11-10T04:19:17+03:00"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-01T04:02:44+03:00","denendi":"2026-12-01T04:02:44+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-02T05:23:58+03:00","denendi":"2026-12-02T05:23:58+03:00"};

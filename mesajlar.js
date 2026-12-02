@@ -1,1 +1,2 @@
-window.DAVOLTA_MSG=null;
+window.DAVOLTA_MSG={"month":"2026-12","users":{"Nerisssaa":289,"KIHUSHNA":258,"PeaceKeeperY":84,"arwin1":72,"Yaman22ghhf":55,"SoniK0002":22,"ChoNTR":21,"RematchTR1":17,"ozanyetkin00":17,"HEYN35":10,"Summergulu":9,"Emiko09":7,"Kattenai":6,"Qatarin":6}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["mesajlar"]={"durum":"ok","guncellendi":"2026-12-02T05:23:57+03:00","denendi":"2026-12-02T05:23:57+03:00"};
