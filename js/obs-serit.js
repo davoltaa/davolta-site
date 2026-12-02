@@ -7,14 +7,63 @@
   const lc = (s) => String(s || "").toLowerCase();
   const MAKS = 28;
   let W = 0, H = 0, O = 3, ZEMIN = 0, SAG = 0;
+  // ?zemin=1 → altta opak piksel zemin (görev çubuğunu kapatır; 1080p'de 48 px), ?zemin=60 → yükseklik px. Yoksa saydam (varsayılan).
+  const ZQ = q.get("zemin"), ZEMIN_AC = !!ZQ && ZQ !== "0";
+  let ZH = 0, ZUST = 0, zeminC = null, fenerler = [];
   const kisiler = new Map();   // id → { ad, g, x, hedef, yon, hal, bekleBit, sallaBit, cikis, gecici, balon }
   const R = Math.random;
 
   function boyut() {
     W = c.width = innerWidth; H = c.height = innerHeight;
     O = Math.max(2, Math.round(+(q.get("olcek") || 0) || H / 360));      // 1080p → 3 (karakter ~96 px)
-    ZEMIN = H - (+(q.get("alt") || 0) || Math.round(H / 45));             // ayak hizası
+    if (ZEMIN_AC) {
+      ZH = +ZQ > 1 ? Math.round(+ZQ) : Math.round(H * 48 / 1080);
+      ZUST = H - ZH - (+(q.get("alt") || 0) || 0);                         // zeminin üst çizgisi (alt= verilirse zemin de yükselir, altı yine dolu)
+      ZEMIN = ZUST + Math.round(O * 1.5);                                   // ayaklar karlı çimin içine otursun
+      zeminKur();
+    } else ZEMIN = H - (+(q.get("alt") || 0) || Math.round(H / 45));      // ayak hizası
     SAG = q.get("cagri") === "0" ? W - 30 : W - Math.round(W * 0.2);       // köşe yazısının solunda gezsinler
+  }
+  // piksel zemin: üstte karlı çim kenarı, altında koyu toprak/taş; ara ara çimen tutamı, taş, küçük fener (bir kez çizilir)
+  function zeminKur() {
+    const P = Math.max(2, O), w = W, h = H - ZUST + 8 * P, oy = 8 * P;   // üstte tutam/fener payı
+    zeminC = document.createElement("canvas"); zeminC.width = w; zeminC.height = h;
+    const g = zeminC.getContext("2d"); let t = 1234567; const r = () => ((t = (t * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
+    const kut = (cx, cy, cw, ch, renk) => { g.fillStyle = renk; g.fillRect(cx, cy, cw, ch); };
+    const sut = Math.ceil(w / P), satir = Math.ceil((h - oy) / P);
+    kut(0, oy, w, h - oy, "#0d1214");
+    for (let i = 0; i < sut; i++) {
+      // kar kenarı (1–2 piksel, dalgalı), altında koyu çim, sonra toprak geçişi
+      const kar = 1 + (r() < 0.35 ? 1 : 0), cim = 1 + (r() < 0.5 ? 1 : 0);
+      for (let j = 0; j < kar; j++) kut(i * P, oy + j * P, P, P, r() < 0.15 ? "#c7d6de" : "#e6eff3");
+      for (let j = kar; j < kar + cim; j++) kut(i * P, oy + j * P, P, P, r() < 0.5 ? "#1d3b33" : "#24493d");
+      kut(i * P, oy + (kar + cim) * P, P, P, "#151c1f");
+      for (let j = kar + cim + 1; j < satir; j++) { const u = r(); if (u < 0.06) kut(i * P, oy + j * P, P, P, "#1b2529"); else if (u < 0.085) kut(i * P, oy + j * P, P, P, "#10171a"); }
+    }
+    // taşlar
+    for (let n = 0; n < w / 70; n++) { const sx = Math.floor(r() * sut) * P, sy = oy + (4 + Math.floor(r() * Math.max(1, satir - 6))) * P, b = r() < 0.5 ? 2 : 3;
+      kut(sx, sy, b * P, 2 * P, "#26323a"); kut(sx, sy, (b - 1) * P, P, "#32414b"); if (r() < 0.12) kut(sx + P, sy + P, P, P, "#2a6d68"); }
+    // çimen tutamları (karın üstünden çıkar)
+    for (let n = 0; n < w / 55; n++) { const tx = Math.floor(r() * sut) * P;
+      kut(tx, oy - P, P, P, "#2f6b52"); kut(tx + P, oy - 2 * P, P, 2 * P, "#3a8062"); if (r() < 0.6) kut(tx + 2 * P, oy - P, P, P, "#2f6b52"); }
+    // küçük fenerler: seyrek, sabit yerde; ışığı her karede yanıp söner
+    fenerler = [];
+    const ara = Math.max(260, Math.round(W / 6));
+    for (let fx = Math.round(ara * 0.55); fx < W - 40; fx += ara + Math.round((r() - 0.5) * ara * 0.4)) {
+      const px = Math.round(fx / P) * P; kut(px, oy - 5 * P, P, 5 * P, "#3b3f46");                 // direk
+      kut(px - P, oy - 8 * P, 3 * P, 3 * P, "#1a1f26"); kut(px - P, oy - 9 * P, 3 * P, P, "#3b3f46"); // fener kutusu + tepe
+      fenerler.push({ x: px, y: ZUST - 8 * P + P, s: P, faz: r() * 6.28, renk: r() < 0.5 ? "#36e5d3" : "#ffd27a" });
+    }
+    zeminC._oy = oy;
+  }
+  function zeminCiz(now) {
+    if (!zeminC) return;
+    x.drawImage(zeminC, 0, ZUST - zeminC._oy);
+    for (const f of fenerler) {
+      const p = 0.75 + 0.25 * Math.sin(now / 700 + f.faz);
+      x.globalAlpha = 0.18 * p; x.fillStyle = f.renk; x.fillRect(f.x - 3 * f.s, f.y - 2 * f.s, 7 * f.s, 5 * f.s);
+      x.globalAlpha = p; x.fillRect(f.x, f.y, f.s, f.s); x.globalAlpha = 1;
+    }
   }
   addEventListener("resize", boyut); boyut();
 
@@ -303,7 +352,7 @@
     const s1 = "davoltamedia.com/kamp", s2 = "karakterini yap, burada gez!";
     x.font = `600 ${fs}px "Pixelify Sans", monospace`; const w1 = x.measureText(s1).width;
     x.font = `400 ${Math.round(fs * 0.8)}px "Pixelify Sans", monospace`; const w2 = x.measureText(s2).width;
-    const w = Math.ceil(Math.max(w1, w2) + pad * 2), h = Math.ceil(fs * 2.1 + pad * 1.6), lx = W - w - 16, ly = ZEMIN - h + 2;
+    const w = Math.ceil(Math.max(w1, w2) + pad * 2), h = Math.ceil(fs * 2.1 + pad * 1.6), lx = W - w - 16, ly = (ZEMIN_AC ? ZUST - 4 * O : ZEMIN) - h + 2;   // zemin açıkken fenerlerin/karın üstünde
     x.fillStyle = "rgba(10,12,26,.82)"; x.fillRect(lx, ly, w, h);
     x.fillStyle = "#36e5d3"; x.fillRect(lx, ly, 4, h);
     x.textAlign = "left"; x.textBaseline = "top";
@@ -315,6 +364,7 @@
     const dt = Math.min(100, now - son); son = now;
     guncelle(now, dt);
     x.clearRect(0, 0, W, H); x.imageSmoothingEnabled = false;
+    zeminCiz(now);
     const liste = [...kisiler.values()].sort((a, b) => a.x - b.x);
     for (const k of liste) {
       const zp = k.ziplaBit && now < k.ziplaBit, h = zp ? Math.abs(Math.sin((now - k.ziplaBas) / 260 * Math.PI)) * 9 * O : 0;
