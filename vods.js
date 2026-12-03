@@ -1,5 +1,27 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "4e6e1a7b-342b-4264-87ff-d318fb3e1f54",
+  "title": "Yettim gari",
+  "game": "CarX Street",
+  "start": "2026-12-02",
+  "baslangic": "2026-12-02T22:05:19+03:00",
+  "bitis": "2026-12-03T03:01:50+03:00",
+  "dur": 17791,
+  "views": 56,
+  "img": null
+ },
+ {
+  "uuid": "86259592-31d7-4b4b-b60c-03943b1c06b6",
+  "title": "Sitemizden aramıza katılabilirsin",
+  "game": "CarX Street",
+  "start": "2026-12-01",
+  "baslangic": "2026-12-01T22:02:17+03:00",
+  "bitis": "2026-12-02T05:22:14+03:00",
+  "dur": 26397,
+  "views": 88,
+  "img": null
+ },
+ {
   "uuid": "955969d6-ba95-437a-a1c8-b612e49d09e6",
   "title": "On numara site yaptık www.davoltamedia.com",
   "game": "Just Chatting",
@@ -20,28 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 28457,
   "views": 72,
   "img": "vod/47924c24-d510-41b3-9afd-88c696e93f5a.jpg"
- },
- {
-  "uuid": "851f4987-1ca9-4982-b4e5-2704b7985f9b",
-  "title": "E",
-  "game": "Just Chatting",
-  "start": "2026-11-28",
-  "baslangic": "2026-11-28T21:30:26+03:00",
-  "bitis": "2026-11-29T05:15:55+03:00",
-  "dur": 27929,
-  "views": 68,
-  "img": "vod/851f4987-1ca9-4982-b4e5-2704b7985f9b.jpg"
- },
- {
-  "uuid": "61d187d1-0ea4-4711-b6e9-ed326c543253",
-  "title": "Hasta olmaktan bıktım",
-  "game": "Playrooms",
-  "start": "2026-11-28",
-  "baslangic": "2026-11-28T20:28:19+03:00",
-  "bitis": "2026-11-28T21:27:00+03:00",
-  "dur": 3521,
-  "views": 36,
-  "img": "vod/61d187d1-0ea4-4711-b6e9-ed326c543253.jpg"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-02T05:23:57+03:00","denendi":"2026-12-02T05:23:57+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-03T03:03:35+03:00","denendi":"2026-12-03T03:03:35+03:00"};

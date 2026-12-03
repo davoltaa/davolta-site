@@ -15,7 +15,7 @@ window.DAVOLTA_CLIPS=[
   "title": "Pervane adam",
   "thumb": "https://clips.kick.com/clips/95/clip_01M8JK6BGAMR503YJSJ9AB7WVX/thumbnail.webp",
   "dur": 57,
-  "views": 3,
+  "views": 4,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-11-29",
@@ -88,4 +88,4 @@ window.DAVOLTA_CLIPS=[
   "zaman": "2026-11-10T20:46:30+03:00"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-02T05:23:58+03:00","denendi":"2026-12-02T05:23:58+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-03T03:03:35+03:00","denendi":"2026-12-03T03:03:35+03:00"};
