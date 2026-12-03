@@ -1,6 +1,6 @@
 window.DAVOLTA_ROZET={
- "updated": "2026-12-02",
- "snapshots": 3,
+ "updated": "2026-12-03",
+ "snapshots": 4,
  "defs": {
   "ay1": {
    "i": "🥇",
@@ -407,6 +407,9 @@ window.DAVOLTA_ROZET={
     "id": "saat100"
    },
    {
+    "id": "takip6"
+   },
+   {
     "id": "saat50"
    },
    {
@@ -440,6 +443,9 @@ window.DAVOLTA_ROZET={
    },
    {
     "id": "saat50"
+   },
+   {
+    "id": "klipci"
    },
    {
     "id": "takip3"
@@ -480,6 +486,9 @@ window.DAVOLTA_ROZET={
   "yaman22ghhf": [
    {
     "id": "saat50"
+   },
+   {
+    "id": "mesaj100"
    },
    {
     "id": "seviye10"
@@ -567,6 +576,9 @@ window.DAVOLTA_ROZET={
    }
   ],
   "as24zf": [
+   {
+    "id": "takip6"
+   },
    {
     "id": "takip3"
    },
@@ -757,18 +769,18 @@ window.DAVOLTA_ROZET={
  },
  "stats": {
   "nerisssaa": {
-   "saat": 384,
+   "saat": 386,
    "seviye": 27,
    "takip_ay": 6,
    "takip_tarih": "2026-05-24",
-   "mesaj": 289
+   "mesaj": 426
   },
   "sonik0002": {
-   "saat": 204,
+   "saat": 205,
    "seviye": 20,
    "takip_ay": 6,
    "takip_tarih": "2026-05-23",
-   "mesaj": 22
+   "mesaj": 75
   },
   "rematchtr1": {
    "saat": 176,
@@ -778,11 +790,11 @@ window.DAVOLTA_ROZET={
    "mesaj": 17
   },
   "peacekeepery": {
-   "saat": 223,
+   "saat": 224,
    "seviye": 18,
-   "takip_ay": 5,
+   "takip_ay": 6,
    "takip_tarih": "2026-06-03",
-   "mesaj": 84
+   "mesaj": 96
   },
   "zeynepulaan": {
    "saat": 195,
@@ -797,24 +809,25 @@ window.DAVOLTA_ROZET={
    "takip_tarih": "2026-03-27"
   },
   "yaman22ghhf": {
-   "saat": 63,
+   "saat": 64,
    "seviye": 14,
    "takip_ay": 2,
    "takip_tarih": "2026-09-21",
-   "mesaj": 55
+   "mesaj": 103
   },
   "moy19": {
-   "saat": 121,
+   "saat": 122,
    "seviye": 13,
    "takip_ay": 5,
-   "takip_tarih": "2026-06-10"
+   "takip_tarih": "2026-06-10",
+   "mesaj": 10
   },
   "kihushna": {
-   "saat": 88,
+   "saat": 91,
    "seviye": 12,
    "takip_ay": 7,
    "takip_tarih": "2026-04-15",
-   "mesaj": 258
+   "mesaj": 379
   },
   "bugraaa09": {
    "saat": 81,
@@ -825,15 +838,15 @@ window.DAVOLTA_ROZET={
   "as24zf": {
    "saat": 47,
    "seviye": 11,
-   "takip_ay": 5,
+   "takip_ay": 6,
    "takip_tarih": "2026-06-03"
   },
   "ozanyetkin00": {
-   "saat": 122,
+   "saat": 123,
    "seviye": 10,
    "takip_ay": 8,
    "takip_tarih": "2026-03-31",
-   "mesaj": 17
+   "mesaj": 47
   },
   "rainover": {
    "saat": 115,
@@ -882,22 +895,22 @@ window.DAVOLTA_ROZET={
    "mesaj": 72
   },
   "chontr": {
-   "mesaj": 21
+   "mesaj": 23
+  },
+  "kattenai": {
+   "mesaj": 10
+  },
+  "summergulu": {
+   "mesaj": 10
   },
   "heyn35": {
    "mesaj": 10
   },
-  "summergulu": {
-   "mesaj": 9
-  },
   "emiko09": {
    "mesaj": 7
-  },
-  "kattenai": {
-   "mesaj": 6
   }
  },
  "ay_sira": {},
  "mesaj_baslangic": "2026-12"
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["rozetler"]={"durum":"eski","guncellendi":"2026-12-02T07:54:00+03:00","denendi":"2026-12-02T07:54:00+03:00","kaynaklar":{"data":"eski","klip":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["rozetler"]={"durum":"ok","guncellendi":"2026-12-03T07:58:56+03:00","denendi":"2026-12-03T07:58:56+03:00","kaynaklar":{"data":"ok","klip":"ok"}};

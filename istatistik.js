@@ -1,14 +1,14 @@
 window.DAVOLTA_ISTAT={
  "takipci": {
   "kick": {
-   "n": 520,
+   "n": 521,
    "kaynak": "oto",
-   "tarih": "2026-12-02"
+   "tarih": "2026-12-03"
   },
   "youtube": {
    "n": 1530,
    "kaynak": "oto",
-   "tarih": "2026-12-02"
+   "tarih": "2026-12-03"
   },
   "instagram": {
    "n": 1375,
@@ -21,11 +21,11 @@ window.DAVOLTA_ISTAT={
    "tarih": "2026-11-30"
   }
  },
- "toplam_takipci": 3684,
+ "toplam_takipci": 3685,
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 88,
-  "toplam_izlenme": 285042,
+  "toplam_izlenme": 285249,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -171,7 +171,7 @@ window.DAVOLTA_ISTAT={
     "title": "Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme",
     "url": "https://www.youtube.com/watch?v=Fvrknf_1sls",
     "img": "https://i.ytimg.com/vi/Fvrknf_1sls/mqdefault.jpg",
-    "views": 160,
+    "views": 167,
     "dur": 418,
     "date": "2026-11-27",
     "ts": "2026-11-27T19:55:24+03:00",
@@ -183,7 +183,7 @@ window.DAVOLTA_ISTAT={
     "title": "GTA6 TÜRKÇE ALTYAZILI Bölüm #1 Sktredin kimse izlemedi",
     "url": "https://www.youtube.com/watch?v=m4BNMGFhgVM",
     "img": "https://i.ytimg.com/vi/m4BNMGFhgVM/mqdefault.jpg",
-    "views": 39,
+    "views": 38,
     "dur": 2680,
     "date": "2026-11-19",
     "ts": "2026-11-19T08:39:54+03:00",
@@ -195,7 +195,7 @@ window.DAVOLTA_ISTAT={
     "title": "Bu Dedeye Bulaşmayın! | Scary Game 2",
     "url": "https://www.youtube.com/watch?v=M5R8bby6OHw",
     "img": "https://i.ytimg.com/vi/M5R8bby6OHw/mqdefault.jpg",
-    "views": 58,
+    "views": 55,
     "dur": 2361,
     "date": "2026-11-16",
     "ts": "2026-11-16T20:48:00+03:00",
@@ -204,9 +204,9 @@ window.DAVOLTA_ISTAT={
   ]
  },
  "kick": {
-  "yayin_sayisi": 10,
+  "yayin_sayisi": 11,
   "klip_sayisi": 119,
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"eski","guncellendi":"2026-12-02T07:54:09+03:00","denendi":"2026-12-02T07:54:09+03:00","kaynaklar":{"data":"eski","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-03T07:59:03+03:00","denendi":"2026-12-03T07:59:03+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
