@@ -86,6 +86,8 @@ export const KURAL = {
    "kolye",
    "papyon",
    "atki",
+   "buff",
+   "buff_maske",
    "madalyon",
    "kamp_atki"
   ],

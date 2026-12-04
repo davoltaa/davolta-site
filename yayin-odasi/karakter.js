@@ -44,7 +44,7 @@
       ['tac_altin', 'Altın taç', 1, "ayın 1.'sine"], ['tac_gumus', 'Gümüş taç', 1, "ayın 2.'sine"], ['tac_bronz', 'Bronz taç', 1, "ayın 3.'süne"],
     ],
     gozluk: [['yok', 'Yok'], ['yuvarlak', 'Yuvarlak'], ['kare', 'Kare'], ['gunes', 'Güneş gözlüğü'], ['vizor', 'Neon vizör', 1], ['bant', 'Göz bandı', 1]],
-    boyun: [['yok', 'Yok'], ['kolye', 'Kolye'], ['papyon', 'Papyon'], ['atki', 'Atkı'], ['madalyon', 'Neon madalyon', 1], ['kamp_atki', 'Kamp atkısı', 1, '20 saat izleyene']],
+    boyun: [['yok', 'Yok'], ['kolye', 'Kolye'], ['papyon', 'Papyon'], ['atki', 'Atkı'], ['buff', 'Boyunluk (buff)'], ['buff_maske', 'Buff (yüze çekili)'], ['madalyon', 'Neon madalyon', 1], ['kamp_atki', 'Kamp atkısı', 1, '20 saat izleyene']],
     sirt: [['yok', 'Yok'], ['canta', 'Sırt çantası'], ['pelerin', 'Pelerin', 1], ['kuyruk', 'Kuyruk', 1], ['efsane_pelerin', 'Efsane kamp pelerini', 1, '100 saat izleyene']],
     yuz: [['yok', 'Yok'], ['allik', 'Allık'], ['cil', 'Çil'], ['biyik', 'Bıyık'], ['kirli', 'Kirli sakal'], ['keci', 'Keçi sakal'], ['sakal', 'Gür sakal']],
     // Düello silahı: kampta görünmez, sadece düelloda elde. Kozmetik, güç vermez.
@@ -424,9 +424,26 @@
     }
   }
 
+  // Buff deseni: koyu zemin üstünde açık zikzak (boru boyunluk)
+  function buffDesen(t, c, x0, x1, y0, y1) {
+    t.rect(x0, y0, x1, y1, c);
+    const a = acik(c, 0.45), d = koyu(c, 0.7);
+    t.rect(x0, y0, x1, y0, acik(c, 0.2));                       // üst kıvrım
+    t.rect(x0, y1, x1, y1, d);                                  // alt gölge
+    const orta = Math.floor((y0 + y1) / 2);
+    for (let x = x0; x <= x1; x++) t.px(x, orta + ((x >> 1) % 2 ? 0 : -1), a);   // zikzak
+  }
+
   function boyun(t, k, by) {
     const c = k.boyunRR;
     switch (k.boyun) {
+      case 'buff': buffDesen(t, c, 11, 20, by - 1, by + 2); t.rect(11, by - 1, 11, by + 2, koyu(c, 0.8)); break;
+      case 'buff_maske': {   // burna kadar çekilmiş: çene + ağız kapalı, gözler açık
+        const hy = by - 13;
+        if (!TAM_KAFA.includes(k.sapka)) { buffDesen(t, c, 13, 22, hy + 8, hy + 12); t.sil(22, hy + 12); t.rect(13, hy + 8, 13, hy + 12, koyu(c, 0.8)); t.px(22, hy + 8, acik(c, 0.2)); }
+        buffDesen(t, c, 11, 20, by - 1, by + 2); t.rect(11, by - 1, 11, by + 2, koyu(c, 0.8));
+        break;
+      }
       case 'kolye': t.px(14, by, c); t.px(15, by + 1, c); t.px(16, by + 1, c); t.px(17, by + 1, c); t.px(18, by, c); t.px(16, by + 2, acik(c, 0.4)); break;
       case 'madalyon': t.px(14, by, c); t.px(15, by + 1, c); t.px(17, by + 1, c); t.px(18, by, c); t.rect(15, by + 2, 17, by + 3, c); t.px(16, by + 2, NEON); t.px(16, by + 3, NEON); break;
       case 'papyon': t.rect(14, by, 15, by + 1, c); t.rect(17, by, 18, by + 1, c); t.px(16, by, koyu(c)); t.px(16, by + 1, koyu(c)); break;
