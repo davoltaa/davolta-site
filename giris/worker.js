@@ -14,6 +14,7 @@ import { ziyaret, ziyaretTemizle } from "./ziyaret.js";
 import { KampOda, kampOdaHttp } from "./kamp_oda.js";
 import { bayrak } from "./bayrak.js";
 import { BilekOda, bilekHttp } from "./bilek.js";
+import { botHttp, botCron } from "./bot.js";
 export { KampOda, BilekOda };   // Durable Object sınıfı (wrangler.toml: KAMP_ODA)
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
@@ -106,7 +107,7 @@ export default {
   // Dakikada bir: yayın açıldıysa abonelere bildirim
   async scheduled(event, env, ctx) {
     if (event.cron === "0 4 * * *") ctx.waitUntil(Promise.all([takipciCron(env), ekonomiCron(env), ziyaretTemizle(env)]));
-    else ctx.waitUntil(Promise.all([bildirimCron(env, canliDurum), kickAbonelik(env, appToken), yayinCron(env, canliDurum)]));
+    else ctx.waitUntil(Promise.all([bildirimCron(env, canliDurum), kickAbonelik(env, appToken), yayinCron(env, canliDurum), botCron(env).catch((e) => console.log("botCron:", e && e.message))]));
   },
   async fetch(req, env, ctx) {
     let res;
@@ -264,6 +265,7 @@ async function handle(req, env, ctx) {
     if (["/is", "/sat", "/koleksiyon"].includes(url.pathname)) return idle(req, env, url, helpers);
     if (["/yayin-ozet", "/ayin", "/arena", "/duello/istatistik", "/cekilis"].includes(url.pathname) || url.pathname.startsWith("/cekilis/")) return arena(req, env, url, helpers);
     // Kick sadakat ödülleri (ODUL_AKTIF=1 değilse 404): yayıncı yetkisi + ödül kurulumu
+    if (url.pathname.startsWith("/bot/")) return botHttp(req, env, url, helpers);
     if (url.pathname.startsWith("/yayinci/") || url.pathname.startsWith("/odul/")) return odulHttp(req, env, url, helpers, {
       bilet: (p) => sign(p, env.SESSION_SECRET), dogrula: (b) => verify(b, env.SESSION_SECRET),
       basla: async (scope) => {

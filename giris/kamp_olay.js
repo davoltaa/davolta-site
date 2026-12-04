@@ -9,6 +9,7 @@
 // Ban/timeout hiçbir kazanç vermez (coin, rozet yok); sadece Kick'in moderasyon olayı tetikler.
 export const OLAY = { gecikme: 15000, pencere: 180000, siraMax: 100, siraPay: 10 * 60000, siraKapali: 3 * 3600e3, komutBekle: 60000, dansBekle: 20000, komutDakika: 20, cayFiyat: 5, tazelik: 600000 };
 import { arenaChat, yayinKisi, yayinKayit } from "./arena.js";
+import { botMesaj, botOlay } from "./bot.js";
 import { odulIsle } from "./odul.js";
 const YAYINCI = "davoltaa";   // yayıncının !dans'ı kamptaki herkesi dans ettirir
 const BOTLAR = new Set(["botrix", "kickbot", "fossabot", "nightbot", "streamelements", "sery_bot"]);
@@ -79,10 +80,11 @@ export async function olayIsle(env, tip, d, mid) {
     }
     await sonKaydet(env, "takip", f.ad);
     await yayinKayit(env, "takip", f.ad);
+    try { await botOlay(env, "takip", f.ad); } catch (e) {}
     return olayYaz(env, "takip", f.ad, { uid: f.uid });
   }
-  if (tip === "channel.subscription.new" || tip === "channel.subscription.renewal") { const s = kul(d.subscriber); if (s.ad) { await sonKaydet(env, "abone", s.ad); await yayinKayit(env, "abone", s.ad); return olayYaz(env, "abone", s.ad, { ay: Math.max(1, +d.duration || 1) }); } return; }
-  if (tip === "channel.subscription.gifts") { const g = kul(d.gifter); const n = (d.giftees || []).length || 1; await sonKaydet(env, "abone", n > 1 ? (g.ad || "Gizli") + " (" + n + " hediye)" : (g.ad || "Gizli")); await yayinKayit(env, "hediye", g.ad || "Gizli", n); return olayYaz(env, "hediye", g.ad || "Gizli", { n }); }
+  if (tip === "channel.subscription.new" || tip === "channel.subscription.renewal") { const s = kul(d.subscriber); if (s.ad) { await sonKaydet(env, "abone", s.ad); await yayinKayit(env, "abone", s.ad); try { await botOlay(env, "abone", s.ad); } catch (e) {} return olayYaz(env, "abone", s.ad, { ay: Math.max(1, +d.duration || 1) }); } return; }
+  if (tip === "channel.subscription.gifts") { const g = kul(d.gifter); const n = (d.giftees || []).length || 1; await sonKaydet(env, "abone", n > 1 ? (g.ad || "Gizli") + " (" + n + " hediye)" : (g.ad || "Gizli")); await yayinKayit(env, "hediye", g.ad || "Gizli", n); try { await botOlay(env, "hediye", g.ad || "Gizli", n); } catch (e) {} return olayYaz(env, "hediye", g.ad || "Gizli", { n }); }
   if (tip === "moderation.banned") {
     const b = kul(d.banned_user); if (!b.ad) return;
     const m = d.metadata || {}, bit = m.expires_at ? Date.parse(m.expires_at) : NaN, bas = Date.parse(m.created_at || "") || Date.now();
@@ -95,6 +97,7 @@ export async function olayIsle(env, tip, d, mid) {
   if (tip === "chat.message.sent") {
     const sk = kul(d.sender);
     if (sk.ad) await yayinKisi(env, sk.ad, true);                     // jenerik: bu yayındaki mesaj/aktif dakika
+    try { await botMesaj(env, d); } catch (e) { console.log("bot:", e && e.message); }   // Davolta Bot: komut, şarkı, AI, moderasyon
     // Chat'e yazabilen herkes takipçidir: karakteri yoksa bekleme sırasına al (botlar hariç; zaten sıradaysa yazma yok)
     if (sk.uid && sk.ad && !BOTLAR.has(sk.ad.toLowerCase()) && !(await karakterVar(env, sk.uid))) {
       const r = await env.DB.prepare("INSERT INTO sira(uid, ad, ad_lc, t) SELECT ?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM kamp_ban WHERE uid=?) ON CONFLICT(uid) DO UPDATE SET t=excluded.t WHERE sira.t < excluded.t - 60000").bind(sk.uid, sk.ad, sk.ad.toLowerCase(), Date.now(), sk.uid).run();   // her mesajda tazele (dakikada en çok 1 yazım)

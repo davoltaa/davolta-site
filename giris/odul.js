@@ -23,7 +23,8 @@ export const ODULLER = [
 // Çevirme kademeleri (cüzdan ekranı da buradan okur) ve günlük tavan (kademe fark etmeksizin toplam)
 export const ODUL_COIN = { gunluk: 3, kademe: ODULLER.filter((o) => o.coin).map((o) => ({ kod: o.kod, puan: o.cost, coin: o.coin })) };
 const COIN_KOD = ODULLER.filter((o) => o.coin).map((o) => o.kod);
-const SCOPE_Y = "user:read channel:rewards:read channel:rewards:write";
+// chat:write + moderation:* → Davolta Bot (bot.js) sohbete yazar, mesaj siler, susturur. Eski token'da yoksa yönetimden "yetkiyi yenile".
+const SCOPE_Y = "user:read channel:rewards:read channel:rewards:write chat:write moderation:ban moderation:chat_message:manage";
 const API = "https://api.kick.com/public/v1";
 const json = (d, cors = {}, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors } });
 const trGun = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
@@ -53,6 +54,8 @@ export async function yayinciTok(env) {
   if (!r.ok) { console.log("yayinci yenile:", r.status); return null; }
   const y = await r.json(); await tokSakla(env, { ...y, refresh_token: y.refresh_token || t.r }); return y.access_token;
 }
+export async function yayinciKapsam(env) { const t = await tokOku(env); return t ? t.s || "" : null; }
+export const kickYayinci = async (env, yol, yontem = "GET", govde) => kick(env, yol, yontem, govde);
 const kick = async (env, yol, yontem = "GET", govde) => {
   const tok = await yayinciTok(env); if (!tok) throw new Error("yetki-yok");
   return fetch(API + yol, { method: yontem, headers: { Authorization: "Bearer " + tok, Accept: "application/json", ...(govde ? { "Content-Type": "application/json" } : {}) }, body: govde ? JSON.stringify(govde) : undefined });

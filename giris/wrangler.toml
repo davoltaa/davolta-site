@@ -57,3 +57,7 @@ class_name = "BilekOda"
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["BilekOda"]
+
+# Davolta Bot !ai komutu (Workers AI, ücretsiz günlük kota)
+[ai]
+binding = "AI"
