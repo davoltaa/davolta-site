@@ -111,3 +111,8 @@ CREATE TABLE IF NOT EXISTS ziyaret_canli (vid TEXT PRIMARY KEY, sayfa TEXT NOT N
 CREATE INDEX IF NOT EXISTS ziyaret_canli_t ON ziyaret_canli(t);
 CREATE TABLE IF NOT EXISTS ziyaret_gun (gun TEXT NOT NULL, vid TEXT NOT NULL, PRIMARY KEY (gun, vid));
 CREATE TABLE IF NOT EXISTS ziyaret_say (gun TEXT NOT NULL, saat INTEGER NOT NULL, sayfa TEXT NOT NULL, kaynak TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, saat, sayfa, kaynak));
+
+-- Bayrak Bilmece sıralaması (2026-12-04): kişi başı her mod+zorluk için en iyi puan; bayrak_oyun = kullanılmış jetonlar (bir kez)
+CREATE TABLE IF NOT EXISTS bayrak_skor (uid TEXT NOT NULL, mod TEXT NOT NULL, zor TEXT NOT NULL, ad TEXT NOT NULL, puan INTEGER NOT NULL, dogru INTEGER NOT NULL, seri INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(uid, mod, zor));
+CREATE INDEX IF NOT EXISTS bayrak_skor_sira ON bayrak_skor(mod, zor, puan DESC);
+CREATE TABLE IF NOT EXISTS bayrak_oyun (jid TEXT PRIMARY KEY, t INTEGER NOT NULL);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bayrak Bilmece · Davolta</title>
 <meta name="description" content="Kaç bayrağı tanıyorsun? 196 ülke, 3 mod: Klasik, Seri ve Ters. Davolta topluluğunun bayrak bilmece oyunu.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://davoltamedia.com/bayrak">
 <link rel="icon" href="favicon.png">
@@ -14,14 +14,16 @@
 <meta property="og:description" content="Kaç bayrağı tanıyorsun? 196 ülke, 3 mod.">
 <meta property="og:image" content="https://davoltamedia.com/og.jpg">
 <link rel="stylesheet" href="yayin-odasi/tema.css">
+<link rel="stylesheet" href="giris.css">
 <link rel="stylesheet" href="yayin-odasi/site.css">
-<link rel="stylesheet" href="css/bayrak.css?v=1">
+<link rel="stylesheet" href="css/bayrak.css?v=2">
 </head>
 <body>
 <header class="ka-top">
   <a href="index.html" class="ka-logo" aria-label="Davolta ana sayfa">DAV<span>O</span>LTA</a>
   <div class="ka-baslik"><b>🚩 BAYRAK BİLMECE</b><span>// kaç bayrağı tanıyorsun?</span></div>
-  <nav class="ka-nav"><a class="by-geri" href="index.html">← Ana sayfa</a></nav>
+  <nav class="ka-nav"><a class="by-geri" href="index.html">← Ana sayfa</a><button type="button" class="kg-btn" id="kgBtn"><span class="kg-k">K</span><span class="kg-tx">Kick ile giriş</span></button></nav>
+  <div class="kg-pan" id="kgPan" hidden></div>
 </header>
 
 <main class="by-ana">
@@ -71,12 +73,24 @@
       <div><b id="snSeri">0</b><span>en uzun seri</span></div>
     </div>
     <p class="by-rekor" id="snRekor"></p>
+    <div class="by-snsira" id="snSira"></div>
     <div class="by-dugmeler">
       <button type="button" class="by-btn" id="bTekrar">Tekrar oyna ↻</button>
       <button type="button" class="by-btn by-ikincil" id="bPaylas">Sonucu kopyala 📋</button>
       <button type="button" class="by-btn by-ikincil" id="bMenu">Mod değiştir</button>
     </div>
     <div id="snYanlis"></div>
+  </section>
+
+  <!-- Sıralama -->
+  <section class="by-kart by-sira-kart" id="siraKart">
+    <div class="by-sira-ust"><h2>🏆 Sıralama</h2><span id="siraKisi"></span></div>
+    <div class="by-sira-sec">
+      <div class="by-filtre" id="siraMod" role="group" aria-label="Sıralama modu"><button type="button" data-v="klasik" aria-pressed="true">Klasik</button><button type="button" data-v="seri" aria-pressed="false">Seri</button><button type="button" data-v="ters" aria-pressed="false">Ters</button></div>
+      <div class="by-filtre" id="siraZor" role="group" aria-label="Sıralama zorluğu"><button type="button" data-v="kolay" aria-pressed="true">Kolay</button><button type="button" data-v="zor" aria-pressed="false">Zor</button></div>
+    </div>
+    <div class="by-sira-not" id="siraNot"></div>
+    <ol class="by-sira" id="siraListe"></ol>
   </section>
 
   <!-- Öğren -->
@@ -91,7 +105,8 @@
   </section>
 </main>
 <p class="by-dip">Bayraklar: <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener">flag-icons</a> (MIT) · Bir izleyicimizin önerisiyle eklendi 💜</p>
+<script src="giris.js"></script>
 <script src="js/bayrak-veri.js"></script>
-<script src="js/bayrak.js?v=1"></script>
+<script src="js/bayrak.js?v=2"></script>
 </body>
 </html>

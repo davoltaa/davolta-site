@@ -12,6 +12,7 @@ import { arena, yayinCron } from "./arena.js";
 import { odulHttp, tokSakla } from "./odul.js";
 import { ziyaret, ziyaretTemizle } from "./ziyaret.js";
 import { KampOda, kampOdaHttp } from "./kamp_oda.js";
+import { bayrak } from "./bayrak.js";
 export { KampOda };   // Durable Object sınıfı (wrangler.toml: KAMP_ODA)
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
@@ -270,6 +271,8 @@ async function handle(req, env, ctx) {
     if (url.pathname.startsWith("/kamp/")) return kampOlay(req, env, url, helpers, ctx);
     if (url.pathname === "/geribildirim" || url.pathname.startsWith("/geribildirim/")) return geribildirim(req, env, url, { ...helpers, ip });
     if (url.pathname === "/soru" || url.pathname.startsWith("/soru/")) return soru(req, env, url, helpers);
+    // Bayrak Bilmece sıralaması (sunucu puanlar; coin ödülü yok)
+    if (url.pathname.startsWith("/bayrak/")) return bayrak(req, env, url, { ...helpers, imzala: (o) => sign(o, env.SESSION_SECRET), imzaCoz: (t) => verify(t, env.SESSION_SECRET) });
     if (["/nabiz", "/aktifler", "/saat", "/ayril"].includes(url.pathname)) return aktif(req, env, url, { ...helpers, canliDurum });
 
     // 10) Yayın Odası karakterleri

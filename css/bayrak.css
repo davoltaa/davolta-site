@@ -68,6 +68,29 @@
 .by-dip { text-align: center; color: var(--soluk); font-size: 12px; padding: 0 16px 24px; }
 .by-dip a { color: var(--soluk); }
 
+.ka-nav { gap: 14px; }
+.by-sira-kart { margin-top: 18px; }
+.by-sira-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.by-sira-ust span { color: var(--soluk); font-size: 13px; }
+.by-sira-sec { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.by-sira-sec .by-filtre { margin: 10px 0 4px; }
+.by-sira-not { color: var(--soluk); font-size: 14px; margin: 8px 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.by-sira-not:empty { display: none; }
+.by-sira-not button { background: #53fc18; color: #0b1a05; border: 0; border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
+.by-sira { list-style: none; margin: 10px 0 0; padding: 0; max-height: 460px; overflow-y: auto; }
+.by-sira li { display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; }
+.by-sira li:nth-child(odd) { background: #ffffff08; }
+.by-sira li.ben { background: #1a3a4a; outline: 2px solid var(--neon); }
+.by-sira .no { font: 700 16px var(--piksel); color: var(--soluk); text-align: center; }
+.by-sira li:nth-child(1) .no { color: var(--altin); } .by-sira li:nth-child(2) .no { color: #d9dbe6; } .by-sira li:nth-child(3) .no { color: #e8833a; }
+.by-sira .ad { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.by-sira .ad small { display: block; color: var(--soluk); font-weight: 400; font-size: 12px; }
+.by-sira .pu { font: 700 17px var(--piksel); color: var(--neon); }
+.by-sira .bos { color: var(--soluk); text-align: center; display: block; padding: 18px; }
+.by-snsira { font-family: var(--piksel); color: var(--neon); margin-top: 6px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.by-snsira:empty { display: none; }
+.by-snsira button { background: #53fc18; color: #0b1a05; border: 0; border-radius: 8px; padding: 6px 12px; font-weight: 700; cursor: pointer; font-family: system-ui, sans-serif; }
+
 @media (max-width: 560px) {
   .by-kart { padding: 16px; }
   .by-kart h1 { font-size: 27px; }

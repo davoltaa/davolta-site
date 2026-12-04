@@ -14,12 +14,16 @@
   let mod = 'klasik', zor = 'kolay';
   let deste = [], sira = 0, puan = 0, dogru = 0, cevaplanan = 0, seri = 0, enSeri = 0, can = CAN, yanlislar = [];
   let soru = null, kilit = true, basla = 0, rafId = 0, sonraki = 0;
+  // Sıralama (Kick girişliyse): sunucu soru sırasını verir, bitişte puanı kendisi hesaplar
+  const API = 'https://davolta-giris.davolta.workers.dev';
+  const G = () => window.DV_GIRIS, ben = () => (G() && G().me()) || null;
+  let jeton = null, cevaplar = [], siraMod = 'klasik', siraZor = 'kolay';
 
   const rekorlar = () => { try { return JSON.parse(localStorage.getItem(REKOR_ANAHTAR)) || {}; } catch { return {}; } };
   const rekorYaz = (k, v) => { try { const r = rekorlar(); r[k] = v; localStorage.setItem(REKOR_ANAHTAR, JSON.stringify(r)); } catch { /* gizli sekme */ } };
   const rekorAnahtar = () => mod + ':' + zor;
 
-  function ekran(id) { for (const e of ['ekBasla', 'ekOyun', 'ekSonuc', 'ekOgren']) $(e).hidden = e !== id; window.scrollTo({ top: 0 }); }
+  function ekran(id) { for (const e of ['ekBasla', 'ekOyun', 'ekSonuc', 'ekOgren']) $(e).hidden = e !== id; $('siraKart').hidden = !(id === 'ekBasla' || id === 'ekSonuc'); window.scrollTo({ top: 0 }); }
 
   // ---- seçim düğmeleri
   function grupKur(id, al) {
@@ -30,8 +34,8 @@
       al(b.dataset.v); rekorGoster();
     });
   }
-  grupKur('grMod', (v) => { mod = v; });
-  grupKur('grZor', (v) => { zor = v; });
+  grupKur('grMod', (v) => { mod = v; siraGoster(mod, zor); });
+  grupKur('grZor', (v) => { zor = v; siraGoster(mod, zor); });
   function rekorGoster() {
     const r = rekorlar()[rekorAnahtar()];
     $('rekorYazi').textContent = r ? '🏆 Rekorun (' + MOD_AD[mod] + ' · ' + ZOR_AD[zor] + '): ' + r + ' puan' : '';
@@ -47,10 +51,20 @@
     return karistir(sec);
   }
 
-  function oyunBaslat() {
+  async function oyunBaslat() {
     const havuz = zor === 'kolay' ? VERI.filter((u) => u.kolay) : VERI;
     clearTimeout(sonraki); cancelAnimationFrame(rafId);
-    deste = karistir(havuz); sira = 0; puan = 0; dogru = 0; cevaplanan = 0; seri = 0; enSeri = 0; can = CAN; yanlislar = [];
+    jeton = null; cevaplar = []; let sunucu = null;
+    if (ben()) {
+      $('bBasla').disabled = $('bTekrar').disabled = true;
+      try {
+        const r = await fetch(API + '/bayrak/basla', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + G().tok() }, body: JSON.stringify({ mod, zor }) });
+        const j = await r.json();
+        if (j.ok && Array.isArray(j.deste)) { const m = new Map(VERI.map((u) => [u.kod, u])); const d = j.deste.map((k) => m.get(k)); if (d.length && d.every(Boolean)) { sunucu = d; jeton = j.jeton; } }
+      } catch { /* bağlantı yoksa sıralamasız oynanır */ }
+      $('bBasla').disabled = $('bTekrar').disabled = false;
+    }
+    deste = sunucu || karistir(havuz); sira = 0; puan = 0; dogru = 0; cevaplanan = 0; seri = 0; enSeri = 0; can = CAN; yanlislar = [];
     ekran('ekOyun'); soruGoster();
   }
 
@@ -61,7 +75,7 @@
   }
 
   function soruGoster() {
-    if (sira >= deste.length) deste = deste.concat(karistir(deste));   // seri modda deste biterse yeniden karıştır
+    if (sira >= deste.length) { if (jeton) { sonuc(); return; } deste = deste.concat(karistir(deste)); }   // seri: deste biterse yeniden karıştır (sıralamalı oyunda deste sunucudan, biterse oyun biter)
     soru = { u: deste[sira], s: siklar(deste[sira]) };
     const kutu = $('soru'), sk = $('siklar');
     kutu.textContent = ''; sk.textContent = '';
@@ -100,6 +114,7 @@
 
   function cevapla(u, b) {
     if (kilit) return; kilit = true; cancelAnimationFrame(rafId);
+    cevaplar.push({ k: u ? u.kod : null, ms: Math.round(performance.now() - basla) });
     const bildi = u && u.kod === soru.u.kod;
     cevaplanan++;
     for (const x of $('siklar').children) { x.disabled = true; if (x.dataset.kod === soru.u.kod) x.classList.add('dogru'); }
@@ -136,6 +151,7 @@
     const eski = rekorlar()[rekorAnahtar()] || 0;
     if (puan > eski) { rekorYaz(rekorAnahtar(), puan); $('snRekor').textContent = eski ? '🎉 Yeni rekor! (eski: ' + eski + ')' : '🏆 İlk rekorun kaydedildi.'; }
     else $('snRekor').textContent = '🏆 Rekorun: ' + eski + ' puan';
+    sunucuyaYaz();
     const y = $('snYanlis'); y.textContent = '';
     if (yanlislar.length) {
       const h = document.createElement('p'); h.className = 'by-yanlis-h'; h.textContent = 'Bilemediklerin'; y.append(h);
@@ -144,6 +160,52 @@
       y.append(g);
     }
   }
+
+  // ---- sıralama
+  function girisDugmesi(kutu, metin) {
+    kutu.textContent = ''; const s = document.createElement('span'); s.textContent = metin;
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Kick ile giriş';
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (G()) G().login(); });
+    kutu.append(s, b);
+  }
+  async function sunucuyaYaz() {
+    const k = $('snSira');
+    if (!jeton) { if (ben()) k.textContent = ''; else girisDugmesi(k, 'Puanın sıralamaya girsin istiyorsan:'); return; }
+    k.textContent = 'Sıralamaya kaydediliyor…';
+    const j0 = jeton; jeton = null;
+    try {
+      const r = await fetch(API + '/bayrak/bitir', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + G().tok() }, body: JSON.stringify({ jeton: j0, cevap: cevaplar }) });
+      const j = await r.json();
+      if (!j.ok) { k.textContent = 'Sıralamaya kaydedilemedi.'; return; }
+      $('snPuan').textContent = j.puan;
+      k.textContent = j.sira ? '🏆 Sıralamada #' + j.sira + ' / ' + j.kisi + ' kişi' + (j.rekor ? ' · yeni en iyi puanın!' : ' · en iyi puanın: ' + j.en) : 'Puan alamadın, sıralamaya girmedi.';
+      siraGoster(mod, zor, true);
+    } catch { k.textContent = 'Sıralamaya kaydedilemedi (bağlantı).'; }
+  }
+  function basKur(id, deger) { for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.v === deger ? 'true' : 'false'); }
+  async function siraGoster(m = siraMod, z = siraZor, taze = false) {
+    siraMod = m; siraZor = z; basKur('siraMod', m); basKur('siraZor', z);
+    const L = $('siraListe'), u = ben();
+    if (u) $('siraNot').textContent = ''; else girisDugmesi($('siraNot'), 'Kick ile giriş yapanların puanı burada görünür.');
+    const bos = (metin) => { L.textContent = ''; const b = document.createElement('li'); b.className = 'bos'; b.textContent = metin; L.append(b); };
+    try {
+      const j = await (await fetch(API + '/bayrak/sira?mod=' + m + '&zor=' + z + (taze ? '&t=' + Date.now() : ''))).json();
+      if (m !== siraMod || z !== siraZor) return;
+      $('siraKisi').textContent = (j.kisi ? j.kisi + ' oyuncu · ' : '') + MOD_AD[m] + ' · ' + ZOR_AD[z];
+      if (!j.liste || !j.liste.length) return bos('Henüz kimse yok, ilk sen ol!');
+      L.textContent = '';
+      j.liste.forEach((r, i) => {
+        const li = document.createElement('li'); if (u && String(r.ad).toLowerCase() === String(u.n).toLowerCase()) li.className = 'ben';
+        const no = document.createElement('span'); no.className = 'no'; no.textContent = i < 3 ? ['🥇', '🥈', '🥉'][i] : '#' + (i + 1);
+        const ad = document.createElement('span'); ad.className = 'ad'; ad.textContent = r.ad;
+        const alt = document.createElement('small'); alt.textContent = r.dogru + ' doğru · en uzun seri ' + r.seri; ad.append(alt);
+        const pu = document.createElement('span'); pu.className = 'pu'; pu.textContent = r.puan;
+        li.append(no, ad, pu); L.append(li);
+      });
+    } catch { bos('Sıralama şu an yüklenemedi.'); }
+  }
+  for (const [id, al] of [['siraMod', (v) => siraGoster(v, siraZor)], ['siraZor', (v) => siraGoster(siraMod, v)]]) $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) al(b.dataset.v); });
+  document.addEventListener('giris', () => siraGoster());
 
   function kartYap(u) {
     const f = document.createElement('figure'), im = new Image(), c = document.createElement('figcaption');
@@ -194,4 +256,5 @@
   });
 
   rekorGoster();
+  siraGoster();
 })();
