@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayrak Bilmece · Davolta</title>
+<meta name="description" content="Kaç bayrağı tanıyorsun? 196 ülke, 3 mod: Klasik, Seri ve Ters. Davolta topluluğunun bayrak bilmece oyunu.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://davoltamedia.com/bayrak">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#0a0d1a">
+<meta property="og:title" content="Bayrak Bilmece · Davolta">
+<meta property="og:description" content="Kaç bayrağı tanıyorsun? 196 ülke, 3 mod.">
+<meta property="og:image" content="https://davoltamedia.com/og.jpg">
+<link rel="stylesheet" href="yayin-odasi/tema.css">
+<link rel="stylesheet" href="yayin-odasi/site.css">
+<link rel="stylesheet" href="css/bayrak.css?v=1">
+</head>
+<body>
+<header class="ka-top">
+  <a href="index.html" class="ka-logo" aria-label="Davolta ana sayfa">DAV<span>O</span>LTA</a>
+  <div class="ka-baslik"><b>🚩 BAYRAK BİLMECE</b><span>// kaç bayrağı tanıyorsun?</span></div>
+  <nav class="ka-nav"><a class="by-geri" href="index.html">← Ana sayfa</a></nav>
+</header>
+
+<main class="by-ana">
+  <!-- Başlangıç -->
+  <section class="by-kart" id="ekBasla">
+    <h1>Bayrak Bilmece</h1>
+    <p class="by-alt">Bayrağı gör, ülkeyi bul. Hızlı olan fazla puan alır, üst üste bildikçe seri bonusu büyür.</p>
+    <div class="by-sec">
+      <span class="by-etiket">Mod</span>
+      <div class="by-grup" role="radiogroup" aria-label="Mod" id="grMod">
+        <button type="button" role="radio" data-v="klasik" aria-checked="true"><b>🎯 Klasik</b><small>10 bayrak</small></button>
+        <button type="button" role="radio" data-v="seri" aria-checked="false"><b>❤️ Seri</b><small>3 can, bitene kadar</small></button>
+        <button type="button" role="radio" data-v="ters" aria-checked="false"><b>🔄 Ters</b><small>ülkeyi gör, bayrağı bul</small></button>
+      </div>
+    </div>
+    <div class="by-sec">
+      <span class="by-etiket">Zorluk</span>
+      <div class="by-grup" role="radiogroup" aria-label="Zorluk" id="grZor">
+        <button type="button" role="radio" data-v="kolay" aria-checked="true"><b>🙂 Kolay</b><small>bilinen 93 ülke</small></button>
+        <button type="button" role="radio" data-v="zor" aria-checked="false"><b>🔥 Zor</b><small>196 ülkenin hepsi</small></button>
+      </div>
+    </div>
+    <button type="button" class="by-btn by-buyuk" id="bBasla">Başla ▶</button>
+    <p class="by-rekor" id="rekorYazi"></p>
+    <button type="button" class="by-link" id="bOgren">📚 Bütün bayraklara göz at</button>
+  </section>
+
+  <!-- Oyun -->
+  <section class="by-kart" id="ekOyun" hidden>
+    <div class="by-ust">
+      <span id="ustSol">1 / 10</span>
+      <span class="by-seri" id="ustSeri"></span>
+      <span id="ustPuan">0 puan</span>
+    </div>
+    <div class="by-sure"><i id="sureCubuk"></i></div>
+    <div class="by-soru" id="soru"></div>
+    <div class="by-siklar" id="siklar"></div>
+    <p class="by-ipucu">Klavyeden 1–4 ile de seçebilirsin.</p>
+  </section>
+
+  <!-- Sonuç -->
+  <section class="by-kart" id="ekSonuc" hidden>
+    <h2 id="snBaslik">Bitti!</h2>
+    <div class="by-sonuc">
+      <div><b id="snPuan">0</b><span>puan</span></div>
+      <div><b id="snDogru">0/10</b><span>doğru</span></div>
+      <div><b id="snSeri">0</b><span>en uzun seri</span></div>
+    </div>
+    <p class="by-rekor" id="snRekor"></p>
+    <div class="by-dugmeler">
+      <button type="button" class="by-btn" id="bTekrar">Tekrar oyna ↻</button>
+      <button type="button" class="by-btn by-ikincil" id="bPaylas">Sonucu kopyala 📋</button>
+      <button type="button" class="by-btn by-ikincil" id="bMenu">Mod değiştir</button>
+    </div>
+    <div id="snYanlis"></div>
+  </section>
+
+  <!-- Öğren -->
+  <section class="by-kart by-genis" id="ekOgren" hidden>
+    <div class="by-ogren-ust">
+      <h2>Bütün bayraklar</h2>
+      <button type="button" class="by-btn by-ikincil" id="bOgrenKapat">← Geri</button>
+    </div>
+    <div class="by-filtre" id="kitaFiltre"></div>
+    <input type="search" id="ara" class="by-ara" placeholder="Ülke ara…" aria-label="Ülke ara">
+    <div class="by-izgara" id="izgara"></div>
+  </section>
+</main>
+<p class="by-dip">Bayraklar: <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener">flag-icons</a> (MIT) · Bir izleyicimizin önerisiyle eklendi 💜</p>
+<script src="js/bayrak-veri.js"></script>
+<script src="js/bayrak.js?v=1"></script>
+</body>
+</html>

@@ -68,6 +68,7 @@ section .head h2::after{content:"";display:block;width:64px;height:6px;margin-to
 .hero p.lead{max-width:40ch;color:#dbe6e6}
 .hero .px-etiket{margin-top:46px}
 .yaplar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.yap[data-gb-kart]{grid-column:1/-1}
 .yap{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;
   padding:14px 16px;background:linear-gradient(160deg,rgba(26,36,39,.92),rgba(14,20,23,.92));border:1px solid var(--line);border-radius:12px;
   box-shadow:4px 4px 0 rgba(10,91,83,.55);transition:transform .18s cubic-bezier(.3,1.4,.5,1),box-shadow .18s,border-color .2s}
