@@ -61,6 +61,14 @@ export async function kampAkis(env) {
 const kul = (x) => (x && typeof x === "object" ? { uid: String(x.user_id ?? ""), ad: String(x.username || "").slice(0, 40) } : { uid: "", ad: "" });
 const karakterVar = async (env, uid) => !!uid && !!(await env.DB.prepare("SELECT 1 x FROM karakter WHERE uid=?").bind(uid).first("x"));
 
+// Son takip/abone: tünel kapalıyken bile kaybolmasın diye KV'de saklanır; kick-oyun dakikada bir GET /kick/son ile çeker (alt bant)
+async function sonKaydet(env, tur, ad) {
+  if (!env.RENK || !ad) return;
+  let s = {}; try { s = JSON.parse((await env.RENK.get("son_olay")) || "{}"); } catch {}
+  s[tur] = { ad: String(ad).slice(0, 60), t: Date.now() };
+  await env.RENK.put("son_olay", JSON.stringify(s));
+}
+
 export async function olayIsle(env, tip, d, mid) {
   if (tip === "channel.followed") {
     const f = kul(d.follower); if (!f.ad) return;
@@ -69,11 +77,12 @@ export async function olayIsle(env, tip, d, mid) {
       await env.DB.prepare("INSERT INTO sira(uid, ad, ad_lc, t) SELECT ?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM kamp_ban WHERE uid=?) ON CONFLICT(uid) DO UPDATE SET ad=excluded.ad, ad_lc=excluded.ad_lc, t=excluded.t").bind(fu, f.ad, f.ad.toLowerCase(), Date.now(), fu).run();
       await env.DB.prepare("DELETE FROM sira WHERE uid NOT IN (SELECT uid FROM sira ORDER BY t DESC, rowid DESC LIMIT ?)").bind(OLAY.siraMax).run();
     }
+    await sonKaydet(env, "takip", f.ad);
     await yayinKayit(env, "takip", f.ad);
     return olayYaz(env, "takip", f.ad, { uid: f.uid });
   }
-  if (tip === "channel.subscription.new" || tip === "channel.subscription.renewal") { const s = kul(d.subscriber); if (s.ad) { await yayinKayit(env, "abone", s.ad); return olayYaz(env, "abone", s.ad, { ay: Math.max(1, +d.duration || 1) }); } return; }
-  if (tip === "channel.subscription.gifts") { const g = kul(d.gifter); const n = (d.giftees || []).length || 1; await yayinKayit(env, "hediye", g.ad || "Gizli", n); return olayYaz(env, "hediye", g.ad || "Gizli", { n }); }
+  if (tip === "channel.subscription.new" || tip === "channel.subscription.renewal") { const s = kul(d.subscriber); if (s.ad) { await sonKaydet(env, "abone", s.ad); await yayinKayit(env, "abone", s.ad); return olayYaz(env, "abone", s.ad, { ay: Math.max(1, +d.duration || 1) }); } return; }
+  if (tip === "channel.subscription.gifts") { const g = kul(d.gifter); const n = (d.giftees || []).length || 1; await sonKaydet(env, "abone", n > 1 ? (g.ad || "Gizli") + " (" + n + " hediye)" : (g.ad || "Gizli")); await yayinKayit(env, "hediye", g.ad || "Gizli", n); return olayYaz(env, "hediye", g.ad || "Gizli", { n }); }
   if (tip === "moderation.banned") {
     const b = kul(d.banned_user); if (!b.ad) return;
     const m = d.metadata || {}, bit = m.expires_at ? Date.parse(m.expires_at) : NaN, bas = Date.parse(m.created_at || "") || Date.now();
@@ -141,6 +150,12 @@ export async function kampOlay(req, env, url, H, ctx) {
     })();
     if (ctx && ctx.waitUntil) ctx.waitUntil(is); else await is;
     return new Response("ok");
+  }
+  if (url.pathname === "/kick/son" && req.method === "GET") {
+    const tok = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+    if (!env.RELAY_SECRET || !esit(tok, env.RELAY_SECRET)) return json({ ok: false }, {}, 403);
+    let s = {}; try { s = JSON.parse((await env.RENK.get("son_olay")) || "{}"); } catch {}
+    return json({ ok: true, ...s });
   }
   if (url.pathname === "/kick/tunel" && req.method === "POST") {
     const tok = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");

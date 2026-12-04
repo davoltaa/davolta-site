@@ -7,7 +7,7 @@
 import { BAYRAK } from "./bayrak_veri.js";
 
 export const BK = { soru: 10, can: 3, sure: 10000, minMs: 350, tur: 3, jetonOmur: 2 * 3600 };
-const MODLAR = ["klasik", "seri", "ters"], ZORLAR = ["kolay", "zor"];
+const MODLAR = ["seri", "ters"], ZORLAR = ["kolay", "zor"];   // Klasik mod kaldırıldı (Aralık 2026); eski klasik skorlar tabloda kalır
 const json = (d, cors, s = 200, cache = "no-store") => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": cache, ...cors } });
 const onb = (mod, zor) => `https://cache.davolta/bayrak-sira/${mod}/${zor}`;
 const rast = (n) => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };

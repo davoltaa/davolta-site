@@ -135,7 +135,7 @@ async function handle(req, env, ctx) {
     const helpers = { verify: (t) => verifySess(t), cors, okOrigin, secret: env.SESSION_SECRET, adminId: String(env.ADMIN_ID || ""),
       kick: async (path) => fetch("https://api.kick.com" + path, { headers: { Authorization: "Bearer " + (await appToken(env)), Accept: "application/json" } }) };
     // Kick webhook'u: imzayla doğrulanır; Kick'in IP'leri genel yazma sınırına takılmasın diye sınırdan önce
-    if (url.pathname === "/kick/webhook" || url.pathname === "/kick/tunel") return kampOlay(req, env, url, helpers, ctx);
+    if (url.pathname === "/kick/webhook" || url.pathname === "/kick/tunel" || url.pathname === "/kick/son") return kampOlay(req, env, url, helpers, ctx);
     // Gerçek zamanlı kamp odası (deneme, ?gz=1): WebSocket. Sadece sitemizden; IP başına dakikada 20 bağlantı.
     if (url.pathname === "/kamp/ws") {
       if (!okOrigin(req.headers.get("Origin"))) return new Response("izin yok", { status: 403 });

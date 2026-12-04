@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bayrak Bilmece · Davolta</title>
-<meta name="description" content="Kaç bayrağı tanıyorsun? 196 ülke, 3 mod: Klasik, Seri ve Ters. Davolta topluluğunun bayrak bilmece oyunu.">
+<meta name="description" content="Kaç bayrağı tanıyorsun? 196 ülke, 2 mod: Seri ve Ters. Davolta topluluğunun bayrak bilmece oyunu.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://davoltamedia.com/bayrak">
@@ -34,8 +34,7 @@
     <div class="by-sec">
       <span class="by-etiket">Mod</span>
       <div class="by-grup" role="radiogroup" aria-label="Mod" id="grMod">
-        <button type="button" role="radio" data-v="klasik" aria-checked="true"><b>🎯 Klasik</b><small>10 bayrak</small></button>
-        <button type="button" role="radio" data-v="seri" aria-checked="false"><b>❤️ Seri</b><small>3 can, bitene kadar</small></button>
+        <button type="button" role="radio" data-v="seri" aria-checked="true"><b>❤️ Seri</b><small>3 can, bitene kadar</small></button>
         <button type="button" role="radio" data-v="ters" aria-checked="false"><b>🔄 Ters</b><small>ülkeyi gör, bayrağı bul</small></button>
       </div>
     </div>
@@ -86,7 +85,7 @@
   <section class="by-kart by-sira-kart" id="siraKart">
     <div class="by-sira-ust"><h2>🏆 Sıralama</h2><span id="siraKisi"></span></div>
     <div class="by-sira-sec">
-      <div class="by-filtre" id="siraMod" role="group" aria-label="Sıralama modu"><button type="button" data-v="klasik" aria-pressed="true">Klasik</button><button type="button" data-v="seri" aria-pressed="false">Seri</button><button type="button" data-v="ters" aria-pressed="false">Ters</button></div>
+      <div class="by-filtre" id="siraMod" role="group" aria-label="Sıralama modu"><button type="button" data-v="seri" aria-pressed="true">Seri</button><button type="button" data-v="ters" aria-pressed="false">Ters</button></div>
       <div class="by-filtre" id="siraZor" role="group" aria-label="Sıralama zorluğu"><button type="button" data-v="kolay" aria-pressed="true">Kolay</button><button type="button" data-v="zor" aria-pressed="false">Zor</button></div>
     </div>
     <div class="by-sira-not" id="siraNot"></div>
@@ -107,6 +106,6 @@
 <p class="by-dip">Bayraklar: <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener">flag-icons</a> (MIT) · Bir izleyicimizin önerisiyle eklendi 💜</p>
 <script src="giris.js"></script>
 <script src="js/bayrak-veri.js"></script>
-<script src="js/bayrak.js?v=2"></script>
+<script src="js/bayrak.js?v=3"></script>
 </body>
 </html>

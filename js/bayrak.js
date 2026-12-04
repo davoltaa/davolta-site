@@ -4,20 +4,20 @@
   const $ = (id) => document.getElementById(id);
   const VERI = (window.BAYRAK_VERI || []).map(([kod, ad, kita, kolay]) => ({ kod, ad, kita, kolay: !!kolay }));
   const KITA = { eu: 'Avrupa', as: 'Asya', af: 'Afrika', na: 'Kuzey ve Orta Amerika', sa: 'Güney Amerika', oc: 'Okyanusya' };
-  const MOD_AD = { klasik: 'Klasik', seri: 'Seri', ters: 'Ters' };
+  const MOD_AD = { seri: 'Seri', ters: 'Ters' };
   const ZOR_AD = { kolay: 'Kolay', zor: 'Zor' };
   const SORU_SAYI = 10, CAN = 3, SURE = 10000, BEKLE_DOGRU = 900, BEKLE_YANLIS = 1700;
   const REKOR_ANAHTAR = 'davoltaBayrakRekor';
   const resim = (kod) => 'bayraklar/' + kod + '.svg';
   const karistir = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-  let mod = 'klasik', zor = 'kolay';
+  let mod = 'seri', zor = 'kolay';   // Klasik mod kaldırıldı (Aralık 2026): Seri ve Ters
   let deste = [], sira = 0, puan = 0, dogru = 0, cevaplanan = 0, seri = 0, enSeri = 0, can = CAN, yanlislar = [];
   let soru = null, kilit = true, basla = 0, rafId = 0, sonraki = 0;
   // Sıralama (Kick girişliyse): sunucu soru sırasını verir, bitişte puanı kendisi hesaplar
   const API = 'https://davolta-giris.davolta.workers.dev';
   const G = () => window.DV_GIRIS, ben = () => (G() && G().me()) || null;
-  let jeton = null, cevaplar = [], siraMod = 'klasik', siraZor = 'kolay';
+  let jeton = null, cevaplar = [], siraMod = 'seri', siraZor = 'kolay';
 
   const rekorlar = () => { try { return JSON.parse(localStorage.getItem(REKOR_ANAHTAR)) || {}; } catch { return {}; } };
   const rekorYaz = (k, v) => { try { const r = rekorlar(); r[k] = v; localStorage.setItem(REKOR_ANAHTAR, JSON.stringify(r)); } catch { /* gizli sekme */ } };
