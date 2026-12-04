@@ -44,4 +44,4 @@ window.DAVOLTA_VODS=[
   "img": "vod/955969d6-ba95-437a-a1c8-b612e49d09e6.jpg"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-05T01:57:46+03:00","denendi":"2026-12-05T01:57:46+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-05T02:08:16+03:00","denendi":"2026-12-05T02:08:16+03:00"};

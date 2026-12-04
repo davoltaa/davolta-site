@@ -1,2 +1,2 @@
-window.DAVOLTA_MSG={"month":"2026-12","users":{"Nerisssaa":478,"KIHUSHNA":444,"Yaman22ghhf":103,"PeaceKeeperY":96,"SoniK0002":90,"arwin1":77,"ozanyetkin00":73,"chrisjericho46":44,"ChoNTR":36,"RematchTR1":30,"Qatarin":24,"Kattenai":10,"Summergulu":10,"HEYN35":10,"moy19":10,"Emiko09":7,"wsty0103":4}};
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["mesajlar"]={"durum":"ok","guncellendi":"2026-12-05T01:57:45+03:00","denendi":"2026-12-05T01:57:45+03:00"};
+window.DAVOLTA_MSG={"month":"2026-12","users":{"KIHUSHNA":619,"Nerisssaa":544,"SoniK0002":331,"Yaman22ghhf":187,"PeaceKeeperY":126,"arwin1":76,"ozanyetkin00":73,"RematchTR1":55,"chrisjericho46":44,"ChoNTR":36,"Qatarin":31,"tasiyici21":25,"Summergulu":15,"Bawinga":15,"Kattenai":10,"HEYN35":10,"moy19":10,"Emiko09":7,"wsty0103":4}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["mesajlar"]={"durum":"ok","guncellendi":"2026-12-05T02:08:15+03:00","denendi":"2026-12-05T02:08:15+03:00"};
