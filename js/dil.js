@@ -1,10 +1,10 @@
 const EN={
  skip:"Skip to content", nav_cm:"Community",m_ay:"Top of month",m_vod:"Streams",cm_h:"Most loyal viewers <span class=\"tz\">· all time</span>",th_user:"User",th_lvl:"Level",th_hrs:"Watched",th_gift:"Gifted subs",th_score:"Score",th_msg:"Messages",th_since:"Following",th_coin:"🪙 This month",gift_h:"Top sub gifters",
  cm_note:"Score = watch hours + chat XP + gifted subs. Data from Botrix and Kick.",
- nav_live:"Live",nav_ct:"Content",nav_kamp:"Camp",m_sira:"Ranking",m_vid:"Videos",nav_cl:"Clips",nav_br:"Collab",nav_links:"Links",
+ nav_live:"Live",nav_ct:"Content",nav_kamp:"Camp",m_sira:"Ranking",m_vid:"Videos",nav_cl:"Clips",nav_br:"Collab",nav_links:"Links",nav_gb:"Feedback",
  live:"Live every day at 22:00 (TRT) · Kick",
- lead:"This is more than a stream, it's an interactive community. Connect your Kick account, create your character and join us!",
- kim:"Gaming streamer, live on Kick every day at 22:00 (TRT).",yap_h:"What can you do here?",
+ lead:"A site we're building together to make the streams more interactive and more fun. Tell us what you'd like added in the feedback section and we'll add it!",
+ yap_h:"What can you do here?",
  y1:"Create your character",y1p:"Design your own pixel character to represent you everywhere.",y2:"Join the camp",y2p:"Your character takes a seat by the campfire.",
  y3:"Earn DavCoin",y3p:"Collect DavCoin as you watch the stream and chat.",y4:"Suggest & vote games",y4p:"Pick the next game on stream.",
  y5:"Clip of the month",y5p:"We pick the best moment together by vote.",y6:"Collect badges",y6p:"Unlock badges with follow time, watch hours and chat.",
