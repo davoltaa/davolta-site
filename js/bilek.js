@@ -141,6 +141,9 @@
       else { const g = gelen[j++]; S.gor[i] = gorunus(g, i); }
     }
     spriteOnbellek.clear();
+    // oyun ortasında yeni sprite üretimi takılma yapmasın: hepsini şimdi (geri sayımda) hazırla
+    for (const i of [0, 1]) for (const ifade of ['acik', 'kirp', 'mutlu', 'uyku']) for (let kz = 0; kz <= 3; kz++) sprite(i, ifade, kz, 'yana');
+    for (const i of [0, 1]) sprite(i, 'mutlu', 0, 'yukari2');
   }
 
   // renk yardımcıları
@@ -241,12 +244,12 @@
     if (S.faz !== 'oyun' || !S.cark) return;
     const T = Tv || simdi(), kim = S.ben;
     if (T < S.ceza || T - S.son < BG.minAra) return;
-    const k = S.cark, e = T - k.t0;
+    const k = S.cark, e = Math.round(T - k.t0);   // tam ms: sunucuyla birebir aynı hesap
     if (e < 0 || (S.mod === 'online' && e > BG.bosTur * k.P)) return;   // online: boşa dönen iğneyi sunucu ıska sayar
     S.son = T;
     const sonuc = degerlendir(k, e);
     if (S.mod === 'online') gonder({ tip: 'vur', e: Math.round(e) });
-    benimSonuc(sonuc, e, T, false);
+    benimSonuc(sonuc, e, k.t0 + e, false);   // yeni çark tam vuruş anında başlar (sunucu da öyle)
   }
   // Benim vuruşumun etkisi: hemen uygulanır. Online'da sunucu sonra doğrular (tahmin).
   function benimSonuc(sonuc, e, T, bos) {
@@ -264,7 +267,9 @@
   }
 
   // ================================================================ bota karşı
+  function sesHazirla() { if (!ses) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) {} }
   async function botBasla(zor) {
+    sesHazirla();
     S.mod = 'bot'; S.zor = zor;
     const u = ben_(), benAd = u ? u.n : 'Sen';
     await macHazirla([benAd, BOT[zor].ad], 0, u ? [undefined, sablon(BOT[zor].sablon)] : [null, sablon(BOT[zor].sablon)]);
@@ -379,6 +384,7 @@
     }
   }
   async function onlineIs(is) {
+    sesHazirla();
     if (!ben_()) { G() && G().login(); return; }
     bekleGoster('Bağlanıyor…', '');
     if (!(await baglan())) { alert('Sunucuya bağlanılamadı. Biraz sonra tekrar dene.'); ekran('ekMenu'); return; }
@@ -397,7 +403,7 @@
       if (S.faz !== 'bitti') return;
       $('snBaslik').textContent = kazandim ? '💪 Kazandın!' : 'Kaybettin';
       $('snAlt').textContent = (sebep === 'kacti' ? (kazandim ? 'Rakip kaçtı. ' : '') : sebep === 'pes' ? (kazandim ? 'Rakip pes etti. ' : 'Pes ettin. ') : '') +
-        S.adlar[S.ben] + ' ' + S.skor[S.ben] + ' – ' + S.skor[1 - S.ben] + ' ' + S.adlar[1 - S.ben] + (S.mod === 'online' ? ' · sıralamaya yazıldı' : '');
+        S.adlar[S.ben] + ' ' + S.skor[S.ben] + ' – ' + S.skor[1 - S.ben] + ' ' + S.adlar[1 - S.ben] + (S.mod === 'online' ? ' · sıralamaya yazıldı' : ' · bot maçı, sıralamaya yazılmaz');
       const i = S.ist[S.ben]; $('snMuk').textContent = i.muk; $('snSup').textContent = i.sup || 0; $('snIyi').textContent = i.iyi; $('snIska').textContent = i.iska;
       ekran('ekSonuc');
       if (S.mod === 'online') setTimeout(() => siraGoster(true), 800);
@@ -411,14 +417,14 @@
   const lo = document.createElement('canvas'); lo.width = LW; lo.height = LH;
   const l = lo.getContext('2d');
   l.imageSmoothingEnabled = false; c.imageSmoothingEnabled = false;
-  const MASA = 107, PIV = [120, 107], R_EL = 25, SY = 54, SX = 50;   // masa üstü, kol döngü merkezi, el yarıçapı, karakter yeri
+  const MASA = 107, PIV = [120, 107], R_EL = 15, SY = 54, SX = 56;   // masa üstü, kol döngü merkezi, el yarıçapı, karakter yeri
   // Benim tarafım hep solda; benX > 0 → ben önde
   const benX = () => (S.ben === 0 ? S.xg : -S.xg);
   function aciHesapla(T) {
-    let th = sinir(benX() / 100, -1, 1) * 1.22;
+    let th = sinir(benX() / 100, -1, 1) * 1.12;
     for (const d of S.darbe) { const a = T - d.t; if (a < 260) th += d.yon * 0.13 * Math.exp(-a / 70) * Math.sin(Math.min(1, a / 40) * Math.PI / 2 + 0.6); }
     const gerg = 1 - Math.abs(benX()) / 160;
-    if (S.faz === 'oyun') th += Math.sin(T / 37) * 0.018 * gerg + Math.sin(T / 91) * 0.02;
+    if (S.faz === 'oyun') th += Math.sin(T / 160) * 0.012 * gerg;   // hafif, yavaş zorlanma salınımı
     return th;
   }
   function elLo(T = simdi()) { const th = aciHesapla(T); return [PIV[0] + R_EL * Math.sin(th), PIV[1] - R_EL * Math.cos(th)]; }
@@ -454,7 +460,7 @@
     a.fillStyle = '#1a2044'; for (let y = 6; y < 18; y++) a.fillRect(206 - Math.floor((y - 6) / 2), 80 + y, (y - 6) + 1, 1);
     a.fillStyle = '#3a4785'; for (let y = 0; y < 18; y++) a.fillRect(206 - y, 80 + y, 1, 1);
     // oturma kütükleri
-    for (const x of [64, 148]) {
+    for (const x of [70, 142]) {
       a.fillStyle = '#4a2f1c'; a.fillRect(x, 111, 28, 10); a.fillStyle = '#6b4428'; a.fillRect(x, 110, 28, 2);
       a.fillStyle = '#3a2414'; a.fillRect(x + 6, 114, 1, 6); a.fillRect(x + 17, 113, 1, 7);
     }
@@ -504,17 +510,16 @@
   // Bir oyuncunun hali: ifade, kızarma, öne/arkaya eğilme
   function hal(i, T) {
     const benimTaraf = i === S.ben, x = benimTaraf ? benX() : -benX();   // x > 0: bu oyuncu önde
-    let ifade = 'acik', kizar = 0, kol = 'yana', egil = Math.round(sinir(x / 40, -2, 2));
+    let ifade = 'acik', kizar = 0, kol = 'yana', egil = x > 35 ? 1 : x < -35 ? -1 : 0;
     if (S.faz === 'oyun' || S.faz === 'tursonu' || S.faz === 'bitti') {
       kizar = S.faz === 'oyun' ? sinir(Math.floor((60 - x) / 40), 0, 3) : 0;
       if (x < -45) ifade = 'kirp'; else if (x > 55) ifade = 'mutlu';
-      if (S.faz === 'oyun' && x < -45 && Math.floor(T / 140) % 5 === 0) ifade = 'uyku';   // gözlerini sıkıyor
     }
     const ts = S.turSonu, bt = S.bitis;
     if (ts && S.faz !== 'oyun') { const kaz = ts.kazanan === i; ifade = kaz ? 'mutlu' : 'kirp'; kizar = kaz ? 0 : 2; }
     if (bt) { const kaz = bt.kazanan === i; ifade = kaz ? 'mutlu' : 'uyku'; kol = kaz && T - bt.t > 500 ? 'yukari2' : 'yana'; egil = kaz ? 0 : -2; kizar = 0; }
     // titreme: zorlanan taraf 1 piksel titrer
-    const titre = S.faz === 'oyun' && x < -30 && Math.floor(T / 60) % 2 ? 1 : 0;
+    const titre = S.faz === 'oyun' && x < -70 && Math.floor(T / 180) % 2 ? 1 : 0;   // sadece masaya çok yakınken, yavaş
     return { ifade, kizar, kol, egil, titre };
   }
   function karakterCiz(T) {
@@ -542,21 +547,21 @@
     // rakibin kolu önce (arkada)
     for (const [k, e] of [[1, e1], [0, e0]]) {
       const i = k === 0 ? S.ben : 1 - S.ben, t = ten(i, kz[k]);
-      cizgi(e[0], e[1] + 1, hx, hy + 1, 5, 4, koyu(t, 0.6));
-      cizgi(e[0], e[1], hx, hy, 5, 4, t);
+      cizgi(e[0], e[1] + 1, hx, hy + 1, 4, 3, koyu(t, 0.6));
+      cizgi(e[0], e[1], hx, hy, 4, 3, t);
       cizgi(e[0] + (k === 0 ? -1 : 1), e[1] - 1, hx, hy - 1, 1, 1, karis(t, '#ffffff', 0.25));
       // dirsek ve kol ucu (yen)
-      l.fillStyle = kiyafet(i); l.fillRect(e[0] - (k === 0 ? 5 : 0), e[1] - 2, 5, 4);
-      l.fillStyle = koyu(kiyafet(i), 0.7); l.fillRect(e[0] - (k === 0 ? 5 : 0), e[1] + 1, 5, 1);
+      l.fillStyle = kiyafet(i); l.fillRect(e[0] - (k === 0 ? 4 : 0), e[1] - 2, 4, 4);
+      l.fillStyle = koyu(kiyafet(i), 0.7); l.fillRect(e[0] - (k === 0 ? 4 : 0), e[1] + 1, 4, 1);
     }
     // kenetlenmiş eller
     const x = Math.round(hx), y = Math.round(hy), t0 = ten(S.ben, kz[0]), t1 = ten(1 - S.ben, kz[1]);
-    l.fillStyle = '#0a0f1c'; l.fillRect(x - 5, y - 5, 10, 10);
-    l.fillStyle = t0; l.fillRect(x - 4, y - 4, 5, 8);
-    l.fillStyle = t1; l.fillRect(x + 1, y - 4, 4, 8);
-    l.fillStyle = koyu(t0, 0.75); l.fillRect(x - 4, y + 3, 5, 1); l.fillRect(x, y - 3, 1, 6);
-    l.fillStyle = koyu(t1, 0.75); l.fillRect(x + 1, y - 2, 4, 1); l.fillRect(x + 1, y, 4, 1);
-    l.fillStyle = karis(t0, '#ffffff', 0.3); l.fillRect(x - 3, y - 5, 3, 1);   // başparmak
+    l.fillStyle = '#0a0f1c'; l.fillRect(x - 4, y - 4, 8, 8);
+    l.fillStyle = t0; l.fillRect(x - 3, y - 3, 3, 6);
+    l.fillStyle = t1; l.fillRect(x, y - 3, 3, 6);
+    l.fillStyle = koyu(t0, 0.75); l.fillRect(x - 3, y + 2, 3, 1);
+    l.fillStyle = koyu(t1, 0.75); l.fillRect(x, y - 1, 3, 1); l.fillRect(x, y + 1, 3, 1);
+    l.fillStyle = karis(t0, '#ffffff', 0.3); l.fillRect(x - 2, y - 4, 2, 1);   // başparmak
   }
 
   // ---- büyük tuval katmanı
@@ -574,7 +579,6 @@
     }
     const r = rad(z.aci), renk = RENK[z.sonuc] || '#fff';
     c.globalAlpha = a;
-    c.shadowColor = renk; c.shadowBlur = 16;
     c.fillStyle = renk; c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 3;
     c.beginPath(); c.arc(cx + CR * Math.cos(r), cy + CR * Math.sin(r), 11, 0, Math.PI * 2); c.fill(); c.stroke();
     // dışarıdan içeri bakan ok: "buraya bastın"
@@ -595,13 +599,11 @@
       const e = Math.max(0, T - k.t0), a = igneAci(k, e), d = aciFark(a, k.c);
       const yakin = d <= BG.iyi / 2 && !cezali;
       // hedef dilimler (iğne içindeyken parlar)
-      c.shadowColor = RENK.iyi; c.shadowBlur = yakin ? 22 : 0;
+      if (yakin) { c.globalAlpha = 0.3; c.lineWidth = 34; c.strokeStyle = RENK.muk; c.beginPath(); c.arc(cx, cy, CR, rad(k.c - BG.iyi / 2 - 4), rad(k.c + BG.iyi / 2 + 4)); c.stroke(); c.globalAlpha = 1; }
       c.lineWidth = 16; c.strokeStyle = cezali ? '#555c78' : RENK.iyi;
       c.beginPath(); c.arc(cx, cy, CR, rad(k.c - BG.iyi / 2), rad(k.c + BG.iyi / 2)); c.stroke();
-      c.shadowColor = RENK.sup; c.shadowBlur = yakin ? 20 : 0;
       c.lineWidth = 19; c.strokeStyle = cezali ? '#686e88' : RENK.sup;
       c.beginPath(); c.arc(cx, cy, CR, rad(k.c - BG.sup / 2), rad(k.c + BG.sup / 2)); c.stroke();
-      c.shadowColor = RENK.muk; c.shadowBlur = yakin ? 26 : 8;
       c.lineWidth = 23; c.strokeStyle = cezali ? '#7a7f96' : RENK.muk;
       c.beginPath(); c.arc(cx, cy, CR, rad(k.c - BG.muk / 2), rad(k.c + BG.muk / 2)); c.stroke();
       c.shadowBlur = 0;
@@ -613,9 +615,8 @@
           c.beginPath(); c.arc(cx + CR * Math.cos(ai), cy + CR * Math.sin(ai), 7 * (1 - i / 20), 0, Math.PI * 2); c.fill();
         }
         const ar = rad(a);
-        c.shadowColor = '#ffffff'; c.shadowBlur = 18; c.fillStyle = '#ffffff';
-        c.beginPath(); c.arc(cx + CR * Math.cos(ar), cy + CR * Math.sin(ar), 10, 0, Math.PI * 2); c.fill();
-        c.shadowBlur = 0;
+        c.fillStyle = 'rgba(255,255,255,0.25)'; c.beginPath(); c.arc(cx + CR * Math.cos(ar), cy + CR * Math.sin(ar), 17, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#ffffff'; c.beginPath(); c.arc(cx + CR * Math.cos(ar), cy + CR * Math.sin(ar), 10, 0, Math.PI * 2); c.fill();
         c.strokeStyle = 'rgba(255,255,255,0.35)'; c.lineWidth = 2;
         c.beginPath(); c.moveTo(cx + 20 * Math.cos(ar), cy + 20 * Math.sin(ar)); c.lineTo(cx + (CR - 12) * Math.cos(ar), cy + (CR - 12) * Math.sin(ar)); c.stroke();
       }
@@ -661,7 +662,7 @@
     c.fillStyle = TARAF(S.ben); c.fillRect(bx, by, im - bx, bh);
     c.fillStyle = TARAF(1 - S.ben); c.fillRect(im, by, bx + bw - im, bh);
     c.fillStyle = 'rgba(0,0,0,0.25)'; c.fillRect(bx, by + bh - 4, bw, 4);
-    c.fillStyle = '#fff'; c.shadowColor = '#fff'; c.shadowBlur = 10; c.fillRect(im - 3, by - 7, 6, bh + 14); c.shadowBlur = 0;
+    c.fillStyle = 'rgba(255,255,255,0.3)'; c.fillRect(im - 6, by - 10, 12, bh + 20); c.fillStyle = '#fff'; c.fillRect(im - 3, by - 7, 6, bh + 14);
     c.fillStyle = 'rgba(255,255,255,0.5)'; c.fillRect(orta - 1, by - 3, 2, bh + 6);
     // son direniş uyarısı
     if (S.faz === 'oyun') {

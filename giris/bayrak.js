@@ -16,12 +16,12 @@ const karistir = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) 
 export function desteYap(mod, zor) {
   const havuz = BAYRAK.filter(([, k]) => zor === "zor" || k).map(([kod]) => kod);
   if (mod !== "seri") return karistir(havuz).slice(0, BK.soru);
-  let d = [];
-  for (let t = 0; t < BK.tur; t++) { let tur = karistir(havuz); if (d.length && tur[0] === d[d.length - 1]) tur.push(tur.shift()); d = d.concat(tur); }
-  return d;
+  return karistir(havuz);   // seri: her ülke bir kez; hepsi bitince oyun biter (tekrar yok)
 }
 
-// Saf puan hesabı (test edilir). Kural: doğru = 100 + hız bonusu (0–50) + seri bonusu (3. doğrudan itibaren seri×10, en çok 100).
+// Hız bonusu: 1,5 sn içinde doğru = +100, sonra süre bitene kadar doğrusal azalır (istemcide aynı formül).
+export const hizBonus = (ms) => Math.round(100 * Math.min(1, Math.max(0, (BK.sure - ms) / (BK.sure - 1500))));
+// Saf puan hesabı (test edilir). Kural: doğru = 100 + hız bonusu (0–100) + seri bonusu (3. doğrudan itibaren seri×10, en çok 100).
 export function puanla(deste, cevap, mod) {
   let puan = 0, dogru = 0, seri = 0, enSeri = 0, yanlis = 0, n = 0, topMs = 0;
   const sinir = mod === "seri" ? deste.length : Math.min(BK.soru, deste.length);
@@ -30,7 +30,7 @@ export function puanla(deste, cevap, mod) {
     const ms = Math.max(BK.minMs, Math.min(BK.sure, Number(c && c.ms) || BK.sure));
     topMs += ms;
     const bildi = c && typeof c.k === "string" && c.k === deste[n] && ms < BK.sure;
-    if (bildi) { dogru++; seri++; enSeri = Math.max(enSeri, seri); puan += 100 + Math.round((1 - ms / BK.sure) * 50) + (seri >= 3 ? Math.min(seri, 10) * 10 : 0); }
+    if (bildi) { dogru++; seri++; enSeri = Math.max(enSeri, seri); puan += 100 + hizBonus(ms) + (seri >= 3 ? Math.min(seri, 10) * 10 : 0); }
     else { seri = 0; yanlis++; }
     n++;
   }

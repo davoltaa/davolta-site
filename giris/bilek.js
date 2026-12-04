@@ -201,18 +201,20 @@ export class BilekOda extends DurableObject {
     if (T < m.ceza[i] || T - m.son[i] < BG.minAra) return;
     const k = m.cark[i], gercek = T - k.t0;
     if (gercek < 0) return;
-    const es = sureSinirla(e, gercek);
+    const es = Math.round(sureSinirla(e, gercek));
     this.sonucUygula(m, i, degerlendir(k, es), es, T, false);
   }
 
   sonucUygula(m, i, sonuc, e, T, bos) {
     m.son[i] = T;
+    // Yeni çark VURUŞ ANINDA başlar (mesajın geldiği anda değil): istemcinin tahminiyle aynı t0, ağ gecikmesi birikmez
+    const vT = m.cark[i].t0 + e;
     m.ist[i][sonuc]++;
     m.v += itki(sonuc, i, m.kombo[i], m.x);
     m.kombo[i] = yeniKombo(sonuc, m.kombo[i]);
     m.ist[i].enKombo = Math.max(m.ist[i].enKombo, m.kombo[i]);
-    if (sonuc === "iska") m.ceza[i] = T + BG.ceza;
-    const yeni = { ...yeniCark(m.cark[i], e), t0: sonuc === "iska" ? T + BG.ceza : T };
+    if (sonuc === "iska") m.ceza[i] = vT + BG.ceza;
+    const yeni = { ...yeniCark(m.cark[i], e), t0: sonuc === "iska" ? vT + BG.ceza : vT };
     m.cark[i] = yeni;
     this.herkese(m, { tip: "vurus", kim: i, sonuc, bos, kombo: m.kombo[i], x: +m.x.toFixed(2), v: +m.v.toFixed(2) });
     this.gonder(m.p[i], { tip: "cark", cark: yeni, e: Math.round(e) });

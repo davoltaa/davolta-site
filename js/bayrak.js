@@ -8,6 +8,8 @@
   const ZOR_AD = { kolay: 'Kolay', zor: 'Zor' };
   const SORU_SAYI = 10, CAN = 3, SURE = 10000, BEKLE_DOGRU = 900, BEKLE_YANLIS = 1700;
   const REKOR_ANAHTAR = 'davoltaBayrakRekor';
+  // Hız bonusu (sunucudaki giris/bayrak.js ile aynı): 1,5 sn içinde +100, sonra azalır
+  const hizBonus = (ms) => Math.round(100 * Math.min(1, Math.max(0, (SURE - ms) / (SURE - 1500))));
   const resim = (kod) => 'bayraklar/' + kod + '.svg';
   const karistir = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -41,12 +43,17 @@
     $('rekorYazi').textContent = r ? '🏆 Rekorun (' + MOD_AD[mod] + ' · ' + ZOR_AD[zor] + '): ' + r + ' puan' : '';
   }
 
-  // ---- şıklar: doğru + aynı kıtadan 2 + rastgele 1 (benzer bayraklar daha çok karışsın)
+  // ---- şıklar: doğru + EN AZ 1 benzer bayrak (js/bayrak-benzer.js) + aynı kıtadan + rastgele. Şıklardan gidip bulunmasın.
+  const KOD = new Map(VERI.map((u) => [u.kod, u]));
   function siklar(dogruU) {
     const havuz = zor === 'kolay' ? VERI.filter((u) => u.kolay) : VERI;
     const ayni = karistir(havuz.filter((u) => u.kita === dogruU.kita && u.kod !== dogruU.kod));
     const sec = [dogruU];
-    for (const u of ayni) { if (sec.length >= 3) break; sec.push(u); }
+    const benzer = ((window.BAYRAK_BENZER || {})[dogruU.kod] || []).map((k) => KOD.get(k)).filter(Boolean);
+    if (benzer[0]) sec.push(benzer[0]);                                   // en çok benzeyen her zaman şıkta
+    const ek = karistir(benzer.slice(1, 3))[0];
+    if (ek && Math.random() < 0.5 && !sec.includes(ek)) sec.push(ek);     // bazen bir benzer daha
+    for (const u of ayni) { if (sec.length >= 3) break; if (!sec.includes(u)) sec.push(u); }
     for (const u of karistir(havuz)) { if (sec.length >= 4) break; if (!sec.includes(u)) sec.push(u); }
     return karistir(sec);
   }
@@ -69,13 +76,13 @@
   }
 
   function ustYaz() {
-    $('ustSol').textContent = mod === 'seri' ? '❤️'.repeat(can) + '🖤'.repeat(CAN - can) + '  ' + dogru + ' doğru' : (sira + 1) + ' / ' + SORU_SAYI;
+    $('ustSol').textContent = mod === 'seri' ? '❤️'.repeat(can) + '🖤'.repeat(CAN - can) + '  ' + dogru + ' doğru · ' + Math.max(0, deste.length - sira - 1) + ' bayrak kaldı' : (sira + 1) + ' / ' + SORU_SAYI;
     $('ustSeri').textContent = seri >= 2 ? '🔥 ' + seri + ' seri' : '';
     $('ustPuan').textContent = puan + ' puan';
   }
 
   function soruGoster() {
-    if (sira >= deste.length) { if (jeton) { sonuc(); return; } deste = deste.concat(karistir(deste)); }   // seri: deste biterse yeniden karıştır (sıralamalı oyunda deste sunucudan, biterse oyun biter)
+    if (sira >= deste.length) { sonuc(); return; }   // seri: her ülke bir kez sorulur; hepsi bitince oyun biter (tekrar yok)
     soru = { u: deste[sira], s: siklar(deste[sira]) };
     const kutu = $('soru'), sk = $('siklar');
     kutu.textContent = ''; sk.textContent = '';
@@ -100,6 +107,7 @@
   function sureAk(t) {
     const kalan = Math.max(0, 1 - (t - basla) / SURE), c = $('sureCubuk');
     c.style.transform = 'scaleX(' + kalan + ')'; c.classList.toggle('az', kalan < 0.3);
+    if (!kilit) { const hb = hizBonus(t - basla); $('hizEtk').textContent = hb > 0 ? '⚡ hız bonusu +' + hb : ''; $('hizEtk').classList.toggle('tam', hb >= 100); }
     if (kilit) return;
     if (kalan <= 0) { cevapla(null, null); return; }
     rafId = requestAnimationFrame(sureAk);
@@ -120,9 +128,9 @@
     for (const x of $('siklar').children) { x.disabled = true; if (x.dataset.kod === soru.u.kod) x.classList.add('dogru'); }
     if (bildi) {
       dogru++; seri++; enSeri = Math.max(enSeri, seri);
-      const kalan = Math.max(0, 1 - (performance.now() - basla) / SURE);
-      const p = 100 + Math.round(kalan * 50) + (seri >= 3 ? Math.min(seri, 10) * 10 : 0);
-      puan += p; artiGoster(b, '+' + p);
+      const hb = hizBonus(Math.max(350, cevaplar[cevaplar.length - 1].ms));
+      const p = 100 + hb + (seri >= 3 ? Math.min(seri, 10) * 10 : 0);
+      puan += p; artiGoster(b, '+' + p + (hb >= 1 ? '  ⚡' + hb : ''));
     } else {
       seri = 0; can--;
       if (b) { b.classList.add('yanlis'); b.classList.add('sars'); } else $('siklar').classList.add('sars');
@@ -142,7 +150,8 @@
     ekran('ekSonuc');
     const toplam = mod === 'seri' ? cevaplanan : SORU_SAYI;
     const oran = toplam ? dogru / toplam : 0;
-    $('snBaslik').textContent = mod === 'seri' ? (dogru >= 30 ? 'Bayrak ustası! 🏆' : dogru >= 15 ? 'Çok iyi seri! 🔥' : 'Canlar bitti!') :
+    const hepsi = mod === 'seri' && can > 0 && cevaplanan >= deste.length;
+    $('snBaslik').textContent = hepsi ? 'Bütün bayraklar bitti! 🏁' : mod === 'seri' ? (dogru >= 30 ? 'Bayrak ustası! 🏆' : dogru >= 15 ? 'Çok iyi seri! 🔥' : 'Canlar bitti!') :
       oran === 1 ? 'Kusursuz! 🏆' : oran >= 0.7 ? 'Çok iyi! 🔥' : oran >= 0.4 ? 'Fena değil 🙂' : 'Biraz çalışmak lazım 📚';
     $('snPuan').textContent = puan;
     $('snDogru').textContent = mod === 'seri' ? dogru : dogru + '/' + toplam;

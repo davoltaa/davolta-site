@@ -100,3 +100,5 @@
 }
 @media (hover: none) { .by-ipucu { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sars, .by-arti { animation: none; } }
+.by-hiz { min-height: 18px; margin: -12px 0 8px; text-align: right; font: 600 14px var(--piksel); color: var(--altin); opacity: .85; }
+.by-hiz.tam { opacity: 1; text-shadow: 0 0 8px rgba(255,200,61,.6); }
