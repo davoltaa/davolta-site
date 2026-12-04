@@ -91,11 +91,13 @@
     } else {
       const img = new Image(); img.src = resim(soru.u.kod); img.alt = 'Hangi ülkenin bayrağı?'; img.draggable = false; kutu.append(img);
     }
+    kutu.classList.remove('giris'); void kutu.offsetWidth; kutu.classList.add('giris');   // her soruda bayrak dalgalanarak gelir
     soru.s.forEach((u, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'by-sik'; b.dataset.no = i + 1; b.dataset.kod = u.kod;
       if (mod === 'ters') { b.classList.add('bayrakli'); const im = new Image(); im.src = resim(u.kod); im.alt = 'Seçenek ' + (i + 1); im.draggable = false; b.append(im); b.setAttribute('aria-label', 'Seçenek ' + (i + 1)); }
       else b.append(u.ad);
       b.addEventListener('click', () => cevapla(u, b));
+      b.style.animationDelay = (i * 45) + 'ms'; b.classList.add('gel');
       sk.append(b);
     });
     // sonraki bayrağı önden yükle
@@ -131,8 +133,18 @@
       const hb = hizBonus(Math.max(350, cevaplar[cevaplar.length - 1].ms));
       const p = 100 + hb + (seri >= 3 ? Math.min(seri, 10) * 10 : 0);
       puan += p; artiGoster(b, '+' + p + (hb >= 1 ? '  ⚡' + hb : ''));
+      const E = window.BayrakEfekt;
+      if (E) {
+        const hedef = b || [...$('siklar').children].find((x) => x.dataset.kod === soru.u.kod);
+        E.elemanPatlat(hedef, hb >= 90 ? 34 : 20, hb >= 90 ? 520 : 380, hb >= 90);
+        if (seri > 0 && seri % 5 === 0) { E.afis('🔥 ' + seri + ' SERİ!', 'seri'); E.elemanPatlat($('soru'), 60, 650, true); }
+        else if (hb >= 95) E.afis('⚡ IŞIK HIZI!', 'hiz');
+      }
+      $('soru').classList.remove('bildi'); void $('soru').offsetWidth; $('soru').classList.add('bildi');
     } else {
+      if (seri >= 5 && window.BayrakEfekt) window.BayrakEfekt.afis('💔 seri bitti', 'kirik');
       seri = 0; can--;
+      if (window.BayrakEfekt) window.BayrakEfekt.flas('kirmizi');
       if (b) { b.classList.add('yanlis'); b.classList.add('sars'); } else $('siklar').classList.add('sars');
       yanlislar.push(soru.u);
     }
@@ -160,6 +172,7 @@
     const eski = rekorlar()[rekorAnahtar()] || 0;
     if (puan > eski) { rekorYaz(rekorAnahtar(), puan); $('snRekor').textContent = eski ? '🎉 Yeni rekor! (eski: ' + eski + ')' : '🏆 İlk rekorun kaydedildi.'; }
     else $('snRekor').textContent = '🏆 Rekorun: ' + eski + ' puan';
+    if (window.BayrakEfekt && (hepsi || puan > eski)) window.BayrakEfekt.yagmur(hepsi ? 4 : 2.5);
     sunucuyaYaz();
     const y = $('snYanlis'); y.textContent = '';
     if (yanlislar.length) {

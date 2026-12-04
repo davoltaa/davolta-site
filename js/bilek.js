@@ -181,7 +181,7 @@
   async function macHazirla(adlar, ben, sabit) {
     S.adlar = adlar; S.ben = ben; S.x = S.v = S.xg = 0; S.skor = [0, 0]; S.tur = 1; S.cark = null;
     S.ist = yeniIst(); S.kombo = [0, 0]; S.vurusSay = 0; S.tahmin = []; S.bekleyen = []; S.bosBekle = 0;
-    S.yazilar = []; S.par = []; S.darbe = []; S.turSonu = null; S.bitis = null; S.pesOnay = 0;
+    S.yazilar = []; S.par = []; S.halka = []; S.darbe = []; S.turSonu = null; S.bitis = null; S.pesOnay = 0;
     $('bPes').textContent = 'Pes et';
     S.faz = 'hazir';
     ekran('ekOyun');
@@ -214,12 +214,37 @@
       else if (sonuc === 'iyi') bip(170, 0.08, 'triangle', 0.045, -50);
       yaziEkle(sonuc === 'iska' ? 'ıska' : AD[sonuc], sonuc === 'iska' ? RENK.soluk : RENK.iska, 740, 236, 24, 600);
     }
+    if (sonuc === 'muk') halka(hx, hy, RENK.muk, 95); else if (sonuc === 'sup') halka(hx, hy, RENK.sup, 65);
     if (sonuc !== 'iska') kivilcim(hx, hy, sonuc === 'muk' ? 22 : sonuc === 'sup' ? 15 : 9, sonuc === 'muk' ? RENK.muk : sonuc === 'sup' ? RENK.sup : TARAF(kim), sonuc === 'muk' ? 7 : sonuc === 'sup' ? 5.5 : 4.5);
     else toz(hx, hy, 6);
   }
   function yaziEkle(metin, renk, x, y, boy, sure) { S.yazilar.push({ t: simdi(), metin, renk, x, y, boy, sure }); if (S.yazilar.length > 8) S.yazilar.shift(); }
   function kivilcim(x, y, n, renk, hiz) {
     for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, h = hiz * (0.4 + Math.random()); S.par.push({ x, y, vx: Math.cos(a) * h, vy: Math.sin(a) * h - 2, omur: 380 + Math.random() * 300, t: simdi(), renk, boy: 4 + (Math.random() * 4 | 0), g: 0.25 }); }
+  }
+  // Efektler: şok halkası, konfeti, seri ateşi (hepsi büyük tuvalde, ayrı DOM yok; hareketi azalt açıksa kapalı)
+  const AZ_HAREKET = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function halka(x, y, renk, r) { if (AZ_HAREKET) return; (S.halka = S.halka || []).push({ x, y, renk, r, t: simdi() }); if (S.halka.length > 6) S.halka.shift(); }
+  function konfeti(n, renkler) {
+    if (AZ_HAREKET) return; const T = simdi();
+    for (let i = 0; i < n; i++) S.par.push({ x: Math.random() * 960, y: -10 - Math.random() * 120, vx: (Math.random() - 0.5) * 2.4, vy: 1.5 + Math.random() * 2.5, omur: 2200 + Math.random() * 1200, t: T, renk: renkler[i % renkler.length], boy: 6 + (Math.random() * 6 | 0), g: 0.03 });
+  }
+  function efektCiz(T) {
+    if (S.halka && S.halka.length) {
+      S.halka = S.halka.filter((h) => T - h.t < 380);
+      c.save();
+      for (const h of S.halka) { const a = (T - h.t) / 380; c.globalAlpha = 0.85 * (1 - a); c.strokeStyle = h.renk; c.lineWidth = 8 * (1 - a) + 1; c.beginPath(); c.arc(h.x, h.y, 10 + h.r * Math.sqrt(a), 0, Math.PI * 2); c.stroke(); }
+      c.restore();
+    }
+    // seri ateşi: kombom 4+ iken elimden kor yükselir
+    if (!AZ_HAREKET && S.faz === 'oyun' && S.kombo[S.ben] >= 4 && Math.random() < 0.35 + 0.08 * Math.min(5, S.kombo[S.ben] - 4)) {
+      const [hx, hy] = elHi(); S.par.push({ x: hx + (Math.random() - 0.5) * 26, y: hy - 6, vx: (Math.random() - 0.5) * 0.8, vy: -1.6 - Math.random() * 1.4, omur: 420 + Math.random() * 260, t: T, renk: Math.random() < 0.5 ? RENK.muk : RENK.sup, boy: 4 + (Math.random() * 3 | 0), g: -0.01 });
+    }
+    // tehlike: masaya yaklaştıysam kenarlar kırmızı nabız atar
+    if (S.faz === 'oyun' && benX() < -BG.direnisEsik) {
+      if (!S.vinyet) { const g = c.createRadialGradient(480, 270, 180, 480, 270, 560); g.addColorStop(0, 'rgba(255,40,70,0)'); g.addColorStop(1, 'rgba(255,40,70,0.55)'); S.vinyet = g; }
+      c.save(); c.globalAlpha = 0.45 + 0.35 * Math.sin(T / 110); c.fillStyle = S.vinyet; c.fillRect(0, 0, 960, 540); c.restore();
+    }
   }
   function toz(x, y, n) {
     for (let i = 0; i < n; i++) { const a = Math.PI + Math.random() * Math.PI; S.par.push({ x: x + (Math.random() - 0.5) * 30, y, vx: Math.cos(a) * 2.2, vy: Math.sin(a) * 1.2, omur: 500 + Math.random() * 300, t: simdi(), renk: '#9a8a76', boy: 6 + (Math.random() * 6 | 0), g: -0.02 }); }
@@ -230,8 +255,9 @@
     S.skor = skor; S.x = kazanan === 0 ? BG.tavan : -BG.tavan; S.v = 0; S.xg = S.x; S.cark = null;
     S.turSonu = { t: T, kazanan };
     sesCarpma(); S.sars = T + 380; S.sarsGuc = 12;
-    const [hx, hy] = elHi(); toz(hx, hy + 30, 26);
+    const [hx, hy] = elHi(); toz(hx, hy + 30, 26); halka(hx, hy + 20, '#ffffff', 150);
     const benim = kazanan === S.ben;
+    if (benim) konfeti(40, [RENK.muk, RENK.iyi, '#ffffff']);
     if (skor[kazanan] < BG.kazan) yaziEkle(benim ? 'TURU ALDIN!' : 'TURU KAYBETTİN', benim ? RENK.muk : RENK.iska, 480, 290, 54, 1500);
   }
 
@@ -396,6 +422,7 @@
     S.faz = 'bitti'; S.cark = null;
     const T = simdi(), kazandim = kazanan === S.ben;
     S.bitis = { t: T, kazanan };
+    if (kazandim) konfeti(140, [RENK.muk, RENK.sup, RENK.iyi, '#ff7a9e', '#b58cff', '#ffffff']);
     if (kazandim) { setTimeout(() => { bip(523, 0.1); setTimeout(() => bip(659, 0.1), 110); setTimeout(() => bip(784, 0.25), 220); }, 300); }
     else setTimeout(() => bip(110, 0.4, 'sawtooth', 0.05, -40), 300);
     yaziEkle(kazandim ? 'KAZANDIN!' : 'KAYBETTİN', kazandim ? RENK.muk : RENK.iska, 480, 290, 64, 2400);
@@ -695,7 +722,7 @@
   }
   function parcacikCiz(T, dt) {
     const f = dt / 16.7;
-    S.par = S.par.filter((p) => T - p.t < p.omur);
+    S.par = S.par.filter((p) => T - p.t < p.omur); if (S.par.length > 420) S.par.splice(0, S.par.length - 420);
     for (const p of S.par) {
       p.x += p.vx * f; p.y += p.vy * f; p.vy += p.g * f;
       c.globalAlpha = 1 - (T - p.t) / p.omur; c.fillStyle = p.renk;
@@ -739,6 +766,7 @@
     c.drawImage(lo, 0, 0, LW * K, LH * K);
     if (S.flas && T - S.flas.t < 140) { c.globalAlpha = 0.22 * (1 - (T - S.flas.t) / 140); c.fillStyle = S.flas.renk; c.fillRect(0, 0, 960, 540); c.globalAlpha = 1; }
     parcacikCiz(T, dt);
+    efektCiz(T);
     c.restore();
     if (S.faz !== 'bitti') carkCiz(T);
     hudCiz(T);
