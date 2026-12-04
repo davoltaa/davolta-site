@@ -154,7 +154,7 @@ export class BilekOda extends DurableObject {
   macBaslat(p) {
     const T = Date.now();
     const m = { id: crypto.randomUUID(), p, x: 0, v: 0, skor: [0, 0], tur: 1, faz: "geri", bas: T + BG.ara, cark: [null, null], ceza: [0, 0], son: [0, 0], kombo: [0, 0], yayin: 0,
-      ist: [{ muk: 0, iyi: 0, iska: 0, enKombo: 0 }, { muk: 0, iyi: 0, iska: 0, enKombo: 0 }] };
+      ist: [{ muk: 0, sup: 0, iyi: 0, iska: 0, enKombo: 0 }, { muk: 0, sup: 0, iyi: 0, iska: 0, enKombo: 0 }] };
     this.maclar.add(m);
     const adlar = [this.oyuncu.get(p[0]).ad, this.oyuncu.get(p[1]).ad];
     p.forEach((ws, i) => {

@@ -8,9 +8,9 @@
 //   vuruşu sunucu cevabını beklemeden gösterebilir.
 export const BG = Object.freeze({
   P0: 1800, Pmin: 950, hizlan: 0.96,   // iğnenin bir tur süresi (ms)
-  iyi: 70, muk: 24,                     // hedef dilim genişlikleri (derece)
+  iyi: 76, sup: 42, muk: 18,            // 3 kademe hedef dilim genişlikleri (derece): iyi ⊃ süper ⊃ mükemmel
   tolerans: 80,                         // geriye dönük gecikme payı (ms)
-  itMuk: 95, itIyi: 55, itIska: 30,     // itki (hıza eklenir)
+  itMuk: 100, itSup: 72, itIyi: 50, itIska: 30,   // itki (hıza eklenir)
   kombo: 0.12, komboMax: 5,             // her seri vuruş itkiyi %12 artırır (en çok 5 seri = %60)
   direnis: 1.3, direnisEsik: 60,        // masaya 60'tan fazla yaklaşan tarafın itkisi ×1.3 (son direniş)
   sonum: 2.5,                           // hız sönümü (1/sn)
@@ -42,8 +42,8 @@ export function yeniCark(onceki, e, tohum) {
   return { a0, P, yon, c, s: r.durum() };
 }
 
-const tekSonuc = (k, e) => { const d = aciFark(igneAci(k, e), k.c); return d <= BG.muk / 2 ? "muk" : d <= BG.iyi / 2 ? "iyi" : "iska"; };
-const DEGER = { iska: 0, iyi: 1, muk: 2 };
+const tekSonuc = (k, e) => { const d = aciFark(igneAci(k, e), k.c); return d <= BG.muk / 2 ? "muk" : d <= BG.sup / 2 ? "sup" : d <= BG.iyi / 2 ? "iyi" : "iska"; };
+const DEGER = { iska: 0, iyi: 1, sup: 2, muk: 3 };
 // Gecikme paylı değerlendirme: [e - tolerans, e] aralığındaki en iyi sonuç
 export function degerlendir(k, e) {
   let en = "iska";
@@ -59,7 +59,7 @@ export function degerlendir(k, e) {
 export function itki(sonuc, kim, kombo, x) {
   const yon = kim === 0 ? 1 : -1;
   if (sonuc === "iska") return -yon * BG.itIska;   // ıska: rakip lehine
-  const taban = sonuc === "muk" ? BG.itMuk : BG.itIyi;
+  const taban = sonuc === "muk" ? BG.itMuk : sonuc === "sup" ? BG.itSup : BG.itIyi;
   const dir = yon * x < -BG.direnisEsik ? BG.direnis : 1;   // benim tarafımdan bakınca masaya yakınsam son direniş
   return yon * taban * (1 + BG.kombo * Math.min(kombo, BG.komboMax)) * dir;
 }

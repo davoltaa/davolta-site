@@ -26,3 +26,5 @@
 .bg-vur { font-size: 22px; padding: 12px 40px; }
 @media (hover: hover) and (pointer: fine) { .bg-vur { display: none; } }
 .sars { animation: bg-sars .25s; }
+#ekSonuc .by-sonuc { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 420px) { #ekSonuc .by-sonuc { grid-template-columns: repeat(2, 1fr); } }

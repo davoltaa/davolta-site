@@ -8,8 +8,8 @@
   'use strict';
   // ================================================================ kurallar (bilek_mantik.js ile aynı)
   const BG = Object.freeze({
-    P0: 1800, Pmin: 950, hizlan: 0.96, iyi: 70, muk: 24, tolerans: 80,
-    itMuk: 95, itIyi: 55, itIska: 30, kombo: 0.12, komboMax: 5, direnis: 1.3, direnisEsik: 60,
+    P0: 1800, Pmin: 950, hizlan: 0.96, iyi: 76, sup: 42, muk: 18, tolerans: 80,
+    itMuk: 100, itSup: 72, itIyi: 50, itIska: 30, kombo: 0.12, komboMax: 5, direnis: 1.3, direnisEsik: 60,
     sonum: 2.5, ceza: 600, minAra: 150, gecikme: 500, bosTur: 2, kazan: 2, ara: 3000, tavan: 100,
   });
   function rng(s) {
@@ -30,8 +30,8 @@
     const c = Math.round(aci360(a0 + yon * (110 + r3 * 190)));
     return { a0, P, yon, c, s: r.durum() };
   }
-  const tekSonuc = (k, e) => { const d = aciFark(igneAci(k, e), k.c); return d <= BG.muk / 2 ? 'muk' : d <= BG.iyi / 2 ? 'iyi' : 'iska'; };
-  const DEGER = { iska: 0, iyi: 1, muk: 2 };
+  const tekSonuc = (k, e) => { const d = aciFark(igneAci(k, e), k.c); return d <= BG.muk / 2 ? 'muk' : d <= BG.sup / 2 ? 'sup' : d <= BG.iyi / 2 ? 'iyi' : 'iska'; };
+  const DEGER = { iska: 0, iyi: 1, sup: 2, muk: 3 };
   function degerlendir(k, e) {
     let en = 'iska';
     for (let d = 0; d <= BG.tolerans; d += 10) {
@@ -44,7 +44,7 @@
   function itki(sonuc, kim, kombo, x) {
     const yon = kim === 0 ? 1 : -1;
     if (sonuc === 'iska') return -yon * BG.itIska;
-    const taban = sonuc === 'muk' ? BG.itMuk : BG.itIyi;
+    const taban = sonuc === 'muk' ? BG.itMuk : sonuc === 'sup' ? BG.itSup : BG.itIyi;
     const dir = yon * x < -BG.direnisEsik ? BG.direnis : 1;
     return yon * taban * (1 + BG.kombo * Math.min(kombo, BG.komboMax)) * dir;
   }
@@ -54,12 +54,12 @@
   // ================================================================ ayarlar
   const API = 'https://davolta-giris.davolta.workers.dev', WS = 'wss://davolta-giris.davolta.workers.dev';
   const BOT = {   // tepki aralığı (ms) ve sonuç olasılıkları; karakter = sitedeki hazır şablon
-    kolay: { ad: 'Çırak Bot', sablon: 'Kartopu', ara: [1350, 1850], muk: 0.05, iyi: 0.5 },
-    orta: { ad: 'Usta Bot', sablon: 'Punk', ara: [850, 1200], muk: 0.16, iyi: 0.6 },
-    zor: { ad: 'Demir Bilek', sablon: 'Şövalye', ara: [650, 950], muk: 0.26, iyi: 0.6 },
+    kolay: { ad: 'Çırak Bot', sablon: 'Kartopu', ara: [1350, 1850], muk: 0.03, sup: 0.08, iyi: 0.45 },
+    orta: { ad: 'Usta Bot', sablon: 'Punk', ara: [850, 1200], muk: 0.09, sup: 0.17, iyi: 0.48 },
+    zor: { ad: 'Demir Bilek', sablon: 'Şövalye', ara: [650, 950], muk: 0.15, sup: 0.23, iyi: 0.44 },
   };
-  const RENK = { muk: '#ffc83d', iyi: '#36e5d3', iska: '#ff4a7d', yazi: '#e9f1ff', soluk: '#8c97c4' };
-  const AD = { muk: 'MÜKEMMEL!', iyi: 'İYİ', iska: 'ISKA' };
+  const RENK = { muk: '#ffe25a', sup: '#ff8a2a', iyi: '#36e5d3', iska: '#ff4a7d', yazi: '#e9f1ff', soluk: '#8c97c4' };
+  const AD = { muk: 'MÜKEMMEL!', sup: 'SÜPER!', iyi: 'İYİ', iska: 'ISKA' };
   const FONT = "'Pixelify Sans', ui-monospace, monospace";
   const $ = (id) => document.getElementById(id);
   const G = () => window.DV_GIRIS, ben_ = () => (G() && G().me()) || null;
@@ -68,7 +68,7 @@
   const dokunmatik = matchMedia('(hover: none), (pointer: coarse)').matches;
 
   // ================================================================ durum
-  const yeniIst = () => [{ muk: 0, iyi: 0, iska: 0, enKombo: 0 }, { muk: 0, iyi: 0, iska: 0, enKombo: 0 }];
+  const yeniIst = () => [{ muk: 0, sup: 0, iyi: 0, iska: 0, enKombo: 0 }, { muk: 0, sup: 0, iyi: 0, iska: 0, enKombo: 0 }];
   const S = {
     mod: null, zor: 'orta', ben: 0, adlar: ['Sen', 'Bot'], gor: [null, null],
     x: 0, v: 0, xg: 0, skor: [0, 0], tur: 1, faz: 'menu', bas: 0, turSonu: null,
@@ -91,6 +91,7 @@
     } catch (e) {}
   }
   const sesVurus = (s) => s === 'muk' ? (bip(180, 0.12, 'triangle', 0.09, -90), bip(990, 0.06, 'square', 0.04), setTimeout(() => bip(1480, 0.09, 'square', 0.035), 55))
+    : s === 'sup' ? (bip(165, 0.11, 'triangle', 0.08, -75), bip(880, 0.07, 'square', 0.035))
     : s === 'iyi' ? (bip(150, 0.1, 'triangle', 0.07, -60), bip(740, 0.06, 'square', 0.03)) : bip(120, 0.2, 'sawtooth', 0.05, -50);
   const sesCarpma = () => { bip(90, 0.35, 'triangle', 0.12, -55); bip(60, 0.4, 'sawtooth', 0.05, -25); };
 
@@ -195,20 +196,22 @@
   // Bir vuruşun görüntüsü (sonuç zaten belli): yazı, ses, kıvılcım, darbe
   function vurusGoster(kim, sonuc, bos, kombo) {
     const T = simdi(), benim = kim === S.ben;
-    S.darbe.push({ t: T, yon: (kim === S.ben ? 1 : -1) * (sonuc === 'iska' ? -0.5 : sonuc === 'muk' ? 1.4 : 1) });
+    S.darbe.push({ t: T, yon: (kim === S.ben ? 1 : -1) * (sonuc === 'iska' ? -0.5 : sonuc === 'muk' ? 1.4 : sonuc === 'sup' ? 1.2 : 1) });
     const [hx, hy] = elHi();
     if (benim) {
       sesVurus(sonuc);
-      yaziEkle(bos ? 'GEÇ KALDIN' : AD[sonuc], RENK[sonuc], 480, 292, sonuc === 'muk' ? 46 : 38, 650);
+      yaziEkle(bos ? 'GEÇ KALDIN' : AD[sonuc], RENK[sonuc], 480, 292, sonuc === 'muk' ? 48 : sonuc === 'sup' ? 42 : 36, 650);
       if (sonuc === 'muk') { S.sars = T + 200; S.sarsGuc = 7; S.flas = { t: T, renk: RENK.muk }; }
+      else if (sonuc === 'sup') { S.sars = T + 140; S.sarsGuc = 4; }
       if (sonuc === 'iska') { S.sars = T + 160; S.sarsGuc = 4; }
       if (sonuc !== 'iska') S.komboPat = T;
     } else {
       if (sonuc === 'muk') { bip(200, 0.1, 'triangle', 0.06, -80); S.sars = T + 120; S.sarsGuc = 3; }
+      else if (sonuc === 'sup') bip(185, 0.09, 'triangle', 0.05, -60);
       else if (sonuc === 'iyi') bip(170, 0.08, 'triangle', 0.045, -50);
       yaziEkle(sonuc === 'iska' ? 'ıska' : AD[sonuc], sonuc === 'iska' ? RENK.soluk : RENK.iska, 740, 236, 24, 600);
     }
-    if (sonuc !== 'iska') kivilcim(hx, hy, sonuc === 'muk' ? 22 : 10, sonuc === 'muk' ? RENK.muk : TARAF(kim), sonuc === 'muk' ? 7 : 4.5);
+    if (sonuc !== 'iska') kivilcim(hx, hy, sonuc === 'muk' ? 22 : sonuc === 'sup' ? 15 : 9, sonuc === 'muk' ? RENK.muk : sonuc === 'sup' ? RENK.sup : TARAF(kim), sonuc === 'muk' ? 7 : sonuc === 'sup' ? 5.5 : 4.5);
     else toz(hx, hy, 6);
   }
   function yaziEkle(metin, renk, x, y, boy, sure) { S.yazilar.push({ t: simdi(), metin, renk, x, y, boy, sure }); if (S.yazilar.length > 8) S.yazilar.shift(); }
@@ -254,6 +257,7 @@
     if (sonuc === 'iska') S.ceza = T + BG.ceza;
     const yeni = { ...yeniCark(S.cark, e), t0: sonuc === 'iska' ? T + BG.ceza : T };
     if (S.mod === 'online') { S.tahmin.push(yeni); S.bekleyen.push({ dv, t: T }); }
+    if (!bos) S.iz = { t: T, aci: igneAci(S.cark, e), c: S.cark.c, sonuc };   // çarkta basılan yerin gölgesi
     S.cark = yeni; S.vurusSay++;
     vurusGoster(kim, sonuc, bos, S.kombo[kim]);
     if (S.mod === 'bot') turKontrolBot(T);
@@ -274,7 +278,7 @@
   function botTik(T) {
     if (T < S.bot.sonraki || T < S.bot.ceza) return;
     const b = BOT[S.zor], r = Math.random(), botX = -S.x;   // bot kendi tarafından
-    const s = r < b.muk ? 'muk' : r < b.muk + b.iyi ? 'iyi' : 'iska';
+    const s = r < b.muk ? 'muk' : r < b.muk + b.sup ? 'sup' : r < b.muk + b.sup + b.iyi ? 'iyi' : 'iska';
     S.bot.sonraki = T + rast(b.ara) * (botX < -50 ? 0.88 : 1);   // köşeye sıkışınca biraz hızlanır
     if (s === 'iska') S.bot.ceza = T + BG.ceza;
     S.v += itki(s, 1, S.kombo[1], S.x);
@@ -394,7 +398,7 @@
       $('snBaslik').textContent = kazandim ? '💪 Kazandın!' : 'Kaybettin';
       $('snAlt').textContent = (sebep === 'kacti' ? (kazandim ? 'Rakip kaçtı. ' : '') : sebep === 'pes' ? (kazandim ? 'Rakip pes etti. ' : 'Pes ettin. ') : '') +
         S.adlar[S.ben] + ' ' + S.skor[S.ben] + ' – ' + S.skor[1 - S.ben] + ' ' + S.adlar[1 - S.ben] + (S.mod === 'online' ? ' · sıralamaya yazıldı' : '');
-      const i = S.ist[S.ben]; $('snMuk').textContent = i.muk; $('snIyi').textContent = i.iyi; $('snIska').textContent = i.iska;
+      const i = S.ist[S.ben]; $('snMuk').textContent = i.muk; $('snSup').textContent = i.sup || 0; $('snIyi').textContent = i.iyi; $('snIska').textContent = i.iska;
       ekran('ekSonuc');
       if (S.mod === 'online') setTimeout(() => siraGoster(true), 800);
     }, sebep === 'skor' ? 2200 : 900);
@@ -558,6 +562,26 @@
   // ---- büyük tuval katmanı
   const rad = (a) => (a - 90) * Math.PI / 180;
   const CK = [480, 150], CR = 86;
+  // Son basışın gölgesi: eski hedef dilimleri soluk, basılan yer sonucun renginde işaret (1,2 sn'de söner)
+  function izCiz(T) {
+    const z = S.iz, IZ = 1200;
+    if (!z || T - z.t > IZ || S.faz !== 'oyun') return;
+    const [cx, cy] = CK, a = 1 - (T - z.t) / IZ;
+    c.save();
+    c.globalAlpha = a * 0.45;
+    for (const [gen, renk, kal] of [[BG.iyi, RENK.iyi, 4], [BG.sup, RENK.sup, 4], [BG.muk, RENK.muk, 4]]) {
+      c.lineWidth = kal; c.strokeStyle = renk; c.beginPath(); c.arc(cx, cy, CR + 17, rad(z.c - gen / 2), rad(z.c + gen / 2)); c.stroke();
+    }
+    const r = rad(z.aci), renk = RENK[z.sonuc] || '#fff';
+    c.globalAlpha = a;
+    c.shadowColor = renk; c.shadowBlur = 16;
+    c.fillStyle = renk; c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 3;
+    c.beginPath(); c.arc(cx + CR * Math.cos(r), cy + CR * Math.sin(r), 11, 0, Math.PI * 2); c.fill(); c.stroke();
+    // dışarıdan içeri bakan ok: "buraya bastın"
+    const ux = Math.cos(r), uy = Math.sin(r), px = -uy, py = ux, d0 = CR + 34, d1 = CR + 20;
+    c.beginPath(); c.moveTo(cx + ux * d1, cy + uy * d1); c.lineTo(cx + ux * d0 + px * 8, cy + uy * d0 + py * 8); c.lineTo(cx + ux * d0 - px * 8, cy + uy * d0 - py * 8); c.closePath(); c.fill();
+    c.restore();
+  }
   function carkCiz(T) {
     const [cx, cy] = CK, k = S.cark, cezali = T < S.ceza;
     const aktif = S.faz === 'oyun' && k;
@@ -574,8 +598,11 @@
       c.shadowColor = RENK.iyi; c.shadowBlur = yakin ? 22 : 0;
       c.lineWidth = 16; c.strokeStyle = cezali ? '#555c78' : RENK.iyi;
       c.beginPath(); c.arc(cx, cy, CR, rad(k.c - BG.iyi / 2), rad(k.c + BG.iyi / 2)); c.stroke();
+      c.shadowColor = RENK.sup; c.shadowBlur = yakin ? 20 : 0;
+      c.lineWidth = 19; c.strokeStyle = cezali ? '#686e88' : RENK.sup;
+      c.beginPath(); c.arc(cx, cy, CR, rad(k.c - BG.sup / 2), rad(k.c + BG.sup / 2)); c.stroke();
       c.shadowColor = RENK.muk; c.shadowBlur = yakin ? 26 : 8;
-      c.lineWidth = 22; c.strokeStyle = cezali ? '#7a7f96' : RENK.muk;
+      c.lineWidth = 23; c.strokeStyle = cezali ? '#7a7f96' : RENK.muk;
       c.beginPath(); c.arc(cx, cy, CR, rad(k.c - BG.muk / 2), rad(k.c + BG.muk / 2)); c.stroke();
       c.shadowBlur = 0;
       // kuyruklu yıldız iğne
@@ -593,6 +620,7 @@
         c.beginPath(); c.moveTo(cx + 20 * Math.cos(ar), cy + 20 * Math.sin(ar)); c.lineTo(cx + (CR - 12) * Math.cos(ar), cy + (CR - 12) * Math.sin(ar)); c.stroke();
       }
     }
+    izCiz(T);
     // orta: seri / bekle
     c.textAlign = 'center'; c.textBaseline = 'middle';
     if (cezali && aktif) { c.fillStyle = RENK.iska; c.font = '700 26px ' + FONT; c.fillText('BEKLE', cx, cy); }
