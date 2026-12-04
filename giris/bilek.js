@@ -1,26 +1,27 @@
 // Bilek Güreşi: online 1'e 1 (Durable Object "BilekOda", tek oda "lobi"). Bota karşı mod tamamen istemcide (js/bilek.js).
 //
-// Mekanik (istemcideki ile aynı, BG sabitleri):
-//   Her oyuncunun kendi çarkı var: iğne dönüyor, çarkta bir hedef dilim var (geniş "iyi", ortasında dar "mükemmel").
-//   Vurunca: mükemmel → kolu kendi tarafına çok iter, iyi → az iter, ıska → rakip kendiliğinden iter + kısa ceza.
-//   Her vuruştan sonra yeni hedef gelir, iğne hızlanır ve yön değiştirebilir. İğne 2 tur boşa dönerse ıska sayılır.
-//   Kol +100'e (oyuncu 0) ya da -100'e (oyuncu 1) gelince tur biter. 3 turun 2'sini alan kazanır.
+// Mekanik (bilek_mantik.js, istemcide aynı sayılar):
+//   Her oyuncunun kendi çarkı var; iğne hedef dilime gelince vurulur (geriye dönük gecikme payıyla).
+//   Vuruş kolun HIZINA itki ekler (mükemmel > iyi; seri vuruş = kombo, masaya yakın olana son direniş), hız sönümlenir.
+//   Iska → rakip lehine itki + kısa bekleme. Kol +100 (oyuncu 0) ya da -100'e (oyuncu 1) gelince tur biter. 3 turun 2'si.
 //
-// Hile önlemi: çarkı ve zamanı sunucu tutar. İstemci "vur" derken iğnenin kaç ms döndüğünü (e) söyler;
-//   sunucu bunu gerçek geçen süreyle sınırlar (gecikme payı BG.gecikme kadar geriye, ileriye hiç), açıyı kendisi hesaplar.
+// Hile önlemi: fizik, çark ve zaman sunucuda. İstemci "vur" derken iğnenin kaç ms döndüğünü (e) söyler; sunucu bunu
+//   gerçek geçen süreyle sınırlar (BG.gecikme kadar geriye, ileriye hiç) ve sonucu kendisi hesaplar.
+//   Çarklar tohumlu üretilir (cark.s): istemci sonraki çarkı aynı hesaplar, vuruşu beklemeden gösterir; sunucu doğrusunu yollar.
 //
 // Uç noktalar (worker.js):
 //   POST /bilek/bilet  (Kick girişi) → {bilet}  60 sn geçerli, sadece WebSocket'e bağlanmak için (oturum belgesi URL'ye yazılmasın)
 //   GET  /bilek/ws?b=bilet (WebSocket, sadece sitemizden) → BilekOda
 //   GET  /bilek/sira   → en çok galibiyet alan 50 kişi (15 sn önbellek)
 import { DurableObject } from "cloudflare:workers";
-
-import { BG, igneAci, yeniCark, degerlendir, itme, sureSinirla } from "./bilek_mantik.js";
+import { BG, yeniCark, degerlendir, itki, yeniKombo, adim, sureSinirla } from "./bilek_mantik.js";
 export { BG };
 
 const json = (d, cors, s = 200, cache = "no-store") => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": cache, ...cors } });
 const ONB = "https://cache.davolta/bilek-sira";
 const KOD_HARF = "ABCDEFGHJKLMNPRSTUVYZ23456789";
+const TIK = 50, YAYIN = 100;   // fizik adımı ve durum yayını (ms)
+const tohum = () => crypto.getRandomValues(new Uint32Array(1))[0];
 
 export async function bilekHttp(req, env, url, { verify, cors, okOrigin, imzala, imzaCoz }) {
   const c = cors(req), p = url.pathname;
@@ -61,7 +62,7 @@ export class BilekOda extends DurableObject {
     this.kuyruk = [];
     this.odalar = new Map();   // kod → ws
     this.maclar = new Set();
-    this.saat = null;
+    this.saat = null; this.sonTik = 0;
   }
 
   async fetch(req) {
@@ -84,14 +85,19 @@ export class BilekOda extends DurableObject {
 
   saatKur() {
     if (this.saat) return;
-    this.saat = setInterval(() => { try { this.tik(); } catch (e) {} }, 200);
+    this.sonTik = Date.now();
+    this.saat = setInterval(() => { try { this.tik(); } catch (e) {} }, TIK);
   }
 
   tik() {
-    const T = Date.now();
-    for (const m of [...this.maclar]) this.macTik(m, T);
-    // boşta bekleyen bağlantıyı 3 dk sonra kapat (oda uyusun)
-    for (const [ws, o] of this.oyuncu) if (o.durum !== "mac" && T - o.son > 180000) { try { ws.close(4000, "bosta"); } catch (e) {} this.ayril(ws); }
+    const T = Date.now(), dt = Math.min(0.2, (T - this.sonTik) / 1000);
+    this.sonTik = T;
+    for (const m of [...this.maclar]) this.macTik(m, T, dt);
+    // boşta bekleyen bağlantıyı 3 dk sonra kapat (oda uyusun); kontrolü saniyede bir yeter
+    if (T - (this.bosKontrol || 0) > 1000) {
+      this.bosKontrol = T;
+      for (const [ws, o] of this.oyuncu) if (o.durum !== "mac" && T - o.son > 180000) { try { ws.close(4000, "bosta"); } catch (e) {} this.ayril(ws); }
+    }
     if (!this.oyuncu.size && this.saat) { clearInterval(this.saat); this.saat = null; }
   }
 
@@ -147,32 +153,46 @@ export class BilekOda extends DurableObject {
 
   macBaslat(p) {
     const T = Date.now();
-    const m = { id: crypto.randomUUID(), p, kol: 0, skor: [0, 0], tur: 1, faz: "geri", bas: T + BG.ara, cark: [null, null], ceza: [0, 0], son: [0, 0], ist: [{ muk: 0, iyi: 0, iska: 0 }, { muk: 0, iyi: 0, iska: 0 }] };
+    const m = { id: crypto.randomUUID(), p, x: 0, v: 0, skor: [0, 0], tur: 1, faz: "geri", bas: T + BG.ara, cark: [null, null], ceza: [0, 0], son: [0, 0], kombo: [0, 0], yayin: 0,
+      ist: [{ muk: 0, iyi: 0, iska: 0, enKombo: 0 }, { muk: 0, iyi: 0, iska: 0, enKombo: 0 }] };
     this.maclar.add(m);
+    const adlar = [this.oyuncu.get(p[0]).ad, this.oyuncu.get(p[1]).ad];
     p.forEach((ws, i) => {
       const o = this.oyuncu.get(ws); o.durum = "mac"; o.mac = m;
-      const r = this.oyuncu.get(p[1 - i]);
-      this.gonder(ws, { tip: "mac", ben: i, rakip: r.ad, ad: [this.oyuncu.get(p[0]).ad, this.oyuncu.get(p[1]).ad] });
+      this.gonder(ws, { tip: "mac", ben: i, rakip: adlar[1 - i], ad: adlar });
     });
-    this.herkese(m, { tip: "geri", bas: m.bas, tur: m.tur, skor: m.skor, kol: 0 });
+    this.herkese(m, { tip: "geri", bas: m.bas, tur: m.tur, skor: m.skor });
   }
 
-  herkese(m, mesaj) { for (const ws of m.p) this.gonder(ws, mesaj); }
+  herkese(m, mesaj) { const s = JSON.stringify(mesaj); for (const ws of m.p) { try { ws.send(s); } catch (e) {} } }
 
   turBaslat(m, T) {
-    m.faz = "oyun"; m.kol = 0; m.ceza = [0, 0]; m.son = [0, 0];
-    m.cark = [0, 1].map(() => ({ ...yeniCark(null, 0), t0: T }));
+    m.faz = "oyun"; m.x = 0; m.v = 0; m.ceza = [0, 0]; m.son = [0, 0]; m.kombo = [0, 0]; m.yayin = T;
+    m.cark = [0, 1].map(() => ({ ...yeniCark(null, 0, tohum()), t0: T }));
     m.p.forEach((ws, i) => this.gonder(ws, { tip: "basla", T, cark: m.cark[i] }));
   }
 
-  macTik(m, T) {
-    if (m.faz === "geri" && T >= m.bas) return this.turBaslat(m, T);
+  macTik(m, T, dt) {
+    if (m.faz === "geri") { if (T >= m.bas) this.turBaslat(m, T); return; }
     if (m.faz !== "oyun") return;
-    for (let i = 0; i < 2; i++) {
+    [m.x, m.v] = adim(m.x, m.v, dt);
+    if (this.turKontrol(m, T)) return;
+    for (let i = 0; i < 2; i++) {   // iğne boşa dönerse ıska
       const k = m.cark[i];
-      if (k && T - k.t0 > BG.bosTur * k.P && T >= m.ceza[i]) this.sonucUygula(m, i, "iska", T - k.t0, T, true);
-      if (m.faz !== "oyun") return;
+      if (k && T - k.t0 > BG.bosTur * k.P && T >= m.ceza[i]) { this.sonucUygula(m, i, "iska", T - k.t0, T, true); if (m.faz !== "oyun") return; }
     }
+    if (T - m.yayin >= YAYIN) { m.yayin = T; this.herkese(m, { tip: "d", x: +m.x.toFixed(2), v: +m.v.toFixed(2) }); }
+  }
+
+  turKontrol(m, T) {
+    if (Math.abs(m.x) < BG.tavan) return false;
+    const kazanan = m.x > 0 ? 0 : 1;
+    m.x = kazanan === 0 ? BG.tavan : -BG.tavan; m.v = 0;
+    m.skor[kazanan]++;
+    if (m.skor[kazanan] >= BG.kazan) { this.macBitir(m, kazanan, "skor"); return true; }
+    m.tur++; m.faz = "geri"; m.bas = T + BG.ara;
+    this.herkese(m, { tip: "tur", kazanan, skor: m.skor, tur: m.tur, bas: m.bas });
+    return true;
   }
 
   vur(ws, o, e) {
@@ -180,25 +200,22 @@ export class BilekOda extends DurableObject {
     const i = m.p[0] === ws ? 0 : 1, T = Date.now();
     if (T < m.ceza[i] || T - m.son[i] < BG.minAra) return;
     const k = m.cark[i], gercek = T - k.t0;
-    this.sonucUygula(m, i, degerlendir(k, sureSinirla(e, gercek)), sureSinirla(e, gercek), T, false);
+    if (gercek < 0) return;
+    const es = sureSinirla(e, gercek);
+    this.sonucUygula(m, i, degerlendir(k, es), es, T, false);
   }
 
   sonucUygula(m, i, sonuc, e, T, bos) {
     m.son[i] = T;
     m.ist[i][sonuc]++;
-    m.kol = Math.max(-BG.tavan, Math.min(BG.tavan, m.kol + itme(sonuc, i)));
+    m.v += itki(sonuc, i, m.kombo[i], m.x);
+    m.kombo[i] = yeniKombo(sonuc, m.kombo[i]);
+    m.ist[i].enKombo = Math.max(m.ist[i].enKombo, m.kombo[i]);
     if (sonuc === "iska") m.ceza[i] = T + BG.ceza;
     const yeni = { ...yeniCark(m.cark[i], e), t0: sonuc === "iska" ? T + BG.ceza : T };
     m.cark[i] = yeni;
-    this.herkese(m, { tip: "vurus", kim: i, sonuc, bos, kol: m.kol });
-    this.gonder(m.p[i], { tip: "cark", cark: yeni });
-    if (Math.abs(m.kol) >= BG.tavan) {
-      const kazanan = m.kol > 0 ? 0 : 1;
-      m.skor[kazanan]++;
-      if (m.skor[kazanan] >= BG.kazan) return this.macBitir(m, kazanan, "skor");
-      m.tur++; m.faz = "geri"; m.bas = T + BG.ara;
-      this.herkese(m, { tip: "tur", kazanan, skor: m.skor, tur: m.tur, bas: m.bas });
-    }
+    this.herkese(m, { tip: "vurus", kim: i, sonuc, bos, kombo: m.kombo[i], x: +m.x.toFixed(2), v: +m.v.toFixed(2) });
+    this.gonder(m.p[i], { tip: "cark", cark: yeni, e: Math.round(e) });
   }
 
   macBitir(m, kazanan, sebep) {
@@ -207,7 +224,6 @@ export class BilekOda extends DurableObject {
     const kim = m.p.map((ws) => this.oyuncu.get(ws));
     this.herkese(m, { tip: "bitti", kazanan, skor: m.skor, sebep, ist: m.ist });
     for (const o of kim) if (o) { o.durum = "bos"; o.mac = null; o.son = Date.now(); }
-    // sonucu yaz (bağlantı koptuysa da: kaçan kaybeder)
     this.ctx.waitUntil(this.kaydet(m, kazanan, kim).catch(() => {}));
   }
 
@@ -230,8 +246,7 @@ export class BilekOda extends DurableObject {
     const m = o.mac;
     this.oyuncu.delete(ws);
     if (m && m.faz !== "bitti") {
-      // kaçan kaybeder; kayıt için kimliğini sakla (soket haritadan silindi)
-      const i = m.p[0] === ws ? 0 : 1;
+      const i = m.p[0] === ws ? 0 : 1;   // kaçan kaybeder; kayıt için kimliğini sakla (soket haritadan silindi)
       m.kayit = m.kayit || [];
       m.kayit[i] = o;
       this.macBitir(m, 1 - i, "kacti");

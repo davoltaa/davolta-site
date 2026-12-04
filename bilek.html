@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="giris.css">
 <link rel="stylesheet" href="yayin-odasi/site.css">
 <link rel="stylesheet" href="css/bayrak.css?v=2">
-<link rel="stylesheet" href="css/bilek.css?v=1">
+<link rel="stylesheet" href="css/bilek.css?v=2">
 </head>
 <body>
 <header class="ka-top">
@@ -31,7 +31,7 @@
   <!-- Menü -->
   <section class="by-kart" id="ekMenu">
     <h1>Bilek Güreşi</h1>
-    <p class="by-alt">Çarktaki iğne dönüyor. Hedefe gelince <b>boşluk</b>a bas ya da çarka dokun. Tam ortası (sarı) rakibi en çok iter, ıskalarsan rakip iter. 3 turun 2'sini alan kazanır.</p>
+    <p class="by-alt">Çarktaki iğne dönüyor. Hedefe gelince <b>SPACE</b>e bas ya da ekranın herhangi bir yerine dokun: nereye bastığın değil, <b>ne zaman</b> bastığın önemli. Sarı orta en güçlü iter, art arda isabet seri yapar, ıskalarsan rakip iter. 3 turun 2'sini alan kazanır. Sitede karakterin varsa masaya o oturur.</p>
 
     <span class="by-etiket">Bota karşı</span>
     <div class="by-grup" id="grBot">
@@ -66,21 +66,11 @@
 
   <!-- Oyun -->
   <section class="by-kart bg-oyun" id="ekOyun" hidden>
-    <div class="bg-isimler">
-      <div class="bg-ben"><b id="adBen">Sen</b><span class="bg-tur" id="turBen"></span></div>
-      <div class="bg-turno" id="turNo">1. tur</div>
-      <div class="bg-rakip"><span class="bg-tur" id="turRakip"></span><b id="adRakip">Bot</b></div>
-    </div>
-    <canvas id="sahne" width="320" height="150" aria-label="Bilek güreşi masası"></canvas>
-    <div class="bg-kolbar" aria-hidden="true"><i id="kolIsaret"></i></div>
-    <div class="bg-alt">
-      <canvas id="cark" width="240" height="240" aria-label="Zamanlama çarkı: hedefe gelince boşluk ya da dokun"></canvas>
-      <div class="bg-yazi" id="vurusYazi" aria-live="polite"></div>
-    </div>
+    <canvas id="sahne" width="960" height="540" aria-label="Bilek güreşi: çarktaki iğne hedefe gelince boşluk tuşuna bas ya da ekrana dokun"></canvas>
     <div class="bg-alt-btn">
-      <button type="button" class="by-btn bg-vur" id="bVur">VUR! <small>(boşluk)</small></button>
-      <button type="button" class="by-link" id="bPes">Pes et</button>
-      <button type="button" class="by-link" id="bSes" aria-pressed="true">🔊 Ses</button>
+      <button type="button" class="by-btn bg-vur" id="bVur" tabindex="-1">VUR!</button>
+      <button type="button" class="by-link" id="bPes" tabindex="-1">Pes et</button>
+      <button type="button" class="by-link" id="bSes" tabindex="-1" aria-pressed="true">🔊 Ses</button>
     </div>
   </section>
 
@@ -107,6 +97,7 @@
 </main>
 <p class="by-dip"><a href="bayrak.html">🚩 Bayrak Bilmece</a> · Davolta topluluğu için yapıldı 💜</p>
 <script src="giris.js"></script>
-<script src="js/bilek.js?v=1"></script>
+<script src="yayin-odasi/karakter.js"></script>
+<script src="js/bilek.js?v=2"></script>
 </body>
 </html>
