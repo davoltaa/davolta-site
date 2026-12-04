@@ -48,3 +48,12 @@ class_name = "KampOda"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["KampOda"]
+
+# Bilek güreşi online odası (giris/bilek.js): tek "lobi" nesnesi, eşleşme + maçlar
+[[durable_objects.bindings]]
+name = "BILEK_ODA"
+class_name = "BilekOda"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["BilekOda"]

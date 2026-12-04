@@ -13,7 +13,8 @@ import { odulHttp, tokSakla } from "./odul.js";
 import { ziyaret, ziyaretTemizle } from "./ziyaret.js";
 import { KampOda, kampOdaHttp } from "./kamp_oda.js";
 import { bayrak } from "./bayrak.js";
-export { KampOda };   // Durable Object sınıfı (wrangler.toml: KAMP_ODA)
+import { BilekOda, bilekHttp } from "./bilek.js";
+export { KampOda, BilekOda };   // Durable Object sınıfı (wrangler.toml: KAMP_ODA)
 // davoltamedia.com — "Kick ile giriş" arka ucu (Cloudflare Worker)
 //
 // Akış: site -> /login -> Kick (id.kick.com, sadece user:read) -> /callback
@@ -140,6 +141,11 @@ async function handle(req, env, ctx) {
       if (!okOrigin(req.headers.get("Origin"))) return new Response("izin yok", { status: 403 });
       if (!(await izin(env, "RL_YAZ", "ws:" + ip(req)))) return new Response("yavaş", { status: 429 });
       return kampOdaHttp(req, env);
+    }
+    // Bilek güreşi WebSocket'i (online 1'e 1): sadece sitemizden, IP başına dakikada 20 bağlantı
+    if (url.pathname === "/bilek/ws") {
+      if (!(await izin(env, "RL_YAZ", "ws:" + ip(req)))) return new Response("yavaş", { status: 429 });
+      return bilekHttp(req, env, url, { ...helpers, imzala: (o) => sign(o, env.SESSION_SECRET + ":bilek"), imzaCoz: (t) => verify(t, env.SESSION_SECRET + ":bilek") });
     }
     // Ziyaret sayacı: kendi sınırı var (ayrı anahtar), kullanıcının yazma hakkını yemesin diye genel sınırdan önce
     if (url.pathname === "/z" || url.pathname === "/z/durum") return ziyaret(req, env, url, { ...helpers, izin, ip });
@@ -273,6 +279,8 @@ async function handle(req, env, ctx) {
     if (url.pathname === "/soru" || url.pathname.startsWith("/soru/")) return soru(req, env, url, helpers);
     // Bayrak Bilmece sıralaması (sunucu puanlar; coin ödülü yok)
     if (url.pathname.startsWith("/bayrak/")) return bayrak(req, env, url, { ...helpers, imzala: (o) => sign(o, env.SESSION_SECRET), imzaCoz: (t) => verify(t, env.SESSION_SECRET) });
+    // Bilek güreşi: bilet (giriş) ve sıralama. Bilet ayrı anahtarla imzalanır, oturum belgesi yerine geçemez.
+    if (url.pathname.startsWith("/bilek/")) return bilekHttp(req, env, url, { ...helpers, imzala: (o) => sign(o, env.SESSION_SECRET + ":bilek"), imzaCoz: (t) => verify(t, env.SESSION_SECRET + ":bilek") });
     if (["/nabiz", "/aktifler", "/saat", "/ayril"].includes(url.pathname)) return aktif(req, env, url, { ...helpers, canliDurum });
 
     // 10) Yayın Odası karakterleri

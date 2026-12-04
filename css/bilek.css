@@ -1,0 +1,43 @@
+/* Bilek Güreşi — bayrak.css'in kart/düğme stillerini kullanır, burada yalnız oyuna özgü olanlar */
+.bg-ana { max-width: 720px; }
+.bg-ust-bosluk { margin-top: 22px; }
+.bg-orta { text-align: center; }
+.bg-online { background: var(--gece2); border: 2px solid var(--cizgi); border-radius: 12px; padding: 14px; }
+.bg-online-btn { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bg-online-btn .by-btn { font-size: 15px; padding: 11px 10px; }
+.bg-katil { display: flex; gap: 8px; margin-top: 10px; }
+.bg-katil input { flex: 0 0 120px; background: var(--panel2); border: 2px solid var(--cizgi); border-radius: 10px; color: var(--yazi); font: 700 20px var(--piksel); letter-spacing: .25em; text-align: center; text-transform: uppercase; padding: 8px; }
+.bg-katil input:focus-visible { outline: 3px solid var(--altin); }
+.bg-katil .by-btn { flex: 1; font-size: 15px; }
+.bg-giris { margin-bottom: 10px; color: var(--soluk); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.bg-giris:empty { display: none; }
+.bg-giris button { background: #53fc18; color: #0b1d00; border: 0; border-radius: 8px; padding: 7px 12px; font: 700 14px var(--piksel); cursor: pointer; }
+.bg-not { color: var(--soluk); font-size: 13px; margin: 10px 0 0; }
+.bg-not:empty { display: none; }
+.bg-online.kapali .bg-online-btn, .bg-online.kapali .bg-katil { opacity: .45; pointer-events: none; }
+
+.bg-kod { font: 700 64px var(--piksel); letter-spacing: .2em; color: var(--altin); text-shadow: 4px 4px 0 #5a3a00; margin: 10px 0; }
+
+.bg-oyun { padding: 16px; }
+.bg-isimler { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; font-family: var(--piksel); }
+.bg-isimler b { font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bg-ben { color: var(--neon); display: flex; gap: 8px; align-items: center; min-width: 0; }
+.bg-rakip { color: var(--pembe); display: flex; gap: 8px; align-items: center; justify-content: flex-end; min-width: 0; }
+.bg-turno { color: var(--soluk); font-size: 14px; }
+.bg-tur { letter-spacing: 2px; font-size: 16px; }
+#sahne { display: block; width: 100%; aspect-ratio: 320 / 150; image-rendering: pixelated; image-rendering: crisp-edges; border-radius: 10px; margin-top: 8px; background: #0c1020; }
+.bg-kolbar { position: relative; height: 12px; margin: 10px 0 4px; border-radius: 6px; background: linear-gradient(90deg, var(--pembe) 0%, #3a2440 48%, #3a2440 52%, var(--neon) 100%); opacity: .9; }
+.bg-kolbar i { position: absolute; top: -5px; width: 6px; height: 22px; margin-left: -3px; background: #fff; border-radius: 3px; left: 50%; box-shadow: 0 0 8px #fff; transition: left .12s ease-out; }
+.bg-alt { position: relative; display: flex; justify-content: center; margin-top: 6px; }
+#cark { width: 240px; height: 240px; max-width: 70vw; max-height: 70vw; cursor: pointer; touch-action: manipulation; }
+.bg-yazi { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font: 700 22px var(--piksel); pointer-events: none; text-shadow: 2px 2px 0 #000; white-space: nowrap; }
+.bg-yazi.muk { color: var(--altin); animation: bg-pat .35s ease-out; }
+.bg-yazi.iyi { color: var(--neon); animation: bg-pat .3s ease-out; }
+.bg-yazi.iska { color: var(--pembe); animation: bg-sars .3s; }
+@keyframes bg-pat { from { transform: translate(-50%, -50%) scale(1.6); } to { transform: translate(-50%, -50%) scale(1); } }
+@keyframes bg-sars { 0%, 100% { margin-left: 0; } 25% { margin-left: -6px; } 75% { margin-left: 6px; } }
+.bg-alt-btn { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 8px; flex-wrap: wrap; }
+.bg-vur { font-size: 22px; padding: 12px 40px; }
+.bg-vur small { font-size: 12px; opacity: .7; }
+@media (hover: hover) and (pointer: fine) { .bg-vur { display: none; } }
+.sars { animation: bg-sars .25s; }

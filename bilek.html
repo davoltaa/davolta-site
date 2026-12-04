@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilek Güreşi · Davolta</title>
+<meta name="description" content="Online bilek güreşi: çarkı tam zamanında durdur, rakibin bileğini masaya yapıştır. Bota karşı ya da Kick ile giriş yapıp online 1'e 1.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev wss://davolta-giris.davolta.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://davoltamedia.com/bilek">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#0a0d1a">
+<meta property="og:title" content="Bilek Güreşi · Davolta">
+<meta property="og:description" content="Online bilek güreşi. Çarkı tam zamanında durdur, rakibi masaya yapıştır.">
+<meta property="og:image" content="https://davoltamedia.com/og.jpg">
+<link rel="stylesheet" href="yayin-odasi/tema.css">
+<link rel="stylesheet" href="giris.css">
+<link rel="stylesheet" href="yayin-odasi/site.css">
+<link rel="stylesheet" href="css/bayrak.css?v=2">
+<link rel="stylesheet" href="css/bilek.css?v=1">
+</head>
+<body>
+<header class="ka-top">
+  <a href="index.html" class="ka-logo" aria-label="Davolta ana sayfa">DAV<span>O</span>LTA</a>
+  <div class="ka-baslik"><b>💪 BİLEK GÜREŞİ</b><span>// masaya yapıştır</span></div>
+  <nav class="ka-nav"><a class="by-geri" href="index.html">← Ana sayfa</a><button type="button" class="kg-btn" id="kgBtn"><span class="kg-k">K</span><span class="kg-tx">Kick ile giriş</span></button></nav>
+  <div class="kg-pan" id="kgPan" hidden></div>
+</header>
+
+<main class="by-ana bg-ana">
+  <!-- Menü -->
+  <section class="by-kart" id="ekMenu">
+    <h1>Bilek Güreşi</h1>
+    <p class="by-alt">Çarktaki iğne dönüyor. Hedefe gelince <b>boşluk</b>a bas ya da çarka dokun. Tam ortası (sarı) rakibi en çok iter, ıskalarsan rakip iter. 3 turun 2'sini alan kazanır.</p>
+
+    <span class="by-etiket">Bota karşı</span>
+    <div class="by-grup" id="grBot">
+      <button type="button" data-z="kolay"><b>🙂 Kolay</b><small>ısınma turu</small></button>
+      <button type="button" data-z="orta"><b>😤 Orta</b><small>kolu sağlam</small></button>
+      <button type="button" data-z="zor"><b>🦾 Zor</b><small>bilek kıran</small></button>
+    </div>
+
+    <span class="by-etiket bg-ust-bosluk">Online 1'e 1</span>
+    <div class="bg-online" id="onlineKutu">
+      <div class="bg-giris" id="girisNot"></div>
+      <div class="bg-online-btn">
+        <button type="button" class="by-btn" id="bAra">🎲 Rastgele rakip bul</button>
+        <button type="button" class="by-btn by-ikincil" id="bOdaKur">🔑 Oda kur (yayında kodu söyle)</button>
+      </div>
+      <form class="bg-katil" id="fKatil" autocomplete="off">
+        <input id="kodGir" maxlength="4" placeholder="KOD" aria-label="Oda kodu" spellcheck="false">
+        <button type="submit" class="by-btn by-ikincil">Koda katıl</button>
+      </form>
+      <p class="bg-not" id="cevrimNot"></p>
+    </div>
+    <p class="bg-not">Online galibiyetler sıralamaya yazılır. Bota karşı maçlar sayılmaz.</p>
+  </section>
+
+  <!-- Bekleme -->
+  <section class="by-kart bg-orta" id="ekBekle" hidden>
+    <h2 id="bekleBaslik">Rakip aranıyor…</h2>
+    <div class="bg-kod" id="bekleKod" hidden></div>
+    <p class="by-alt" id="bekleYazi"></p>
+    <button type="button" class="by-btn by-ikincil" id="bIptal">Vazgeç</button>
+  </section>
+
+  <!-- Oyun -->
+  <section class="by-kart bg-oyun" id="ekOyun" hidden>
+    <div class="bg-isimler">
+      <div class="bg-ben"><b id="adBen">Sen</b><span class="bg-tur" id="turBen"></span></div>
+      <div class="bg-turno" id="turNo">1. tur</div>
+      <div class="bg-rakip"><span class="bg-tur" id="turRakip"></span><b id="adRakip">Bot</b></div>
+    </div>
+    <canvas id="sahne" width="320" height="150" aria-label="Bilek güreşi masası"></canvas>
+    <div class="bg-kolbar" aria-hidden="true"><i id="kolIsaret"></i></div>
+    <div class="bg-alt">
+      <canvas id="cark" width="240" height="240" aria-label="Zamanlama çarkı: hedefe gelince boşluk ya da dokun"></canvas>
+      <div class="bg-yazi" id="vurusYazi" aria-live="polite"></div>
+    </div>
+    <div class="bg-alt-btn">
+      <button type="button" class="by-btn bg-vur" id="bVur">VUR! <small>(boşluk)</small></button>
+      <button type="button" class="by-link" id="bPes">Pes et</button>
+      <button type="button" class="by-link" id="bSes" aria-pressed="true">🔊 Ses</button>
+    </div>
+  </section>
+
+  <!-- Sonuç -->
+  <section class="by-kart bg-orta" id="ekSonuc" hidden>
+    <h2 id="snBaslik">Kazandın!</h2>
+    <p class="by-alt" id="snAlt"></p>
+    <div class="by-sonuc">
+      <div><b id="snMuk">0</b><span>mükemmel</span></div>
+      <div><b id="snIyi">0</b><span>iyi</span></div>
+      <div><b id="snIska">0</b><span>ıska</span></div>
+    </div>
+    <div class="by-dugmeler">
+      <button type="button" class="by-btn" id="bTekrar">Tekrar ↻</button>
+      <button type="button" class="by-btn by-ikincil" id="bMenu">Menü</button>
+    </div>
+  </section>
+
+  <!-- Sıralama -->
+  <section class="by-kart by-sira-kart" id="siraKart">
+    <div class="by-sira-ust"><h2>🏆 En güçlü bilekler</h2><span id="siraKisi"></span></div>
+    <ol class="by-sira" id="siraListe"></ol>
+  </section>
+</main>
+<p class="by-dip"><a href="bayrak.html">🚩 Bayrak Bilmece</a> · Davolta topluluğu için yapıldı 💜</p>
+<script src="giris.js"></script>
+<script src="js/bilek.js?v=1"></script>
+</body>
+</html>
