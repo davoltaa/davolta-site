@@ -109,7 +109,7 @@
       const sonY = 1080 / 2 - yukseklik + 260;   // son "Teşekkürler" ekranın ortasında durur
       if (y > sonY) y -= HIZ * dt;
       else {
-        if (bekle < 6 && bekle + dt >= 6) MUZIK.kapat();   // "Teşekkürler" ekranında son 6 sn: müzik yumuşakça kısılır
+        // Müzik tur sonunda KISILMAZ (kullanıcı isteği 2026-12-05): jenerik baştan dönerken şarkı aynı seviyede devam eder.
         if ((bekle += dt) > 12) { bekle = 0; yukseklik = 0; tur(); }
       }
       akis.style.transform = `translateY(${Math.round(y)}px)`;
@@ -121,7 +121,7 @@
 
   // ------------------------------------------------ müzik. Varsayılan: kendi sentezimiz (telifsiz). ?ses=0 bütün sesi kapatır.
   // ?muzik=klasor | DOSYA_ADI | https://… → kick-oyun müzik klasörü (yalnız bu bilgisayar) ya da doğrudan adres; olmazsa sentez.
-  // Her turun başında yumuşak açılış (3 sn), "Teşekkürler" ekranında yumuşak kapanış (5 sn). Ses düzeyi ?seviye (0..1).
+  // İlk açılışta yumuşak giriş (3 sn), sonra hep aynı seviyede çalar (tur sonunda kısılmaz). Ses düzeyi ?seviye (0..1).
   if (SES) {
     const YEREL = "http://127.0.0.1:8780/muzik/", UZANTI = /\.(mp3|ogg|oga|m4a|aac|wav|opus|flac|webm)$/i;
     const SECIM = String(Q.get("muzik") || "").trim();

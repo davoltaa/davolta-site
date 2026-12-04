@@ -52,14 +52,24 @@ await webhook("channel.followed", { follower: { user_id: 50, username: "Yeni" } 
 await webhook("channel.subscription.gifts", { gifter: { user_id: 2, username: "Bora" }, giftees: [{}, {}, {}] });
 let o = await ist(null, "/yayin-ozet");
 ok(o.mesaj[0].ad === "Ali" && o.mesaj[0].n === 5 && !o.mesaj.some((x) => x.ad === "Botrix"), "en çok mesaj: Ali 5, bot sayılmadı", JSON.stringify(o.mesaj));
-ok(o.izleyen[0].ad === "Ali" && o.izleyen[0].n >= 2, "aktif dakika sayıldı", JSON.stringify(o.izleyen));
+SIMDI += 10 * 60000; o = await ist(null, "/yayin-ozet");
+{ const ali = o.izleyen.find((x) => x.ad === "Ali"), veli = o.izleyen.find((x) => x.ad === "Veli");
+  ok(ali && ali.n >= 11 && ali.n <= 13 && veli && veli.n >= 9 && veli.n <= 11, "izleme: son mesajdan sonra 30 dk içinde 'orada' sayılır (canlı sayaç)", JSON.stringify(o.izleyen)); }
+SIMDI += 5 * 60000; await chat(1, "Ali", "hâlâ buradayım");
+SIMDI += 60 * 60000; o = await ist(null, "/yayin-ozet");
+{ const ali = o.izleyen.find((x) => x.ad === "Ali"), veli = o.izleyen.find((x) => x.ad === "Veli");
+  ok(ali && ali.n >= 46 && ali.n <= 48, "izleme: 30 dk'dan kısa aralık kesintisiz, son mesajdan sonra en çok 30 dk", JSON.stringify(ali));
+  ok(veli && veli.n === 30, "izleme: tek mesaj = 30 dk, aynı dakika iki kez sayılmaz", JSON.stringify(veli)); }
+SIMDI += 30 * 60000; await chat(10, "Veli", "geri geldim"); SIMDI += 10 * 60000; o = await ist(null, "/yayin-ozet");
+{ const veli = o.izleyen.find((x) => x.ad === "Veli"); ok(veli && veli.n >= 39 && veli.n <= 41, "izleme: 30 dk'dan uzun boşluk sayılmaz, yeni aralık açılır", JSON.stringify(veli)); }
+await yayinCron(env, canliDurum);   // yayın sürüyor (son_canli tazelendi)
 ok(o.takipciler.includes("Yeni") && o.hediyeler[0].ad === "Bora" && o.hediyeler[0].n === 3 && o.yayin.canli && o.yayin.zirve === 75, "takipçi, hediye ve yayın bilgisi");
 canli = { live: false }; SIMDI += 120000; await yayinCron(env, canliDurum);
 ok(db.prepare("SELECT bit FROM yayin").get().bit === null, "2 dk kapalı: yayın hâlâ açık (kopma toleransı)");
 SIMDI += 400000; await yayinCron(env, canliDurum);
 ok(db.prepare("SELECT bit FROM yayin").get().bit !== null, "5 dk'dan uzun kapalı: yayın kapandı");
 o = await ist(null, "/yayin-ozet"); ok(o.yayin && !o.yayin.canli && o.mesaj[0].ad === "Ali", "yayın bitince son yayının özeti dönmeye devam ediyor");
-await chat(1, "Ali", "yayın dışı"); ok(db.prepare("SELECT mesaj FROM yayin_kisi WHERE ad_lc='ali'").get().mesaj === 5, "yayın kapalıyken mesaj sayılmaz");
+await chat(1, "Ali", "yayın dışı"); ok(db.prepare("SELECT mesaj FROM yayin_kisi WHERE ad_lc='ali'").get().mesaj === 6, "yayın kapalıyken mesaj sayılmaz");
 canli = { live: true, viewers: 10, started: new Date(SIMDI).toISOString(), title: "Yeni yayın" }; await yayinCron(env, canliDurum);
 
 console.log("\n2) Düello");
@@ -134,7 +144,8 @@ console.log("\n5) Ayın en aktifleri (/ayin)");
   const o = await ist(null, "/ayin"); const bul = (n) => o.top.find((x) => x.name.toLowerCase() === n);
   ok(o.ok && o.ay && o.top.length > 0 && !bul("botrix"), "aylık sıralama dolu, bot yok", o.top.map((x) => x.name + ":" + x.puan).join(" "));
   const sp = bul("spamci"); ok(sp && sp.puan === 2 * P.dk + 2 * P.mesajDk * P.mesaj && sp.mesaj === 500, "mesaj dakikada en çok 5 sayılır (spam şişirmez)", sp && sp.puan);
-  const bo = bul("bora"); const bk = db.prepare("SELECT SUM(mesaj) m, SUM(dk) d, SUM(MIN(mesaj, dk*5)) s FROM yayin_kisi WHERE ad_lc='bora'").get();
+  const bo = bul("bora"); const sd = Math.floor(SIMDI / 60000), top = "(dk + COALESCE(MAX(0, MIN(ara_son, ?) - ara_bas), 0))";
+  const bk = db.prepare(`SELECT SUM(mesaj) m, SUM(${top}) d, SUM(MIN(mesaj, ${top}*5)) s FROM yayin_kisi WHERE ad_lc='bora'`).get(sd, sd);
   const bh = db.prepare("SELECT COALESCE(SUM(n),0) n FROM yayin_kayit WHERE LOWER(ad)='bora' AND tur='hediye'").get().n;
   ok(bo && bo.hediye === bh && bo.puan === (bk.d || 0) * P.dk + (bk.s || 0) * P.mesaj + bh * P.hediye + bo.abone * P.abone, "puan = dk×2 + mesaj + hediye×50 + abone×20", JSON.stringify(bo));
   ok(o.top.every((x, i) => !i || o.top[i - 1].puan >= x.puan), "puana göre sıralı"); }

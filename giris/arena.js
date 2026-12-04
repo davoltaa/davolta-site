@@ -18,6 +18,11 @@
 import { olayYaz } from "./kamp_olay.js";
 
 export const ARENA = { duelloMin: 10, duelloMax: 200, bekle: 120000, davet: 30000, gunluk: 20, yakim: 0.05, yayinTolerans: 300000 };
+// İzleme süresi (Kick kişi başı izleme vermiyor): Kick'in kendi sohbet listesindeki kural — son 30 dakikada yazan "orada" sayılır.
+// Her mesaj [dk, dk+30) aralığını kaplar, çakışan aralıklar birleşir (aynı dakika iki kez sayılmaz). Sitede izleme nabzı 2 dk kaplar.
+// yayin_kisi.dk = kapanmış aralıkların toplamı; ara_bas/ara_son = açık aralık (dakika). Yayın bitince açık aralık bitişe kadar kesilip dk'ya eklenir.
+export const IZLE = { sohbetDk: 30, siteDk: 2 };
+const izleSql = (t = "") => `(${t}dk + COALESCE(MAX(0, MIN(${t}ara_son, ?) - ${t}ara_bas), 0))`;   // ? = şimdiki ya da bitiş dakikası
 const BOT = new Set(["botrix", "kickbot", "streamelements", "nightbot", "moobot", "fossabot", "sery_bot", "davoltaa"]);
 const json = (d, cors = {}, s = 200, cache = "no-store") => new Response(JSON.stringify(d), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": cache, ...cors } });
 const rast = (n) => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };   // kripto-rastgele 0..n-1
@@ -43,6 +48,7 @@ export async function yayinCron(env, canliDurum) {
     } else await env.DB.prepare("UPDATE yayin SET son_canli=?, zirve=MAX(zirve, ?), baslik=COALESCE(NULLIF(?, ''), baslik) WHERE id=?").bind(now, +s.viewers || 0, String(s.title || "").slice(0, 140), acik.id).run();
   } else if (acik && now - acik.son_canli > ARENA.yayinTolerans) {
     await env.DB.prepare("UPDATE yayin SET bit=son_canli WHERE id=? AND bit IS NULL").bind(acik.id).run();
+    await env.DB.prepare("UPDATE yayin_kisi SET dk = dk + MAX(0, MIN(ara_son, ?) - ara_bas), ara_bas = NULL, ara_son = NULL WHERE yayin_id=? AND ara_son IS NOT NULL").bind(Math.floor(acik.son_canli / 60000), acik.id).run();
     await temizle("ozet");
   }
 }
@@ -50,9 +56,15 @@ export async function yayinCron(env, canliDurum) {
 export async function yayinKisi(env, ad, mesaj) {
   if (!ad || BOT.has(String(ad).toLowerCase())) return;
   const y = await acikYayin(env); if (!y) return;
-  const dk = Math.floor(Date.now() / 60000);
-  await env.DB.prepare("INSERT INTO yayin_kisi(yayin_id, ad_lc, ad, mesaj, dk, son_dk) VALUES (?,?,?,?,1,?) ON CONFLICT(yayin_id, ad_lc) DO UPDATE SET mesaj = mesaj + excluded.mesaj, dk = dk + (CASE WHEN son_dk <> excluded.son_dk THEN 1 ELSE 0 END), son_dk = excluded.son_dk, ad = excluded.ad")
-    .bind(y.id, String(ad).toLowerCase(), String(ad).slice(0, 40), mesaj ? 1 : 0, dk).run();
+  const dk = Math.floor(Date.now() / 60000), son = dk + (mesaj ? IZLE.sohbetDk : IZLE.siteDk);
+  // SQLite'ta SET ifadelerinin hepsi satırın ESKİ değerlerini görür. Yeni aralık açık aralığa değiyorsa uzat, değmiyorsa eskisini kapat (dk'ya ekle) ve yenisini aç.
+  await env.DB.prepare(`INSERT INTO yayin_kisi(yayin_id, ad_lc, ad, mesaj, dk, son_dk, ara_bas, ara_son) VALUES (?,?,?,?,0,?,?,?) ON CONFLICT(yayin_id, ad_lc) DO UPDATE SET
+      mesaj = mesaj + excluded.mesaj,
+      dk = CASE WHEN ara_son IS NULL OR excluded.ara_bas <= ara_son THEN dk ELSE dk + (ara_son - ara_bas) END,
+      ara_bas = CASE WHEN ara_son IS NOT NULL AND excluded.ara_bas <= ara_son THEN ara_bas ELSE excluded.ara_bas END,
+      ara_son = CASE WHEN ara_son IS NOT NULL AND excluded.ara_bas <= ara_son THEN MAX(ara_son, excluded.ara_son) ELSE excluded.ara_son END,
+      son_dk = excluded.son_dk, ad = excluded.ad`)
+    .bind(y.id, String(ad).toLowerCase(), String(ad).slice(0, 40), mesaj ? 1 : 0, dk, dk, son).run();
 }
 export async function yayinKayit(env, tur, ad, n = 1, ek = null) {
   const y = await acikYayin(env); if (!y || !ad) return;
@@ -64,7 +76,8 @@ async function ozet(env) {
   if (!y) return { ok: true, yayin: null };
   const id = y.id, bit = y.bit || Date.now(), basIso = new Date(y.bas).toISOString(), bitIso = new Date(bit + 60000).toISOString();
   const tum = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results || [];
-  const kisi = await tum("SELECT ad, mesaj, dk FROM yayin_kisi WHERE yayin_id=?", id);
+  const sureDk = Math.max(1, Math.round((bit - y.bas) / 60000));
+  const kisi = await tum(`SELECT ad, mesaj, MIN(${izleSql()}, ?) dk FROM yayin_kisi WHERE yayin_id=?`, Math.floor(bit / 60000), sureDk, id);
   const kayit = await tum("SELECT tur, ad, n, ek FROM yayin_kayit WHERE yayin_id=? ORDER BY t", id);
   const adOf = {}; kisi.forEach((k) => { adOf[k.ad.toLowerCase()] = k.ad; });
   const coin = (await tum("SELECT ad_lc, SUM(miktar) n FROM hareket WHERE at >= ? AND at <= ? AND miktar > 0 AND sebep NOT IN ('tahmin-iade','duello-iade','cekilis-iade') GROUP BY ad_lc ORDER BY n DESC LIMIT 10", basIso, bitIso))
@@ -94,7 +107,8 @@ export async function ayinSira(env, limit = 20) {
   const ay = new Date(bas + 3 * 3600e3).toISOString().slice(0, 7);
   if (!ids.length) return { ok: true, ay, since: ay + "-01", puan: P, top: [] };
   const ph = ids.map(() => "?").join(",");
-  const kisi = (await env.DB.prepare(`SELECT ad_lc, MAX(ad) ad, SUM(mesaj) mesaj, SUM(dk) dk, SUM(MIN(mesaj, dk * ?)) sayilan FROM yayin_kisi WHERE yayin_id IN (${ph}) GROUP BY ad_lc`).bind(P.mesajDk, ...ids).all()).results || [];
+  const simdi = Math.floor(Date.now() / 60000);
+  const kisi = (await env.DB.prepare(`SELECT ad_lc, MAX(ad) ad, SUM(mesaj) mesaj, SUM(top) dk, SUM(MIN(mesaj, top * ?)) sayilan FROM (SELECT ad_lc, ad, mesaj, ${izleSql()} top FROM yayin_kisi WHERE yayin_id IN (${ph})) GROUP BY ad_lc`).bind(P.mesajDk, simdi, ...ids).all()).results || [];
   const kayit = (await env.DB.prepare(`SELECT LOWER(ad) ad_lc, MAX(ad) ad, tur, SUM(n) n FROM yayin_kayit WHERE yayin_id IN (${ph}) AND tur IN ('hediye','abone') GROUP BY LOWER(ad), tur`).bind(...ids).all()).results || [];
   const K = {};
   const al = (lc, ad) => (K[lc] = K[lc] || { name: ad, mesaj: 0, dk: 0, sayilan: 0, hediye: 0, abone: 0 });
