@@ -1,5 +1,16 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "9d387fa7-317f-4aa7-ab41-9a7b7a340378",
+  "title": "Var mı saracak oyun önerisi ? !dc !sosyal",
+  "game": "Just Chatting",
+  "start": "2026-12-04",
+  "baslangic": "2026-12-04T21:55:52+03:00",
+  "bitis": "2026-12-05T01:56:01+03:00",
+  "dur": 14409,
+  "views": 88,
+  "img": null
+ },
+ {
   "uuid": "4e6e1a7b-342b-4264-87ff-d318fb3e1f54",
   "title": "Yettim gari",
   "game": "CarX Street",
@@ -31,17 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 23083,
   "views": 68,
   "img": "vod/955969d6-ba95-437a-a1c8-b612e49d09e6.jpg"
- },
- {
-  "uuid": "47924c24-d510-41b3-9afd-88c696e93f5a",
-  "title": "tamam abi",
-  "game": "Warhammer 40,000: Space Marine II",
-  "start": "2026-11-29",
-  "baslangic": "2026-11-29T20:34:25+03:00",
-  "bitis": "2026-11-30T04:28:42+03:00",
-  "dur": 28457,
-  "views": 72,
-  "img": "vod/47924c24-d510-41b3-9afd-88c696e93f5a.jpg"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-03T03:03:35+03:00","denendi":"2026-12-03T03:03:35+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-05T01:57:46+03:00","denendi":"2026-12-05T01:57:46+03:00"};
