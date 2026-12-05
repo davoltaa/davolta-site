@@ -1,26 +1,31 @@
 {
  "yayinlar": [
   1796151743.9377613,
-  1796238325.0925736
+  1796238325.0925736,
+  1796410560.3358066
  ],
  "abone": {},
  "mesaj_ay": {
   "2026-12": {
-   "nerisssaa": 426,
-   "kihushna": 379,
-   "yaman22ghhf": 103,
-   "peacekeepery": 96,
-   "sonik0002": 75,
-   "arwin1": 72,
-   "ozanyetkin00": 47,
-   "chontr": 23,
-   "rematchtr1": 17,
+   "kihushna": 619,
+   "nerisssaa": 544,
+   "sonik0002": 331,
+   "yaman22ghhf": 187,
+   "peacekeepery": 126,
+   "arwin1": 76,
+   "ozanyetkin00": 73,
+   "rematchtr1": 55,
+   "chrisjericho46": 44,
+   "chontr": 36,
+   "qatarin": 31,
+   "tasiyici21": 25,
+   "summergulu": 15,
+   "bawinga": 15,
    "kattenai": 10,
-   "summergulu": 10,
    "heyn35": 10,
    "moy19": 10,
    "emiko09": 7,
-   "qatarin": 6
+   "wsty0103": 4
   }
  },
  "names": {
@@ -38,6 +43,10 @@
   "emiko09": "Emiko09",
   "kattenai": "Kattenai",
   "qatarin": "Qatarin",
-  "moy19": "moy19"
+  "moy19": "moy19",
+  "chrisjericho46": "chrisjericho46",
+  "tasiyici21": "tasiyici21",
+  "bawinga": "Bawinga",
+  "wsty0103": "wsty0103"
  }
 }
