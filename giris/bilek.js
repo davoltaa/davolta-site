@@ -10,7 +10,7 @@
 //   Çarklar tohumlu üretilir (cark.s): istemci sonraki çarkı aynı hesaplar, vuruşu beklemeden gösterir; sunucu doğrusunu yollar.
 //
 // Uç noktalar (worker.js):
-//   POST /bilek/bilet  (Kick girişi) → {bilet}  60 sn geçerli, sadece WebSocket'e bağlanmak için (oturum belgesi URL'ye yazılmasın)
+//   POST /bilek/bilet  (Kick girişi varsa onunla, yoksa misafir) → {bilet, misafir}  60 sn geçerli, sadece WebSocket'e bağlanmak için (oturum belgesi URL'ye yazılmasın)
 //   GET  /bilek/ws?b=bilet (WebSocket, sadece sitemizden) → BilekOda
 //   GET  /bilek/sira   → en çok galibiyet alan 50 kişi (15 sn önbellek)
 import { DurableObject } from "cloudflare:workers";
@@ -37,9 +37,12 @@ export async function bilekHttp(req, env, url, { verify, cors, okOrigin, imzala,
   if (p === "/bilek/bilet" && req.method === "POST") {
     if (!okOrigin(req.headers.get("Origin"))) return json({ ok: false }, c, 403);
     const s = await verify((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""));
-    if (!s) return json({ ok: false, err: "giris" }, c, 401);
-    const bilet = await imzala({ bk: 1, u: String(s.id), n: String(s.n || "?").slice(0, 40), exp: Math.floor(Date.now() / 1000) + 60 });
-    return json({ ok: true, bilet }, c);
+    const exp = Math.floor(Date.now() / 1000) + 60;
+    // Giriş yapmayan da oynayabilir: misafir bileti ("m:" kimlik, "Misafir 1234" adı). Misafir maçları sıralamaya yazılmaz.
+    const bilet = s
+      ? await imzala({ bk: 1, u: String(s.id), n: String(s.n || "?").slice(0, 40), exp })
+      : await imzala({ bk: 1, u: "m:" + tohum().toString(36), n: "Misafir " + (1000 + (tohum() % 9000)), exp });
+    return json({ ok: true, bilet, misafir: !s }, c);
   }
   if (p === "/bilek/ws") {
     if (req.headers.get("Upgrade") !== "websocket") return new Response("websocket bekleniyor", { status: 426 });
@@ -234,7 +237,7 @@ export class BilekOda extends DurableObject {
     const sql = "INSERT INTO bilek_skor(uid, ad, gal, mag, muk, at) VALUES (?,?,?,?,?,?) ON CONFLICT(uid) DO UPDATE SET ad=excluded.ad, gal=gal+excluded.gal, mag=mag+excluded.mag, muk=muk+excluded.muk, at=excluded.at";
     const T = Date.now(), komut = [];
     for (let i = 0; i < 2; i++) {
-      const o = kim[i] || m.kayit?.[i]; if (!o) continue;
+      const o = kim[i] || m.kayit?.[i]; if (!o || String(o.uid).startsWith("m:")) continue;   // misafir sıralamaya girmez
       komut.push(DB.prepare(sql).bind(o.uid, String(o.ad).slice(0, 40), i === kazanan ? 1 : 0, i === kazanan ? 0 : 1, m.ist[i].muk, T));
     }
     if (komut.length) await DB.batch(komut);

@@ -332,10 +332,10 @@
     if (ws && ws.readyState === 1) return true;
     if (wsHazir) return wsHazir;
     wsHazir = (async () => {
-      const u = ben_(); if (!u) return false;
       let bilet;
-      try {
-        const r = await fetch(API + '/bilek/bilet', { method: 'POST', headers: { Authorization: 'Bearer ' + G().tok() } });
+      try {   // girişli ise Kick hesabıyla, değilse misafir olarak
+        const tok = ben_() && G() && G().tok();
+        const r = await fetch(API + '/bilek/bilet', { method: 'POST', headers: tok ? { Authorization: 'Bearer ' + tok } : {} });
         const j = await r.json(); if (!j.ok) return false; bilet = j.bilet;
       } catch { return false; }
       return new Promise((coz) => {
@@ -411,7 +411,6 @@
   }
   async function onlineIs(is) {
     sesHazirla();
-    if (!ben_()) { G() && G().login(); return; }
     bekleGoster('Bağlanıyor…', '');
     if (!(await baglan())) { alert('Sunucuya bağlanılamadı. Biraz sonra tekrar dene.'); ekran('ekMenu'); return; }
     gonder(is);
@@ -813,10 +812,10 @@
   // ================================================================ giriş durumu
   function girisYaz() {
     const k = $('girisNot'), u = ben_();
-    $('onlineKutu').classList.toggle('kapali', !u);
+    $('onlineKutu').classList.remove('kapali');   // girişsiz de oynanır (misafir)
     k.textContent = '';
     if (!u) {
-      const s = document.createElement('span'); s.textContent = 'Online oynamak için Kick ile giriş yap.';
+      const s = document.createElement('span'); s.textContent = 'Giriş yapmadan misafir olarak oynayabilirsin. Galibiyetlerin sıralamaya yazılsın istersen Kick ile giriş yap.';
       const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Kick ile giriş';
       b.addEventListener('click', () => G() && G().login());
       k.append(s, b);
@@ -850,7 +849,11 @@
   const sesDugme = () => { $('bSes').textContent = ses ? '🔊 Ses' : '🔇 Ses'; $('bSes').setAttribute('aria-pressed', String(ses)); };
   $('bTekrar').addEventListener('click', () => { if (S.mod === 'bot') botBasla(S.zor); else onlineIs({ tip: 'ara' }); });
   $('bMenu').addEventListener('click', () => { S.faz = 'menu'; S.bitis = null; ekran('ekMenu'); });
-  document.addEventListener('giris', () => { girisYaz(); siraGoster(); });
+  document.addEventListener('giris', () => {
+    girisYaz(); siraGoster();
+    // misafir bağlantısı açıksa (maç dışında) kapat: sonraki maç Kick hesabıyla bağlansın
+    if (ws && !(S.mod === 'online' && ['hazir', 'geri', 'oyun', 'tursonu'].includes(S.faz))) { try { ws.close(); } catch (e) {} }
+  });
   if (document.fonts && document.fonts.load) document.fonts.load('700 20px "Pixelify Sans"').catch(() => {});
 
   sesDugme(); girisYaz(); siraGoster(); ekran('ekMenu');
