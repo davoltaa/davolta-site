@@ -10,9 +10,10 @@
   badge.addEventListener("click",()=>{ if(badge.classList.contains("on")) document.getElementById("canli").scrollIntoView({behavior:"smooth"}); });
   let S={live:false};
   const en=()=>document.documentElement.lang==="en";
-  // Sonraki 22:00 (Türkiye, UTC+3 = 19:00 UTC); ziyaretçinin saat diliminden bağımsız
-  function next(){ const S2=window.DV_SLOT&&window.DV_SLOT(); if(S2&&S2.next) return S2.next.ms; const n=new Date(), t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),19,0,0)); if(n>=t) t.setUTCDate(t.getUTCDate()+1); return t-n; }
-  const soon=()=>{ const S2=window.DV_SLOT&&window.DV_SLOT(); if(S2) return S2.prevAgo!=null&&S2.prevAgo<30*60000; const ms=next(); return ms>=86400000-30*60000; }; // 22:00–22:30 arası, yayın henüz açılmadıysa
+  // Sonraki yayın: yönetim takvimi (icerik.js) ya da yayin-saati.js; Türkiye saatiyle, ziyaretçinin saat diliminden bağımsız
+  const slot=()=>{ const S2=window.DV_SLOT&&window.DV_SLOT(); return S2&&S2.next?S2:window.DV_YAYIN.slot(); };
+  const next=()=>slot().next.ms;
+  const soon=()=>{ const p=slot().prevAgo; return p!=null&&p<30*60000; }; // yayın saatinden sonraki 30 dk, yayın henüz açılmadıysa
   function fmt(ms,sec){ const s=Math.floor(ms/1000), h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60, p=n=>String(n).padStart(2,"0");
     if(en()) return h?`${h}h ${p(m)}m${sec?` ${p(x)}s`:""}`:`${m}m${sec?` ${p(x)}s`:""}`;
     return h?`${h} sa ${p(m)} dk${sec?` ${p(x)} sn`:""}`:`${m} dk${sec?` ${p(x)} sn`:""}`; }
@@ -26,7 +27,7 @@
       info.innerHTML=`<span class="dot"></span><span>${S.game?esc(S.game)+" · ":""}<b class="t">${f(S.viewers)}</b> ${E?"watching":"izleyici"}</span>${S.title?`<span class="ttl">${esc(S.title)}</span>`:""}`;
       return;
     }
-    badge.classList.remove("on"); badge.title=""; ttl.hidden=true; big.classList.remove("on"); big.textContent=((window.DV_SLOT&&window.DV_SLOT())||{next:null}).next?.saat||"22:00"; big.parentNode.classList.remove("on");
+    badge.classList.remove("on"); badge.title=""; ttl.hidden=true; big.classList.remove("on"); big.textContent=slot().next.saat; big.parentNode.classList.remove("on");
     // Worker/Kick hatası: "kapalı" demeyelim, nötr kalsın
     if(S.err){ cd.textContent=""; info.innerHTML=`<span>${E?"Stream status unavailable right now":"Yayın durumu şu an alınamadı"}</span>`; return; }
     if(soon()){ cd.textContent=E?" · starting soon":" · birazdan başlıyor"; info.innerHTML=`<span>${E?"Starting soon":"Yayın birazdan başlıyor"}</span>`; return; }
@@ -34,7 +35,7 @@
     cd.textContent=E?` · in ${fmt(ms)}`:` · ${fmt(ms)} sonra`;
     info.innerHTML=`<span>${E?"Next stream in":"Sonraki yayına"}</span><span class="t">${fmt(ms,true)}</span>`;
   }
-  async function poll(){ try{ const r=await fetch(API,{cache:"no-store"}); if(!r.ok){ S={live:false,err:true}; } else { const j=await r.json(); S=j&&j.err===true?{live:false,err:true}:j&&j.live===true?{live:true,title:String(j.title||"").slice(0,140),game:String(j.game||"").slice(0,60),viewers:H.int(j.viewers)}:{live:false}; } }catch(e){ S={live:false,err:true}; } render(); }
+  async function poll(){ try{ const r=await fetch(API,{cache:"no-store"}); if(!r.ok){ S={live:false,err:true}; } else { const j=await r.json(); S=j&&j.err===true?{live:false,err:true}:j&&j.live===true?{live:true,title:(window.DV_KUFUR&&window.DV_KUFUR.var(j.title))?"":String(j.title||"").slice(0,140),game:String(j.game||"").slice(0,60),viewers:H.int(j.viewers)}:{live:false}; } }catch(e){ S={live:false,err:true}; } render(); }
   window.renderCanli=o=>{ if(o) S=o; render(); };
   document.addEventListener("takvim",()=>render());
   // Sekme gizliyken sorgu ve saniyelik sayaç durur, geri gelince hemen tazelenir

@@ -2,7 +2,8 @@
 (function(){
   const box=document.getElementById("kclips"); if(!box) return;
   const {esc,int}=H;
-  const C=H.arr(window.DAVOLTA_CLIPS).filter(c=>H.id(c.id,/^clip_[A-Za-z0-9]+$/));
+  // Küfür/argo içeren başlıklı klipler gösterilmez (js/kufur.js)
+  const C=H.arr(window.DAVOLTA_CLIPS).filter(c=>H.id(c.id,/^clip_[A-Za-z0-9]+$/)&&!(window.DV_KUFUR&&window.DV_KUFUR.var(c.title)));
   const fd=s=>{ s=int(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
   function draw(){
     if(!C.length){ box.innerHTML=veriYok(); return; }

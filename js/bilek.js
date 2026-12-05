@@ -697,7 +697,7 @@
       if (yan >= 0) {
         const nab = 0.6 + 0.4 * Math.sin(T / 90);
         c.globalAlpha = nab; c.font = '700 18px ' + FONT; c.fillStyle = yan === 0 ? RENK.muk : RENK.soluk;
-        c.fillText(yan === 0 ? 'SON DİRENİŞ! itkin ×' + BG.direnis : 'rakip son direnişte', 480, 470); c.globalAlpha = 1;
+        c.fillText(yan === 0 ? 'SON DİRENİŞ! itişin ×' + BG.direnis : 'rakip son direnişte', 480, 470); c.globalAlpha = 1;
       }
     }
     // ipucu

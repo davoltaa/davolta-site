@@ -1,18 +1,18 @@
 // Yönetim panelinden gelen içerik: yayın takvimi + düzenlenmiş yazılar (Worker /icerik, KV).
-// Veri gelmezse site olduğu gibi kalır (varsayılan: her gün 22:00).
+// Veri gelmezse site olduğu gibi kalır (varsayılan saat: yayin-saati.js).
 (function(){
   const API="https://davolta-giris.davolta.workers.dev";
   const TR=3*3600*1000, GUNK={tr:["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"],en:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]};
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   // Takvime göre sonraki/son yayın (Türkiye saati, ziyaretçinin saat diliminden bağımsız)
   function slots(){
-    const g=(window.DV_TAKVIM&&window.DV_TAKVIM.gunler)||null; if(!g||g.length!==7) return null;
+    const g=(window.DV_TAKVIM&&window.DV_TAKVIM.gunler)||null; if(!g||g.length!==7) return window.DV_YAYIN?window.DV_YAYIN.slot():null;
     const now=Date.now(), trNow=new Date(now+TR), out=[];
     for(let d=-2; d<=8; d++){
       const day=new Date(Date.UTC(trNow.getUTCFullYear(),trNow.getUTCMonth(),trNow.getUTCDate()+d));
       const wd=(day.getUTCDay()+6)%7, x=g[wd]; if(!x||!x.acik) continue;
-      const [h,m]=(x.saat||"22:00").split(":").map(Number);
-      out.push({t:Date.UTC(day.getUTCFullYear(),day.getUTCMonth(),day.getUTCDate(),h,m)-TR, saat:x.saat, wd});
+      const sa=x.saat||(window.DV_YAYIN?window.DV_YAYIN.saat():"21:00"), [h,m]=sa.split(":").map(Number);
+      out.push({t:Date.UTC(day.getUTCFullYear(),day.getUTCMonth(),day.getUTCDate(),h,m)-TR, saat:sa, wd});
     }
     const nx=out.find(s=>s.t>now), pv=[...out].reverse().find(s=>s.t<=now);
     return {next:nx?{ms:nx.t-now,saat:nx.saat,wd:nx.wd}:null, prevAgo:pv?now-pv.t:null};

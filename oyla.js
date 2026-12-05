@@ -7,9 +7,9 @@
   const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const T={
     tr:{h:"Sen karar ver.",sub:"Sıradaki oyunu öner, oy ver; ayın en iyi klibini seç.",nav:"Oylama",
-        delt:"Sil",cand:"Sıradaki oyun adayı",votes:"oy",by:"öneren",none:"Henüz öneri yok. İlk oyunu sen öner!",list:"Öneriler",vote:"Oy ver",voted:"Oyunu geri al",yours:"✓ Senin oyun",
+        delt:"Sil",cand:"Sıradaki oyun adayı",votes:"oy",by:"öneren",none:"Henüz öneri yok. İlk oyunu sen öner!",list:"Öneriler",vote:"Oy ver",voted:"Oyu geri al",yours:"✓ Oy verdin",
         ph:"Kick'te oyun ara… (ör. Phasmophobia)",searching:"Aranıyor…",noresult:"Kick'te böyle bir oyun bulunamadı.",pick:"Öner",inlist:"Listede",login:"Öneri ve oy için Kick ile giriş yap",loginb:"Kick ile giriş",
-        ok:"Önerin eklendi, oyun da ona gitti.",okvar:"Bu oyun zaten listedeydi, oyun ona gitti.",err:{sec:"Listeden bir oyun seç.",sinir:"12 saatte bir yeni oyun önerebilirsin. Listedeki oyunlara oy verebilirsin.",yok:"Bu oyun Kick'te bulunamadı.",dolu:"Liste dolu, yayıncı biraz temizlesin.",giris:"Önce Kick ile giriş yap.",def:"Olmadı, tekrar dene."},
+        ok:"Önerin eklendi, oy hakkını da ona kullandın.",okvar:"Bu oyun zaten listedeydi, oy hakkını ona kullandın.",err:{sec:"Listeden bir oyun seç.",sinir:"12 saatte bir yeni oyun önerebilirsin. Listedeki oyunlara oy verebilirsin.",yok:"Bu oyun Kick'te bulunamadı.",dolu:"Liste dolu, yayıncı biraz temizlesin.",giris:"Önce Kick ile giriş yap.",def:"Olmadı, tekrar dene."},
         del:"Bu öneri silinsin mi?",clip_h:"Ayın klibi",clip_s:"Kliplere oy ver. Sıralama oy sayısına göre; ay bitince ilk 3 kürsüye çıkar.",open:"oylama açık",until:"son gün",closed:"bitti",
         noclip:"Bu ay henüz klip yok. Yayında güzel bir an yakalarsan klip al!",pod:"kürsüsü",watch:"İzle",clipby:"klipleyen",cv:"oy",tie:"berabere",rankn:n=>n+"."},
     en:{h:"You decide.",sub:"Suggest the next game, vote, and pick the clip of the month.",nav:"Voting",
@@ -24,6 +24,9 @@
   const ayAd=ay=>new Date(ay+"-15").toLocaleDateString(loc(),{month:"long",year:"numeric"});
   const okImg=u=>/^https:\/\/[a-z0-9.-]+\.kick\.com\/[^'"()\\\s<>]+$/i.test(u||"");
   let O={items:[],mine:null,admin:false}, K={rounds:[],finished:null}, tab=0, msg="", msgErr=false, busy=false;
+  // Ayın klibi: küfür/argo başlıklı klipler listede gösterilmez (js/kufur.js)
+  const kfr=c=>!(c&&window.DV_KUFUR&&window.DV_KUFUR.var(c.title));
+  function temizK(k){ if(k&&Array.isArray(k.rounds)) k.rounds.forEach(r=>{ if(r&&Array.isArray(r.clips)) r.clips=r.clips.filter(kfr); }); if(k&&k.finished&&Array.isArray(k.finished.clips)) k.finished.clips=k.finished.clips.filter(kfr); return k; }
   let q="", res=[], searching=false, sTimer=null, sSeq=0;
 
   sec.innerHTML=`<div class="wrap"><div class="head"><h2 id="oy_h"></h2><p id="oy_sub" class="oy-s"></p></div>
@@ -35,7 +38,7 @@
   }
   async function load(){
     const [a,b]=await Promise.all([call("/oyunlar").catch(()=>null),call("/klipler").catch(()=>null)]);
-    if(a&&a.ok) O=a.j; if(b&&b.ok){ K=b.j; if(tab>=K.rounds.length) tab=0; }
+    if(a&&a.ok) O=a.j; if(b&&b.ok){ K=temizK(b.j); if(tab>=K.rounds.length) tab=0; }
     render();
   }
   const takeGames=j=>{ if(j&&Array.isArray(j.items)) O={items:j.items,mine:j.mine,admin:j.admin,me:j.me}; };
@@ -110,7 +113,7 @@
     box.querySelectorAll("[data-clip]").forEach(b=>b.onclick=async()=>{ if(needLogin()||busy) return; busy=true; const id=b.dataset.clip, un=cur.mine===id;
       const snap=JSON.parse(JSON.stringify(K)); klipIyimser(cur,un?null:id); renderClip();
       const r=await call("/klip-oy",{ay:cur.ay,id:un?"":id}); busy=false;
-      if(r.ok&&r.j.rounds){ K={rounds:r.j.rounds,finished:r.j.finished}; if(tab>=K.rounds.length) tab=0; } else if(!r.ok) K=snap;
+      if(r.ok&&r.j.rounds){ K=temizK({rounds:r.j.rounds,finished:r.j.finished}); if(tab>=K.rounds.length) tab=0; } else if(!r.ok) K=snap;
       renderClip(); });
   }
   function bgs(root){ root.querySelectorAll("[data-kbg]").forEach(e=>{ const u=e.getAttribute("data-kbg"); if(okImg(u)) e.style.backgroundImage='url("'+u+'")'; e.removeAttribute("data-kbg"); }); }

@@ -74,7 +74,7 @@
     });
   }
   // --- içerik ---
-  function takvim(){ const g=((D.icerik||{}).takvim||{}).gunler||[]; return GUN.map((n,i)=>Object.assign({acik:true,saat:"22:00",not:""},g[i]||{})); }
+  function takvim(){ const g=((D.icerik||{}).takvim||{}).gunler||[]; return GUN.map((n,i)=>Object.assign({acik:true,saat:(window.DV_YAYIN?window.DV_YAYIN.saat():"21:00"),not:""},g[i]||{})); }
   function render(){
     const kp=PL.map(([k,n,c])=>{ const l=son(k), w=fark(k,7), m=fark(k,30); const fd=x=>x==null?"":`<b class="${x<0?"neg":""}">${x>0?"+":""}${f(x)}</b>`;
       return `<div class="kpi"><div class="l"><span style="width:8px;height:8px;border-radius:50%;background:${c}"></span>${n}</div><div class="v">${f(l&&l.v)}</div><div class="d">${l?(w!=null?`7 gün ${fd(w)}`:"")+(m!=null?` · 30 gün ${fd(m)}`:"")||"son kayıt "+new Date(l.d+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short"}):"elle gir ↓"}</div></div>`; }).join("");

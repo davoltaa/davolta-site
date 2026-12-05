@@ -1,6 +1,7 @@
 // Davolta service worker: sadece "yayında" bildirimleri (sayfa önbelleği yok).
 const API = "https://davolta-giris.davolta.workers.dev";
 const KICK = "https://kick.com/davoltaa";
+try { importScripts("/js/kufur.js?v=1"); } catch (_) {}   // küfür/argo yayın başlığı bildirimde gösterilmez
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
@@ -20,7 +21,8 @@ self.addEventListener("push", (e) => {
           icon: "/favicon.png", tag: "davolta-canli", data: { url: "https://davoltamedia.com/" },
         });
       }
-      const parts = [d.title, d.game].filter(Boolean);
+      const kufur = self.DV_KUFUR && self.DV_KUFUR.var(d.title);
+      const parts = [kufur ? "" : d.title, d.game].filter(Boolean);
       if (parts.length) body = parts.join(" · ");
       else if (!tr) body = "Live on Kick now, come hang out!";
     } catch (_) { if (!tr) body = "Live on Kick now, come hang out!"; }

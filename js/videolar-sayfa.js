@@ -26,7 +26,9 @@
     if(D&&Array.isArray(D.items)){
       ITEMS=D.items.filter(i=>i&&typeof i==="object"&&TYPES.includes(i.t)&&safeUrl(i.url)).map(i=>{ const str=v=>typeof v==="string"?v.slice(0,200):"";
         const x={t:i.t,url:safeUrl(i.url),img:safeUrl(i.img),title:str(i.title),game:str(i.game).slice(0,60),by:str(i.by).slice(0,40),views:H.int(i.views),dur:H.int(i.dur),date:H.isDate(i.date)?i.date:"",ts:Number.isFinite(H.ms(i.ts))?i.ts:""};
-        x._s=norm([x.title,x.game,x.by].join(" ")); return x; });
+        // Küfür/argo başlık (js/kufur.js): klip ve video gizlenir, yayın tekrarında yalnızca başlık gizlenir
+        if(window.DV_KUFUR&&window.DV_KUFUR.var(x.title)){ if(x.t!=="yayin") return null; x.title=x.game; }
+        x._s=norm([x.title,x.game,x.by].join(" ")); return x; }).filter(Boolean);
       UPD=typeof D.updated==="string"?D.updated:"";
     }
   }catch(e){ ITEMS=[]; }

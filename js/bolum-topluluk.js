@@ -106,7 +106,7 @@
   function vods(){ const el=$("vods"); if(!el) return; const t=L();
     if(!VODS.length){ el.innerHTML=veriYok(); return; }
     el.innerHTML=VODS.map(v=>{ const s=int(v.dur), h=Math.floor(s/3600), mi=Math.round(s%3600/60), img=/^vod\/[\w-]+\.(jpg|webp)$/.test(v.img||"")?v.img:"", t0=H.ms(v.baslangic), d=Number.isFinite(t0)&&Date.now()-t0<6048e5?H.ago(v.baslangic):date(v.start);
-      return `<a class="vid vodc" href="https://kick.com/davoltaa/videos/${v.uuid}" target="_blank" rel="noopener"><div class="th wide"${img?` data-bg="${img}"`:""}>${v.game?`<span class="badge bl">${esc(v.game)}</span>`:""}<span class="badge br">${t.dur(h,mi)}</span></div><div class="t">${esc(v.title)||"—"}</div><div class="m">${d?d+" · ":""}${fmt(int(v.views))} ${t.views}</div></a>`; }).join("");
+      return `<a class="vid vodc" href="https://kick.com/davoltaa/videos/${v.uuid}" target="_blank" rel="noopener"><div class="th wide"${img?` data-bg="${img}"`:""}>${v.game?`<span class="badge bl">${esc(v.game)}</span>`:""}<span class="badge br">${t.dur(h,mi)}</span></div><div class="t">${esc(window.DV_KUFUR&&window.DV_KUFUR.var(v.title)?(v.game||""):v.title)||"—"}</div><div class="m">${d?d+" · ":""}${fmt(int(v.views))} ${t.views}</div></a>`; }).join("");
     lazyBg(el); H.durumNotu("vods",el.parentElement); }
 
   const safe=(f,box)=>{ try{ f(); }catch(e){ console.warn("bölüm çizilemedi",e); const b=$(box); if(b) b.innerHTML=veriYok(); } };

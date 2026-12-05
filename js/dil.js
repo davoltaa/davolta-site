@@ -2,13 +2,14 @@ const EN={
  skip:"Skip to content", nav_cm:"Community",m_ay:"Top of month",m_vod:"Streams",cm_h:"Most loyal viewers <span class=\"tz\">· all time</span>",th_user:"User",th_lvl:"Level",th_hrs:"Watched",th_gift:"Gifted subs",th_score:"Score",th_msg:"Messages",th_since:"Following",th_coin:"🪙 This month",gift_h:"Top sub gifters",
  cm_note:"Score = watch hours + chat XP + gifted subs. Data from Botrix and Kick.",
  nav_live:"Live",nav_ct:"Content",nav_kamp:"Camp",nav_bayrak:"Flag Quiz",nav_bilek:"Arm Wrestling",m_sira:"Ranking",m_vid:"Videos",nav_cl:"Clips",nav_br:"Collab",nav_links:"Links",nav_gb:"Feedback",
- live:"Live every day at 22:00 (TRT) · Kick",
+ live:"Live every day at <span data-saat>21:00</span> (TRT) · Kick",
  lead:"A site we're building together to make the streams more interactive and more fun. Tell us what you'd like added in the feedback section and we'll add it!",
  yap_h:"What can you do here?",
  y1:"Create your character",y1p:"Design your own pixel character to represent you everywhere.",y2:"Join the camp",y2p:"Your character takes a seat by the campfire.",
  y3:"Earn DavCoin",y3p:"Collect DavCoin as you watch the stream and chat.",y4:"Suggest & vote games",y4p:"Pick the next game on stream.",
  y5:"Clip of the month",y5p:"We pick the best moment together by vote.",y6:"Collect badges",y6p:"Unlock badges with follow time, watch hours and chat.",
  y7:"Climb the podium",y7p:"The month's most active viewers take the podium and a crown.",
+ y8:"Flag quiz",y8p:"How many flags do you know? 196 countries, 2 modes.",y9:"Arm wrestling",y9p:"Online 1v1 or against the bot. Pin your rival to the table.",y10:"Send feedback",y10p:"For suggestions, opinions and bugs.",
  g1:"Stream",g1s:"Live stream and camp",g2:"Community",g2s:"Rankings, votes and games",g3:"Content",g3s:"Videos, past streams and clips",g4:"Collab",g4s:"For brands and game studios",
  hos_t:"Welcome to the camp!",hos_p:"Connect with Kick, create your character, take your spot in the camp and level up your character.",hos_b:"Create my character",hos_k:"Later",
  cta_watch:"Watch the stream",cta_join:"Create your character",tag:"followers, 4 platforms",
@@ -23,7 +24,7 @@ const EN={
  clip_h:"Clips.",kick_clips:"Latest on Kick",kb_clips:"Latest on KickBot",
  kb1:"Clipped by chrisjericho46",kb2:"Clipped by Nerisssaa",kb4:"Clipped by SoniK0002",all_clips:"All clips on KickBot →",all_kclips:"All Kick clips →",
  br_h:"Sponsorships & collaborations.",br_p:"Promotion on Kick, YouTube, Instagram and TikTok for brands and game studios.",
- sp_kitle:"Audience & channels",sp_top:"total followers, 4 platforms",sp_izl:"total YouTube views",sp_ic:"long videos · Shorts",sp_canli_b:"Daily",sp_canli:"live on Kick at 22:00 (TRT)",
+ sp_kitle:"Audience & channels",sp_top:"total followers, 4 platforms",sp_izl:"total YouTube views",sp_ic:"long videos · Shorts",sp_canli_b:"Daily",sp_canli:"live on Kick at <span data-saat>21:00</span> (TRT)",
  sp_ornek:"Selected work",sp_o1:"Game first look: Karahan Online",sp_o2:"Product review: Havit GK65 microphone",sp_o3:"Phasmophobia guide Shorts series",sp_o3s:"Short, searchable, evergreen content",sp_izlenme:"views",sp_tur:"Ways to work together",
  o1h:"In-stream promotion",o1p:"Brand visibility on Kick streams, mentions in chat, link sharing via panel and chat command.",
  o2h:"Game sponsorship",o2p:"Live first look, gameplay video and highlight clips for new and indie games.",
@@ -49,4 +50,7 @@ function setLang(l){
 }
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 (function(){ let saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
+  // /en/ adresi buraya ?lang=en ile gelir; adres parametresi kayıtlı tercihten önce gelir
+  let q=null; try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
+  if(q==="en"||q==="tr") saved=q;
   setLang(saved||((navigator.language||"tr").toLowerCase().startsWith("tr")?"tr":"en")); })();
