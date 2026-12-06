@@ -1,0 +1,114 @@
+1mdadsq	=
+1mmo8qs	Devient le fantôme le plus rapide du jeu quand il vous voit pendant une chasse.
+1ttqtfv	Celui qui revient
+0n8hqvx	1 m/s sans cible, 3 m/s quand il vous voit
+0qwwi4p	N'accélère pas
+05xcu45	Fonce à 3 m/s dès qu'il voit sa cible.
+0id9uny	Très lent (1 m/s) sans cible ; se cacher est la meilleure défense.
+0fb3w7l	S'il marche très lentement pendant une chasse et fonce d'un coup en vous voyant, c'est un Revenant.
+1468sj1	L'accélération est instantanée, pas progressive.
+1poffc4	Ralentit vite quand il vous perd de vue (1 m/s en ~2,7 s).
+1alzw1d	Fouille dans un rayon de 4 m autour de l'endroit où il vous a vu en dernier.
+032eou5	Le sel de niveau 3 le ralentit à mi-vitesse pendant 2 s.
+1dqifze	=
+17tub6q	pas d'accélération en ligne de vue
+1w8ivap	Un fantôme timide. Ne fait presque rien quand vous êtes près.
+1rdj4fq	35 % (ne chasse pas si un joueur est dans sa pièce)
+0zf09s4	Une silhouette sombre
+0jrurnq	Se cache quand un joueur est dans sa pièce, ce qui complique la recherche de preuves.
+0hdobs0	Chasse tard (35 %) ; ne lance pas de chasse si quelqu'un est dans sa pièce.
+18mdvi4	Si l'activité s'arrête complètement quand vous entrez dans la pièce, c'est une Ombre.
+1i0sg11	S'il a chassé au-dessus de 35 %, ce n'est PAS une Ombre.
+122dtt2	Avec un joueur dans sa pièce : ni portes, ni lumières, ni objets, ni événements, ni disjoncteur, ni écriture.
+0ihvqq4	Invisible dans la plupart de ses événements ; s'il apparaît, c'est souvent sous forme d'ombre.
+1cnu3rs	Ne fait jamais l'événement de chant. N'écrit que quand la pièce est vide.
+09cgn5b	Le fantôme le plus agressif : chasse tôt et souvent.
+12j341h	70 % (avec son pouvoir, à toute santé mentale)
+1ij44sx	Un être infernal
+0hechat	Avec son pouvoir, il peut lancer une chasse quelle que soit la santé mentale.
+1x6gwsd	L'encens ne le bloque que 60 s, mais la portée du crucifix est plus grande.
+01q0mw6	S'il a chassé 60–90 s après l'encens, c'est très probablement un Démon.
+1e0ng1w	Nouvelle chasse 20–25 s après la fin de la précédente → Démon.
+1mgau0d	Si un crucifix a brûlé à une distance plus grande que la normale, c'est un Démon.
+1u8z4if	Délai entre deux chasses : 20 s (25 normalement).
+1cwnh51	Portée du crucifix ×1,5 : 4,5 / 6 / 7,5 m.
+0ncjdsf	Hors chasse, l'encens protège 60 s.
+1skoa8o	Claque les portes et fait baisser la santé mentale de ceux qui sont proches.
+01w8ry5	Un esprit japonais
+19fa99x	Son pouvoir : claque la porte de sa pièce et tout le monde à moins de 7,5 m perd 15 % de santé mentale.
+0hjfnlz	Ne quitte pas sa pièce pendant 90 s après l'encens.
+0dyofrt	Si une porte a claqué et que votre santé mentale a baissé de 15 %, c'est un Yurei.
+19gbbeh	Utilisez l'encens dans sa pièce : s'il ne sort pas pendant 90 s, c'est un Yurei.
+1fb4acv	Son pouvoir ne marche qu'avec une porte ouverte ; porte fermée, rien ne se passe.
+1p3mw92	Après l'encens, il n'erre pas, retourne dans sa pièce et ne montre pas de D.O.T.S.
+1kx6g82	Depuis Resonance (novembre 2026), il peut ouvrir et fermer des portes pendant les chasses et les bouge plus vite.
+1q9i2is	Très actif et très visible pendant les chasses.
+1wrsv1r	Un démon japonais
+0brb92x	Devient bien plus actif avec des joueurs à proximité.
+0qhouch	Facile à repérer car très visible pendant les chasses.
+0gp8mga	Perte de 20 % après un contact lors d'un événement → Oni.
+16qh4fw	S'il est visible presque en permanence pendant une chasse, c'est un Oni.
+01ratgx	Si vous avez vu un événement de brume/fumée, ce n'est PAS un Oni.
+19wung8	S'il vous touche lors d'un événement : 20 % de santé mentale (10 % normalement).
+044pmx0	Ne fait jamais l'événement de brume ni celui de « l'airball ».
+0wlr9m5	Visible environ 64 % du temps pendant les chasses (31 % normalement).
+1r7zpa3	Parler l'énerve, mais il entend mal pendant les chasses.
+0hnkwys	80 % si on parle dans sa pièce, 50 % en silence
+1xvjxht	Un esprit japonais
+17izgu9	Peut chasser très tôt (80 %) quand on parle dans sa pièce.
+1u0dacs	Pendant les chasses, il n'entend les voix et l'électronique qu'à moins de 2,5 m.
+0ew8owh	S'il a chassé au-dessus de 75 % après que vous avez parlé dans sa pièce, c'est un Yokai.
+0thyxo3	S'il ne vous trouve pas pendant une chasse alors que vous parlez à côté, c'est un Yokai.
+0gwa59m	Son activité augmente quand quelqu'un parle dans sa pièce.
+0ntep2u	Réagit à la boîte à musique à 2,5 m et la casse à 0,5 m.
+0x5689f	Plus rapide dans les pièces froides, plus lent dans les pièces chaudes.
+0aqf6q4	Un fantôme malais
+0dswmu3	Températures glaciales (toujours conservée en Cauchemar/Folie)
+1quuo2t	★ Températures glaciales n'est jamais cachée en Cauchemar et en Folie.
+09yos0r	Plage
+1u6fdr7	Rapide au froid (2,7), lent au chaud (1,4)
+11lui2f	Se déplace très vite dans les pièces froides.
+14gm3hn	Lent dans les pièces chaudes ; gardez le courant allumé.
+1yj2jhs	Si, courant coupé, vous voyez un souffle glacé pendant une chasse, c'est un Hantu.
+1g49ql3	Si sa vitesse change d'une pièce à l'autre, c'est un Hantu.
+1dog448	Vitesse selon la température de la pièce : ≥15 °C 1,4
+1ycmw1v	≤0 2,7 m/s.
+06p60ec	Pas d'accélération en ligne de vue.
+18kvcnb	Utilise plus souvent le disjoncteur et ne fait que le COUPER.
+1rn7wef	Courant coupé, il souffle un air glacé pendant les chasses.
+1cbg4ab	En Cauchemar/Folie, il conserve toujours la preuve Températures glaciales.
+1bwcwqj	plage
+1s61yl8	Quitte rarement sa pièce ; n'apparaît au D.O.T.S. que quand la pièce est vide.
+1fcxph0	Un esprit vengeur
+102vghu	Projecteur D.O.T.S. (toujours conservé en Cauchemar/Folie)
+1v5zabk	★ Le projecteur D.O.T.S. n'est jamais caché en Cauchemar et en Folie.
+1w4j5o2	Ne s'éloigne pas de sa pièce, donc le D.O.T.S. est difficile à capter.
+0p4mqe1	Facile à localiser car il reste toujours dans la même pièce.
+0xtwjuy	Si vous ne voyez le D.O.T.S. qu'à la caméra, pièce vide, c'est un Goryo.
+0irfon6	Si le D.O.T.S. a été vu avec quelqu'un dans la pièce, ce n'est PAS un Goryo.
+0mmh375	Sa pièce favorite ne change jamais. Depuis Resonance, même le vœu de santé mentale de la Patte de singe ne la change pas.
+0e69tkm	Le D.O.T.S. n'apparaît que dans sa pièce favorite, sans personne dedans.
+1bai8rx	En Cauchemar/Folie, il conserve toujours la preuve D.O.T.S.
+1ov9mcu	Très silencieux pendant les chasses, très bruyant en dehors.
+132orb5	Un esprit d'enfant scandinave
+12coomy	Ses pas pendant les chasses ne s'entendent qu'à moins de 12 m (20 m normalement).
+136dnmd	Émet souvent des sons paranormaux au micro parabolique.
+0ksxcr0	Si l'électronique grésille pendant une chasse mais que vous n'entendez pas de pas, c'est un Myling.
+1fvhzng	Si deux sons paranormaux arrivent à moins de 80 s d'écart, c'est un Myling.
+12k3pdy	Sons paranormaux toutes les 64–127 s (80–127 normalement).
+1yu0esa	Craint le feu ; lance une chasse toutes les 3 flammes qu'il éteint.
+05kucaa	60 % (40 % si une flamme est allumée à proximité) ; à toute santé mentale à la 3e flamme
+1y7hjoa	Un esprit rancunier
+0sa7e3f	Chasse quelle que soit la santé mentale à chaque troisième flamme éteinte.
+0wdlikn	Une chasse qu'il lance est annulée si une flamme est allumée à moins de 4 m.
+09h1rcp	Si à faible santé mentale des bougies/feux s'éteignent au lieu d'une chasse, c'est un Onryo.
+0j0hdfy	Chasse juste après l'extinction de la troisième flamme → Onryo.
+0bf0enw	Éteint les flammes à moins de 5 m ; le fait plus souvent à mesure que des joueurs meurent.
+1snaci3	La vérification de la flamme a lieu avant celle du crucifix.
+0bf9qw2	N'allume jamais de feu.
+195us6l	Comme deux fantômes : interagit à deux endroits en même temps.
+1984z9e	Les jumeaux
+1ncvtb8	1,5 ou 1,9 m/s à chaque chasse
+1gqaj77	Peut faire une seconde interaction à distance pour vous embrouiller.
+0jijvvd	Se trahit quand deux interactions arrivent à 1–2 s d'écart.
+1h0beis	Porte/objet qui bouge à deux endroits différents à 1–2 s d'écart → Jumeaux.

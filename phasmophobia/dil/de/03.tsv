@@ -1,0 +1,114 @@
+1mdadsq	=
+1mmo8qs	Wird bei einer Jagd zum schnellsten Geist im Spiel, sobald er dich sieht.
+1ttqtfv	Ein Wiedergänger
+0n8hqvx	1 m/s ohne Ziel, 3 m/s sobald er dich sieht
+0qwwi4p	Beschleunigt nicht
+05xcu45	Rennt mit 3 m/s los, sobald er sein Ziel sieht.
+0id9uny	Ohne Ziel sehr langsam (1 m/s); Verstecken ist die beste Verteidigung.
+0fb3w7l	Geht er bei einer Jagd sehr langsam und schießt plötzlich los, wenn er dich sieht, ist es ein Revenant.
+1468sj1	Die Beschleunigung erfolgt sofort, nicht allmählich.
+1poffc4	Wird schnell langsamer, wenn er dich aus den Augen verliert (1 m/s in ~2,7 s).
+1alzw1d	Sucht im Umkreis von 4 m um die Stelle, an der er dich zuletzt sah.
+032eou5	Salz der Stufe 3 bremst ihn 2 s lang auf halbes Tempo.
+1dqifze	=
+17tub6q	keine Beschleunigung bei Sicht
+1w8ivap	Ein schüchterner Geist. Tut fast nichts, wenn du in der Nähe bist.
+1rdj4fq	35 % (jagt nicht, solange ein Spieler in seinem Raum ist)
+0zf09s4	Ein Schatten
+0jrurnq	Versteckt sich, wenn ein Spieler in seinem Raum ist, und erschwert so die Beweissuche.
+0hdobs0	Jagt spät (35 %); startet keine Jagd, solange jemand in seinem Raum ist.
+18mdvi4	Hört die Aktivität komplett auf, wenn du den Raum betrittst, ist es ein Shade.
+1i0sg11	Jagt er über 35 %, ist es KEIN Shade.
+122dtt2	Mit einem Spieler im Raum gibt es keine Türen, Lichter, Gegenstände, Ereignisse, Sicherungskasten oder Schrift.
+0ihvqq4	Bei den meisten Ereignissen unsichtbar; zeigt er sich, dann meist als Schatten.
+1cnu3rs	Macht nie das Gesangsereignis. Schreibt nur, wenn der Raum leer ist.
+09cgn5b	Der aggressivste Geist: jagt früh und oft.
+12j341h	70 % (mit seiner Fähigkeit bei jedem Verstand)
+1ij44sx	Ein Teufel
+0hechat	Kann mit seiner Fähigkeit unabhängig vom Verstand eine Jagd starten.
+1x6gwsd	Räucherwerk schützt nur 60 s, dafür ist die Kruzifix-Reichweite größer.
+01q0mw6	Jagt er 60–90 s nach dem Räuchern, ist es höchstwahrscheinlich ein Dämon.
+1e0ng1w	Neue Jagd 20–25 s nach dem Ende der vorigen → Dämon.
+1mgau0d	Brennt ein Kruzifix auf größere Entfernung als normal, ist es ein Dämon.
+1u8z4if	Wartezeit zwischen Jagden 20 s (sonst 25).
+1cwnh51	Kruzifix-Reichweite ×1,5: 4,5 / 6 / 7,5 m.
+0ncjdsf	Außerhalb einer Jagd schützt Räucherwerk 60 s.
+1skoa8o	Knallt Türen zu und senkt den Verstand aller in der Nähe.
+01w8ry5	Ein japanischer Geist
+19fa99x	Fähigkeit: knallt die Tür seines Raums zu, alle innerhalb von 7,5 m verlieren 15 % Verstand.
+0hjfnlz	Verlässt nach dem Räuchern 90 s lang seinen Raum nicht.
+0dyofrt	Knallt eine Tür zu und dein Verstand sinkt um 15 %, ist es ein Yurei.
+19gbbeh	Räuchere in seinem Raum: Kommt er 90 s nicht heraus, ist es ein Yurei.
+1fb4acv	Seine Fähigkeit wirkt nur bei offener Tür; ist sie zu, passiert nichts.
+1p3mw92	Nach dem Räuchern wandert er nicht, kehrt in seinen Raum zurück und zeigt keinen D.O.T.S.
+1kx6g82	Seit Resonance (November 2026) kann er bei Jagden Türen öffnen und schließen und bewegt sie schneller.
+1q9i2is	Sehr aktiv und bei Jagden gut sichtbar.
+1wrsv1r	Ein japanischer Dämon
+0brb92x	Wird mit Spielern in der Nähe viel aktiver.
+0qhouch	Leicht zu erkennen, da er bei Jagden gut sichtbar ist.
+0gp8mga	20 % Verlust nach einer Berührung bei einem Ereignis → Oni.
+16qh4fw	Ist er bei einer Jagd fast ständig sichtbar, ist es ein Oni.
+01ratgx	Hast du ein Nebel-/Rauchereignis gesehen, ist es KEIN Oni.
+19wung8	Berührt er dich bei einem Ereignis, kostet das 20 % Verstand (sonst 10 %).
+044pmx0	Macht nie das Nebelereignis und nie das „Airball“-Ereignis.
+0wlr9m5	Bei Jagden etwa 64 % der Zeit sichtbar (sonst 31 %).
+1r7zpa3	Reden macht ihn wütend, aber bei Jagden hört er schlecht.
+0hnkwys	80 %, wenn in seinem Raum gesprochen wird, 50 % bei Stille
+1xvjxht	Ein japanischer Spukgeist
+17izgu9	Kann sehr früh (80 %) jagen, wenn in seinem Raum gesprochen wird.
+1u0dacs	Hört bei Jagden Stimmen und Elektronik nur innerhalb von 2,5 m.
+0ew8owh	Jagt er über 75 %, nachdem in seinem Raum gesprochen wurde, ist es ein Yokai.
+0thyxo3	Findet er dich bei einer Jagd nicht, obwohl du direkt neben ihm sprichst, ist es ein Yokai.
+0gwa59m	Seine Aktivität steigt, wenn jemand in seinem Raum spricht.
+0ntep2u	Reagiert auf die Spieluhr bei 2,5 m und zerbricht sie bei 0,5 m.
+0x5689f	In kalten Räumen schneller, in warmen langsamer.
+0aqf6q4	Ein malaiischer Geist
+0dswmu3	Gefriertemperaturen (bleibt auf Albtraum/Wahnsinn immer erhalten)
+1quuo2t	★ Gefriertemperaturen werden auf Albtraum und Wahnsinn nie versteckt.
+09yos0r	Spanne
+1u6fdr7	Schnell bei Kälte (2,7), langsam bei Wärme (1,4)
+11lui2f	Bewegt sich in kalten Räumen sehr schnell.
+14gm3hn	In warmen Räumen langsam; lass den Strom an.
+1yj2jhs	Siehst du bei ausgeschaltetem Strom während einer Jagd eisigen Atem, ist es ein Hantu.
+1g49ql3	Ändert sich sein Tempo von Raum zu Raum, ist es ein Hantu.
+1dog448	Tempo je nach Raumtemperatur: ≥15 °C 1,4
+1ycmw1v	≤0 2,7 m/s.
+06p60ec	Keine Beschleunigung bei Sicht.
+18kvcnb	Nutzt den Sicherungskasten öfter und schaltet ihn nur AUS.
+1rn7wef	Atmet bei ausgeschaltetem Strom während Jagden eisigen Atem aus.
+1cbg4ab	Behält auf Albtraum/Wahnsinn immer den Beweis Gefriertemperaturen.
+1bwcwqj	Spanne
+1s61yl8	Verlässt seinen Raum kaum; zeigt sich im D.O.T.S. nur bei leerem Raum.
+1fcxph0	Ein rachsüchtiger Geist
+102vghu	D.O.T.S.-Projektor (bleibt auf Albtraum/Wahnsinn immer erhalten)
+1v5zabk	★ Der D.O.T.S.-Projektor wird auf Albtraum und Wahnsinn nie versteckt.
+1w4j5o2	Entfernt sich nicht von seinem Raum, daher ist D.O.T.S. schwer zu erwischen.
+0p4mqe1	Leicht zu finden, weil er immer im selben Raum bleibt.
+0xtwjuy	Siehst du D.O.T.S. nur über die Kamera und bei leerem Raum, ist es ein Goryo.
+0irfon6	Wurde D.O.T.S. mit jemandem im Raum gesehen, ist es KEIN Goryo.
+0mmh375	Sein Lieblingsraum ändert sich nie. Seit Resonance ändert ihn nicht einmal der Verstandswunsch der Affenpfote.
+0e69tkm	D.O.T.S. erscheint nur in seinem Lieblingsraum und nur, wenn niemand drin ist.
+1bai8rx	Behält auf Albtraum/Wahnsinn immer den Beweis D.O.T.S.
+1ov9mcu	Bei Jagden sehr leise, außerhalb sehr laut.
+132orb5	Ein skandinavischer Kindergeist
+12coomy	Seine Schritte bei Jagden sind nur innerhalb von 12 m hörbar (sonst 20 m).
+136dnmd	Gibt im Parabolmikrofon oft paranormale Geräusche von sich.
+0ksxcr0	Knistert Elektronik bei einer Jagd, aber du hörst keine Schritte, ist es ein Myling.
+1fvhzng	Kommen zwei paranormale Geräusche weniger als 80 s auseinander, ist es ein Myling.
+12k3pdy	Paranormale Geräusche alle 64–127 s (sonst 80–127).
+1yu0esa	Fürchtet Feuer; startet nach jeder 3. gelöschten Flamme eine Jagd.
+05kucaa	60 % (40 %, wenn in der Nähe eine Flamme brennt); bei der 3. Flamme bei jedem Verstand
+1y7hjoa	Ein grollender Geist
+0sa7e3f	Jagt bei jeder dritten gelöschten Flamme unabhängig vom Verstand.
+0wdlikn	Eine von ihm gestartete Jagd wird abgebrochen, solange innerhalb von 4 m eine Flamme brennt.
+09h1rcp	Gehen bei niedrigem Verstand Kerzen/Feuer aus statt einer Jagd, ist es ein Onryo.
+0j0hdfy	Jagd direkt nach dem Löschen der dritten Flamme → Onryo.
+0bf0enw	Löscht Flammen innerhalb von 5 m; je mehr Spieler sterben, desto öfter.
+1snaci3	Die Flammenprüfung kommt vor dem Kruzifix.
+0bf9qw2	Zündet nie Feuer an.
+195us6l	Wie zwei Geister: interagiert an zwei Orten gleichzeitig.
+1984z9e	Die Zwillinge
+1ncvtb8	1,5 oder 1,9 m/s pro Jagd
+1gqaj77	Kann aus der Ferne eine zweite Interaktion auslösen, um dich zu verwirren.
+0jijvvd	Verrät sich, wenn zwei Interaktionen 1–2 s auseinander kommen.
+1h0beis	Tür-/Gegenstandsbewegung an zwei Orten im Abstand von 1–2 s → Zwillinge.

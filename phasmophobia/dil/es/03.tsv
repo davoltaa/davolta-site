@@ -1,0 +1,114 @@
+1mdadsq	=
+1mmo8qs	Se vuelve el fantasma más rápido del juego cuando te ve durante una cacería.
+1ttqtfv	El que regresa
+0n8hqvx	1 m/s sin objetivo, 3 m/s cuando te ve
+0qwwi4p	No acelera
+05xcu45	Corre a 3 m/s en cuanto ve a su objetivo.
+0id9uny	Muy lento (1 m/s) sin objetivo; esconderse es la mejor defensa.
+0fb3w7l	Si camina muy despacio en una cacería y de repente sale disparado al verte, es un Revenant.
+1468sj1	La aceleración es instantánea, no gradual.
+1poffc4	Frena rápido cuando te pierde de vista (1 m/s en ~2,7 s).
+1alzw1d	Busca en un radio de 4 m de donde te vio por última vez.
+032eou5	La sal de nivel 3 lo reduce a media velocidad durante 2 s.
+1dqifze	=
+17tub6q	no acelera al verte
+1w8ivap	Un fantasma tímido. Casi no hace nada cuando estás cerca.
+1rdj4fq	35 % (no caza si hay un jugador en su habitación)
+0zf09s4	Una silueta oscura
+0jrurnq	Se esconde si hay un jugador en su habitación, lo que dificulta encontrar pruebas.
+0hdobs0	Caza tarde (35 %); no inicia una cacería si hay alguien en su habitación.
+18mdvi4	Si la actividad se detiene por completo al entrar en la habitación, es una Sombra.
+1i0sg11	Si cazó por encima del 35 %, NO es una Sombra.
+122dtt2	Con un jugador en su habitación no mueve puertas, luces ni objetos, ni hace eventos, ni toca la caja de fusibles ni escribe.
+0ihvqq4	Es invisible en la mayoría de sus eventos; si aparece, suele ser como sombra.
+1cnu3rs	Nunca hace el evento de canto. Solo escribe cuando la habitación está vacía.
+09cgn5b	El fantasma más agresivo: caza pronto y a menudo.
+12j341h	70 % (con su poder, a cualquier cordura)
+1ij44sx	Un ente infernal
+0hechat	Con su poder puede iniciar una cacería sin importar la cordura.
+1x6gwsd	El incienso solo lo frena 60 s, pero el alcance del crucifijo es mayor.
+01q0mw6	Si cazó 60–90 s después del incienso, lo más probable es que sea un Demon.
+1e0ng1w	Una nueva cacería 20–25 s después de que termine la anterior → Demon.
+1mgau0d	Si un crucifijo se quemó a más distancia de lo normal, es un Demon.
+1u8z4if	Tiempo entre cacerías: 20 s (normalmente 25).
+1cwnh51	Alcance del crucifijo ×1,5: 4,5 / 6 / 7,5 m.
+0ncjdsf	Fuera de una cacería, el incienso protege 60 s.
+1skoa8o	Cierra puertas de golpe y baja la cordura de quienes están cerca.
+01w8ry5	Un espíritu japonés
+19fa99x	Su poder: cierra de golpe la puerta de su habitación y todos a menos de 7,5 m pierden un 15 % de cordura.
+0hjfnlz	No sale de su habitación durante 90 s tras el incienso.
+0dyofrt	Si una puerta se cerró de golpe y tu cordura bajó un 15 %, es un Yurei.
+19gbbeh	Usa incienso en su habitación: si no sale durante 90 s, es un Yurei.
+1fb4acv	Su poder solo funciona con una puerta abierta; si está cerrada, no pasa nada.
+1p3mw92	Tras el incienso no deambula, vuelve a su habitación y no muestra D.O.T.S.
+1kx6g82	Desde Resonance (noviembre de 2026) puede abrir y cerrar puertas durante las cacerías y las mueve más rápido.
+1q9i2is	Muy activo y muy visible durante las cacerías.
+1wrsv1r	Un demonio japonés
+0brb92x	Se vuelve mucho más activo con jugadores cerca.
+0qhouch	Fácil de detectar porque es muy visible durante las cacerías.
+0gp8mga	Pérdida del 20 % tras tocarte en un evento → Oni.
+16qh4fw	Si se ve casi todo el tiempo durante una cacería, es un Oni.
+01ratgx	Si viste un evento de niebla/humo, NO es un Oni.
+19wung8	Si te toca en un evento, pierdes un 20 % de cordura (normalmente 10 %).
+044pmx0	Nunca hace el evento de niebla ni el de «bola de aire».
+0wlr9m5	Es visible alrededor del 64 % del tiempo en las cacerías (normalmente 31 %).
+1r7zpa3	Hablar lo enfada, pero oye mal durante las cacerías.
+0hnkwys	80 % si se habla en su habitación, 50 % si hay silencio
+1xvjxht	Un espíritu japonés
+17izgu9	Puede cazar muy pronto (80 %) si se habla en su habitación.
+1u0dacs	Durante las cacerías solo oye voces y aparatos electrónicos a menos de 2,5 m.
+0ew8owh	Si cazó por encima del 75 % después de hablar en su habitación, es un Yokai.
+0thyxo3	Si en una cacería no te encuentra aunque hables a su lado, es un Yokai.
+0gwa59m	Su actividad aumenta cuando alguien habla en su habitación.
+0ntep2u	Reacciona a la caja de música a 2,5 m y la rompe a 0,5 m.
+0x5689f	Más rápido en habitaciones frías, más lento en las cálidas.
+0aqf6q4	Un fantasma malayo
+0dswmu3	Temperaturas bajo cero (siempre se mantiene en Pesadilla/Locura)
+1quuo2t	★ Temperaturas bajo cero nunca se oculta en Pesadilla y Locura.
+09yos0r	Rango
+1u6fdr7	Rápido con frío (2,7), lento con calor (1,4)
+11lui2f	Se mueve muy rápido en habitaciones frías.
+14gm3hn	Es lento en habitaciones cálidas; mantén la luz encendida.
+1yj2jhs	Si con la luz apagada ves su aliento helado durante una cacería, es un Hantu.
+1g49ql3	Si su velocidad cambia de una habitación a otra, es un Hantu.
+1dog448	Velocidad según la temperatura: ≥15 °C 1,4
+1ycmw1v	≤0 2,7 m/s.
+06p60ec	No acelera al verte.
+18kvcnb	Usa la caja de fusibles más a menudo y solo la APAGA.
+1rn7wef	Con la luz apagada, suelta aliento helado durante las cacerías.
+1cbg4ab	En Pesadilla/Locura siempre mantiene la prueba de temperaturas bajo cero.
+1bwcwqj	rango
+1s61yl8	Casi no sale de su habitación; solo aparece en el D.O.T.S. cuando la habitación está vacía.
+1fcxph0	Un espíritu vengativo
+102vghu	Proyector D.O.T.S. (siempre se mantiene en Pesadilla/Locura)
+1v5zabk	★ El proyector D.O.T.S. nunca se oculta en Pesadilla y Locura.
+1w4j5o2	No se aleja de su habitación, así que el D.O.T.S. es difícil de pillar.
+0p4mqe1	Fácil de localizar porque siempre está en la misma habitación.
+0xtwjuy	Si solo ves el D.O.T.S. por la cámara con la habitación vacía, es un Goryo.
+0irfon6	Si se vio el D.O.T.S. con alguien en la habitación, NO es un Goryo.
+0mmh375	Su habitación favorita nunca cambia. Desde Resonance, ni el deseo de cordura de la Pata de mono la cambia.
+0e69tkm	El D.O.T.S. solo aparece en su habitación favorita y sin nadie dentro.
+1bai8rx	En Pesadilla/Locura siempre mantiene la prueba D.O.T.S.
+1ov9mcu	Muy silencioso en las cacerías, muy ruidoso fuera de ellas.
+132orb5	Un espíritu infantil escandinavo
+12coomy	Sus pasos en las cacerías solo se oyen a menos de 12 m (normalmente 20 m).
+136dnmd	Da sonidos paranormales frecuentes en el micrófono parabólico.
+0ksxcr0	Si los aparatos electrónicos chisporrotean en una cacería pero no oyes pasos, es un Myling.
+1fvhzng	Si dos sonidos paranormales llegaron con menos de 80 s de diferencia, es un Myling.
+12k3pdy	Sonidos paranormales cada 64–127 s (normalmente 80–127).
+1yu0esa	Teme al fuego; inicia una cacería cada 3 llamas que apaga.
+05kucaa	60 % (40 % si hay una llama encendida cerca); a cualquier cordura con la 3.ª llama
+1y7hjoa	Un espíritu rencoroso
+0sa7e3f	Caza sin importar la cordura cada tercera llama que apaga.
+0wdlikn	Una cacería que inicia se cancela si hay una llama encendida a menos de 4 m.
+09h1rcp	Si con poca cordura se apagan velas/fuego en lugar de empezar una cacería, es un Onryo.
+0j0hdfy	Una cacería justo después de apagarse la tercera llama → Onryo.
+0bf0enw	Apaga llamas a menos de 5 m; lo hace más a menudo cuantos más jugadores mueren.
+1snaci3	La comprobación de la llama ocurre antes que la del crucifijo.
+0bf9qw2	Nunca enciende fuego.
+195us6l	Como dos fantasmas: interactúa en dos sitios a la vez.
+1984z9e	Los gemelos
+1ncvtb8	1,5 o 1,9 m/s en cada cacería
+1gqaj77	Puede hacer una segunda interacción desde lejos para confundirte.
+0jijvvd	Se delata cuando llegan dos interacciones con 1–2 s de diferencia.
+1h0beis	Puerta/objeto moviéndose en dos sitios distintos con 1–2 s de diferencia → Gemelos.

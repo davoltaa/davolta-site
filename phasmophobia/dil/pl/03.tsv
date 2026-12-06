@@ -1,0 +1,114 @@
+1mdadsq	=
+1mmo8qs	Gdy zobaczy cię podczas polowania, staje się najszybszym duchem w grze.
+1ttqtfv	Ten, który wraca
+0n8hqvx	1 m/s bez celu, 3 m/s, gdy cię zobaczy
+0qwwi4p	Nie przyspiesza
+05xcu45	Rusza z prędkością 3 m/s, gdy tylko zobaczy cel.
+0id9uny	Bez celu bardzo wolny (1 m/s); ukrycie się to najlepsza obrona.
+0fb3w7l	Jeśli podczas polowania idzie bardzo wolno i nagle rusza, gdy cię zobaczy, to Revenant.
+1468sj1	Przyspieszenie jest natychmiastowe, nie stopniowe.
+1poffc4	Szybko zwalnia, gdy straci cię z oczu (1 m/s w ~2,7 s).
+1alzw1d	Przeszukuje teren w promieniu 4 m od miejsca, w którym ostatnio cię widział.
+032eou5	Sól poziomu 3 spowalnia go o połowę na 2 s.
+1dqifze	=
+17tub6q	nie przyspiesza w polu widzenia
+1w8ivap	Nieśmiały duch. Prawie nic nie robi, gdy jesteś obok.
+1rdj4fq	35% (nie poluje, gdy w jego pokoju jest gracz)
+0zf09s4	Cień
+0jrurnq	Ukrywa się, gdy w jego pokoju jest gracz, przez co trudniej znaleźć dowody.
+0hdobs0	Poluje późno (35%); nie zaczyna polowania, gdy ktoś jest w jego pokoju.
+18mdvi4	Jeśli aktywność całkiem ustaje, gdy wchodzisz do pokoju, to Ułuda.
+1i0sg11	Jeśli zapolował powyżej 35%, to NIE Ułuda.
+122dtt2	Z graczem w pokoju nie rusza drzwi, świateł, przedmiotów, bezpieczników, nie robi zdarzeń ani nie pisze.
+0ihvqq4	W większości zdarzeń jest niewidoczny; jeśli się pokazuje, to zwykle jako cień.
+1cnu3rs	Nigdy nie robi zdarzenia ze śpiewem. Pisze tylko w pustym pokoju.
+09cgn5b	Najbardziej agresywny duch: poluje wcześnie i często.
+12j341h	70% (swoją mocą przy każdej poczytalności)
+1ij44sx	Diabelski byt
+0hechat	Swoją mocą może zacząć polowanie bez względu na poczytalność.
+1x6gwsd	Kadzidło chroni przed nim tylko 60 s, ale zasięg krucyfiksu jest większy.
+01q0mw6	Jeśli zapolował 60–90 s po kadzidle, to najpewniej Demon.
+1e0ng1w	Nowe polowanie 20–25 s po końcu poprzedniego → Demon.
+1mgau0d	Jeśli krucyfiks spłonął z większej odległości niż zwykle, to Demon.
+1u8z4if	Przerwa między polowaniami 20 s (normalnie 25).
+1cwnh51	Zasięg krucyfiksu ×1,5: 4,5 / 6 / 7,5 m.
+0ncjdsf	Poza polowaniem kadzidło chroni 60 s.
+1skoa8o	Trzaska drzwiami i obniża poczytalność osób w pobliżu.
+01w8ry5	Japoński duch
+19fa99x	Moc: trzaska drzwiami swojego pokoju, a wszyscy w promieniu 7,5 m tracą 15% poczytalności.
+0hjfnlz	Po kadzidle przez 90 s nie wychodzi ze swojego pokoju.
+0dyofrt	Jeśli drzwi trzasnęły, a twoja poczytalność spadła o 15%, to Yurei.
+19gbbeh	Użyj kadzidła w jego pokoju: jeśli przez 90 s nie wyjdzie, to Yurei.
+1fb4acv	Moc działa tylko przy otwartych drzwiach; przy zamkniętych nic się nie dzieje.
+1p3mw92	Po kadzidle nie wędruje, wraca do pokoju i nie pokazuje się w D.O.T.S.
+1kx6g82	Od Resonance (listopad 2026) może podczas polowania otwierać i zamykać drzwi i rusza nimi szybciej.
+1q9i2is	Bardzo aktywny i dobrze widoczny podczas polowania.
+1wrsv1r	Japoński demon
+0brb92x	Z graczami w pobliżu staje się dużo bardziej aktywny.
+0qhouch	Łatwo go zauważyć, bo podczas polowania jest dobrze widoczny.
+0gp8mga	Utrata 20% po dotknięciu w zdarzeniu → Oni.
+16qh4fw	Jeśli podczas polowania widać go prawie cały czas, to Oni.
+01ratgx	Jeśli widziałeś zdarzenie z mgłą/dymem, to NIE Oni.
+19wung8	Dotknięcie w zdarzeniu kosztuje 20% poczytalności (normalnie 10%).
+044pmx0	Nigdy nie robi zdarzenia z mgłą ani zdarzenia „airball”.
+0wlr9m5	Podczas polowania widoczny przez ok. 64% czasu (normalnie 31%).
+1r7zpa3	Rozmowy go złoszczą, ale podczas polowania słabo słyszy.
+0hnkwys	80%, gdy w jego pokoju się rozmawia, 50% w ciszy
+1xvjxht	Japońska zjawa
+17izgu9	Może zapolować bardzo wcześnie (80%), gdy w jego pokoju się rozmawia.
+1u0dacs	Podczas polowania słyszy głosy i elektronikę tylko z 2,5 m.
+0ew8owh	Jeśli po rozmowie w jego pokoju zapolował powyżej 75%, to Yokai.
+0thyxo3	Jeśli podczas polowania nie może cię znaleźć, choć mówisz tuż obok, to Yokai.
+0gwa59m	Jego aktywność rośnie, gdy ktoś mówi w jego pokoju.
+0ntep2u	Reaguje na pozytywkę z 2,5 m i psuje ją z 0,5 m.
+0x5689f	Szybszy w zimnych pokojach, wolniejszy w ciepłych.
+0aqf6q4	Malajski duch
+0dswmu3	Ujemne temperatury (na Koszmarze/Szaleństwie zawsze zostają)
+1quuo2t	★ Ujemne temperatury nigdy nie są ukrywane na Koszmarze i Szaleństwie.
+09yos0r	Zakres
+1u6fdr7	Szybki w zimnie (2,7), wolny w cieple (1,4)
+11lui2f	W zimnych pokojach porusza się bardzo szybko.
+14gm3hn	W ciepłych pokojach jest wolny; trzymaj prąd włączony.
+1yj2jhs	Jeśli przy wyłączonym prądzie widzisz podczas polowania mroźny oddech, to Hantu.
+1g49ql3	Jeśli jego prędkość zmienia się z pokoju na pokój, to Hantu.
+1dog448	Prędkość zależy od temperatury pokoju: ≥15°C 1,4
+1ycmw1v	≤0 2,7 m/s.
+06p60ec	Nie przyspiesza w polu widzenia.
+18kvcnb	Częściej używa bezpieczników i tylko je WYŁĄCZA.
+1rn7wef	Przy wyłączonym prądzie podczas polowania widać jego mroźny oddech.
+1cbg4ab	Na Koszmarze/Szaleństwie zawsze zostawia dowód ujemnych temperatur.
+1bwcwqj	zakres
+1s61yl8	Rzadko wychodzi z pokoju; w D.O.T.S. widać go tylko, gdy pokój jest pusty.
+1fcxph0	Mściwy duch
+102vghu	Projektor D.O.T.S. (na Koszmarze/Szaleństwie zawsze zostaje)
+1v5zabk	★ Projektor D.O.T.S. nigdy nie jest ukrywany na Koszmarze i Szaleństwie.
+1w4j5o2	Nie oddala się od pokoju, więc trudno złapać D.O.T.S.
+0p4mqe1	Łatwo go namierzyć, bo zawsze siedzi w tym samym pokoju.
+0xtwjuy	Jeśli widzisz D.O.T.S. tylko przez kamerę i w pustym pokoju, to Goryo.
+0irfon6	Jeśli D.O.T.S. pojawił się, gdy ktoś był w pokoju, to NIE Goryo.
+0mmh375	Jego ulubiony pokój nigdy się nie zmienia. Od Resonance nie zmienia go nawet życzenie poczytalności z Małpiej łapy.
+0e69tkm	D.O.T.S. pojawia się tylko w jego ulubionym pokoju i tylko gdy nikogo tam nie ma.
+1bai8rx	Na Koszmarze/Szaleństwie zawsze zostawia dowód D.O.T.S.
+1ov9mcu	Podczas polowania bardzo cichy, poza nim bardzo głośny.
+132orb5	Skandynawski duch dziecka
+12coomy	Jego kroki podczas polowania słychać tylko z 12 m (normalnie 20 m).
+136dnmd	Często wydaje paranormalne dźwięki w mikrofonie parabolicznym.
+0ksxcr0	Jeśli podczas polowania elektronika trzeszczy, ale nie słychać kroków, to Myling.
+1fvhzng	Jeśli dwa paranormalne dźwięki padły w odstępie krótszym niż 80 s, to Myling.
+12k3pdy	Paranormalne dźwięki co 64–127 s (normalnie 80–127).
+1yu0esa	Boi się ognia; co 3 zgaszone płomienie zaczyna polowanie.
+05kucaa	60% (40%, gdy w pobliżu pali się płomień); przy 3. płomieniu przy każdej poczytalności
+1y7hjoa	Pełen urazy duch
+0sa7e3f	Przy co trzecim zgaszonym płomieniu poluje bez względu na poczytalność.
+0wdlikn	Rozpoczęte przez niego polowanie zostaje przerwane, gdy w promieniu 4 m pali się płomień.
+09h1rcp	Jeśli przy niskiej poczytalności zamiast polowania gasną świece/ogień, to Onryo.
+0j0hdfy	Polowanie tuż po zgaszeniu trzeciego płomienia → Onryo.
+0bf0enw	Gasi płomienie w promieniu 5 m; im więcej graczy zginie, tym częściej.
+1snaci3	Sprawdzenie płomienia następuje przed krucyfiksem.
+0bf9qw2	Nigdy nie zapala ognia.
+195us6l	Jak dwa duchy: działa w dwóch miejscach naraz.
+1984z9e	Bliźnięta
+1ncvtb8	1,5 albo 1,9 m/s w każdym polowaniu
+1gqaj77	Może z daleka wywołać drugą interakcję, żeby cię zmylić.
+0jijvvd	Zdradza się, gdy dwie interakcje następują w odstępie 1–2 s.
+1h0beis	Ruch drzwi/przedmiotów w dwóch różnych miejscach w odstępie 1–2 s → Bliźniaki.

@@ -1,0 +1,114 @@
+1mdadsq	=
+1mmo8qs	Vira o fantasma mais rápido do jogo quando te vê durante a caçada.
+1ttqtfv	Aquele que retorna
+0n8hqvx	1 m/s sem alvo, 3 m/s quando te vê
+0qwwi4p	Não acelera
+05xcu45	Corre a 3 m/s assim que vê o alvo.
+0id9uny	Muito lento (1 m/s) sem alvo; se esconder é a melhor defesa.
+0fb3w7l	Se anda muito devagar na caçada e de repente dispara ao te ver, é um Revenant.
+1468sj1	A aceleração é instantânea, não gradual.
+1poffc4	Desacelera rápido quando te perde de vista (1 m/s em ~2,7 s).
+1alzw1d	Procura num raio de 4 m de onde te viu pela última vez.
+032eou5	Sal de nível 3 o deixa com metade da velocidade por 2 s.
+1dqifze	=
+17tub6q	não acelera ao te ver
+1w8ivap	Um fantasma tímido. Quase não faz nada quando você está perto.
+1rdj4fq	35% (não caça com um jogador na sala dele)
+0zf09s4	Um vulto
+0jrurnq	Se esconde quando há um jogador na sala dele, dificultando achar evidências.
+0hdobs0	Caça tarde (35%); não inicia caçada com alguém na sala dele.
+18mdvi4	Se a atividade para por completo quando você entra na sala, é uma Sombra.
+1i0sg11	Se caçou acima de 35%, NÃO é uma Sombra.
+122dtt2	Com um jogador na sala dele não mexe em portas, luzes, objetos, eventos, disjuntor nem escrita.
+0ihvqq4	Fica invisível na maioria dos eventos; quando aparece, costuma ser como sombra.
+1cnu3rs	Nunca faz o evento de canto. Só escreve com a sala vazia.
+09cgn5b	O fantasma mais agressivo: caça cedo e com frequência.
+12j341h	70% (com o poder, em qualquer sanidade)
+1ij44sx	Uma criatura infernal
+0hechat	Com o poder pode iniciar uma caçada independente da sanidade.
+1x6gwsd	O incenso só o segura por 60 s, mas o alcance do crucifixo é maior.
+01q0mw6	Se caçou 60–90 s depois do incenso, provavelmente é um Demônio.
+1e0ng1w	Nova caçada 20–25 s depois do fim da anterior → Demônio.
+1mgau0d	Se um crucifixo queimou a uma distância maior que o normal, é um Demônio.
+1u8z4if	Espera entre caçadas de 20 s (normalmente 25).
+1cwnh51	Alcance do crucifixo ×1,5: 4,5 / 6 / 7,5 m.
+0ncjdsf	Fora da caçada, o incenso protege por 60 s.
+1skoa8o	Bate portas com força e derruba a sanidade de quem está perto.
+01w8ry5	Um espírito japonês
+19fa99x	Poder: bate a porta da sala dele e todos a até 7,5 m perdem 15% de sanidade.
+0hjfnlz	Não sai da sala por 90 s depois do incenso.
+0dyofrt	Se uma porta bateu com força e sua sanidade caiu 15%, é um Yurei.
+19gbbeh	Use incenso na sala dele: se não sair por 90 s, é um Yurei.
+1fb4acv	O poder só funciona com a porta aberta; com a porta fechada, nada acontece.
+1p3mw92	Depois do incenso não vagueia, volta para a sala e não mostra D.O.T.S.
+1kx6g82	Desde Resonance (novembro de 2026) pode abrir e fechar portas na caçada e mexe nelas mais rápido.
+1q9i2is	Muito ativo e muito visível na caçada.
+1wrsv1r	Um demônio japonês
+0brb92x	Fica bem mais ativo com jogadores por perto.
+0qhouch	Fácil de notar porque fica muito visível na caçada.
+0gp8mga	Perda de 20% depois de te tocar num evento → Oni.
+16qh4fw	Se fica visível quase o tempo todo na caçada, é um Oni.
+01ratgx	Se você viu um evento de névoa/fumaça, NÃO é um Oni.
+19wung8	Se te tocar num evento, tira 20% de sanidade (normalmente 10%).
+044pmx0	Nunca faz o evento de névoa nem o de "bola de ar".
+0wlr9m5	Fica visível cerca de 64% do tempo na caçada (normalmente 31%).
+1r7zpa3	Falar o irrita, mas ele ouve mal durante a caçada.
+0hnkwys	80% se falarem na sala dele, 50% em silêncio
+1xvjxht	Um espírito japonês
+17izgu9	Pode caçar muito cedo (80%) quando falam na sala dele.
+1u0dacs	Na caçada só ouve vozes e eletrônicos a até 2,5 m.
+0ew8owh	Se caçou acima de 75% depois de vocês falarem na sala, é um Yokai.
+0thyxo3	Se na caçada não te encontra mesmo você falando do lado, é um Yokai.
+0gwa59m	A atividade aumenta quando alguém fala na sala dele.
+0ntep2u	Reage à caixa de música a 2,5 m e a quebra a 0,5 m.
+0x5689f	Mais rápido em salas frias, mais lento nas quentes.
+0aqf6q4	Um fantasma malaio
+0dswmu3	Temperaturas Congelantes (sempre mantida no Pesadelo/Insanidade)
+1quuo2t	★ Temperaturas Congelantes nunca é ocultada no Pesadelo e na Insanidade.
+09yos0r	Faixa
+1u6fdr7	Rápido no frio (2,7), lento no calor (1,4)
+11lui2f	Se move muito rápido em salas frias.
+14gm3hn	É lento em salas quentes; mantenha a energia ligada.
+1yj2jhs	Se com a energia desligada você vê respiração gelada na caçada, é um Hantu.
+1g49ql3	Se a velocidade muda de sala para sala, é um Hantu.
+1dog448	Velocidade conforme a temperatura da sala: ≥15°C 1,4
+1ycmw1v	≤0 2,7 m/s.
+06p60ec	Não acelera ao te ver.
+18kvcnb	Usa o disjuntor com mais frequência e só o DESLIGA.
+1rn7wef	Com a energia desligada, solta respiração gelada na caçada.
+1cbg4ab	No Pesadelo/Insanidade sempre mantém a evidência de temperaturas congelantes.
+1bwcwqj	faixa
+1s61yl8	Quase não sai da sala; só aparece no D.O.T.S. com a sala vazia.
+1fcxph0	Um espírito vingativo
+102vghu	Projetor D.O.T.S. (sempre mantido no Pesadelo/Insanidade)
+1v5zabk	★ O Projetor D.O.T.S. nunca é ocultado no Pesadelo e na Insanidade.
+1w4j5o2	Não se afasta da sala, então é difícil pegar o D.O.T.S.
+0p4mqe1	Fácil de achar porque fica sempre na mesma sala.
+0xtwjuy	Se você só vê o D.O.T.S. pela câmera e com a sala vazia, é um Goryo.
+0irfon6	Se o D.O.T.S. apareceu com alguém na sala, NÃO é um Goryo.
+0mmh375	A sala favorita nunca muda. Desde Resonance, nem o desejo de sanidade da Pata de Macaco a muda.
+0e69tkm	O D.O.T.S. só aparece na sala favorita e sem ninguém dentro.
+1bai8rx	No Pesadelo/Insanidade sempre mantém a evidência D.O.T.S.
+1ov9mcu	Muito silencioso na caçada, muito barulhento fora dela.
+132orb5	Um espírito infantil escandinavo
+12coomy	Os passos na caçada só são ouvidos a até 12 m (normalmente 20 m).
+136dnmd	Faz sons paranormais com frequência no microfone parabólico.
+0ksxcr0	Se os eletrônicos chiam na caçada mas você não ouve passos, é um Myling.
+1fvhzng	Se dois sons paranormais vieram com menos de 80 s de intervalo, é um Myling.
+12k3pdy	Sons paranormais a cada 64–127 s (normalmente 80–127).
+1yu0esa	Tem medo de fogo; inicia uma caçada a cada 3 chamas que apaga.
+05kucaa	60% (40% se houver chama acesa perto); em qualquer sanidade na 3ª chama
+1y7hjoa	Um espírito rancoroso
+0sa7e3f	Caça independente da sanidade a cada terceira chama que apaga.
+0wdlikn	Uma caçada que ele inicia é cancelada se houver chama acesa a até 4 m.
+09h1rcp	Se com sanidade baixa velas/fogo se apagam em vez de vir uma caçada, é um Onryo.
+0j0hdfy	Caçada logo depois que a terceira chama se apaga → Onryo.
+0bf0enw	Apaga chamas a até 5 m; faz isso com mais frequência conforme mais jogadores morrem.
+1snaci3	A checagem da chama acontece antes do crucifixo.
+0bf9qw2	Nunca acende fogo.
+195us6l	Como dois fantasmas: interage em dois lugares ao mesmo tempo.
+1984z9e	Os gêmeos
+1ncvtb8	1,5 ou 1,9 m/s a cada caçada
+1gqaj77	Pode fazer uma segunda interação de longe para te confundir.
+0jijvvd	Se entrega quando duas interações acontecem com 1–2 s de intervalo.
+1h0beis	Porta/objeto se mexendo em dois lugares diferentes com 1–2 s de intervalo → Gêmeos.
