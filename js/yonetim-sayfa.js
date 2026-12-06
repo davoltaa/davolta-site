@@ -42,7 +42,7 @@
     const base=[...s].reverse().find(x=>x.d<=lim)||s[0]; if(base.d===last.d) return null; return last.v-base.v; }
   function chart(k,name,color){
     const s=seri(k);
-    if(s.length<2) return `<div class="ch"><h3>${name}</h3><div class="empty">${s.length?"Grafik için en az 2 günlük kayıt gerekiyor. Her sabah otomatik kaydediliyor.":"Henüz kayıt yok."}</div></div>`;
+    if(s.length<2) return `<div class="ch"><h3>${name}</h3><div class="empty">${s.length?"Grafik için en az 2 günlük kayıt gerekiyor.":"Henüz kayıt yok."} ${(k==="ig"||k==="tt")&&!(D.api||{})[k]?"Elle girdiğin her gün grafiğe bir nokta ekler.":"Her sabah otomatik kaydediliyor."}</div></div>`;
     const W=520,H=150,P={l:44,r:10,t:10,b:22};
     const t0=new Date(s[0].d).getTime(), t1=new Date(s[s.length-1].d).getTime()||t0+1;
     let lo=Math.min(...s.map(x=>x.v)), hi=Math.max(...s.map(x=>x.v)); if(hi===lo){ hi+=1; lo=Math.max(0,lo-1); }
@@ -77,10 +77,14 @@
   function takvim(){ const g=((D.icerik||{}).takvim||{}).gunler||[]; return GUN.map((n,i)=>Object.assign({acik:true,saat:(window.DV_YAYIN?window.DV_YAYIN.saat():"21:00"),not:""},g[i]||{})); }
   function render(){
     const kp=PL.map(([k,n,c])=>{ const l=son(k), w=fark(k,7), m=fark(k,30); const fd=x=>x==null?"":`<b class="${x<0?"neg":""}">${x>0?"+":""}${f(x)}</b>`;
-      return `<div class="kpi"><div class="l"><span style="width:8px;height:8px;border-radius:50%;background:${c}"></span>${n}</div><div class="v">${f(l&&l.v)}</div><div class="d">${l?(w!=null?`7 gün ${fd(w)}`:"")+(m!=null?` · 30 gün ${fd(m)}`:"")||"son kayıt "+new Date(l.d+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short"}):"elle gir ↓"}</div></div>`; }).join("");
+      // IG/TikTok: resmî API bağlı değilse ve son kayıt 7 günden eskiyse uyar; hiç kayıt yoksa sitedeki son bilinen değeri (tohum) göster
+      const api=(D.api||{})[k], tohum=(D.tohum||{})[k], gun=l?Math.floor((new Date(D.bugun)-new Date(l.d))/864e5):null;
+      const uyari=(k==="ig"||k==="tt")&&!api&&(gun==null||gun>7)?`<div class="d" style="color:#ffb454">${gun==null?"Hiç kayıt yok":gun+" gündür güncellenmedi"} · elle gir ↓</div>`:"";
+      const deger=l?f(l.v):(tohum?`<span title="Sitede gösterilen son bilinen değer (${tohum.d})">≈${f(tohum.n)}</span>`:"–");
+      return `<div class="kpi"><div class="l"><span style="width:8px;height:8px;border-radius:50%;background:${c}"></span>${n}${(k==="ig"||k==="tt")?`<small style="margin-left:auto;opacity:.7">${api?"otomatik":"elle"}</small>`:""}</div><div class="v">${deger}</div><div class="d">${l?(w!=null?`7 gün ${fd(w)}`:"")+(m!=null?` · 30 gün ${fd(m)}`:"")||"son kayıt "+new Date(l.d+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short"}):(tohum?"son bilinen · "+new Date(tohum.d+"T12:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short"}):"elle gir ↓")}</div>${uyari}</div>`; }).join("");
     const tk=takvim(), yz=(D.icerik||{}).yazilar||{};
     app.innerHTML=`
-    <section class="card"><h2>Takipçiler</h2><div class="sub">Kick her sabah otomatik kaydediliyor. YouTube, Instagram ve TikTok sayılarını otomatik okumaya izin vermiyor, bu yüzden aşağıdan elle girebilirsin; girdiğin günün kaydına eklenir. Bildirim abonesi: <b>${f(D.push)}</b></div>
+    <section class="card"><h2>Takipçiler</h2><div class="sub">Kick ve YouTube her sabah otomatik kaydediliyor. Instagram ve TikTok sadece resmî API anahtarı bağlanınca otomatik gelir (${(D.api||{}).ig?"Instagram bağlı":"Instagram bağlı değil"} · ${(D.api||{}).tt?"TikTok bağlı":"TikTok bağlı değil"}); bağlı değilse sayıyı aşağıdan elle gir, girdiğin günün kaydına eklenir. Bildirim abonesi: <b>${f(D.push)}</b></div>
       <div class="kpis">${kp}</div>
       <div class="charts">${PL.map(([k,n,c])=>chart(k,n,c)).join("")}</div>
       <form class="manual" id="mf"><label class="f">Tarih<input type="date" id="md" value="${D.bugun}" max="${D.bugun}"></label>

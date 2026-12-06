@@ -3,7 +3,7 @@
 Girdiler (ağdan sadece Worker'a gider, gerisi diğer betiklerin çıktısı):
   data.js       Kick takipçi (guncelle.py)
   videolar.js   YouTube abone (yt-dlp), video/short/yayın/klip listesi ve izlenmeleri (videolar.py)
-  Worker GET /takipci  yönetim panelinden elle girilen Instagram/TikTok (+ YouTube) sayıları, varsa
+  Worker GET /takipci  Instagram/TikTok: resmî API (anahtar varsa) ya da yönetim panelinden elle giriş; son bilinen değer
   istatistik.js önceki değerler (kaynak çökerse korunur)
 Her takipçi sayısının yanında kaynak ("oto" | "elle") ve tarih (TR günü) durur; ön yüz eskiyse belirtebilir.
 Çalıştır:  uv run --python 3.12 python istatistik.py   (guncelle.py ve videolar.py'den sonra)
@@ -55,7 +55,9 @@ def hesapla(data, data_meta, vid, wk, prev, bugun):
     def wk_aday(p):
         x = wk.get(WKEY[p])
         if isinstance(x, dict) and isinstance(x.get("n"), int):
-            return {"n": x["n"], "kaynak": "elle" if p in ("instagram", "tiktok") else x.get("kaynak", "oto"), "tarih": x.get("d")}
+            # Worker "k": "oto" (resmî API / otomatik) | "elle" (yönetim paneli) | "tohum" (hiç kayıt yok). Eski Worker "k" vermez.
+            k = x.get("k") or ("elle" if p in ("instagram", "tiktok") else "oto")
+            return {"n": x["n"], "kaynak": "oto" if k == "oto" else "elle", "tarih": x.get("d")}
         return None
 
     kick_oto = None

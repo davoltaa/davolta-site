@@ -9,6 +9,15 @@
   const thumb=x=>{ const id=H.id(x.id,/^[\w-]{11}$/); return id?`https://i.ytimg.com/vi/${id}/hqdefault.jpg`:""; };
   const fd=s=>{ s=int(s); if(!s) return ""; const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,"0"); return h?`${h}:${p(m)}:${p(x)}`:`${m}:${p(x)}`; };
 
+  // Küçük sürpriz: sayı kartı ekrana ilk girdiğinde 0'dan gerçek değere sayar. Metin baştan doğru yazılır (JS/IO yoksa da doğru kalır);
+  // hareket azaltma tercihinde ya da sayfa gizliyken çalışmaz, her öğe bir kez sayar.
+  const AZ=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io="IntersectionObserver" in window&&!AZ?new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target);
+    const el=e.target, n=+el.dataset.hedef, t0=performance.now(), sure=1100; if(!n||document.hidden) return;
+    const adim=t=>{ const u=Math.min(1,(t-t0)/sure), v=Math.round(n*(1-Math.pow(1-u,3))); el.textContent=fmt(v); if(u<1) requestAnimationFrame(adim); else el.textContent=fmt(n); };
+    requestAnimationFrame(adim); }),{threshold:.6}):null;
+  const sayac=(el,n)=>{ if(!io||el.dataset.sayildi) return; el.dataset.sayildi="1"; el.dataset.hedef=n; io.observe(el); };
+
   function draw(){
     const E=en(), T=E?{views:"views",short:"Short",video:"Video",elle:"entered manually",oto:"updated automatically",fol:"followers, 4 platforms"}
                      :{views:"izlenme",short:"Short",video:"Video",elle:"elle girildi",oto:"otomatik güncellendi",fol:"takipçi, 4 platform"};
@@ -20,7 +29,7 @@
     const keys={"kick.com":"kick","www.youtube.com":"youtube","www.instagram.com":"instagram","www.tiktok.com":"tiktok"};
     document.querySelectorAll("#kanallar .plat").forEach(a=>{ let host=""; try{ host=new URL(a.href).hostname; }catch(e){}
       const k=keys[host], v=k&&get(TK,k), n=v&&int(v.n), el=a.querySelector(".n"); if(!n||!el) return;
-      el.textContent=fmt(n); const when=H.date(v.tarih,{day:"numeric",month:"long"});
+      el.textContent=fmt(n); sayac(el,n); const when=H.date(v.tarih,{day:"numeric",month:"long"});
       el.title=`${v.kaynak==="elle"?T.elle:T.oto}${when?" · "+when:""}`; });
     // Yeni çıkanlar (son uzun videolar) ve En çok izlenenler
     const grids=document.querySelectorAll("#videolar .grid4");
