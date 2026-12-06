@@ -1,7 +1,7 @@
 1gs267b	Erscheint im Raum
 1vypd5s	Erscheint kurz, während du in seinem Raum bist. Bis zu 3 s.
 0hocxv5	Shade und Oni verhalten sich bei Events anders; der Kormos singt nur, macht Licht-Events und erscheint im Raum. Fotos und Videos von Events bringen Geld.
-0n4bhhu	Wird zu Beginn des Auftrags zufällig gewählt. Der Geist startet seine Streifzüge von hier (5–11 m) und teleportiert sich ~1,5 s nach jeder Jagd hierher zurück. Orbs erscheinen nur hier. Der Raum kann sich ändern, je höher die Schwierigkeit und je niedriger der Verstand. Beim Goryo ändert er sich nie.
+0n4bhhu	Wird zu Beginn des Auftrags zufällig gewählt. Der Geist startet seine Streifzüge von hier (5–11 m) und teleportiert sich ~1,5 s nach jeder Jagd hierher zurück. Geisterkugeln erscheinen nur hier. Der Raum kann sich ändern, je höher die Schwierigkeit und je niedriger der Verstand. Beim Goryo ändert er sich nie.
 00im95n	Sicherungskasten
 013jjag	Bei Strom kann der Geist den Sicherungskasten ausschalten; ist er aus, schaltet er ihn mit 1/5 Wahrscheinlichkeit ein. Hinterlässt 5 s lang EMF am Kasten.
 06ir3ln	Wenn du zu viele Lichter einschaltest, fliegt die Sicherung raus: 10 Lichter auf einer kleinen Karte, 9 auf einer mittleren, 8 auf einer großen.
@@ -63,7 +63,7 @@
 1xouhjx	Betretenes Salz
 16zta8z	Flackerndes Licht
 1z0xyyx	Platzende Glühbirne
-1ik413b	Geister-Orbs
+1ik413b	Geisterkugeln
 18wrzjf	Türbewegung
 00kqdah	Geworfener Gegenstand
 13jvdaf	Lichtschalter
