@@ -1,0 +1,91 @@
+1d4zgyd	W stanie spokojnym prawie nigdy nie poluje (10%).
+1eysu9u	Jeśli aktywność rośnie i spada falami co 2 minuty, to Obambo.
+14kw2am	Jeśli w trakcie polowania jego prędkość nagle się zmienia, to Obambo.
+11159wa	Przez pierwsze 60 s po otwarciu drzwi jest spokojny, potem co 120 s zmienia stan.
+0lyy47r	Agresywne polowania są o 20% krótsze.
+1822efg	Jeśli zmieni stan w trakcie polowania, zmienia się też jego prędkość.
+1f1e2ap	Zaczyna wolno, ale gdy cię widzi, przyspiesza najszybciej w grze.
+05yynaz	Filipiński potwór
+0kikzyh	Zaczyna od 1,53 m/s; najszybsze przyspieszenie w polu widzenia
+116fqhw	W polu widzenia przyspiesza szybciej niż jakikolwiek duch (maksimum w ~8,7 s).
+1qv9bzh	Nie może zabić gracza ukrytego w szafce/szafie: polowanie się kończy.
+131msbt	Jeśli schowałeś się w szafce, a polowanie nagle się skończyło, to Aswang.
+0bcs3r7	Jeśli kolejne polowanie od razu kieruje się do tego samego gracza, to Aswang.
+11epspj	Maks. prędkość ~2,52 m/s. Po utracie kontaktu wzrokowego zwalnia bardzo powoli (~65 s).
+1xjjved	Pamięta gracza znalezionego w szafce; w następnym polowaniu idzie prosto do niego.
+0lsogwb	Podczas polowania słyszy kroki z bardzo daleka; wybiera biegnącego gracza.
+1on0hcz	70%, gdy ktoś biega w jego pokoju
+1nebjcx	Łowca dźwięków
+0ca3r4e	1,7 m/s; podążając za dźwiękiem, rośnie z 2,2 do 3,65
+061h7vr	Bieg słychać z 30 m, chód z 15 m, kucanie z 10 m (to samo piętro).
+01hzvrp	Widzi tylko na 5 m; trudno mu dotrzeć do cichych graczy.
+0nht17u	Jeśli podczas polowania idzie do odległego biegnącego zamiast do idącego obok, to Kormos.
+1iz9lbx	Jeśli zapoluje przy 70%, gdy biegasz w jego pokoju, to Kormos.
+1gpdmd4	Najpierw celuje w biegnących, potem w idących, potem w kucających.
+1imbwxp	Zabija dotykiem: każdego w promieniu 0,5 m.
+1da97w2	Robi tylko zdarzenia ze śpiewem, światłem i pojawieniem się w pokoju.
+109xmll	Im mniej dotykano w domu, tym jest szybszy. Zwalnia, gdy używacie rzeczy.
+0dx9fm8	Norweski duch granic
+0es282j	Zaczyna od 3 m/s, za każdy użyty przedmiot −0,1 (minimum 0,4)
+13rf9qy	Jego pierwsze polowanie jest bardzo szybkie (3 m/s).
+0xu34hx	Zwalnia, gdy drużyna używa przedmiotów (włączniki, krany, bezpieczniki...).
+04u70qs	Jeśli pierwsze polowanie jest bardzo szybkie, a po użyciu świateł i kranów zwalnia, to Deildegast.
+0yaz9qx	Każdy INNY użyty przedmiot obniża prędkość o 0,1 (minimum 0,4 m/s przy 26 przedmiotach).
+0zk0d8i	Drzwi, sprzęt i przeklęte przedmioty się nie liczą. Prędkość wraca do 3 po polowaniu lub gdy zatrzyma go krucyfiks.
+0q042i4	Rzadko rusza drzwi i włączniki światła (10%).
+03apscp	Poradnik wideo już wkrótce
+0plfah5	Wideo Davolty o Deildegaście jeszcze nie wyszło. Filmy o pozostałych 29 duchach są gotowe.
+0zc30bt	Duchy w Phasmophobia: dowody i prędkości wszystkich 30 duchów
+0yawc2j	Wszystkie 30 duchów w Phasmophobia: tabela dowodów, progi polowania, tabela prędkości, mocne i słabe strony. Po polsku.
+1yxav5x	<1>Duchy</1> w Phasmophobia
+06cstu5	Wszystkie 30 duchów w grze: ich dowody, kiedy polują, jak są szybkie i jak je rozpoznać. Kliknij ducha, aby zobaczyć wszystkie szczegóły i poradnik wideo Davolty.
+0pzji3d	Wpisz nazwę ducha…
+0txfspw	Filtruj duchy
+0vi596w	Polowanie zmienne
+0j23nua	Tabela dowodów
+16obrxh	Duch
+1d718yz	★ Dowód, który zawsze zostaje na Koszmarze/Szaleństwie. * Kula, którą Mimik zostawia zawsze.
+1dlebtl	Tabela prędkości i progu polowania
+08bmlic	Prędkość polowania (m/s)
+08lyux9	Typ
+1suhvp8	Maks. w polu widzenia
+0zdyhf9	Kiedy zmienia się prędkość
+02ubul6	Wartości dotyczą prędkości ducha 100% w ustawieniach gry (×1,5 przy 150%). <1>Stała:</1> jedna prędkość. <2>Zakres:</2> płynnie zmienia się między dwiema wartościami. <3>Warunkowa:</3> kilka różnych prędkości zależnie od sytuacji. Większość duchów chodzi 1,7 m/s; jeśli widzą cię przez 13 s, przyspieszają do 2,81 m/s. Przy pogodzie Krwawy Księżyc wszystkie są o 15% szybsze. Gracze chodzą 1,6 m/s i biegają 3 m/s.
+1y1g2nt	Dowody w Phasmophobia: jak znaleźć wszystkie 7 dowodów
+0vwn5aw	Jak znaleźć 7 dowodów w Phasmophobia (EMF 5, D.O.T.S., UV, kula ducha, pismo, Spirit Box, ujemne temperatury), częste błędy i testy bez dowodów. Poradnik po polsku.
+1s3awg0	<1>Dowody</1> w Phasmophobia
+0b32803	Każdy duch zostawia 3 z 7 dowodów. Jakim sprzętem, jak je znaleźć i gdzie najczęściej się mylisz? Wszystko tutaj. Na samym dole są testy duchów do gier bez dowodów (zero dowodów).
+0q5s0t1	<1/> EMF poziom 5
+10z42oh	Sprzęt: Czytnik EMF
+0qdahng	Gdy duch czegoś dotknie, rzuci czymś lub się pojawi, zostawia w tym miejscu odczyt EMF. U ducha z dowodem EMF 5 1/3 tych odczytów to 5.
+0dqaxlw	EMF 2-4 pokazuje się przy każdym duchu; dowodem jest tylko 5.
+0gzzak0	Trzymaj czytnik przy przedmiotach, drzwiach i włącznikach światła.
+15rkhdd	Zasięg: poziom 1 1,7 m
+0zldmix	poziom 2 2 m
+1fcbbj8	poziom 3 3,5 m (śledzi 3 punkty).
+0xmk87r	<1>Uwaga:</1> EMF pojawia się też, gdy Upiór się teleportuje, Phantom chodzi albo używa się bezpieczników; jeśli to nie 5, to nie dowód.
+0ohid2w	<1/> Projektor D.O.T.S.
+0u2ider	Sprzęt: Projektor D.O.T.S.
+0ie6pfl	Gdy duch wędruje, co trzecia wędrówka zawiera 6-sekundowe pojawienie się w D.O.T.S. Idzie jak sylwetka przez zielone kropki.
+0zcan5m	Postaw projektor w ulubionym pokoju albo w przejściu.
+0ri2giz	Czasem widać go tylko na kamerze: skieruj tam też kamerę wideo.
+0geiuyl	Goryo pokazuje go tylko w pustym pokoju i tylko na kamerze.
+17dlbpe	<1>Uwaga:</1> mija szybko; nie odwracaj wzroku. Do testu Goryo wyjdź z pokoju.
+1eehvhr	<1/> Ultrafiolet (odciski)
+0g0ho83	Sprzęt: Latarka UV
+09hupjy	Gdy duch dotknie drzwi, włącznika lub okna, zostawia odciski palców/dłoni; gdy wejdzie w sól, ślady stóp. Widać je w świetle UV.
+15ul41i	Na standardowych poziomach trudności duch zostawia odciski wszędzie, gdzie dotknie.
+0xmk6vk	Odciski znikają po 2 min (1 min na Szaleństwie i Apocalypse).
+0dfl2ol	Wysypanie soli to łatwy sposób na złapanie śladów stóp.
+1owryf6	<1>Uwaga:</1> odciski Obake są rzadsze i szybciej znikają; odcisk z sześcioma palcami to jego podpis.
+1hsqrdx	<1/> Kula ducha
+1rg2zfc	Sprzęt: Kamera wideo
+12goruw	Małe unoszące się punkciki światła w losowym miejscu ulubionego pokoju. Widać je tylko na kamerze (kamera wideo, monitor w furgonetce, kamera na głowę).
+0qxdj1l	Skieruj kamerę na szeroki kadr pokoju i włącz noktowizję.
+00cjgc4	Gdy zmieni się ulubiony pokój, kule też się przenoszą.
+1v927y3	<1>Uwaga:</1> Mimik zawsze zostawia kule: nie wykluczaj go tylko dlatego, że widziałeś kule!
+03wyhu8	<1/> Pismo ducha
+0lnb61a	Sprzęt: Książka do pisma ducha
+0z4uxbt	Połóż książkę blisko ducha. Gdy ją zauważy, coś w niej napisze lub narysuje.
+1pod2ug	Szansa na pismo: poziom 1 51%
+1qpfpqk	Po nieudanej próbie czeka 45–89 s.

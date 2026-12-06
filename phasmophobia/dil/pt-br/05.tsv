@@ -1,0 +1,91 @@
+1d4zgyd	No estado calmo quase nunca caça (10%).
+1eysu9u	Se a atividade sobe e desce em ondas de 2 minutos, é um Obambo.
+14kw2am	Se a velocidade muda de repente no meio da caçada, é um Obambo.
+11159wa	Calmo nos primeiros 60 s depois que a porta abre; depois troca de estado a cada 120 s.
+0lyy47r	Caçadas agressivas são 20% mais curtas.
+1822efg	Se o estado muda no meio da caçada, a velocidade muda também.
+1f1e2ap	Começa lento, mas ao te ver tem a aceleração mais rápida do jogo.
+05yynaz	Um monstro filipino
+0kikzyh	Começa a 1,53 m/s; a aceleração mais rápida ao te ver
+116fqhw	Com linha de visão acelera mais rápido que qualquer um (velocidade máxima em ~8,7 s).
+1qv9bzh	Não consegue matar jogador escondido em armário: a caçada termina.
+131msbt	Se você se escondeu no armário e a caçada acabou de repente, é um Aswang.
+0bcs3r7	Se a caçada seguinte vai direto para o mesmo jogador, é um Aswang.
+11epspj	Velocidade máxima ~2,52 m/s. Desacelera bem devagar depois de te perder de vista (~65 s).
+1xjjved	Lembra do jogador que encontrou no armário; na próxima caçada vai direto nele.
+0lsogwb	Na caçada ouve passos de muito longe; escolhe o jogador que está correndo.
+1on0hcz	70% se alguém correr na sala dele
+1nebjcx	Um caçador de sons
+0ca3r4e	1,7 m/s; sobe de 2,2 para 3,65 enquanto segue um som
+061h7vr	Correr é ouvido a 30 m, andar a 15 m e agachado a 10 m (mesmo andar).
+01hzvrp	Só enxerga a 5 m; tem dificuldade de alcançar quem fica em silêncio.
+0nht17u	Se na caçada ele vai atrás de quem corre longe em vez de quem anda perto, é um Kormos.
+1iz9lbx	Se caça a 70% quando você corre na sala dele, é um Kormos.
+1gpdmd4	Prioriza quem corre, depois quem anda, depois quem está agachado.
+1imbwxp	Mata pelo toque: quem estiver a até 0,5 m, seja quem for.
+1da97w2	Só faz eventos de canto, de luz e de aparição na sala.
+109xmll	Quanto menos a casa foi mexida, mais rápido ele é. Fica lento conforme vocês usam as coisas.
+0dx9fm8	Um fantasma norueguês das fronteiras
+0es282j	Começa a 3 m/s e cai 0,1 a cada objeto usado (mínimo 0,4)
+13rf9qy	A primeira caçada é muito rápida (3 m/s).
+0xu34hx	Fica lento conforme a equipe usa objetos (interruptores, torneiras, disjuntor...).
+04u70qs	Se a primeira caçada é muito rápida e ele desacelera depois de vocês usarem luzes e torneiras, é um Deildegast.
+0yaz9qx	Cada objeto DIFERENTE usado reduz a velocidade em 0,1 (mínimo 0,4 m/s com 26 objetos).
+0zk0d8i	Portas, equipamentos e itens amaldiçoados não contam. A velocidade volta a 3 quando a caçada termina ou um crucifixo o para.
+0q042i4	Raramente mexe em portas e interruptores (10%).
+03apscp	Vídeo guia em breve
+0plfah5	O vídeo do Davolta sobre o Deildegast ainda não saiu. Os vídeos dos outros 29 fantasmas estão prontos.
+0zc30bt	Fantasmas do Phasmophobia: evidências e velocidades dos 30 fantasmas
+0yawc2j	Os 30 fantasmas do Phasmophobia: tabela de evidências, limites de caçada, tabela de velocidades, pontos fortes e fracos. Em português.
+1yxav5x	<1>Fantasmas</1> do Phasmophobia
+06cstu5	Os 30 fantasmas do jogo: evidências, quando caçam, quão rápidos são e como identificá-los. Clique num fantasma para ver todos os detalhes e o vídeo guia do Davolta.
+0pzji3d	Digite o nome de um fantasma…
+0txfspw	Filtrar fantasmas
+0vi596w	Caçada variável
+0j23nua	Tabela de evidências
+16obrxh	Fantasma
+1d718yz	★ Evidência sempre mantida no Pesadelo/Insanidade. * Orbe que o Mímico sempre deixa.
+1dlebtl	Tabela de velocidade e limite de caçada
+08bmlic	Velocidade de caçada (m/s)
+08lyux9	Tipo
+1suhvp8	Máx. ao te ver
+0zdyhf9	Quando a velocidade muda
+02ubul6	Os valores valem com a velocidade do fantasma em 100% no jogo (×1,5 em 150%). <1>Constante:</1> uma só velocidade. <2>Faixa:</2> muda sem parar entre dois valores. <3>Condicional:</3> várias velocidades conforme a situação. A maioria dos fantasmas anda a 1,7 m/s; se continuar te vendo por 13 s, acelera até 2,81 m/s. No clima de Lua de Sangue todos ficam 15% mais rápidos. Jogadores andam a 1,6 m/s e correm a 3 m/s.
+1y1g2nt	Evidências do Phasmophobia: como encontrar as 7 evidências
+0vwn5aw	Como encontrar as 7 evidências do Phasmophobia (EMF 5, D.O.T.S., UV, orbes, escrita, Spirit Box, temperaturas congelantes), erros comuns e testes sem evidência. Guia em português.
+1s3awg0	<1>Evidências</1> do Phasmophobia
+0b32803	Cada fantasma deixa 3 das 7 evidências. Com qual equipamento, como encontrar e onde a galera erra? Está tudo aqui. No final há testes de fantasmas para partidas sem evidências (zero evidência).
+0q5s0t1	<1/> EMF Nível 5
+10z42oh	Equipamento: Leitor de EMF
+0qdahng	Quando o fantasma toca ou arremessa algo, ou aparece, deixa uma leitura de EMF no local. Num fantasma com evidência EMF 5, 1/3 dessas leituras dão 5.
+0dqaxlw	EMF 2-4 aparece com qualquer fantasma; só o 5 é evidência.
+0gzzak0	Deixe o leitor perto de objetos, portas e interruptores.
+15rkhdd	Alcance: Nível 1 1,7 m
+0zldmix	Nível 2 2 m
+1fcbbj8	Nível 3 3,5 m (acompanha 3 pontos).
+0xmk87r	<1>Atenção:</1> também aparece EMF quando um Espectro se teleporta, uma Aparição anda ou o disjuntor é usado; mas se não for 5, não é evidência.
+0ohid2w	<1/> Projetor D.O.T.S.
+0u2ider	Equipamento: Projetor D.O.T.S.
+0ie6pfl	Enquanto vagueia, 1 a cada 3 passeios tem uma aparição de 6 segundos no D.O.T.S. Ele anda como uma silhueta entre os pontos verdes.
+0zcan5m	Coloque o projetor na sala favorita ou numa entrada.
+0ri2giz	Às vezes só aparece na câmera: aponte uma câmera de vídeo também.
+0geiuyl	O Goryo só mostra com a sala vazia e na câmera.
+17dlbpe	<1>Atenção:</1> passa rápido; não tire os olhos. Para o teste do Goryo, saia da sala.
+1eehvhr	<1/> Ultravioleta (Digitais)
+0g0ho83	Equipamento: Lanterna UV
+09hupjy	Quando o fantasma toca numa porta, interruptor ou janela, deixa digitais/marcas de mão; ao pisar no sal deixa pegadas. Aparecem com a lanterna UV.
+15ul41i	Nas dificuldades padrão o fantasma deixa marcas em tudo que toca.
+0xmk6vk	As marcas somem depois de 2 min (1 min na Insanidade e no Apocalypse).
+0dfl2ol	Jogar sal é um jeito fácil de pegar pegadas.
+1owryf6	<1>Atenção:</1> as marcas do Obake são mais raras e somem mais rápido; a marca de seis dedos é a assinatura dele.
+1hsqrdx	<1/> Orbe Fantasma
+1rg2zfc	Equipamento: Câmera de Vídeo
+12goruw	Pequenos pontos de luz flutuando num ponto aleatório da sala favorita. Só aparecem na câmera (câmera de vídeo, monitor do caminhão, câmera do equipamento de cabeça).
+0qxdj1l	Aponte a câmera num ângulo amplo da sala e ligue a visão noturna.
+00cjgc4	Se a sala favorita mudar, os orbes mudam junto.
+1v927y3	<1>Atenção:</1> o Mímico sempre deixa orbes: não o descarte só porque viu orbes!
+03wyhu8	<1/> Escrita Fantasma
+0lnb61a	Equipamento: Livro de Escrita Fantasma
+0z4uxbt	Coloque o livro perto do fantasma. Quando ele notar, vai escrever ou desenhar algo dentro.
+1pod2ug	Chance de escrever: Nível 1 51%
+1qpfpqk	Depois de uma tentativa falha espera 45–89 s.

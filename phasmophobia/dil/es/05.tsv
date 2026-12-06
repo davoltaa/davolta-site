@@ -1,0 +1,91 @@
+1d4zgyd	En estado tranquilo casi nunca caza (10 %).
+1eysu9u	Si la actividad sube y baja en oleadas de 2 minutos, es un Obambo.
+14kw2am	Si su velocidad cambia de golpe en mitad de una cacería, es un Obambo.
+11159wa	Tranquilo los primeros 60 s tras abrir la puerta; después cambia de estado cada 120 s.
+0lyy47r	Las cacerías agresivas duran un 20 % menos.
+1822efg	Si cambia de estado en mitad de una cacería, también cambia su velocidad.
+1f1e2ap	Empieza lento, pero al verte tiene la aceleración más rápida del juego.
+05yynaz	Un monstruo filipino
+0kikzyh	Empieza a 1,53 m/s; la aceleración más rápida al verte
+116fqhw	Con línea de visión acelera más rápido que nadie (velocidad máxima en ~8,7 s).
+1qv9bzh	No puede matar a un jugador escondido en una taquilla/armario: la cacería termina.
+131msbt	Si te escondiste en una taquilla y la cacería terminó de repente, es un Aswang.
+0bcs3r7	Si la siguiente cacería va directa al mismo jugador, es un Aswang.
+11epspj	Velocidad máxima ~2,52 m/s. Al perderte de vista frena muy poco a poco (~65 s).
+1xjjved	Recuerda al jugador que encontró en una taquilla; en la siguiente cacería va directo a por él.
+0lsogwb	En las cacerías oye los pasos desde muy lejos; elige al jugador que corre.
+1on0hcz	70 % si alguien corre en su habitación
+1nebjcx	Un cazador de sonidos
+0ca3r4e	1,7 m/s; sube de 2,2 a 3,65 mientras sigue un sonido
+061h7vr	Correr se oye desde 30 m, caminar desde 15 m y agachado desde 10 m (mismo piso).
+01hzvrp	Solo ve a 5 m; le cuesta alcanzar a quien se queda en silencio.
+0nht17u	Si en una cacería va a por alguien que corre lejos en lugar de a quien camina cerca, es un Kormos.
+1iz9lbx	Si caza al 70 % cuando corres en su habitación, es un Kormos.
+1gpdmd4	Prioriza a quien corre, luego a quien camina y luego a quien va agachado.
+1imbwxp	Mata al tocar: a quien esté a menos de 0,5 m, sea quien sea.
+1da97w2	Solo hace eventos de canto, de luces y de aparición en la habitación.
+109xmll	Cuanto menos se haya tocado la casa, más rápido es. Se vuelve lento a medida que usas cosas.
+0dx9fm8	Un fantasma noruego de los límites
+0es282j	Empieza a 3 m/s y baja 0,1 por cada objeto usado (mínimo 0,4)
+13rf9qy	Su primera cacería es muy rápida (3 m/s).
+0xu34hx	Se vuelve lento a medida que el equipo usa objetos (interruptores, grifos, caja de fusibles...).
+04u70qs	Si la primera cacería es muy rápida y luego frena tras usar luces y grifos, es un Deildegast.
+0yaz9qx	Cada objeto DISTINTO que se usa baja su velocidad 0,1 (mínimo 0,4 m/s con 26 objetos).
+0zk0d8i	No cuentan puertas, equipo ni objetos malditos. La velocidad vuelve a 3 al terminar la cacería o si un crucifijo la detiene.
+0q042i4	Rara vez toca puertas o interruptores de luz (10 %).
+03apscp	Vídeo guía muy pronto
+0plfah5	El vídeo de Davolta sobre el Deildegast aún no ha salido. Los vídeos de los otros 29 fantasmas ya están listos.
+0zc30bt	Fantasmas de Phasmophobia: pruebas y velocidades de los 30 fantasmas
+0yawc2j	Los 30 fantasmas de Phasmophobia: tabla de pruebas, umbrales de cacería, tabla de velocidades, puntos fuertes y débiles. En español.
+1yxav5x	<1>Fantasmas</1> de Phasmophobia
+06cstu5	Los 30 fantasmas del juego: sus pruebas, cuándo cazan, lo rápidos que son y cómo identificarlos. Pulsa un fantasma para ver todos los detalles y el vídeo guía de Davolta.
+0pzji3d	Escribe el nombre de un fantasma…
+0txfspw	Filtrar fantasmas
+0vi596w	Cacería variable
+0j23nua	Tabla de pruebas
+16obrxh	Fantasma
+1d718yz	★ Prueba que siempre se mantiene en Pesadilla/Locura. * Orbe que el Mímico siempre deja.
+1dlebtl	Tabla de velocidad y umbral de cacería
+08bmlic	Velocidad de cacería (m/s)
+08lyux9	Tipo
+1suhvp8	Máx. al verte
+0zdyhf9	Cuándo cambia la velocidad
+02ubul6	Los valores son con la velocidad del fantasma al 100 % en el juego (×1,5 al 150 %). <1>Constante:</1> una sola velocidad. <2>Rango:</2> cambia sin parar entre dos valores. <3>Condicional:</3> varias velocidades según la situación. La mayoría de los fantasmas caminan a 1,7 m/s; si te siguen viendo 13 s, aceleran hasta 2,81 m/s. Con el clima de Luna de sangre todos son un 15 % más rápidos. Los jugadores caminan a 1,6 m/s y corren a 3 m/s.
+1y1g2nt	Pruebas de Phasmophobia: cómo encontrar las 7 pruebas
+0vwn5aw	Cómo encontrar las 7 pruebas de Phasmophobia (EMF 5, D.O.T.S., UV, orbes, escritura, Spirit Box, temperaturas bajo cero), errores comunes y tests sin pruebas. Guía en español.
+1s3awg0	<1>Pruebas</1> de Phasmophobia
+0b32803	Cada fantasma deja 3 de las 7 pruebas. ¿Con qué equipo se encuentran, cómo y en qué se suele fallar? Todo está aquí. Al final hay tests de fantasmas para partidas sin pruebas (cero pruebas).
+0q5s0t1	<1/> EMF nivel 5
+10z42oh	Equipo: Lector EMF
+0qdahng	Cuando el fantasma toca o lanza algo, o aparece, deja una lectura de EMF en ese punto. Con un fantasma con prueba EMF 5, 1/3 de esas lecturas son 5.
+0dqaxlw	EMF 2-4 sale con cualquier fantasma; solo el 5 cuenta como prueba.
+0gzzak0	Ten el lector cerca de objetos, puertas e interruptores.
+15rkhdd	Alcance: nivel 1 1,7 m
+0zldmix	nivel 2 2 m
+1fcbbj8	nivel 3 3,5 m (sigue 3 puntos).
+0xmk87r	<1>Ojo:</1> también sale EMF cuando un Espectro se teletransporta, un Ente camina o se usa la caja de fusibles; pero si no es 5, no es prueba.
+0ohid2w	<1/> Proyector D.O.T.S.
+0u2ider	Equipo: Proyector D.O.T.S.
+0ie6pfl	Al deambular, 1 de cada 3 paseos incluye una aparición de 6 segundos en el D.O.T.S. Camina como una silueta entre los puntos verdes.
+0zcan5m	Pon el proyector en la habitación favorita o en una entrada.
+0ri2giz	A veces solo se ve por cámara: apunta también una videocámara.
+0geiuyl	El Goryo solo lo muestra con la habitación vacía y por cámara.
+17dlbpe	<1>Ojo:</1> pasa rápido; no le quites la vista. Para el test del Goryo, sal de la habitación.
+1eehvhr	<1/> Ultravioleta (Huellas)
+0g0ho83	Equipo: Linterna UV
+09hupjy	Cuando el fantasma toca una puerta, un interruptor o una ventana deja huellas de dedos/manos; al pisar sal deja pisadas. Se ven con una linterna UV.
+15ul41i	En las dificultades estándar el fantasma deja huellas en todo lo que toca.
+0xmk6vk	Las huellas desaparecen a los 2 min (1 min en Locura y Apocalypse).
+0dfl2ol	Echar sal es una forma fácil de pillar pisadas.
+1owryf6	<1>Ojo:</1> las huellas del Obake son más escasas y se borran antes; la huella de seis dedos es su firma.
+1hsqrdx	<1/> Orbe espectral
+1rg2zfc	Equipo: Videocámara
+12goruw	Pequeños puntos de luz flotando en un lugar al azar de la habitación favorita. Solo se ven por cámara (videocámara, monitor del camión, cámara del equipo de cabeza).
+0qxdj1l	Apunta la cámara a un ángulo amplio de la habitación y activa la visión nocturna.
+00cjgc4	Si cambia la habitación favorita, los orbes también se mueven.
+1v927y3	<1>Ojo:</1> el Mímico siempre deja orbes: ¡no lo descartes solo porque viste orbes!
+03wyhu8	<1/> Escritura fantasma
+0lnb61a	Equipo: Libro de escritura fantasma
+0z4uxbt	Deja el libro cerca del fantasma. Cuando lo note, escribirá o dibujará algo dentro.
+1pod2ug	Probabilidad de escribir: nivel 1 51 %
+1qpfpqk	Tras un intento fallido espera 45–89 s.

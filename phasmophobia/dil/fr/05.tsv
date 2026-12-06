@@ -1,0 +1,91 @@
+1d4zgyd	En état calme, il ne chasse presque jamais (10 %).
+1eysu9u	Si l'activité monte et descend par vagues de 2 minutes, c'est un Obambo.
+14kw2am	Si sa vitesse change d'un coup en pleine chasse, c'est un Obambo.
+11159wa	Calme les 60 premières secondes après l'ouverture de la porte, puis change d'état toutes les 120 s.
+0lyy47r	Les chasses agressives sont 20 % plus courtes.
+1822efg	S'il change d'état en pleine chasse, sa vitesse change aussi.
+1f1e2ap	Démarre lentement, mais a l'accélération en ligne de vue la plus rapide du jeu.
+05yynaz	Un monstre philippin
+0kikzyh	Démarre à 1,53 m/s, accélération en ligne de vue la plus rapide
+116fqhw	En ligne de vue, accélère plus vite que tous les autres (vitesse max en ~8,7 s).
+1qv9bzh	Ne peut pas tuer un joueur caché dans un casier/placard : la chasse se termine.
+131msbt	Si vous vous êtes caché dans un casier et que la chasse s'est arrêtée d'un coup, c'est un Aswang.
+0bcs3r7	Si la chasse suivante va droit sur le même joueur, c'est un Aswang.
+11epspj	Vitesse max ~2,52 m/s. Ralentit très progressivement après vous avoir perdu de vue (~65 s).
+1xjjved	Se souvient du joueur trouvé dans un casier ; va droit sur lui à la chasse suivante.
+0lsogwb	Entend les pas de très loin pendant les chasses ; cible le joueur qui court.
+1on0hcz	70 % si quelqu'un court dans sa pièce
+1nebjcx	Un chasseur de sons
+0ca3r4e	1,7 m/s ; monte de 2,2 à 3,65 en suivant un son
+061h7vr	Il entend la course à 30 m, la marche à 15 m et l'accroupi à 10 m (même étage).
+01hzvrp	Ne voit qu'à 5 m ; a du mal à atteindre ceux qui restent silencieux.
+0nht17u	Si pendant une chasse il fonce sur un joueur qui court au loin plutôt que sur celui qui marche à côté, c'est un Kormos.
+1iz9lbx	S'il chasse à 70 % quand vous courez dans sa pièce, c'est un Kormos.
+1gpdmd4	Cible d'abord ceux qui courent, puis ceux qui marchent, puis ceux qui sont accroupis.
+1imbwxp	Tue au contact : n'importe qui à moins de 0,5 m.
+1da97w2	Ne fait que des événements de chant, de lumière et d'apparition dans la pièce.
+109xmll	Moins la maison a été touchée, plus il est rapide. Il ralentit à mesure que vous utilisez des choses.
+0dx9fm8	Un fantôme norvégien des frontières
+0es282j	Démarre à 3 m/s, perd 0,1 par objet utilisé (minimum 0,4)
+13rf9qy	Sa première chasse est très rapide (3 m/s).
+0xu34hx	Ralentit à mesure que l'équipe utilise des objets (interrupteurs, robinets, disjoncteur...).
+04u70qs	Si la première chasse est très rapide et qu'il ralentit après l'usage des lumières et robinets, c'est un Deildegast.
+0yaz9qx	Chaque objet DIFFÉRENT utilisé baisse sa vitesse de 0,1 (minimum 0,4 m/s à 26 objets).
+0zk0d8i	Les portes, l'équipement et les objets maudits ne comptent pas. La vitesse revient à 3 à la fin d'une chasse ou si un crucifix l'arrête.
+0q042i4	Touche rarement aux portes et aux interrupteurs (10 %).
+03apscp	Vidéo guide bientôt disponible
+0plfah5	La vidéo de Davolta sur le Deildegast n'est pas encore sortie. Les vidéos des 29 autres fantômes sont prêtes.
+0zc30bt	Fantômes de Phasmophobia : preuves et vitesses des 30 fantômes
+0yawc2j	Les 30 fantômes de Phasmophobia : tableau des preuves, seuils de chasse, tableau des vitesses, forces et faiblesses. En français.
+1yxav5x	<1>Fantômes</1> de Phasmophobia
+06cstu5	Les 30 fantômes du jeu : leurs preuves, quand ils chassent, leur vitesse et comment les reconnaître. Cliquez sur un fantôme pour voir tous les détails et la vidéo guide de Davolta.
+0pzji3d	Tapez un nom de fantôme…
+0txfspw	Filtrer les fantômes
+0vi596w	Chasse variable
+0j23nua	Tableau des preuves
+16obrxh	Fantôme
+1d718yz	★ Preuve toujours conservée en Cauchemar/Folie. * Orbe que le Mimic laisse toujours.
+1dlebtl	Tableau des vitesses et seuils de chasse
+08bmlic	Vitesse de chasse (m/s)
+08lyux9	Type
+1suhvp8	Max. en ligne de vue
+0zdyhf9	Quand la vitesse change
+02ubul6	Les valeurs valent pour une vitesse des fantômes à 100 % en jeu (×1,5 à 150 %). <1>Constante :</1> une seule vitesse. <2>Plage :</2> varie en continu entre deux valeurs. <3>Conditionnelle :</3> plusieurs vitesses selon la situation. La plupart des fantômes marchent à 1,7 m/s ; s'ils vous voient pendant 13 s, ils accélèrent jusqu'à 2,81 m/s. Par météo Lune de sang, tous sont 15 % plus rapides. Les joueurs marchent à 1,6 m/s et sprintent à 3 m/s.
+1y1g2nt	Preuves de Phasmophobia : comment trouver les 7 preuves
+0vwn5aw	Comment trouver les 7 preuves de Phasmophobia (EMF 5, D.O.T.S., UV, orbes, écriture, Spirit Box, températures glaciales), erreurs fréquentes et tests sans preuves. Guide en français.
+1s3awg0	<1>Preuves</1> de Phasmophobia
+0b32803	Chaque fantôme laisse 3 des 7 preuves. Avec quel équipement, comment, et où se trompe-t-on ? Tout est ici. Tout en bas, des tests de fantômes pour les parties sans preuves (zéro preuve).
+0q5s0t1	<1/> EMF niveau 5
+10z42oh	Équipement : Lecteur EMF
+0qdahng	Quand le fantôme touche ou lance quelque chose, ou apparaît, il laisse un relevé EMF à cet endroit. Pour un fantôme à preuve EMF 5, 1/3 de ces relevés sont à 5.
+0dqaxlw	L'EMF 2-4 apparaît avec tous les fantômes ; seul le 5 est une preuve.
+0gzzak0	Gardez le lecteur près des objets, portes et interrupteurs.
+15rkhdd	Portée : niveau 1 1,7 m
+0zldmix	niveau 2 2 m
+1fcbbj8	niveau 3 3,5 m (suit 3 points).
+0xmk87r	<1>Attention :</1> de l'EMF apparaît aussi quand un Spectre se téléporte, qu'un Fantôme (Phantom) marche ou que le disjoncteur est utilisé ; mais si ce n'est pas un 5, ce n'est pas une preuve.
+0ohid2w	<1/> Projecteur D.O.T.S.
+0u2ider	Équipement : Projecteur D.O.T.S.
+0ie6pfl	En errant, 1 balade sur 3 comprend une apparition de 6 secondes au D.O.T.S. Il marche comme une silhouette à travers les points verts.
+0zcan5m	Placez le projecteur dans la pièce favorite ou à une entrée.
+0ri2giz	Parfois visible seulement à la caméra : braquez aussi une caméra vidéo.
+0geiuyl	Le Goryo ne le montre que pièce vide et à la caméra.
+17dlbpe	<1>Attention :</1> ça passe vite ; ne le quittez pas des yeux. Pour le test du Goryo, sortez de la pièce.
+1eehvhr	<1/> Ultraviolet (Empreintes)
+0g0ho83	Équipement : Lampe UV
+09hupjy	Quand le fantôme touche une porte, un interrupteur ou une fenêtre, il laisse des empreintes de doigts/mains ; en marchant dans le sel, des traces de pas. Visibles à la lumière UV.
+15ul41i	Aux difficultés standard, le fantôme laisse des empreintes partout où il touche.
+0xmk6vk	Les empreintes disparaissent après 2 min (1 min en Folie et Apocalypse).
+0dfl2ol	Verser du sel est un moyen facile de capter des traces de pas.
+1owryf6	<1>Attention :</1> les empreintes de l'Obake sont plus rares et s'effacent plus vite ; une empreinte à six doigts est sa signature.
+1hsqrdx	<1/> Orbe fantomatique
+1rg2zfc	Équipement : Caméra vidéo
+12goruw	Petits points lumineux flottant à un endroit aléatoire de la pièce favorite. Visibles uniquement à la caméra (caméra vidéo, écran du camion, caméra de l'équipement de tête).
+0qxdj1l	Braquez la caméra sur un grand angle de la pièce et activez la vision nocturne.
+00cjgc4	Si la pièce favorite change, les orbes se déplacent aussi.
+1v927y3	<1>Attention :</1> le Mimic laisse toujours des orbes : ne l'éliminez pas parce que vous avez vu des orbes !
+03wyhu8	<1/> Écriture fantomatique
+0lnb61a	Équipement : Livre d'écriture fantomatique
+0z4uxbt	Posez le livre près du fantôme. Quand il le remarque, il écrit ou dessine quelque chose dedans.
+1pod2ug	Chance d'écriture : niveau 1 51 %
+1qpfpqk	Attend 45–89 s après une tentative ratée.
