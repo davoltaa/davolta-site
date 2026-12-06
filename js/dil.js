@@ -1,15 +1,15 @@
 const EN={
  skip:"Skip to content", nav_cm:"Community",m_ay:"Top of month",m_vod:"Streams",cm_h:"Most loyal viewers <span class=\"tz\">· all time</span>",th_user:"User",th_lvl:"Level",th_hrs:"Watched",th_gift:"Gifted subs",th_score:"Score",th_msg:"Messages",th_since:"Following",th_coin:"🪙 This month",gift_h:"Top sub gifters",
  cm_note:"Score = watch hours + chat XP + gifted subs. Data from Botrix and Kick.",
- nav_live:"Live",nav_ct:"Content",nav_kamp:"Camp",nav_bayrak:"Flag Quiz",nav_bilek:"Arm Wrestling",m_sira:"Ranking",m_vid:"Videos",nav_cl:"Clips",nav_br:"Collab",nav_links:"Links",nav_gb:"Feedback",
+ nav_live:"Live",nav_ct:"Content",nav_oyun:"Games",nav_kamp:"Camp",nav_bayrak:"Flag Quiz",nav_bilek:"Arm Wrestling",m_sira:"Ranking",m_vid:"Videos",nav_cl:"Clips",nav_br:"Collab",nav_links:"Links",nav_gb:"Feedback",
  live:"Live every day at <span data-saat>21:00</span> (TRT) · Kick",
  lead:"A site we're building together to make the streams more interactive and more fun. Tell us what you'd like added in the feedback section and we'll add it!",
  yap_h:"What can you do here?",
- y1:"Create your character",y1p:"Design your own pixel character to represent you everywhere.",y2:"Join the camp",y2p:"Your character takes a seat by the campfire.",
+ y1:"Create your character",y1p:"Design your own pixel character to represent you everywhere.",y_oyun:"Games",y_oyunp:"Mini games you can play right here. Pick one and jump in.",
  y3:"Earn DavCoin",y3p:"Collect DavCoin as you watch the stream and chat.",y4:"Suggest & vote games",y4p:"Pick the next game on stream.",
  y5:"Clip of the month",y5p:"We pick the best moment together by vote.",y6:"Collect badges",y6p:"Unlock badges with follow time, watch hours and chat.",
  y7:"Climb the podium",y7p:"The month's most active viewers take the podium and a crown.",
- y8:"Flag quiz",y8p:"How many flags do you know? 196 countries, 2 modes.",y9:"Arm wrestling",y9p:"Online 1v1 or against the bot. Pin your rival to the table.",y10:"Send feedback",y10p:"For suggestions, opinions and bugs.",
+ oy_kamp:"Join the campfire with your character",oy_bayrak:"196 countries, 2 modes",oy_bilek:"Online 1v1 or against the bot",y10:"Send feedback",y10p:"For suggestions, opinions and bugs.",
  g1:"Stream",g1s:"Live stream and camp",g2:"Community",g2s:"Rankings, votes and games",g3:"Content",g3s:"Videos, past streams and clips",g4:"Collab",g4s:"For brands and game studios",
  hos_t:"Welcome to the camp!",hos_p:"Connect with Kick, create your character, take your spot in the camp and level up your character.",hos_b:"Create my character",hos_k:"Later",
  cta_watch:"Watch the stream",cta_join:"Create your character",tag:"followers, 4 platforms",
@@ -32,7 +32,7 @@ const EN={
  o4h:"Short-form pack",o4p:"Vertical videos published together on YouTube Shorts, Instagram Reels and TikTok.",
  o5h:"Community campaign",o5p:"Giveaways, on-stream events and brand visibility in the site's community area.",
  o6h:"Custom package",o6p:"Scope, timing and deliverables are set together around your goals.",
- c_h:"Let's work together.",c_p:"Email for sponsorships, product promotion and game collaborations. We'll settle the offer and details by email.",all_links:"All links"
+ c_h:"Let's work together.",c_p:"Email for sponsorships, product promotion and game collaborations. We'll settle the offer and details by email.",all_links:"All links",ft_h:"Business & sponsorships"
 };
 const EN_N={"37B":"37K","53B":"53K","5B":"5K","4,5B":"4.5K","3,3B":"3.3K"};
 const els=[...document.querySelectorAll("[data-i18n]")];els.forEach(e=>e.dataset.tr=e.innerHTML);

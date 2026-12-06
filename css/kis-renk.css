@@ -1,0 +1,136 @@
+/* OTOMATİK ÜRETİLDİ: py kis_renk.py — elle düzenleme, kis_renk.py'yi değiştir. */
+/* css/site.css */
+:root:where(.kis){--bg:#160f0a;--bg2:#2a1b11;--bg3:#352217;--line:#5a3a22;--text:#fff4e6;--muted:#d6c3ab;--silver:#e6d6c3;--accent:#ffba6e;--accent2:#ffe2b9;--accent-bg:#ffb060;--on-accent:#2a1606}
+:where(.kis) body{background:radial-gradient(1200px 700px at 15% -5%,rgba(255,186,110,.10),transparent 60%) no-repeat,var(--bg)}
+:where(.kis) .top{background:rgba(20,14,10,.8)}
+:where(.kis) .logo .o{text-shadow:0 0 10px rgba(255,186,110,.8)}
+:where(.kis) .hero::before{background:radial-gradient(circle,rgba(255,186,110,.20),transparent 65%)}
+:where(.kis) .hero h1 em{text-shadow:0 0 18px rgba(255,186,110,.65),0 0 42px rgba(255,186,110,.35)}
+:where(.kis) .photo img{box-shadow:0 0 0 6px rgba(255,186,110,.08),0 0 40px rgba(255,186,110,.35)}
+:where(.kis) section h2{text-shadow:0 0 30px rgba(255,186,110,.12)}
+:where(.kis) .plat:hover{border-color:#6a4528}
+:where(.kis) .vid:hover{border-color:#6a4528}
+:where(.kis) .ayin::before{background:radial-gradient(600px 300px at 50% 85%,rgba(255,186,110,.16),transparent 70%),radial-gradient(500px 260px at 20% 0%,rgba(231,180,90,.08),transparent 70%)}
+:where(.kis) .spot.r2{--glow:rgba(230,214,195,.45)}
+:where(.kis) .floor{background:linear-gradient(90deg,transparent,rgba(255,186,110,.6),transparent);box-shadow:0 0 24px rgba(255,186,110,.5)}
+:where(.kis) .rest .lvl{background:rgba(255,186,110,.1)}
+:where(.kis) .block .cnt{color:rgba(16,10,6,.85)}
+:where(.kis) .chat li i{background:linear-gradient(90deg,rgba(255,186,110,.20),rgba(255,186,110,.03))}
+:where(.kis) .scrollbar{background:linear-gradient(90deg,var(--accent),#ffe2b9,var(--gold));box-shadow:0 0 12px rgba(255,186,110,.6)}
+:where(.kis) .hero::after{background:conic-gradient(from 0deg at 50% 50%,rgba(255,186,110,.0),rgba(255,186,110,.12),rgba(231,180,90,.06),rgba(255,186,110,.0))}
+:where(.kis) .vid:hover,:where(.kis) .plat:hover,:where(.kis) .vod:hover,:where(.kis) .card:hover{border-color:rgba(255,186,110,.45)!important;box-shadow:0 10px 30px -12px rgba(255,186,110,.35)}
+:where(.kis) .pod.first{background:linear-gradient(160deg,rgba(255,186,110,.18),var(--bg2) 60%);border-color:rgba(255,186,110,.45)}
+:where(.kis) .mail{box-shadow:0 0 28px rgba(255,186,110,.35)}
+:where(.kis) .cdl .t{text-shadow:0 0 12px rgba(255,186,110,.45)}
+:where(.kis) .oy-menu{background:rgba(34,22,14,.97);border:1px solid rgba(255,186,110,.35);box-shadow:6px 6px 0 rgba(74,40,18,.55),0 18px 40px -12px rgba(0,0,0,.7)}
+:where(.kis) .oy-menu a:hover,:where(.kis) .oy-menu a:focus-visible{background:rgba(255,186,110,.1)}
+:where(.kis) .oy-ic{background:rgba(255,186,110,.08);border:1px solid rgba(255,186,110,.28)}
+@media(max-width:820px){
+  :where(.kis) .m-oy-satir a{background:rgba(255,186,110,.08);border:1px solid rgba(255,186,110,.35)}
+}
+:where(.kis) .yap.yap-oyun{border-color:rgba(255,186,110,.4)}
+:where(.kis) .yap-oyun .oy-kartlar a{border:1px solid rgba(255,186,110,.35);background:rgba(255,186,110,.07);box-shadow:3px 3px 0 rgba(74,40,18,.55)}
+:where(.kis) .yap-oyun .oy-kartlar a:hover{box-shadow:4px 4px 0 rgba(255,186,110,.4)}
+:where(.kis) .yap-oyun .oy-kartlar a:active{box-shadow:1px 1px 0 rgba(255,186,110,.4)}
+:where(.kis) .yap.yap-oyun:hover{box-shadow:4px 4px 0 rgba(74,40,18,.55)}
+/* giris.css */
+:where(.kis) .kg-btn{background:rgba(255,186,110,.08);border:1px solid rgba(255,186,110,.45)}
+:where(.kis) .kg-btn:hover{background:rgba(255,186,110,.16);box-shadow:0 0 18px rgba(255,186,110,.25)}
+:where(.kis) .kg-pan{border:1px solid rgba(255,186,110,.35);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 30px rgba(255,186,110,.12)}
+:where(.kis) .kg-hd img{box-shadow:0 0 16px rgba(255,186,110,.4)}
+:where(.kis) .kg-rk div{background:rgba(255,186,110,.08);border:1px solid rgba(255,186,110,.3)}
+:where(.kis) .kg-rk b{text-shadow:0 0 12px rgba(255,186,110,.5)}
+:where(.kis) .kg-prof{background:rgba(255,186,110,.07);border:1px solid rgba(255,186,110,.3)}
+:where(.kis) .kg-prof:hover{background:rgba(255,186,110,.15)}
+:where(.kis) .kg-odul{background:#20150d}
+/* oyla.css */
+:where(.kis) .oy-cand{background:radial-gradient(500px 240px at 0% 0%,rgba(255,186,110,.22),transparent 70%),linear-gradient(160deg,#16262a,#0f1719);border:1px solid rgba(255,186,110,.4);box-shadow:0 0 34px rgba(255,186,110,.12) inset}
+:where(.kis) .oy-cand .g{text-shadow:0 0 22px rgba(255,186,110,.55)}
+:where(.kis) .oy-cand .v{text-shadow:0 0 18px rgba(255,186,110,.6)}
+:where(.kis) .oy-list li i{background:linear-gradient(90deg,rgba(255,186,110,.16),rgba(255,186,110,.04))}
+:where(.kis) .oy-b{border:1px solid rgba(255,186,110,.5);background:rgba(255,186,110,.08)}
+:where(.kis) .oy-b:hover{background:rgba(255,186,110,.18)}
+:where(.kis) .oy-pod .p.r2 a.th{border-color:var(--silver,#e6d6c3)}
+:where(.kis) .oy-pod .r2 .blk{background:linear-gradient(180deg,rgba(230,214,195,.28),rgba(230,214,195,.06))}
+:where(.kis) .oy-clip.r2 .rk{color:#352217}
+:where(.kis) .oy-clip .me{background:rgba(255,176,96,.9)}
+/* css/efektler.css */
+:where(.kis) body::before{background-image:linear-gradient(rgba(255,186,110,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,186,110,.05) 1px,transparent 1px)}
+:where(.kis) section h2{background:linear-gradient(90deg,#fff4e6 0%,#fff4e6 40%,#ffe2b9 50%,#fff4e6 60%,#fff4e6 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+:where(.kis) .plat::before,:where(.kis) .vid::before,:where(.kis) .card::before,:where(.kis) .pod::before,:where(.kis) .gift::before{background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,186,110,.16),transparent 60%)}
+:where(.kis) .logo .o{text-shadow:0 0 12px rgba(255,186,110,.9),0 0 26px rgba(255,186,110,.45)}
+:where(.kis) .photo::before{background:conic-gradient(from 0deg,transparent 0 60%,rgba(255,186,110,.9) 75%,rgba(231,180,90,.8) 85%,transparent 100%)}
+:where(.kis) section:not(.ayin)::before{background:linear-gradient(90deg,transparent,rgba(255,186,110,.35),transparent)}
+:where(.kis) .vid .th::before{background:rgba(255,186,110,.9);color:#2a1606}
+:where(.kis).hafif .top{background:rgba(20,14,10,.97)}
+/* css/tarz.css */
+:where(.kis) body::before{background-image:
+    radial-gradient(1px 1px at 23px 41px,rgba(255,255,255,.75),transparent),
+    radial-gradient(1px 1px at 171px 13px,rgba(255,255,255,.55),transparent),
+    radial-gradient(1px 1px at 97px 187px,rgba(255,255,255,.6),transparent),
+    radial-gradient(1px 1px at 233px 129px,rgba(255,236,210,.7),transparent),
+    radial-gradient(1px 1px at 61px 251px,rgba(255,255,255,.45),transparent),
+    radial-gradient(1px 1px at 301px 71px,rgba(255,255,255,.5),transparent),
+    radial-gradient(1.4px 1.4px at 140px 300px,rgba(255,236,200,.7),transparent),
+    radial-gradient(1px 1px at 333px 233px,rgba(255,255,255,.55),transparent),
+    radial-gradient(900px 520px at 85% -8%,rgba(140,123,255,.12),transparent 62%),
+    radial-gradient(1100px 600px at 10% -12%,rgba(255,186,110,.12),transparent 60%),
+    radial-gradient(1400px 520px at 50% 118%,rgba(255,186,110,.10),transparent 62%),
+    linear-gradient(180deg,#060a10 0%,#0a1117 45%,#0c1314 100%)}
+:where(.kis) body::after{background-image:
+    radial-gradient(1.6px 1.6px at 50px 90px,#fff,transparent),
+    radial-gradient(2px 2px at 380px 40px,rgba(255,226,185,1),transparent),
+    radial-gradient(1.6px 1.6px at 250px 300px,#fff,transparent),
+    radial-gradient(2px 2px at 470px 210px,rgba(255,226,170,1),transparent),
+    radial-gradient(1.4px 1.4px at 140px 430px,#fff,transparent)}
+:where(.kis) .meteor{background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,236,210,.95))}
+:where(.kis) .px-etiket::before{box-shadow:3px 3px 0 #4a2812}
+:where(.kis) .g-no{box-shadow:4px 4px 0 #4a2812}
+:where(.kis) .g-ad{color:#ffeedd;text-shadow:0 0 18px rgba(255,186,110,.55),2px 2px 0 rgba(74,40,18,.9)}
+:where(.kis) .grup .wrap::after{background:repeating-linear-gradient(90deg,rgba(255,186,110,.55) 0 8px,transparent 8px 14px)}
+:where(.kis) section .head h2::after{box-shadow:0 0 12px rgba(255,186,110,.45)}
+:where(.kis) .yap{background:linear-gradient(160deg,rgba(46,29,18,.92),rgba(28,18,11,.92));box-shadow:4px 4px 0 rgba(74,40,18,.55)}
+:where(.kis) .yap-ic{background:rgba(255,186,110,.08);border:1px solid rgba(255,186,110,.28)}
+:where(.kis) .yap b{color:#fff6ea}
+:where(.kis) .yap:hover{border-color:rgba(255,186,110,.6);box-shadow:7px 7px 0 rgba(255,186,110,.35)}
+:where(.kis) .yap:active{box-shadow:1px 1px 0 rgba(255,186,110,.4)}
+:where(.kis) .kamp-saat{color:#ffeedd;background:rgba(30,19,12,.9);border:1px solid rgba(255,186,110,.45);box-shadow:3px 3px 0 rgba(74,40,18,.8)}
+:where(.kis) .btn.ghost{background:rgba(38,24,15,.6)}
+:where(.kis) .btn.ghost:hover{border-color:rgba(255,186,110,.55);box-shadow:0 0 18px -4px rgba(255,186,110,.5)}
+:where(.kis) .lang button:not(.on):hover{background:rgba(255,186,110,.1)}
+:where(.kis) .plat:hover .n{text-shadow:0 0 16px rgba(255,186,110,.6)}
+:where(.kis) .sp-kitle,:where(.kis) .sp-ornek{background:linear-gradient(160deg,rgba(46,29,18,.9),rgba(28,18,11,.9))}
+:where(.kis) .sp-o:hover{background:rgba(255,186,110,.06);border-color:rgba(255,186,110,.35)}
+:where(.kis) .sp-th-px{background:repeating-linear-gradient(45deg,#20150d 0 6px,#122124 6px 12px)}
+:where(.kis) .card-ic{background:rgba(255,186,110,.08);border:1px solid rgba(255,186,110,.25);box-shadow:3px 3px 0 rgba(74,40,18,.6)}
+:where(.kis) .hos{border:1px solid rgba(255,186,110,.45);box-shadow:6px 6px 0 rgba(74,40,18,.7),0 18px 50px rgba(0,0,0,.55)}
+:where(.kis) .hos-t{color:#fff6ea}
+:where(.kis) .btn.sinema-btn:hover{box-shadow:0 0 22px rgba(255,186,110,.45)}
+:where(.kis) #topluluk h2 .tz{color:var(--muted,#d6c3ab)}
+/* geribildirim.js (JS içi CSS) */
+.kis .gb-b{background:rgba(38,24,15,.88);color:#fff4e6}
+.kis .gb-k{background:#2a1b11;color:#fff4e6;border:1px solid #5a3a22}
+.kis .gb-sec .gb-k{background:var(--bg2,#2a1b11);border-color:var(--line,#5a3a22)}
+.kis .gb-k textarea{background:#160f0a;color:#fff4e6;border:1px solid #5a3a22}
+.kis .gb-k textarea:focus{outline:2px solid #ffba6e}
+.kis .gb-kn span{border:1px solid #5a3a22;background:#160f0a}
+.kis .gb-k button{border:1px solid #5a3a22;background:#352217;color:#fff4e6}
+.kis .gb-k button.gb-p{background:#ffb060;color:#2a1606;border-color:#ffb060}
+.kis .gb-k .gb-m.o{color:#ffe2b9}
+/* bildirim.js (JS içi CSS) */
+.kis #bildirimBtn.on{border-color:rgba(255,186,110,.5)}
+/* canli-tahmin.js (JS içi CSS) */
+.kis .ct{background:linear-gradient(160deg,rgba(195,139,255,.10),rgba(255,186,110,.05))}
+/* gunluk-odul.js (JS içi CSS) */
+.kis .dvg-pan{border:1px solid #5a3a22;color:#fff4e6}
+.kis .dvg-x{border:1px solid #5a3a22;color:#d6c3ab}
+.kis .dvg-x:hover{color:#fff4e6;border-color:#ffba6e}
+.kis .dvg-bar{background:#352217}
+.kis .dvg-bar i{background:#ffba6e}
+.kis .dvg-k{border:1px solid #5a3a22}
+.kis .dvg-k.gecti::after{color:#ffba6e}
+.kis .dvg-k.bugun{border:2px solid #ffba6e;box-shadow:0 0 0 4px rgba(255,186,110,.12)}
+.kis 50%{box-shadow:0 0 0 7px rgba(255,186,110,.06)}
+.kis .dvg-al{background:#ffb060;color:#2a1606}
+/* icerik.js (JS içi CSS) */
+.kis .tk-week span.today{box-shadow:0 0 12px rgba(255,186,110,.2)}

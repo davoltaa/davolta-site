@@ -1,0 +1,333 @@
+/* Kış teması (js/kis.js + js/kis-ilk.js): <html class="kis"> iken.
+   Renkler: css/kis-renk.css (kis_renk.py üretir) sitenin turkuaz tonlarını amber ateş ışığı + koyu ahşaba çevirir.
+   Konsept: karlı gece (gök, dağlar, kar mavi-beyaz) + sıcak dağ evi (arayüz ahşap ve ateş ışığı).
+   Bu dosya: gökyüzü, kuzey ışıkları, karlı dağ sahnesi, kar birikintileri, ışık zinciri, kardan adam, düğme. */
+
+/* ---------- Ahşap dokusu (feTurbulence damar + tahta ek yerleri) ---------- */
+.kis{--damar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .32' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .04 0 0 0 0 .01 0 0 0 1.5 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --tahta:var(--damar),repeating-linear-gradient(180deg,transparent 0 30px,rgba(0,0,0,.38) 30px 31px,rgba(255,215,160,.07) 31px 32px);
+  --ahsap-acik:linear-gradient(170deg,#6a4126,#4b2b17);--ahsap-koyu:linear-gradient(170deg,#3f2515,#2a170c)}
+
+/* ---------- Aç/kapa düğmesi ---------- */
+.kis-btn{width:34px;height:34px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);cursor:pointer;
+  transition:color .2s,border-color .2s,background .2s,box-shadow .2s}
+.kis-btn svg{image-rendering:pixelated;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.kis-btn:hover{color:var(--text);border-color:rgba(190,230,255,.55)}
+.kis-btn[aria-pressed="true"]{color:#fff;background:radial-gradient(circle at 50% 40%,rgba(200,235,255,.35),rgba(120,190,255,.12));border-color:rgba(210,240,255,.8);box-shadow:0 0 16px -1px rgba(170,220,255,.75)}
+.kis-btn[aria-pressed="true"] svg{transform:rotate(60deg)}
+.kis-btn-m{display:none}
+@media(max-width:820px){.top .nav{gap:10px}}
+@media(max-width:400px){.top .nav .kis-btn{display:none}.mnav .kis-btn-m{display:grid;width:34px;height:34px;align-self:center}}
+
+/* ---------- Gökyüzü: gece mavisi, yıldızlar, kuzey ışıkları ---------- */
+/* zemin html'de: body saydam kalsın ki arkadaki kar ve kuzey ışığı (z-index:-1) görünsün */
+html.kis{background:radial-gradient(120% 55% at 50% 108%,rgba(255,140,60,.22),rgba(255,120,50,.07) 45%,transparent 70%) fixed,linear-gradient(180deg,#060b18 0%,#0c1426 34%,#17162a 64%,#24171c 88%,#2b1a14 100%) fixed,#0c1120}
+.kis body{background:transparent}
+.kis body::before{opacity:1;mask-image:none;-webkit-mask-image:none;
+  background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent 60%),radial-gradient(1px 1px at 27% 8%,#dbeeff,transparent 60%),radial-gradient(1.5px 1.5px at 41% 22%,#fff,transparent 60%),
+    radial-gradient(1px 1px at 58% 12%,#cfe6ff,transparent 60%),radial-gradient(1.5px 1.5px at 73% 26%,#fff,transparent 60%),radial-gradient(1px 1px at 88% 9%,#e6f3ff,transparent 60%),
+    radial-gradient(1px 1px at 6% 44%,#cfe6ff,transparent 60%),radial-gradient(1px 1px at 34% 52%,#fff,transparent 60%),radial-gradient(1.5px 1.5px at 66% 47%,#dbeeff,transparent 60%),
+    radial-gradient(1px 1px at 93% 58%,#fff,transparent 60%),radial-gradient(1px 1px at 19% 74%,#e6f3ff,transparent 60%),radial-gradient(1px 1px at 51% 83%,#fff,transparent 60%),
+    radial-gradient(1px 1px at 79% 79%,#cfe6ff,transparent 60%);background-repeat:repeat;background-size:620px 620px}
+.kis #fx{display:none}
+.kis-gok{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.kis .kis-gok{display:block}
+.kis-gok i{position:absolute;left:-20%;width:140%;height:62vh;top:-14vh;border-radius:50%;opacity:.8;will-change:transform}
+.kis-gok .a1{background:radial-gradient(60% 34% at 30% 52%,rgba(110,255,200,.22),transparent 70%);transform:rotate(-8deg);animation:kisAur1 22s ease-in-out infinite alternate}
+.kis-gok .a2{background:radial-gradient(55% 30% at 66% 46%,rgba(120,190,255,.22),transparent 70%);transform:rotate(6deg);animation:kisAur2 28s ease-in-out infinite alternate}
+.kis-gok .a3{background:radial-gradient(40% 26% at 50% 40%,rgba(170,140,255,.16),transparent 70%);animation:kisAur3 34s ease-in-out infinite alternate}
+@keyframes kisAur1{from{transform:rotate(-8deg) translateX(-4%) scaleY(.9)}to{transform:rotate(-3deg) translateX(5%) scaleY(1.15)}}
+@keyframes kisAur2{from{transform:rotate(6deg) translateX(4%) scaleY(1.1)}to{transform:rotate(1deg) translateX(-6%) scaleY(.85)}}
+@keyframes kisAur3{from{transform:translateX(-6%) scale(1)}to{transform:translateX(6%) scale(1.15)}}
+
+/* ---------- Kar kanvasları: arka (içeriğin arkasında, küçük ve soluk) + ön (iri taneler, kristaller) ---------- */
+.kis-kar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.kis .kis-kar{display:block}
+#kisKarArka{z-index:-1}
+#kisKarOn{z-index:9}
+
+/* ---------- Üst menü: buzlu cam, kar saçağı, sarkıtlar, ışık zinciri ---------- */
+.kis .top{background:var(--damar),repeating-linear-gradient(180deg,transparent 0 20px,rgba(0,0,0,.35) 20px 21px,rgba(255,215,160,.06) 21px 22px),linear-gradient(180deg,#4a2b17,#341d0f);border-bottom-color:#2a170b;box-shadow:inset 0 -2px 0 rgba(0,0,0,.35)}
+.kis .nav{color:#f0dcc2}
+.kis .logo .o{color:#ffc27a;text-shadow:0 0 12px rgba(255,170,80,.95),0 0 28px rgba(255,140,50,.5)}
+.kis .logo{color:#fff1de}
+.kis-sacak{display:none;position:absolute;left:0;right:0;bottom:-15px;height:18px;pointer-events:none;z-index:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='18' viewBox='0 0 260 18'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='.3' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23b9dcf5'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23e8f6ff'/%3E%3Cstop offset='1' stop-color='%23a5d4f5' stop-opacity='.55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M40 5L41.6 15.5Q42 17.5 42.6 15.5L44.4 5ZM118 6L119.2 12Q119.6 13.4 120.2 12L121.4 6ZM196 5L197.8 17Q198.3 18.6 198.9 17L200.6 5ZM232 6L233 10.5Q233.4 11.6 233.9 10.5L235 6Z' fill='url(%23b)'/%3E%3Cpath d='M0 0H260V5Q250 8.5 238 6.2Q226 4.4 214 7Q200 9.2 188 6.4Q176 4.6 164 7.6Q150 9.6 138 6.6Q126 4.8 112 7.4Q98 9.4 86 6.4Q74 4.6 60 7.2Q46 9 34 6.2Q20 4.4 0 5Z' fill='url(%23g)'/%3E%3C/svg%3E") repeat-x 0 0/260px 18px;
+  filter:drop-shadow(0 3px 3px rgba(0,15,35,.45))}
+.kis .kis-sacak{display:block}
+.kis-isik{display:none;position:absolute;left:0;right:0;bottom:-34px;height:24px;pointer-events:none;z-index:2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='24' viewBox='0 0 200 24'%3E%3Cpath d='M0 4Q25 16 50 6T100 6T150 6T200 4' fill='none' stroke='%23163052' stroke-width='1.4'/%3E%3Cg stroke='%23163052' stroke-width='1'%3E%3Cpath d='M22 11v3M72 11v3M122 11v3M172 11v3M47 7v3M97 7v3M147 7v3M197 5v3'/%3E%3C/g%3E%3Cellipse cx='22' cy='18' rx='3' ry='4' fill='%23ffcf6b'/%3E%3Cellipse cx='47' cy='13' rx='3' ry='4' fill='%238fd8ff'/%3E%3Cellipse cx='72' cy='18' rx='3' ry='4' fill='%23ff8fb1'/%3E%3Cellipse cx='97' cy='13' rx='3' ry='4' fill='%237dffc4'/%3E%3Cellipse cx='122' cy='18' rx='3' ry='4' fill='%23ffcf6b'/%3E%3Cellipse cx='147' cy='13' rx='3' ry='4' fill='%238fd8ff'/%3E%3Cellipse cx='172' cy='18' rx='3' ry='4' fill='%23ff8fb1'/%3E%3Cellipse cx='197' cy='11' rx='3' ry='4' fill='%237dffc4'/%3E%3C/svg%3E") repeat-x 0 0/200px 24px}
+.kis-isik::before,.kis-isik::after{content:"";position:absolute;inset:-6px 0;background-repeat:repeat-x;background-size:200px 36px;background-position:0 0}
+.kis-isik::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='36' viewBox='0 -6 200 36'%3E%3Cdefs%3E%3CradialGradient id='p'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='.35' stop-color='%23fff2c8' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='22' cy='18' r='9' fill='url(%23p)'/%3E%3Ccircle cx='72' cy='18' r='9' fill='url(%23p)'/%3E%3Ccircle cx='122' cy='18' r='9' fill='url(%23p)'/%3E%3Ccircle cx='172' cy='18' r='9' fill='url(%23p)'/%3E%3C/svg%3E");
+  animation:kisYan 2.4s ease-in-out infinite}
+.kis-isik::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='36' viewBox='0 -6 200 36'%3E%3Cdefs%3E%3CradialGradient id='p'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='.35' stop-color='%23dff3ff' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='47' cy='13' r='9' fill='url(%23p)'/%3E%3Ccircle cx='97' cy='13' r='9' fill='url(%23p)'/%3E%3Ccircle cx='147' cy='13' r='9' fill='url(%23p)'/%3E%3Ccircle cx='197' cy='11' r='9' fill='url(%23p)'/%3E%3C/svg%3E");
+  animation:kisYan 2.4s ease-in-out 1.2s infinite}
+@keyframes kisYan{0%,100%{opacity:1}50%{opacity:.1}}
+.kis .kis-isik{display:block}
+
+/* ---------- Hero: karlı dağ + çam sahnesi (SVG'yi kis.js çizer) ---------- */
+.kis-sahne{display:none}
+.kis .kis-sahne{display:block;position:relative;z-index:0;height:270px;margin:-170px 0 -40px;pointer-events:none;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.kis-sahne svg{position:absolute;left:0;bottom:0;width:100%;height:100%;display:block}
+.kis .hero .hero-ust{position:relative;z-index:1}
+.kis .hero .px-etiket{margin-top:-4px;position:relative;z-index:1}
+.kis .hero .yaplar{position:relative;z-index:1}
+.kis .hero::before{background:radial-gradient(circle,rgba(150,205,255,.16),transparent 65%)}
+@media(max-width:860px){.kis .kis-sahne{height:180px;margin:-70px 0 -30px}}
+
+/* ---------- Kartlar: koyu ahşap panel + kalın kar şapkası ---------- */
+.kis .yap,.kis .card,.kis .plat,.kis .gift,.kis .side,.kis .sp-kitle,.kis .sp-ornek{border-color:#7a4b28}
+.kis .yap,.kis .card,.kis .gift,.kis .side,.kis .sp-kitle,.kis .sp-ornek{background:var(--tahta),var(--ahsap-koyu);box-shadow:4px 4px 0 #1e0f06,inset 0 1px 0 rgba(255,215,160,.14)}
+.kis .yap:hover{border-color:#ffb060;box-shadow:7px 7px 0 rgba(255,150,60,.3),inset 0 1px 0 rgba(255,215,160,.2)}
+.kis .yap.yap-oyun:hover{border-color:#7a4b28;box-shadow:4px 4px 0 #1e0f06,inset 0 1px 0 rgba(255,215,160,.14)}
+.kis .yap-ic,.kis .oy-ic{background:var(--damar),linear-gradient(160deg,#7a4b28,#55321b);border-color:#a0683a;box-shadow:inset 0 1px 0 rgba(255,220,170,.25)}
+.kis .yap-oyun .oy-kartlar a{background:var(--damar),linear-gradient(170deg,#6a4126,#4b2b17);border-color:#a0683a;box-shadow:3px 3px 0 #1e0f06}
+.kis .yap-oyun .oy-kartlar a:hover{border-color:#ffc27a;box-shadow:4px 4px 0 rgba(255,150,60,.4)}
+.kis .yap b{color:#fff1de}
+.kis .plat{background:var(--tahta),var(--ahsap-koyu)}
+.kis .plat.renkli{background:linear-gradient(165deg,color-mix(in srgb,var(--pc) 16%,transparent),transparent 70%),var(--tahta),var(--ahsap-koyu)}
+
+.kis-sapka{display:none;position:absolute;left:4px;right:4px;top:-15px;height:24px;z-index:3;pointer-events:none;transform-origin:50% 100%}
+.kis-sapka svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 2px rgba(0,15,35,.45))}
+.kis .kis-sapka{display:block}
+.kis .kis-ev{position:relative}
+.kis-sapka.kis-silk{animation:kisSilk .6s ease-out}
+@keyframes kisSilk{0%{transform:none}25%{transform:translateY(-3px) scaleY(.62) rotate(-1.5deg)}60%{transform:scaleY(.86) rotate(1deg)}100%{transform:none}}
+.kis-sapka .pr{animation:kisPir 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes kisPir{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.logo .kis-sapka{left:-4px;right:-4px;top:-14px;height:15px}
+
+/* Başlıklarda kar (::before: dil.js metni yeniden yazsa da kaybolmaz) */
+.kis section .head h2,.kis .g-ad{position:relative}
+.kis section .head h2::before,.kis .g-ad::before{content:"";position:absolute;left:-8px;right:-6px;top:-.36em;height:max(16px,.46em);pointer-events:none;z-index:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='.35' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23b5d8f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 22Q0 13 9 12Q16 4 30 8Q40 1 56 6Q66 2 80 7Q94 0 110 5Q122 1 136 7Q150 2 164 6Q178 0 194 6Q206 2 220 8Q234 2 248 7Q262 3 276 9Q292 9 296 15Q300 18 300 22L262 22Q259 26 256 22L150 22Q147 27 144 22L58 22Q55 25 52 22Z' fill='url(%23g)'/%3E%3Cpath d='M14 11Q30 6 46 9M120 6Q140 3 160 7M210 8Q226 5 240 9' stroke='%23fff' stroke-width='1.6' fill='none' stroke-linecap='round' opacity='.9'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;
+  filter:drop-shadow(0 3px 2px rgba(0,15,35,.45))}
+.kis section .head h2::before{max-width:calc(100% + 14px)}
+.kis .g-ad::before{top:-13px;height:16px}
+.kis .g-no{background:var(--damar),linear-gradient(170deg,#8a5a32,#6a4122);color:#fff1de;box-shadow:4px 4px 0 #2a150a;border:1px solid #a8743f}
+.kis .g-ad{color:#fff1de;text-shadow:0 0 18px rgba(255,160,70,.55),2px 2px 0 #3a1f0e}
+.kis.js .grup.rv .g-ad{clip-path:inset(-18px 100% 0 -10px)}
+.kis.js .grup.rv.in .g-ad,.kis .grup .g-ad{clip-path:inset(-18px -10px 0 -10px)}
+
+/* ---------- Altbilgi: kar yığını + kardan adam ---------- */
+.kis footer{position:relative;margin-top:60px;background:var(--damar),linear-gradient(180deg,#3a2213,#21130a);border-top:0}
+.kis-yigin,.kis-adam{display:none}
+.kis .kis-yigin{display:block;position:absolute;left:0;right:0;top:-34px;height:36px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='36' viewBox='0 0 520 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='.2' stop-color='%23f4fbff'/%3E%3Cstop offset='1' stop-color='%23a9d0ef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 22Q40 8 90 16T190 14Q230 4 280 15T380 18Q430 6 480 14Q505 18 520 22V36H0Z' fill='url(%23g)'/%3E%3Cpath d='M0 26Q60 16 120 22T240 22Q300 14 360 24T520 26V36H0Z' fill='%2399c3e6' opacity='.55'/%3E%3C/svg%3E") repeat-x 0 0/520px 36px;
+  filter:drop-shadow(0 -2px 6px rgba(160,210,255,.25))}
+.kis .kis-adam{display:block;position:absolute;top:-112px;right:max(16px,calc(50% - 560px));width:72px;height:96px;pointer-events:none;transform-origin:50% 100%;animation:kisSalla 5s ease-in-out infinite}
+@keyframes kisSalla{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.kis footer .wrap{position:relative;z-index:1;padding-top:12px}
+@media(max-width:640px){.kis .kis-adam{width:54px;height:72px;top:-86px}}
+
+/* ---------- Diğer küçük dokunuşlar ---------- */
+.kis .btn.ghost{background:var(--damar),linear-gradient(170deg,#4b2b17,#341d0f);border-color:#8a5a32;color:#fff1de}
+.kis .btn.ghost:hover{border-color:#ffb060;box-shadow:0 0 18px -4px rgba(255,150,60,.55)}
+.kis .lang,.kis .kis-btn{border-color:#8a5a32}
+.kis .kis-btn{color:#f0dcc2}
+.kis .scrollbar{background:linear-gradient(90deg,#ff9a3c,#ffd27a,#ffb060)}
+.kis .px-etiket::before{background:#ffb060;box-shadow:3px 3px 0 #4a2812}
+.kis .mnav a,.kis .mnav .m-oy{background:var(--damar),linear-gradient(170deg,#4b2b17,#341d0f);border-color:#7a4b28;color:#f0dcc2}
+.kis .mnav a.cur,.kis .mnav .m-oy.cur{background:#ffb060;color:#2a1606;border-color:#ffb060}
+.kis .m-oy-satir a{background:var(--damar),linear-gradient(170deg,#6a4126,#4b2b17);border-color:#a0683a}
+.kis .oy-menu{background:var(--tahta),var(--ahsap-koyu);border-color:#a0683a}
+
+/* ---------- Hareket azaltma: kar yağmaz, ışıklar ve kuzey ışığı durur ---------- */
+@media(prefers-reduced-motion:reduce){
+  .kis-gok i,.kis-isik::before,.kis-isik::after,.kis-sapka .pr,.kis .kis-adam,.kis-sapka.kis-silk{animation:none!important}
+  .kis-btn svg{transition:none}
+}
+/* telefon ve zayıf cihaz: kuzey ışığı sabit, parıltı yok (boyama maliyeti) */
+@media(pointer:coarse){.kis-gok i{animation:none}.kis-sapka .pr{animation:none;opacity:0}}
+.hafif .kis-gok i{animation:none}
+/* geri bildirim: seçili konu çipi (JS içi CSS, + seçicili olduğu için kis_renk.py almıyor) */
+.kis .gb-kn input:checked+span{background:#ffb060;color:#2a1606;border-color:#ffb060}
+
+/* ---------- Süslü yılbaşı ağacı (hero'da sağda, kar zemininde) ---------- */
+.kis-agac-yer{display:none}
+.kis .kis-agac-yer{display:block;position:relative;height:0;z-index:2}
+.kis-agac{position:absolute;right:max(14px,calc(50% - 600px));bottom:-14px;width:124px;height:165px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 95%;
+  -webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.kis-agac svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(0,10,25,.5))}
+.kis-agac:hover{transform:scale(1.05)}
+.kis-agac:focus-visible{outline:2px solid #ffd76b;outline-offset:4px;border-radius:12px}
+.kis-agac[aria-pressed="true"] .ag-yildiz path{fill:#fff1a8}
+.ag-isik{animation:kisAgIsik 1.6s ease-in-out infinite}
+@keyframes kisAgIsik{0%,100%{opacity:1}50%{opacity:.25}}
+.kis-agac:hover .ag-isik{animation-duration:.6s}
+.ag-yildiz{transform-box:fill-box;transform-origin:center;animation:kisYildiz 2.8s ease-in-out infinite}
+@keyframes kisYildiz{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.ag-sus{transform-box:fill-box;transform-origin:50% 0}
+.kis-agac.sallan{animation:kisAgSalla .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes kisAgSalla{0%{transform:rotate(0)}20%{transform:rotate(-6deg) scale(1.04)}45%{transform:rotate(5deg)}70%{transform:rotate(-2.5deg)}100%{transform:rotate(0)}}
+.kis-agac.sallan .ag-sus{animation:kisSus .8s ease-out var(--d,0s)}
+@keyframes kisSus{0%{transform:rotate(0)}25%{transform:rotate(25deg)}55%{transform:rotate(-18deg)}80%{transform:rotate(8deg)}100%{transform:rotate(0)}}
+.kis-agac.sallan .ag-yildiz{animation:kisYildizDon .8s ease-out}
+@keyframes kisYildizDon{from{transform:rotate(0) scale(1.3)}to{transform:rotate(360deg) scale(1)}}
+.kis-agac-ipucu{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font:700 12px var(--px,var(--body));letter-spacing:.04em;color:#06203a;
+  background:#ffe08a;padding:4px 9px;border-radius:8px;box-shadow:3px 3px 0 rgba(120,80,20,.45);animation:kisIpucu 1.4s ease-in-out infinite;pointer-events:none}
+.kis-agac-ipucu::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#ffe08a}
+@keyframes kisIpucu{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
+.kis-agac.gordu .kis-agac-ipucu,.kis-agac-gordu .kis-agac-ipucu{display:none}
+@media(max-width:860px){.kis-agac{width:78px;height:104px;bottom:-8px;right:8px}.kis-agac-ipucu{font-size:11px;top:-26px}}
+
+/* ---------- Kartopu modu ---------- */
+.kis-top-modu body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='10' fill='%23f4fbff' stroke='%2390bfe6' stroke-width='2'/%3E%3Ccircle cx='10' cy='10' r='3' fill='%23fff'/%3E%3C/svg%3E") 14 14,crosshair}
+.kis-mod{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);
+  padding:8px 8px 8px 16px;border-radius:999px;background:rgba(10,24,48,.94);border:1px solid rgba(200,235,255,.5);color:#eef6ff;font:600 13.5px var(--body);
+  box-shadow:0 10px 30px -8px rgba(0,0,0,.6),0 0 0 4px rgba(150,210,255,.12);animation:kisModGel .35s cubic-bezier(.3,1.5,.5,1)}
+.kis-mod[hidden]{display:none}
+.kis-mod .km-say{color:#ffe08a;white-space:nowrap}
+.kis-mod .km-say:empty{display:none}
+.kis-mod .km-x{width:30px;height:30px;flex:none;border-radius:999px;border:1px solid rgba(200,235,255,.4);background:rgba(160,215,255,.12);color:#fff;cursor:pointer;font-size:13px}
+.kis-mod .km-x:hover{background:rgba(160,215,255,.25)}
+@keyframes kisModGel{from{transform:translate(-50%,20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.kis-leke{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;z-index:8;pointer-events:none;animation:kisLeke 2.6s ease-out forwards}
+.kis-leke svg{width:100%;height:100%;transform:rotate(var(--a,0deg));filter:drop-shadow(0 2px 3px rgba(0,15,35,.4))}
+@keyframes kisLeke{0%{transform:scale(.2);opacity:1}12%{transform:scale(1.1)}22%{transform:scale(1)}70%{opacity:.95}100%{transform:scale(1) translateY(10px);opacity:0}}
+
+/* kardan adam: tıklanabilir, vurulunca sendeler, şapkası zıplar, konuşur */
+.kis .kis-adam{pointer-events:auto;cursor:pointer}
+.kis-adam.vurdu{animation:kisAdamVur .7s cubic-bezier(.3,1.4,.5,1)}
+@keyframes kisAdamVur{0%{transform:rotate(0)}20%{transform:rotate(-12deg) translateX(-4px)}45%{transform:rotate(8deg)}70%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+.kis-adam .ka-sapka{transform-box:fill-box;transform-origin:50% 100%}
+.kis-adam.vurdu .ka-sapka{animation:kisSapkaUc .7s ease-out}
+@keyframes kisSapkaUc{0%{transform:none}35%{transform:translate(4px,-14px) rotate(25deg)}70%{transform:translate(1px,-3px) rotate(-6deg)}100%{transform:none}}
+.kis-adam-bal{position:absolute;top:-150px;right:max(0px,calc(50% - 600px));z-index:2;max-width:220px;padding:7px 12px;border-radius:12px;background:#f4fbff;color:#0b1f3a;
+  font:700 13px var(--body);box-shadow:0 6px 18px -6px rgba(0,0,0,.5);opacity:0;transform:translateY(6px) scale(.9);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.kis-adam-bal.on{opacity:1;transform:none}
+.kis-adam-bal::after{content:"";position:absolute;right:42px;bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#f4fbff}
+@media(max-width:640px){.kis-adam-bal{top:-122px;right:8px;font-size:12px}}
+
+@media(prefers-reduced-motion:reduce){.ag-isik,.ag-yildiz,.kis-agac-ipucu,.kis-agac.sallan,.kis-agac.sallan .ag-sus,.kis-adam.vurdu,.kis-adam.vurdu .ka-sapka,.kis-leke,.kis-mod{animation:none!important}}
+
+/* ---------- Kütük ev + kamp ateşi (hero'da, kar zemininde) ---------- */
+.kis-evcik,.kis-ates{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.kis-evcik svg,.kis-ates svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.kis-evcik:focus-visible,.kis-ates:focus-visible{outline:2px solid #ffd76b;outline-offset:4px;border-radius:12px}
+.kis-evcik{left:max(4px,calc(50% - 700px));bottom:-12px;width:150px;height:117px;transform-origin:50% 100%}
+.kis-evcik svg{filter:drop-shadow(0 6px 8px rgba(0,10,25,.5))}
+.kis-evcik:hover{transform:scale(1.04)}
+.ev-pen rect:nth-child(2){animation:kisPencere 3.4s ease-in-out infinite}
+@keyframes kisPencere{0%,100%{opacity:1}40%{opacity:.86}55%{opacity:.97}70%{opacity:.9}}
+.ev-isik{animation:kisPencere 3.4s ease-in-out infinite}
+.ev-kedi{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.kis-evcik.kedili .ev-kedi{opacity:1;transform:none}
+.ev-duman{position:absolute;left:69%;top:2%;width:20px;height:20px;pointer-events:none}
+.ev-duman i{position:absolute;left:0;bottom:0;width:14px;height:14px;border-radius:50%;background:rgba(220,230,245,.55);filter:blur(1.5px);animation:kisDuman 4.8s ease-out infinite}
+.ev-duman i:nth-child(2){animation-delay:1.2s}.ev-duman i:nth-child(3){animation-delay:2.4s}.ev-duman i:nth-child(4){animation-delay:3.6s}
+@keyframes kisDuman{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.8}100%{transform:translate(26px,-70px) scale(2.4);opacity:0}}
+.kis-evcik.tuttu .ev-duman i{animation-duration:1.6s}
+
+.kis-ates{right:max(150px,calc(50% - 470px));bottom:-6px;width:84px;height:84px}
+.kis-ates:hover{transform:scale(1.06)}
+.ates-isik{position:absolute;left:50%;top:58%;width:340px;height:160px;margin:-80px 0 0 -170px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,150,60,.32),rgba(255,120,40,.12) 55%,transparent);animation:kisAtesIsik 1.8s ease-in-out infinite alternate}
+@keyframes kisAtesIsik{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+.ates-alev path{transform-box:fill-box;transform-origin:50% 100%}
+.ates-alev .a-dis{animation:kisAlev1 .9s ease-in-out infinite alternate}
+.ates-alev .a-orta{animation:kisAlev2 .7s ease-in-out infinite alternate}
+.ates-alev .a-ic{animation:kisAlev3 .55s ease-in-out infinite alternate}
+@keyframes kisAlev1{0%{transform:scale(1,1) skewX(-3deg)}100%{transform:scale(.94,1.08) skewX(4deg)}}
+@keyframes kisAlev2{0%{transform:scale(1,.95) skewX(4deg)}100%{transform:scale(.96,1.1) skewX(-4deg)}}
+@keyframes kisAlev3{0%{transform:scale(1,.9)}100%{transform:scale(.92,1.12)}}
+.ates-alev{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.kis-ates.harla .ates-alev{transform:scale(1.35)}
+.kis-ates.sondu .ates-alev{transform:scale(.35);opacity:.6}
+.kis-ates.sondu .ates-isik{opacity:.25}
+.ates-kiv{position:absolute;left:50%;top:30%;width:0;height:0;pointer-events:none}
+.ates-kiv i,.ates-kiv b{position:absolute;left:0;top:0;width:3px;height:3px;border-radius:50%;background:#ffd27a;box-shadow:0 0 6px 2px rgba(255,150,50,.8)}
+.ates-kiv i{animation:kisKiv 2.2s ease-out infinite}
+.ates-kiv i:nth-child(1){--x:-14px;animation-delay:0s}.ates-kiv i:nth-child(2){--x:10px;animation-delay:.5s}.ates-kiv i:nth-child(3){--x:-4px;animation-delay:1s}
+.ates-kiv i:nth-child(4){--x:16px;animation-delay:1.4s}.ates-kiv i:nth-child(5){--x:-18px;animation-delay:1.8s}
+@keyframes kisKiv{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--x),-80px);opacity:0}}
+.ates-kiv b{animation:kisKivPat 1.2s ease-out forwards}
+@keyframes kisKivPat{0%{transform:translate(0,0) scale(1.3);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+.kis-ates.sondu .ates-kiv i{animation-play-state:paused;opacity:0}
+.kis-ates.sondu::after{content:"";position:absolute;left:30%;top:10%;width:40%;height:40%;border-radius:50%;background:rgba(230,240,250,.7);filter:blur(6px);animation:kisBuhar 1.4s ease-out forwards;pointer-events:none}
+@keyframes kisBuhar{0%{transform:translateY(10px) scale(.4);opacity:0}30%{opacity:.9}100%{transform:translateY(-50px) scale(1.8);opacity:0}}
+
+/* ev / ateş konuşma balonu */
+.kis-balon{position:absolute;left:50%;bottom:calc(100% + 6px);z-index:3;white-space:nowrap;padding:6px 11px;border-radius:12px;background:#fff6ea;color:#3a1f0e;font:700 12.5px var(--body);
+  box-shadow:0 6px 16px -6px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,6px) scale(.9);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.kis-balon.on{opacity:1;transform:translate(-50%,0)}
+.kis-balon::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff6ea}
+
+/* ---------- Kulübe kapısı: davet balonu, kapı vuruşu, açılan kapı, el sallayan piksel Davolta, hoş geldin balonu ---------- */
+.kis-davet{--ok:75px;position:absolute;left:4px;bottom:calc(100% + 4px);z-index:3;white-space:nowrap;padding:6px 11px;border-radius:12px;background:#fff6ea;color:#3a1f0e;font:700 12.5px var(--body);
+  box-shadow:0 3px 0 #c08a55,0 8px 18px -6px rgba(0,0,0,.55);pointer-events:none;animation:kisDavet 2.8s ease-in-out infinite;transition:opacity .2s}
+.kis-davet::after{content:"";position:absolute;left:calc(var(--ok) - 10px);bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff6ea}
+.kis-davet:empty{display:none}
+.kis-evcik:has(.kis-balon.on) .kis-davet{opacity:0}
+@keyframes kisDavet{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.kis-evcik.vuruldu > svg{animation:kisVur .45s ease-out}
+@keyframes kisVur{0%,100%{transform:none}15%{transform:translateX(-1.5px) rotate(-.6deg)}35%{transform:translateX(1.5px)}55%{transform:translateX(-1px) rotate(.4deg)}75%{transform:translateX(1px)}}
+.ev-kapi{transform-box:fill-box;transform-origin:0 50%;transition:transform .45s cubic-bezier(.4,1.5,.6,1)}
+.kis-evcik.acik .ev-kapi{transform:scaleX(.16) skewY(-12deg)}
+.kis-sarkici{--in:16px;position:absolute;left:50%;bottom:9%;width:56px;height:98px;margin-left:-28px;z-index:2;pointer-events:none;opacity:0;transform-origin:50% 100%;transform:scale(.36)}
+.kis-sarkici svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 4px rgba(20,8,0,.5))}
+.kis-sarkici::before{content:"";position:absolute;left:-40%;right:-40%;bottom:-8%;height:24%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,100,.5),transparent);opacity:0;transition:opacity .4s}
+.kis-evcik.acik .kis-sarkici{animation:kisCik 1s cubic-bezier(.3,1.2,.5,1) .3s forwards}
+.kis-evcik.acik .kis-sarkici::before{opacity:1}
+.kis-evcik.donuyor .kis-sarkici{animation:kisGir .8s ease-in forwards}
+.ds-agiz-a,.ds-kol-y{display:none}
+.kis-evcik.agiz .ds-agiz-a{display:inline}
+.kis-evcik.agiz .ds-agiz-k{display:none}
+.kis-evcik.selam .ds-kol-y{display:inline;transform-box:fill-box;transform-origin:70% 100%;animation:kisElSalla .32s ease-in-out infinite alternate}
+.kis-evcik.selam .ds-kol-a{display:none}
+@keyframes kisElSalla{0%{transform:rotate(-14deg)}100%{transform:rotate(12deg)}}
+@keyframes kisCik{0%{opacity:0;transform:translateY(0) scale(.36)}12%{opacity:1}30%{transform:translateY(-3px) scale(.52)}45%{transform:translateY(4px) scale(.66)}62%{transform:translateY(0) scale(.8)}80%{transform:translateY(calc(var(--in) * .7)) scale(.94)}100%{opacity:1;transform:translateY(var(--in)) scale(1)}}
+@keyframes kisGir{0%{opacity:1;transform:translateY(var(--in)) scale(1)}70%{opacity:1}100%{opacity:0;transform:translateY(0) scale(.36)}}
+.kis-hosgel{position:absolute;left:calc(max(4px,calc(50% - 700px)) + 112px);bottom:62px;z-index:4;width:250px;padding:12px 14px 13px;border-radius:14px;background:#fff6ea;color:#3a1f0e;font:500 13px/1.45 var(--body);
+  box-shadow:0 4px 0 #c08a55,0 14px 30px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(8px) scale(.94);transform-origin:0 100%;transition:opacity .25s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.kis-hosgel.on{opacity:1;transform:none}
+.kis-hosgel[hidden]{display:none}
+.kis-hosgel::after{content:"";position:absolute;left:-7px;bottom:14px;border:8px solid transparent;border-left:0;border-right-color:#fff6ea}
+.kis-hosgel b{display:block;margin:0 22px 4px 0;font:800 15px/1.25 var(--body)}
+.kis-hosgel .kh-p{display:block}
+.kis-hosgel .kh-p i{display:block;font-style:normal;animation:kisSatir .35s ease-out}
+.kis-hosgel .kh-p i[hidden],.kis-hosgel a[hidden]{display:none}
+.kis-hosgel a{animation:kisSatir .35s ease-out}
+@keyframes kisSatir{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kis-evcik .kis-balon{left:4px;transform:translate(0,6px) scale(.9);transform-origin:0 100%}
+.kis-evcik .kis-balon.on{transform:none}
+.kis-evcik .kis-balon::after{left:65px}
+.kis-hosgel a{display:inline-block;margin-top:9px;padding:7px 12px;border-radius:10px;background:#7a4524;color:#fff4e6;font-weight:700;text-decoration:none;box-shadow:0 3px 0 #4a2812}
+.kis-hosgel a:hover{background:#8d5330}
+.kis-hosgel a:focus-visible,.kis-hosgel .kh-x:focus-visible{outline:2px solid #ff9a3c;outline-offset:2px}
+.kis-hosgel .kh-x{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:8px;background:transparent;color:#7a4524;font:700 18px/1 var(--body);cursor:pointer}
+.kis-hosgel .kh-x:hover{background:rgba(122,69,36,.12)}
+@media(max-width:860px){
+  .kis-davet{--ok:16px;left:58px;bottom:66%;font-size:11px;padding:4px 8px}
+  .kis-sarkici{--in:3px;width:34px;height:60px;margin-left:-17px}
+  .kis-sarkici svg{filter:none}
+  .kis-hosgel{left:8px;right:8px;width:auto;max-width:320px;bottom:84px;font-size:12.5px}
+  .kis-evcik .kis-balon::after{left:36px}
+  .kis-hosgel::after{left:40px;bottom:-7px;border:8px solid transparent;border-bottom:0;border-top-color:#fff6ea}
+}
+@media(prefers-reduced-motion:reduce){
+  .kis-davet,.kis-evcik.selam .ds-kol-y,.kis-evcik.vuruldu > svg{animation:none!important}
+  .ev-kapi{transition:none}
+  .kis-evcik.acik .kis-sarkici{animation:none;opacity:1;transform:translateY(var(--in))}
+  .kis-evcik.donuyor .kis-sarkici{animation:none;opacity:0}
+}
+
+@media(max-width:860px){
+  .kis-evcik{width:92px;height:72px;left:4px;bottom:-6px}
+  .kis-ates{width:54px;height:54px;right:auto;left:38%;bottom:-2px}
+  .ates-isik{width:200px;height:100px;margin:-50px 0 0 -100px}
+  .kis-balon{font-size:11.5px}
+}
+
+/* ---------- Altbilgi: karlı tahta çit ---------- */
+.kis-cit{display:none}
+.kis .kis-cit{display:block;position:absolute;left:0;right:0;top:-66px;height:48px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48' viewBox='0 0 120 48'%3E%3Cg fill='%236b3f22' stroke='%233a200f' stroke-width='1.2'%3E%3Crect x='0' y='18' width='120' height='7'/%3E%3Crect x='0' y='33' width='120' height='7'/%3E%3Cpath d='M14 48V10l7-7 7 7v38z'/%3E%3Cpath d='M74 48V10l7-7 7 7v38z'/%3E%3C/g%3E%3Cpath d='M12 11 Q21 0 30 11 Q25 9 21 12 Q17 9 12 11Z' fill='%23f4fbff'/%3E%3Cpath d='M72 11 Q81 0 90 11 Q85 9 81 12 Q77 9 72 11Z' fill='%23f4fbff'/%3E%3Cpath d='M0 18 Q60 13 120 18 L120 20 L0 20Z' fill='%23f4fbff'/%3E%3Cpath d='M0 33 Q60 29 120 33 L120 35 L0 35Z' fill='%23f4fbff' opacity='.9'/%3E%3C/svg%3E") repeat-x 0 0/120px 48px;
+  filter:drop-shadow(0 4px 4px rgba(0,10,25,.45))}
+
+/* kartopu şeridi: ahşap */
+.kis-mod{background:var(--damar),linear-gradient(170deg,#4b2b17,#341d0f);border-color:#a0683a;color:#fff1de;box-shadow:0 10px 30px -8px rgba(0,0,0,.6),0 0 0 4px rgba(255,160,70,.15)}
+.kis-mod .km-x{border-color:#a0683a;background:rgba(255,190,120,.12)}
+
+@media(prefers-reduced-motion:reduce){.ev-pen rect,.ev-isik,.ev-duman i,.ates-isik,.ates-alev path,.ates-kiv i,.ates-kiv b{animation:none!important}.ev-duman{display:none}}
+@media(pointer:coarse){.ev-pen rect,.ev-isik{animation:none}}
