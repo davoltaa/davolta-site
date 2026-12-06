@@ -1,0 +1,106 @@
+1nlqwd3	If its speed changes from hunt to hunt, it is The Twins.
+1n2mwza	3/10 of its interactions come from afar with a 1–2 s delay.
+0gptbxv	Each hunt it starts either slow (1.5) or fast (1.9).
+1dj5s8f	Feeds on electronics and speeds up near active devices.
+09dazq0	65% if active electronics are nearby
+12t5ym7	A thunder beast
+181dzmw	A constant 2.5 m/s near electronics
+16zv3h9	Hunts fast and early when near active electronics.
+05k00ot	Behaves like a normal ghost when electronics are far away.
+0gopn2b	Devices start glitching from 15 m away during a hunt → Raiju.
+0obvl7c	If it runs at a constant high speed next to electronics, it is a Raiju.
+1tbjg1f	Electronics range: small map 6 m, medium 8 m, large 10 m.
+05m0a9v	Disrupts electronics from 15 m (normally 10 m). Its heartbeat can be heard from 15 m.
+0q2lp73	Not counted as electronics: Thermometer 1, UV 2, Photo 1, campfire, igniter, crucifix, salt, incense, sanity medication, tripod.
+0a65krj	Leaves six-fingered handprints and shapeshifts during hunts.
+0yz7cn4	A shapeshifter
+188f6mb	Ultraviolet (Fingerprints) (always kept on Nightmare/Insanity)
+169v07v	★ Ultraviolet (Fingerprints) is never hidden on Nightmare and Insanity.
+0tfypau	Leaves fewer fingerprints and they fade quickly.
+0hzamcn	Sometimes leaves strange six-fingered prints.
+1wclc0h	If you saw a six-fingered handprint, it is definitely an Obake.
+1wxqy0s	If the ghost's model changed for a moment during a hunt, it is an Obake.
+1qqpfbl	About 1/6 of its prints are odd: a six-fingered hand, or 2 or 5 fingertips.
+0yb8k7h	On certain blinks during a hunt it turns into another ghost model.
+06p1486	Outside hunts ~1/4 of its footsteps are silent and leave no prints in salt.
+127zfnu	On Nightmare/Insanity it always keeps the UV evidence.
+0h9k5gw	Mimics other ghosts; always leaves ghost orbs.
+0pk1fvt	Depends on the ghost it mimics
+1ox5qog	A copycat
+10nqlit	Ghost Orb (always appears, not real evidence)
+1p5wbuy	The Ghost Orb is not real evidence for the Mimic, but it always appears; it stays visible even with reduced evidence.
+04fn0id	0.4–3.71 m/s (depends on mimicked ghost)
+0z4qbqe	Copies another ghost's behavior every 30–120 s.
+105or5q	Ghost orbs are not its real evidence but they always appear: a giveaway.
+0shc818	Spirit Box + UV + Freezing Temperatures + ORB → definitely The Mimic.
+0yeh4qs	On Nightmare, if you see 1 evidence + orbs, consider The Mimic.
+19fe9wa	Ghost orbs always appear (like a 4th evidence). The orb stays even with reduced evidence.
+1wudlg9	Uses the incense time, crucifix range and hunt threshold of the ghost it copies.
+0otffzv	If male, it doesn't mimic the Banshee or the Dayan.
+1jxgcmt	depends on mimicked ghost) (conditional
+0y04h15	Curses, speeds up as sanity drops; weak to incense.
+0t3gw1z	A Romanian vampire spirit
+116gn54	Spirit Box (always kept on Nightmare/Insanity)
+1ddh978	★ The Spirit Box is never hidden on Nightmare and Insanity.
+06jrfgt	Speeds up as the team's sanity drops (1.5 → 2.25 m/s)
+0uatmuk	Curses whoever gets a Spirit Box response: their sanity drops twice as fast.
+0c7mh78	Incense stops it for 7 s during a hunt (normally 5).
+0x9ifi4	If incense stopped it for more than 7 s during a hunt, it is a Moroi.
+0fpxvav	If hunts get faster as sanity drops, it is a Moroi.
+0by0g0r	A cursed player loses sanity even in a lit room. Sanity medication lifts the curse.
+1mjg1pv	Speed: 1.5 at 45%+ sanity; a little faster every 5% drop, 2.25 m/s below 5% (~3.7 with line of sight).
+0jwmetp	On Nightmare/Insanity it always keeps the Spirit Box evidence.
+0yhy0qb	Always knows where you are but slows down a lot when it gets close.
+0kyav20	The all-seeing
+0szgn4k	3 m/s from afar, 0.4 m/s up close
+0tuoa3w	Always knows the nearest player's location during hunts; hiding doesn't work.
+0jmcu70	Slows down a lot as it approaches; you can loop around it to escape.
+1hkgvps	If heavy, raspy breathing comes from the Spirit Box, it is a Deogen.
+0r8phee	If it heads straight for your hiding spot during a hunt and slows right next to you, it is a Deogen.
+11nwd0t	Speed by distance: &gt;5.3 m 3.0
+1opfyoh	=
+0ed6ln1	=
+0y2vhxz	=
+1k9ja3k	&lt;2.4 m 0.4 m/s.
+1np2ohm	Can answer the Spirit Box with heavy breathing from within 1 m (1/3).
+0ji38zr	Very active and fast at first, then ages and slows down the longer you stay near it.
+1796z3c	74% when young, down to 14% as it ages
+0gzq76j	An aging spirit
+0e50qht	2.75 m/s when young, 1 m/s as it ages
+1a38ej3	Very fast and hunts very early at first.
+19gcqkg	Ages as you stay near it: slows down and hunts rarely.
+0ackvou	If the first hunt is very fast and later ones get slower, it is a Thaye.
+1s6jtsw	Ask the Ouija its age twice: if it went up, it is a Thaye.
+0zngd4j	Ages every 60–120 s while a player is within 3 m (up to 10 times).
+06x4oz1	Each age lowers the hunt threshold by 6% and speed by 0.175 m/s. No line-of-sight speed-up.
+1ruaiuh	The age it tells the Ouija increases as it ages.
+1468bfs	Protective items enrage it; when the rage ends, it gets tired.
+04j9ojl	Enraged 60%, normal 50%, tired 40%
+1smuvwu	A Sumerian demon
+1lb81gg	Enraged 1.955
+0c13ttg	normal 1.7
+1uotqye	tired 1.36 m/s
+0x2sp4k	Salt, incense or a crucifix enrage it: it speeds up and hunts early.
+0nc0dl4	After an enraged hunt it gets tired: slow and hunts late.
+182klgb	If the ghost walked through salt without disturbing it, it is a Gallu (or a Wraith).
+1urjplk	If a crucifix didn't burn even very close, it is a Gallu.
+1mfuoqv	It has three states: normal → (item used) enraged → (hunt ends) tired → (item used) normal.
+0wtui42	Crucifix range is very short when enraged: 1 / 2 / 3 m; long when tired: 4 / 5 / 6 m.
+06dcub5	Incense stops it during a hunt for 4 / 5 / 6 s (enraged / normal / tired).
+0v2o79f	When enraged it steps in salt without disturbing it.
+0eatzqg	Speeds up if you move, slows down if you freeze.
+1c981gl	65% if the nearest player within 10 m is moving, 45% if standing still
+0qexbn6	A witch
+0jf84k6	2.25 if you move, 1.2 m/s if you stand still
+1wdsngp	Hunts fast and early if a nearby player moves.
+0xfxjwt	Slows down a lot if you don't move at all.
+1c2txhh	Stop and stay still during a hunt: if the ghost clearly slows down, it is a Dayan.
+0h0ehry	If the ghost is male, it is definitely NOT a Dayan.
+1uz3kt8	Only checks the nearest player (even through walls or floors).
+1mny4ud	Moving = pressing a walk key; even walking into a wall counts.
+0hn0449	Switches between calm and aggressive states every 2 minutes.
+0rb7yks	Calm 10%, aggressive 65%
+1x304ar	A Central African spirit
+15ayg61	Calm 1.445
+09f9fkb	aggressive 1.955 m/s
+0eluo93	Hunts very early and fast in its aggressive state.

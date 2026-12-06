@@ -1,0 +1,114 @@
+1mdadsq	=
+1mmo8qs	Becomes the fastest ghost in the game when it sees you during a hunt.
+1ttqtfv	One who returns
+0n8hqvx	1 m/s with no target, 3 m/s once it sees you
+0qwwi4p	Doesn't speed up
+05xcu45	Rushes at 3 m/s the moment it sees its target.
+0id9uny	Very slow (1 m/s) without a target; hiding is the best defense.
+0fb3w7l	If it walks very slowly during a hunt and suddenly bolts when it sees you, it is a Revenant.
+1468sj1	The speed-up is instant, not gradual.
+1poffc4	Slows down quickly once it loses sight of you (1 m/s in ~2.7 s).
+1alzw1d	Searches within 4 m of where it last saw you.
+032eou5	Tier 3 salt slows it to half speed for 2 s.
+1dqifze	=
+17tub6q	no line-of-sight speed-up
+1w8ivap	A shy ghost. Does almost nothing while you are near.
+1rdj4fq	35% (won't hunt while a player is in its room)
+0zf09s4	A shadow
+0jrurnq	Hides while a player is in its room, making evidence harder to find.
+0hdobs0	Hunts late (35%); won't start a hunt while someone is in its room.
+18mdvi4	If activity stops completely when you enter the room, it is a Shade.
+1i0sg11	If it hunted above 35%, it is NOT a Shade.
+122dtt2	With a player in its room it does no doors, lights, objects, events, breaker or writing.
+0ihvqq4	Invisible in most of its events; if it shows up, usually as a shadow.
+1cnu3rs	Never does the singing event. Only writes when the room is empty.
+09cgn5b	The most aggressive ghost: hunts early and often.
+12j341h	70% (with its power at any sanity)
+1ij44sx	A fiend
+0hechat	With its power it can start a hunt regardless of sanity.
+1x6gwsd	Incense protects for only 60 s, but its crucifix range is larger.
+01q0mw6	If it hunted 60–90 s after smudging, it is most likely a Demon.
+1e0ng1w	A new hunt 20–25 s after the previous one ended → Demon.
+1mgau0d	If a crucifix burned at a longer range than normal, it is a Demon.
+1u8z4if	Cooldown between hunts is 20 s (normally 25).
+1cwnh51	Crucifix range ×1.5: 4.5 / 6 / 7.5 m.
+0ncjdsf	Outside a hunt, incense protects for 60 s.
+1skoa8o	Slams doors shut and drains the sanity of those nearby.
+01w8ry5	A Japanese spirit
+19fa99x	Its power: slams its room's door and everyone within 7.5 m loses 15% sanity.
+0hjfnlz	Stays in its room for 90 s after being smudged.
+0dyofrt	If a door slammed and your sanity dropped 15%, it is a Yurei.
+19gbbeh	Smudge it in its room: if it doesn't leave for 90 s, it is a Yurei.
+1fb4acv	Its power only works on an open door; nothing happens if the door is closed.
+1p3mw92	After smudging it doesn't wander, returns to its room and shows no D.O.T.S.
+1kx6g82	Since Resonance (November 2026) it can open and close doors during hunts and moves doors faster.
+1q9i2is	Very active and very visible during hunts.
+1wrsv1r	A Japanese demon
+0brb92x	Becomes much more active with players nearby.
+0qhouch	Easy to spot because it is very visible during hunts.
+0gp8mga	20% loss after being touched in an event → Oni.
+16qh4fw	If it is visible almost constantly during a hunt, it is an Oni.
+01ratgx	If you saw a mist/smoke event, it is NOT an Oni.
+19wung8	Touching you during an event costs 20% sanity (normally 10%).
+044pmx0	Never does the mist event or the "airball" event.
+0wlr9m5	Visible about 64% of the time during hunts (normally 31%).
+1r7zpa3	Talking angers it, but it hears poorly during hunts.
+0hnkwys	80% if people talk in its room, 50% if quiet
+1xvjxht	A Japanese spirit
+17izgu9	Can hunt very early (80%) when people talk in its room.
+1u0dacs	During hunts it only hears voices and electronics within 2.5 m.
+0ew8owh	If it hunted above 75% after you talked in its room, it is a Yokai.
+0thyxo3	If it can't find you during a hunt even though you are talking next to it, it is a Yokai.
+0gwa59m	Its activity increases when someone talks in its room.
+0ntep2u	Reacts to the music box at 2.5 m and breaks it at 0.5 m.
+0x5689f	Faster in cold rooms, slower in warm ones.
+0aqf6q4	A Malay ghost
+0dswmu3	Freezing Temperatures (always kept on Nightmare/Insanity)
+1quuo2t	★ Freezing Temperatures is never hidden on Nightmare and Insanity.
+09yos0r	Range
+1u6fdr7	Fast in the cold (2.7), slow in the warmth (1.4)
+11lui2f	Moves very fast in cold rooms.
+14gm3hn	Slow in warm rooms; keep the power on.
+1yj2jhs	If you see freezing breath during a hunt with the power off, it is a Hantu.
+1g49ql3	If its speed changes from room to room, it is a Hantu.
+1dog448	Speed depends on room temperature: ≥15°C 1.4
+1ycmw1v	≤0 2.7 m/s.
+06p60ec	No line-of-sight speed-up.
+18kvcnb	Uses the breaker more often and only turns it OFF.
+1rn7wef	Breathes out freezing breath during hunts when the power is off.
+1cbg4ab	On Nightmare/Insanity it always keeps the freezing temperatures evidence.
+1bwcwqj	range
+1s61yl8	Rarely leaves its room; only shows on D.O.T.S. when the room is empty.
+1fcxph0	A vengeful spirit
+102vghu	D.O.T.S. Projector (always kept on Nightmare/Insanity)
+1v5zabk	★ The D.O.T.S. Projector is never hidden on Nightmare and Insanity.
+1w4j5o2	Doesn't stray far from its room, so D.O.T.S. is hard to catch.
+0p4mqe1	Easy to locate because it always stays in the same room.
+0xtwjuy	If you only see D.O.T.S. on camera while the room is empty, it is a Goryo.
+0irfon6	If D.O.T.S. was seen with someone in the room, it is NOT a Goryo.
+0mmh375	Its favorite room never changes. Since Resonance, even the Monkey Paw sanity wish doesn't change it.
+0e69tkm	D.O.T.S. only appears in its favorite room with nobody inside.
+1bai8rx	On Nightmare/Insanity it always keeps the D.O.T.S. evidence.
+1ov9mcu	Very quiet during hunts, very noisy outside them.
+132orb5	A Scandinavian child spirit
+12coomy	Its footsteps during hunts can only be heard within 12 m (normally 20 m).
+136dnmd	Gives frequent paranormal sounds on the parabolic microphone.
+0ksxcr0	If electronics crackle during a hunt but you can't hear footsteps, it is a Myling.
+1fvhzng	If two paranormal sounds came less than 80 s apart, it is a Myling.
+12k3pdy	Paranormal sounds 64–127 s apart (normally 80–127).
+1yu0esa	Fears fire; starts a hunt every 3 flames it blows out.
+05kucaa	60% (40% if a flame is lit nearby); at any sanity on the 3rd flame
+1y7hjoa	A spiteful spirit
+0sa7e3f	Hunts regardless of sanity on every third flame it blows out.
+0wdlikn	A hunt it starts is cancelled while a flame is lit within 4 m.
+09h1rcp	If candles/fire go out instead of a hunt at low sanity, it is an Onryo.
+0j0hdfy	A hunt right after the third flame goes out → Onryo.
+0bf0enw	Blows out flames within 5 m; does it more often as more players die.
+1snaci3	The flame check happens before the crucifix.
+0bf9qw2	Never lights fires.
+195us6l	Like two ghosts: interacts in two different places at once.
+1984z9e	The twins
+1ncvtb8	1.5 or 1.9 m/s each hunt
+1gqaj77	Can make a second interaction from afar to confuse you.
+0jijvvd	Gives itself away when two interactions come 1–2 s apart.
+1h0beis	Door/object movement in two different places 1–2 s apart → Twins.

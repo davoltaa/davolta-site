@@ -54,10 +54,13 @@ export function urlCevir(s, kod) {
   });
 }
 
+// dil/<kod>.tsv ya da dil/<kod>/*.tsv (parça parça yazılmış çeviri)
 const tsvOku = (f) => {
   const m = {};
-  if (!fs.existsSync(f)) return null;
-  for (const satir of fs.readFileSync(f, "utf8").split(/\r?\n/)) {
+  const klasor = f.replace(/\.tsv$/, "");
+  const dosyalar = fs.existsSync(f) ? [f] : fs.existsSync(klasor) ? fs.readdirSync(klasor).filter((x) => x.endsWith(".tsv")).sort().map((x) => path.join(klasor, x)) : [];
+  if (!dosyalar.length) return null;
+  for (const satir of dosyalar.map((x) => fs.readFileSync(x, "utf8")).join("\n").split(/\r?\n/)) {
     if (!satir.trim() || satir.startsWith("#")) continue;
     const i = satir.indexOf("\t"); if (i < 0) continue;
     m[satir.slice(0, i).trim()] = satir.slice(i + 1);

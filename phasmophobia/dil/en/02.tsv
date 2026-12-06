@@ -1,0 +1,135 @@
+0fxzre3	This is a fan-made site and is not affiliated with Kinetic Games. Phasmophobia is a registered trademark of Kinetic Games. Game information was compiled from community wikis and written in our own words.
+1cd80bt	Guide
+0mp2sov	More
+0ezx5de	Watch live on Kick
+1crdg5o	YouTube channel
+0d7orhh	Close ✕
+0fogdmw	=
+0d4lugm	The most ordinary ghost. Its only difference is a weakness to incense.
+0tetrl3	Home
+1lge6y9	Phasmophobia Guide
+11jwlq0	A restless soul
+0mjn5ri	=
+191vmgj	=
+0bkqai8	<1/>Writing
+1q024a0	Hunt threshold
+1ebejs4	Constant
+04y5hnk	1.7 m/s, speeds up with line of sight
+0rcvzin	When it sees you
+1m9f131	Incense protection
+0txq8hu	Strengths and weaknesses
+0wndv6y	Strength
+1uo69c4	No special power.
+0kgou67	Weakness
+0vnuejs	Cannot hunt for 180 seconds after being smudged (normally 90 s).
+003qgwi	How to identify it (tests)
+16ouy15	Smudge it and start a stopwatch: if it hunts between 90 and 180 s, it is NOT a Spirit.
+03ifiih	Lighting two incenses 160–170 s apart is a safe test window.
+18mozlb	Behavior and numbers
+18hyxld	Outside a hunt, incense protects for 180 s; a second incense in that time changes nothing.
+0rd3qbz	During a hunt, incense blinds it for 5 s and starts the 180 s protection.
+0bybswm	A hunt started by a cursed possession ignores incense.
+184amie	▶ Watch
+1ipsabb	Short video: evidence, tests and tips in one minute.
+11sy0xi	Easily confused with
+001ibse	=
+0ztf2yn	=
+1dt80cz	=
+1p7zkog	=
+0gquuve	=
+0j84os5	=
+02yiyc3	=
+1njkjlh	=
+0n45rfu	=
+0o80l7r	=
+1agusp2	=
+1e22t1z	Back to the ghost identifier
+0fqq747	FAQ
+1kx53jo	Normal ghosts hunt when the team's average sanity is 50% or lower.
+03n7478	constant
+06wwibf	For comparison: most ghosts walk at 1.7 m/s; players walk at 1.6 m/s and sprint at 3 m/s.
+0n14h6d	Other ghosts
+1wyosb9	All ghosts
+0lyb6jn	Teleports next to a player and never steps in salt.
+1lieekq	A vengeful specter
+03zj1j3	=
+1jh6640	Can teleport within 3 m of a random living player.
+1ixufwz	Leaves EMF where it teleports, so it is easy to catch.
+0dzfr2f	An EMF reading next to a player far from the ghost room → suspect a Wraith.
+12ad676	Pour salt in a doorway: if the ghost passes and the salt stays untouched, it is a Wraith.
+0wut77m	It does not teleport during a hunt, or if the target is dead or outside (including the truck).
+1br4lq4	Never steps in salt piles and leaves no footprints.
+0hrsse3	Tier 3 salt does not slow it down during a hunt.
+0mfz6q3	=
+092kn2z	=
+0ncjwsi	=
+02cseim	=
+1maoa3w	=
+19pp36h	Barely visible during hunts; looking at it drains sanity.
+1ocy3oe	An apparition
+1cvamyo	=
+1ppswyb	Looking at it drains your sanity quickly.
+0se9wsc	Disappears when photographed; blinks very rarely during hunts.
+1fi0vnn	Gaps between blinks longer than 1 second during a hunt → Phantom.
+0k7aln0	Take a photo while it is visible: if it vanishes instantly, it is a Phantom.
+0a8x01l	Visible about 12% of the time during hunts (31% for a normal ghost). Blinks are 1.1–2.0 s apart.
+1ir6s5y	Each player who hears its heartbeat (10 m, clear line of sight) adds 0.5% extra sanity drain per second to the team.
+06ekdu4	Outside hunts it walks to a random player, stops within 5 m and leaves EMF.
+0jhiolb	=
+1wi5n34	=
+1tqyp21	=
+0h7lj29	=
+1dkfgqh	Throws objects; can launch several things at once.
+0doa5jw	A noisy ghost
+0iomjrk	Throws every nearby object at once and drains sanity.
+15jrt09	Its power is useless with no objects around.
+06mt4bf	Pile up lots of objects: if several fly at once and your sanity drops 2% each, it is a Poltergeist.
+1rft9yg	Objects constantly flying around during a hunt is a strong sign.
+0zjnq6u	Explosion power: each object in range costs everyone in the room 2% sanity.
+0znuiym	Throws an object every half second during hunts (~2 per second, normally ~1).
+13y0t2p	Objects it throws fly much harder than normal.
+0xeaekp	Since Resonance (November 2026) it can also touch objects instead of only throwing them.
+1940754	=
+05tqr3p	Picks a single player as its target; ignores the team average.
+1l0s9w4	Its target's own sanity 50%
+0z3zjuj	A wailing woman
+0uz8smp	<1/>Orb
+13gtn0r	Only checks its target's sanity; walks past other players.
+0g1uqup	Makes unique screams on the parabolic microphone.
+0pw4dcy	If you hear a scream on the parabolic microphone, it is a Banshee.
+0k7medk	If during a hunt it walks past the player next to it to chase someone else, it is a Banshee.
+0cx6cqx	If the ghost is male, it is definitely NOT a Banshee.
+1ocyoff	Always female.
+1av1cyt	Picks a new target if its target dies, leaves, or a hunt starts with no target.
+0vvs0wd	1/3 of its events are singing; touching the singing costs 15% sanity (normally 10%).
+1qb4d38	About 1/3 of its paranormal sounds are its unique scream.
+1bpv5r3	=
+12homx7	=
+1b4vfey	=
+0te0os1	=
+0bidpoo	=
+1axfmk8	With the power on, it comes very fast from a distance.
+0n1ua4d	A genie
+0xo3kt6	<1/>Freezing
+197wju6	Conditional
+0wigkxd	A constant 2.5 m/s with the power on and while you are farther than 3 m
+1yxeuzh	With the power on, it rushes a distant target at 2.5 m/s.
+1r9rzvf	Turn off the breaker and it loses both its speed and its power.
+1dc5ek0	With the power on, if it comes very fast from afar during a hunt and slows down when close, it is a Jinn.
+0qj9n1t	Sanity suddenly dropped exactly 25% → suspect a Jinn.
+0wf6kv7	If the breaker turns off by itself, it is NOT a Jinn.
+0o56ajr	Its power (with the power on): takes 25% sanity from a player in its room or within 3 m, and leaves EMF on the breaker.
+0z2ezde	Never turns off the breaker (it can turn it on).
+111a3xa	Drops to normal speed within 3 m, then line-of-sight speed-up kicks in.
+0ja8lce	conditional
+065da8b	Loves the dark and turns off lights you switch on right away.
+1ev9llc	60% if its room is dark, 40% if the light is on
+13xvn41	Hunts earlier (60%) in the dark.
+0ylbxah	Hunts later (40%) in a lit room.
+0qpjkte	Turn on a light: if it turns off immediately while the ghost is near, it is a Mare.
+1b0faoe	If it hunts at 60% with the light on, it is NOT a Mare.
+0qz26qn	Never turns on lights.
+0ket56v	Can immediately turn off a light you switched on if it is near (within 4 m, 1/7 chance).
+13ut9t2	Usually bursts the bulbs during light events (5/9).
+1tmtfgp	Lamps and wall switches count as lights; TVs, computers and campfires do not.
+0dlxl52	=

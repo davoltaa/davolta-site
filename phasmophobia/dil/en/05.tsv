@@ -1,0 +1,91 @@
+1d4zgyd	Almost never hunts in its calm state (10%).
+1eysu9u	If activity rises and falls in 2-minute waves, it is an Obambo.
+14kw2am	If its speed suddenly changes mid-hunt, it is an Obambo.
+11159wa	Calm for the first 60 s after the door opens, then switches state every 120 s.
+0lyy47r	Aggressive hunts are 20% shorter.
+1822efg	If its state changes mid-hunt, its speed changes too.
+1f1e2ap	Starts slow, but has the fastest line-of-sight acceleration in the game.
+05yynaz	A Filipino monster
+0kikzyh	Starts at 1.53 m/s, fastest line-of-sight acceleration
+116fqhw	Accelerates faster than any ghost with line of sight (top speed in ~8.7 s).
+1qv9bzh	Cannot kill a player hiding in a locker/closet: the hunt ends.
+131msbt	If you hid in a locker and the hunt suddenly ended, it is an Aswang.
+0bcs3r7	If the next hunt heads straight for the same player, it is an Aswang.
+11epspj	Top speed ~2.52 m/s. Slows down very gradually after losing sight (~65 s).
+1xjjved	Remembers the player it found in a locker; goes straight for them next hunt.
+0lsogwb	Hears footsteps from very far during hunts; targets the player who is running.
+1on0hcz	70% if someone runs in its room
+1nebjcx	A sound hunter
+0ca3r4e	1.7 m/s; rises from 2.2 to 3.65 while following sound
+061h7vr	Running is heard from 30 m, walking from 15 m, crouching from 10 m (same floor).
+01hzvrp	Sight range is only 5 m; struggles to reach players who stay quiet.
+0nht17u	If during a hunt it goes for a distant runner rather than a nearby walker, it is a Kormos.
+1iz9lbx	If it hunts at 70% when you run in its room, it is a Kormos.
+1gpdmd4	Targets runners first, then walkers, then crouchers.
+1imbwxp	Kills by touch: whoever is within 0.5 m.
+1da97w2	Only does singing, light and room-appearance events.
+109xmll	The less the house has been touched, the faster it is. It slows down as you use things.
+0dx9fm8	A Norwegian boundary ghost
+0es282j	Starts at 3 m/s, drops 0.1 for each object used (minimum 0.4)
+13rf9qy	Its first hunt is very fast (3 m/s).
+0xu34hx	Slows down as the team uses objects (switches, taps, breaker...).
+04u70qs	If the first hunt is very fast and it slows down after you use lights and taps, it is a Deildegast.
+0yaz9qx	Each DIFFERENT object used lowers its speed by 0.1 (lowest 0.4 m/s at 26 objects).
+0zk0d8i	Doors, equipment and cursed possessions don't count. Speed resets to 3 when a hunt ends or a crucifix stops it.
+0q042i4	Rarely plays with doors and light switches (10%).
+03apscp	Guide video coming soon
+0plfah5	Davolta's video for the Deildegast isn't out yet. Videos for the other 29 ghosts are ready.
+0zc30bt	Phasmophobia ghosts: evidence and speeds of all 30 ghosts
+0yawc2j	All 30 ghosts in Phasmophobia: evidence table, hunt thresholds, speed table, strengths and weaknesses.
+1yxav5x	Phasmophobia <1>ghosts</1>
+06cstu5	All 30 ghosts in the game: their evidence, when they hunt, how fast they are and how to identify them. Click a ghost to see every detail and Davolta's guide video.
+0pzji3d	Type a ghost name…
+0txfspw	Filter ghosts
+0vi596w	Hunt varies
+0j23nua	Evidence table
+16obrxh	Ghost
+1d718yz	★ Evidence always kept on Nightmare/Insanity. * The orb The Mimic always leaves.
+1dlebtl	Speed and hunt threshold table
+08bmlic	Hunt speed (m/s)
+08lyux9	Type
+1suhvp8	Max with line of sight
+0zdyhf9	When speed changes
+02ubul6	Values apply with Ghost speed at 100% in-game (×1.5 at 150%). <1>Constant:</1> a single speed. <2>Range:</2> changes continuously between two values. <3>Conditional:</3> several distinct speeds depending on the situation. Most ghosts walk at 1.7 m/s; if they keep seeing you for 13 s they speed up to 2.81 m/s. During the Blood Moon weather, all ghosts are 15% faster. Players walk at 1.6 m/s and sprint at 3 m/s.
+1y1g2nt	Phasmophobia evidence: how to find all 7 evidence types
+0vwn5aw	How to find the 7 evidence types in Phasmophobia (EMF 5, D.O.T.S., UV, ghost orbs, writing, Spirit Box, freezing temperatures), common mistakes and zero-evidence tests.
+1s3awg0	Phasmophobia <1>evidence</1>
+0b32803	Every ghost leaves 3 of the 7 evidence types. Which equipment finds them, how, and where do people go wrong? It's all here. At the bottom you'll find ghost tests for no-evidence (zero evidence) games.
+0q5s0t1	<1/> EMF Level 5
+10z42oh	Equipment: EMF Reader
+0qdahng	When the ghost touches or throws something, or appears, it leaves an EMF reading at that spot. For a ghost with EMF 5 evidence, 1/3 of those readings are 5.
+0dqaxlw	EMF 2-4 shows up with every ghost; only 5 counts as evidence.
+0gzzak0	Keep the reader near objects, doors and light switches.
+15rkhdd	Range: Tier 1 1.7 m
+0zldmix	Tier 2 2 m
+1fcbbj8	Tier 3 3.5 m (tracks 3 points).
+0xmk87r	<1>Careful:</1> EMF also appears when a Wraith teleports, a Phantom walks or the breaker is used; but if it isn't a 5, it isn't evidence.
+0ohid2w	<1/> D.O.T.S. Projector
+0u2ider	Equipment: D.O.T.S. Projector
+0ie6pfl	While wandering, 1 in every 3 wanders includes a 6-second D.O.T.S. appearance. It walks like a silhouette through the green dots.
+0zcan5m	Place the projector in the favorite room or at a doorway.
+0ri2giz	Sometimes it only shows on camera: point a video camera at it too.
+0geiuyl	The Goryo only shows it when the room is empty and on camera.
+17dlbpe	<1>Careful:</1> It passes quickly; keep your eyes on it. Leave the room for the Goryo test.
+1eehvhr	<1/> Ultraviolet (Fingerprints)
+0g0ho83	Equipment: UV Light
+09hupjy	When the ghost touches a door, light switch or window it leaves finger/hand prints; stepping in salt leaves footprints. Visible with a UV light.
+15ul41i	On standard difficulties the ghost leaves prints everywhere it touches.
+0xmk6vk	Prints disappear after 2 min (1 min on Insanity and Apocalypse).
+0dfl2ol	Pouring salt is an easy way to catch footprints.
+1owryf6	<1>Careful:</1> Obake prints are rarer and fade faster; a six-fingered print is the Obake's signature.
+1hsqrdx	<1/> Ghost Orb
+1rg2zfc	Equipment: Video Camera
+12goruw	Small floating specks of light at a random spot in the favorite room. Only visible on camera (video camera, truck monitor, head gear camera).
+0qxdj1l	Point the camera at a wide angle of the room and turn on night vision.
+00cjgc4	If the favorite room changes, the orbs move too.
+1v927y3	<1>Careful:</1> The Mimic always leaves orbs: don't rule out The Mimic just because you saw orbs!
+03wyhu8	<1/> Ghost Writing
+0lnb61a	Equipment: Ghost Writing Book
+0z4uxbt	Put the book near the ghost. When the ghost notices it, it writes or draws something inside.
+1pod2ug	Writing chance: Tier 1 51%
+1qpfpqk	Waits 45–89 s after a failed attempt.
