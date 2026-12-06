@@ -1,0 +1,221 @@
+1efjeq4	Sensibilidad 1/3, alcance 1,7 m
+1cbzp10	Sensibilidad 2/3, 2 m, aviso sonoro, 5 LED
+1oyypmm	Sensibilidad 3/3, 3,5 m, pantalla, indicador de dirección y distancia, sigue 3 puntos
+02okz4g	Foco estrecho de 5 m, se coloca en el suelo
+08q62ee	Luz de área de 2,5 m
+0cr05a4	Foco ancho de 7 m, barre la zona
+0c0ui2w	Haz estrecho, carga de 5 s
+1oud6xt	Barra luminosa (glowstick): 60 s, luz de área
+06h2f4a	Haz ancho, carga de 1,5 s
+08b0p5b	Imagen 1/3, visión nocturna
+1hbbth7	Imagen 2/3, bonus de vídeo +$1
+06jvt3v	Imagen 3/3, bonus de vídeo +$2
+0cplxuk	Probabilidad de escritura 1/3, 3 m
+1aa9v7x	Audio y respuestas 1/3, 3 m
+1h77o3r	2/3, 4 m, pantalla
+0mbzijh	3/3, 5 m, pantalla de doble frecuencia
+077lv83	Precisión y velocidad de lectura 1/3
+02gzlew	Brillo 1/3, estrecha
+0mfhonu	2/3, estrecha
+1dpl29e	3/3, ancha
+1prelmc	3 s entre fotos
+1v37h2t	2 s, pantalla, bonus de foto +$1
+0tin36w	1 s, bonus de foto +$2
+0vzu9rx	3 m, 1 uso
+0udbzxn	4 m, 2 usos
+1tkfu86	5 m, 2 usos, también evita una cacería maldita
+17ihsoa	2 usos
+0vip3rb	3 usos
+01xym3z	3 usos, frena al fantasma 2 s durante una cacería
+17yjera	20 m, ancho
+0qvoue6	30 m, pantalla
+02ppjy1	30 m, indicador de dirección y distancia
+1634qus	Forma de línea, aviso con luz
+1xlxxcb	Forma de línea y estrecha, luz y sonido
+0zjwnpg	Área completa de 1,5 m, barrido
+0u4z06t	5 y 10 m
+1g1vkig	5 / 10 / 15 m, tamaño desde el camión
+1j0igbt	Formas completa, ancha y lateral
+1aagg85	5 m, pantalla, bonus de sonido +$1
+16yl8vc	5 m, dirección y distancia, bonus de sonido +$2
+0tkr0rs	2 m, 5 min, reduce la pérdida de cordura un 33 %
+1aml3w0	10 min, 50 %, funciona sin sujetarla
+0rutv87	Permanente, 66 %, resistente al agua, todo el contrato
+19zl0gm	Cerillas: 10 usos, 10 s
+1sut4a6	Mechero de gas, 5 min
+16kbl20	Permanente, 10 min, resistente al agua
+04x5v1a	3 m, ciega 5 s
+0qmww8q	4 m, ciega + frena 5 s
+1py1p01	5 m, permanente, ciega + detiene 5 s
+1wn1nxa	Restaura en 20 s
+1h71qyx	Restaura en 10 s
+1vtf7l9	10 s, 10 s de velocidad de carrera
+0bjrl4l	Cámara en la cabeza, imagen en directo al camión
+1117fn1	Linterna de cabeza
+0r0fvjf	Gafas de visión nocturna
+0swvufn	Posición fija
+16r0dlz	Se puede girar desde el camión
+0ke23i9	Se puede girar desde el camión, más ancha
+0ms8jds	El Sol
+1nosps6	La cordura pasa al 100 %.
+0n9e0hb	La Luna
+1v7bxyt	La cordura pasa al 0 %.
+1nvlasy	La Rueda de la Fortuna
+1j40pmp	+25 % o -25 % de cordura.
+0ma1d7e	El Colgado
+0j17j80	Mata a quien la saca.
+0ume68s	La Muerte
+1k204tb	Inicia una cacería maldita.
+18hwe02	La Sacerdotisa
+0hvjlfk	Revive a un compañero muerto (o lo guarda para la próxima muerte).
+0c28y82	La Torre
+1chwak2	El fantasma hace una interacción (no verificado por la wiki).
+1sk460a	El Diablo
+1h7vgmt	Provoca un evento del fantasma (no verificado por la wiki).
+1o4871h	El Ermitaño
+17rue98	Mantiene al fantasma un rato en su habitación (no verificado por la wiki).
+1n1ivuw	El Loco
+0ptdtp3	No hace nada, se disfraza de otra carta (no verificado por la wiki).
+0oleonb	Becario
+08xv8iq	Recluta
+1l43lvb	Investigador
+1ga5ggk	Investigador privado
+1tc60st	Detective
+1geo4ql	Técnico
+0igwcaq	Especialista
+1g44jq9	Analista
+1pjk1np	Agente
+02jz55c	Operador
+1t1yyb1	Comisario
+0y8l4mw	Fantasma ·
+1gq8d8a	nivel
+1i9jgd3	Desafío ·
+046xkot	Temporizador
+0v4rb6f	incienso smudge temporizador cacería espera timer
+0wejh28	Medidor de velocidad (BPM)
+0qtw2f3	bpm velocidad pasos speed
+1ixhyes	Calculadora de cordura
+1y7sorm	cordura pérdida sanity
+01qcyce	Tabla de dificultades
+0flasrl	dificultad pesadilla locura apocalypse
+1edkh6r	cacería esconderse sobrevivir hunt
+0c1ioa2	Preguntas de la Spirit Box
+06uap1k	spirit box preguntas
+18rek75	Cero pruebas
+0i0oe2k	cero pruebas sin pruebas zero evidence
+03zidqd	juego adivinar quiz phasmodle
+0g3eemh	Página
+1un7eoe	Sin resultados
+00gmtsf	Vídeo de Davolta
+0pnbict	Marcar como descartado
+05kwx0i	Este me mató
+1kl474s	Cacería:
+177gqvg	Velocidad de cacería (
+1bsn35u	No acelera al verte
+1k0gbal	Prueba:
+1uyk1gi	Detalles
+0d2ejsb	Ningún fantasma coincide con estas pruebas. Puede que hayas marcado mal una prueba, o revisa la dificultad.
+03lv9ni	SÍ
+12opvsu	NO
+098ui1w	encontrada
+0jmf3dq	descartada
+069upzj	sin marcar
+07xcjww	fantasmas pueden tenerla
+18bm3tf	ningún fantasma restante la tiene
+0mf2wwq	Encontrado:
+1vyenr3	fantasmas posibles
+0u76deb	Mostrar descartados
+0z62sxl	Anotado:
+1pstc5e	te mató.
+1mendj0	Diario reiniciado
+13u1am5	Mi diario de Phasmophobia
+1tyle4t	Enlace copiado
+1q22cxa	Inícialo al encenderlo. Marca cuándo puede volver a cazar.
+0coplbi	Otros
+0f4ul6p	Espera entre cacerías
+0orhunj	Inícialo al terminar una cacería: en este tiempo no llega otra.
+1lr841w	Demon listo
+0112gqm	Inícialo al empezar una cacería (sin contar el margen inicial).
+1rgm0x3	Inícialo al abrir la puerta principal. En este tiempo no hay cacerías.
+0dar6kd	5 min (Aficionado)
+1ss6vfr	2 min (Intermedio)
+0rg5xhu	Tamaño del mapa
+1pc07z5	Duración de la cacería
+0yx96ug	Larga (Pro+)
+1mrwsn5	s ·
+1t25oga	Iniciar
+0lclr0x	Reiniciar
+0cof9mq	Sonido
+0ixid2x	Un pitido corto al acabar el tiempo y en las marcas.
+0mikzli	🔇 Silencio
+0xoc072	🔊 Activado
+08sps0p	Reiniciar
+1svflnr	Fantasmas normales
+13qzj8v	Normal (al verte, velocidad máxima)
+1tibrpz	Aswang (inicio)
+01yfivk	Kormos (siguiendo un sonido)
+04d9s3q	Pulsa al ritmo de los pasos
+0s9v7b1	Haz clic en cada paso o pulsa F
+0wkkvqe	Hacen falta al menos 4 pulsaciones. Se reinicia si paras 3 s.
+0nf848h	Ajuste de velocidad del fantasma:
+01d6h0l	Al medir, aquí aparecen los fantasmas que encajan con esa velocidad.
+1thzfzl	pulsaciones… (al menos 4)
+1942s6e	=
+1ujmu0s	pulsaciones:
+01abxtk	Encajan con esta velocidad:
+1u253qf	Ningún fantasma encaja justo con esta velocidad; vuelve a medir.
+0vyv1og	% / minuto
+1dpuq5c	Al 50 %:
+0w72v9c	ya por debajo
+1jgqdmj	· al 0 %:
+0monr9k	(min:s)
+0c08q1k	es-ES
+1aedfru	Una de sus pruebas
+0dbbxmt	Prueba
+1py44hj	= cacería
+0081o7q	↑ caza antes
+1x0a7ta	↓ caza más tarde
+1s3zwdk	velocidad: parecida
+1gmqd43	velocidad: distinta
+0j1tod2	Fantasma del día #
+1jgzn77	· ¿Quién es el fantasma oculto?
+17ixhxf	Intentos:
+1ltjaik	Elige un fantasma
+1rxl5bi	Elige un fantasma…
+0mqr1az	Adivinar
+0hyaxn9	¡Acertaste! Intentos:
+0ia1xyl	Esta vez no.
+1hdk792	El fantasma oculto:
+0sclp87	. Mañana, fantasma nuevo.
+1tmpioo	Compartir resultado
+0cyctyg	(vídeo)
+13p14a9	Resultado copiado
+1norj22	jugadas
+1u6ch30	victorias
+0ytiql0	racha
+0mpb9gk	mejor racha
+1m01o0o	Pruebas:
+14epwit	Comportamiento:
+004mflu	Rasgo:
+0y68udu	· Puntos
+14ye6qn	¡Correcto!
+1kysug8	Incorrecto, la respuesta era
+1vtixbd	Siguiente pregunta
+137wmei	Mapa:
+0zy583n	Semana:
+0erq4ts	Nuevo desafío en unos
+0h2g4o0	días
+08id520	horas (lunes).
+062g87t	Cordura que da la medicación
+0ymyj3g	Infinito
+09ydc94	Linternas
+0dz36ez	Paseos del fantasma
+1e77zi5	Cambios de habitación favorita
+16pppsb	Cantidad de interacciones
+01qqox5	Despejado
+0891053	Amanecer
+10wyieg	Viento
+003ktu8	Lluvia ligera
+0xe05wb	Lluvia fuerte
+1hagqbd	Nieve
+17mqh05	Escondites

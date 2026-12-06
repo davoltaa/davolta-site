@@ -1,0 +1,221 @@
+1efjeq4	감도 1/3, 범위 1.7 m
+1cbzp10	감도 2/3, 2 m, 경고음, LED 5개
+1oyypmm	감도 3/3, 3.5 m, 화면, 방향·거리 표시, 3개 지점 추적
+02okz4g	5 m 좁은 스포트, 바닥에 설치
+08q62ee	2.5 m 범위 조명
+0cr05a4	7 m 넓은 스포트, 좌우로 비춤
+0c0ui2w	좁은 빛, 충전 5초
+1oud6xt	꺾는 야광봉 (glowstick): 60초, 범위 조명
+06h2f4a	넓은 빛, 충전 1.5초
+08b0p5b	화질 1/3, 야간 투시
+1hbbth7	화질 2/3, 영상 보너스 +$1
+06jvt3v	화질 3/3, 영상 보너스 +$2
+0cplxuk	쓰기 확률 1/3, 3 m
+1aa9v7x	소리와 대답 1/3, 3 m
+1h77o3r	2/3, 4 m, 화면
+0mbzijh	3/3, 5 m, 이중 주파수 화면
+077lv83	정확도와 측정 속도 1/3
+02gzlew	밝기 1/3, 좁음
+0mfhonu	2/3, 좁음
+1dpl29e	3/3, 넓음
+1prelmc	사진 사이 3초
+1v37h2t	2초, 화면, 사진 보너스 +$1
+0tin36w	1초, 사진 보너스 +$2
+0vzu9rx	3 m, 1회 사용
+0udbzxn	4 m, 2회 사용
+1tkfu86	5 m, 2회 사용, 저주받은 사냥도 막음
+17ihsoa	2회 사용
+0vip3rb	3회 사용
+01xym3z	3회 사용, 사냥 중 유령을 2초간 느리게 함
+17yjera	20 m, 넓음
+0qvoue6	30 m, 화면
+02ppjy1	30 m, 방향·거리 표시
+1634qus	선 모양, 빛으로 경고
+1xlxxcb	선 모양과 좁은 모양, 빛과 소리
+0zjwnpg	1.5 m 전체 범위, 스캔
+0u4z06t	5 m와 10 m
+1g1vkig	5 / 10 / 15 m, 크기는 트럭에서 설정
+1j0igbt	전체, 넓은, 옆 모양
+1aagg85	5 m, 화면, 소리 보너스 +$1
+16yl8vc	5 m, 방향과 거리, 소리 보너스 +$2
+0tkr0rs	2 m, 5분, 정신력 감소 33% 감소
+1aml3w0	10분, 50%, 들지 않아도 작동
+0rutv87	영구, 66%, 방수, 계약 내내
+19zl0gm	성냥: 10회 사용, 10초
+1sut4a6	가스 라이터, 5분
+16kbl20	영구, 10분, 방수
+04x5v1a	3 m, 5초간 눈을 가림
+0qmww8q	4 m, 눈가림 + 5초 감속
+1py1p01	5 m, 영구, 눈가림 + 5초 정지
+1wn1nxa	20초에 걸쳐 회복
+1h71qyx	10초에 걸쳐 회복
+1vtf7l9	10초, 10초간 달리기 속도
+0bjrl4l	헤드 카메라, 트럭으로 실시간 영상
+1117fn1	헤드 랜턴
+0r0fvjf	야간 투시경
+0swvufn	고정 위치
+16r0dlz	트럭에서 회전 가능
+0ke23i9	트럭에서 회전 가능, 더 넓음
+0ms8jds	태양
+1nosps6	정신력이 100%가 됩니다.
+0n9e0hb	달
+1v7bxyt	정신력이 0%가 됩니다.
+1nvlasy	운명의 수레바퀴
+1j40pmp	정신력 +25% 또는 -25%.
+0ma1d7e	매달린 남자
+0j17j80	뽑은 사람이 죽습니다.
+0ume68s	죽음
+1k204tb	저주받은 사냥이 시작됩니다.
+18hwe02	여사제
+0hvjlfk	죽은 동료를 되살립니다 (없으면 다음 죽음을 위해 보관).
+0c28y82	탑
+1chwak2	유령이 상호작용을 합니다 (위키 미확인).
+1sk460a	악마
+1h7vgmt	유령 이벤트가 일어납니다 (위키 미확인).
+1o4871h	은둔자
+17rue98	유령을 잠시 방에 붙잡아 둡니다 (위키 미확인).
+1n1ivuw	바보
+0ptdtp3	아무 일도 없으며 다른 카드처럼 보입니다 (위키 미확인).
+0oleonb	수습
+08xv8iq	신입
+1l43lvb	조사관
+1ga5ggk	사립 탐정
+1tc60st	형사
+1geo4ql	기술자
+0igwcaq	전문가
+1g44jq9	분석관
+1pjk1np	요원
+02jz55c	오퍼레이터
+1t1yyb1	경감
+0y8l4mw	유령 ·
+1gq8d8a	레벨
+1i9jgd3	챌린지 ·
+046xkot	타이머
+0v4rb6f	향 타이머 사냥 쿨타임 smudge timer
+0wejh28	속도 측정기 (BPM)
+0qtw2f3	bpm 속도 발소리 speed
+1ixhyes	정신력 계산기
+1y7sorm	정신력 감소 sanity
+01qcyce	난이도 표
+0flasrl	난이도 악몽 광기 apocalypse
+1edkh6r	사냥 숨기 생존 hunt
+0c1ioa2	주파수 측정기 질문
+06uap1k	주파수 측정기 질문 spirit box
+18rek75	증거 0개
+0i0oe2k	증거 0개 증거 없음 zero evidence
+03zidqd	게임 추리 퀴즈 phasmodle
+0g3eemh	페이지
+1un7eoe	결과 없음
+00gmtsf	Davolta 영상
+0pnbict	제외로 표시
+05kwx0i	이 유령에게 죽음
+1kl474s	사냥:
+177gqvg	사냥 속도 (
+1bsn35u	시야 가속 없음
+1k0gbal	테스트:
+1uyk1gi	자세히
+0d2ejsb	이 증거에 맞는 유령이 없습니다. 증거를 잘못 표시했을 수 있으니 난이도도 확인하세요.
+03lv9ni	있음
+12opvsu	없음
+098ui1w	발견
+0jmf3dq	제외
+069upzj	표시 안 함
+07xcjww	유령에게 있을 수 있음
+18bm3tf	남은 유령에게 없음
+0mf2wwq	발견:
+1vyenr3	후보 유령
+0u76deb	제외된 유령 보기
+0z62sxl	기록:
+1pstc5e	에게 죽었습니다.
+1mendj0	일지를 초기화했습니다
+13u1am5	내 파스모포비아 일지
+1tyle4t	링크를 복사했습니다
+1q22cxa	피우는 순간 시작하세요. 다시 사냥할 수 있는 때를 표시합니다.
+0coplbi	기타
+0f4ul6p	사냥 대기 시간
+0orhunj	사냥이 끝나면 시작하세요: 이 시간 동안 새 사냥은 오지 않습니다.
+1lr841w	데몬 준비 완료
+0112gqm	사냥이 시작되면 시작하세요 (유예 시간 제외).
+1rgm0x3	현관문이 열리면 시작하세요. 이 시간 동안은 사냥이 없습니다.
+0dar6kd	5분 (아마추어)
+1ss6vfr	2분 (중급)
+0rg5xhu	맵 크기
+1pc07z5	사냥 길이
+0yx96ug	긺 (프로 이상)
+1mrwsn5	초 ·
+1t25oga	시작
+0lclr0x	초기화
+0cof9mq	소리
+0ixid2x	시간이 끝날 때와 표시 지점에서 짧은 삐 소리.
+0mikzli	🔇 음소거
+0xoc072	🔊 켜짐
+08sps0p	다시 시작
+1svflnr	일반 유령
+13qzj8v	일반 (시야 내, 최고 속도)
+1tibrpz	Aswang (시작)
+01yfivk	Kormos (소리를 따라갈 때)
+04d9s3q	발소리에 맞춰 탭
+0s9v7b1	발소리마다 클릭하거나 F 키를 누르세요
+0wkkvqe	최소 4번 탭해야 합니다. 3초 멈추면 다시 시작합니다.
+0nf848h	유령 속도 설정:
+01d6h0l	측정하면 그 속도에 맞는 유령이 여기에 나타납니다.
+1thzfzl	탭… (최소 4번)
+1942s6e	=
+1ujmu0s	탭:
+01abxtk	이 속도에 맞는 유령:
+1u253qf	이 속도에 딱 맞는 유령이 없습니다. 다시 측정하세요.
+0vyv1og	% / 분
+1dpuq5c	50%까지:
+0w72v9c	이미 아래
+1jgqdmj	· 0%까지:
+0monr9k	(분:초)
+0c08q1k	ko-KR
+1aedfru	증거 중 하나
+0dbbxmt	테스트
+1py44hj	= 사냥
+0081o7q	↑ 더 일찍 사냥
+1x0a7ta	↓ 더 늦게 사냥
+1s3zwdk	속도: 비슷함
+1gmqd43	속도: 다름
+0j1tod2	오늘의 유령 #
+1jgzn77	· 숨은 유령은 누구?
+17ixhxf	남은 기회:
+1ltjaik	유령 선택
+1rxl5bi	유령 선택…
+0mqr1az	추리하기
+0hyaxn9	정답! 시도:
+0ia1xyl	이번엔 아쉽네요.
+1hdk792	숨은 유령:
+0sclp87	. 내일 새 유령이 나옵니다.
+1tmpioo	결과 공유
+0cyctyg	영상
+13p14a9	결과를 복사했습니다
+1norj22	플레이
+1u6ch30	승률
+0ytiql0	연승
+0mpb9gk	최고 연승
+1m01o0o	증거:
+14epwit	행동:
+004mflu	특징:
+0y68udu	· 점수
+14ye6qn	정답!
+1kysug8	오답, 정답은
+1vtixbd	다음 문제
+137wmei	맵:
+0zy583n	주:
+0erq4ts	새 챌린지까지 약
+0h2g4o0	일
+08id520	시간 (월요일).
+062g87t	약으로 회복하는 정신력
+0ymyj3g	무제한
+09ydc94	손전등
+0dz36ez	유령 배회
+1e77zi5	선호하는 방 변경
+16pppsb	상호작용 양
+01qqox5	맑음
+0891053	일출
+10wyieg	바람
+003ktu8	약한 비
+0xe05wb	폭우
+1hagqbd	눈
+17mqh05	숨을 곳
