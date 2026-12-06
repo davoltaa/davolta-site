@@ -1,12 +1,14 @@
 /* Yayın Odası — ortak tema: "gece kampı" piksel arayüz.
    Pixelify Sans (Türkçe karakterli piksel yazı), basamaklı piksel köşeler, neon turkuaz + sıcak ateş tonları. */
 @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap');
+/* Rakamlar Silkscreen'den (yalniz 0-9 alt kumesi): Pixelify'da 2/5/8 zor okunuyor. */
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen&text=0123456789&display=swap');
 
 :root {
   --gece: #0a0d1a; --gece2: #11162b; --panel: #161c36; --panel2: #1d2546; --cizgi: #2b3566;
   --neon: #36e5d3; --neon-k: #1f9e93; --ates: #ff8a2a; --altin: #ffc83d; --pembe: #ff4a7d;
   --yazi: #e9f1ff; --soluk: #8c97c4; --px: 4px;
-  --piksel: 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
+  --piksel: 'Silkscreen', 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
 }
 * { box-sizing: border-box; }
 html { background: var(--gece); }

@@ -2472,7 +2472,7 @@
       }
       // bölge geçişi karartması
       if (this.kam.gecis) { const t = (now - this.kam.gecis) / 450; if (t < 1) { c.fillStyle = `rgba(7,11,18,${(1 - t) * 0.85})`; c.fillRect(0, 0, this.c.width, this.c.height); } else this.kam.gecis = 0; }
-      c.font = `600 ${fs}px "Pixelify Sans", ui-monospace, monospace`; c.textBaseline = 'middle';
+      c.font = `600 ${fs}px "Silkscreen", "Pixelify Sans", ui-monospace, monospace`; c.textBaseline = 'middle';
       const kutu = (x, y, w, h, vurgu) => { c.fillStyle = 'rgba(7,11,18,.72)'; c.fillRect(x, y, w, h); c.fillStyle = vurgu || '#36e5d3'; c.fillRect(x, y + h - Math.max(1, Math.round(d)), w, Math.max(1, Math.round(d))); };
       this._dugmeler = [];
       // saat (sağ üst)

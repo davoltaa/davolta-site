@@ -1,7 +1,9 @@
 /* Tarz katmanı (2026-12 gece tasarımı): gece gökyüzü, piksel + neon, gruplar, hero karşılama, sponsorluk, mikro etkileşimler.
    site.css ve efektler.css'ten sonra yüklenir; performans kuralları aynı: sürekli animasyonlar yalnızca opaklık/transform,
    .hafif (zayıf cihaz) ve prefers-reduced-motion'da sadeleşir. */
-:root{--px:"Pixelify Sans","Courier New",monospace;--violet:#8c7bff}
+@import url('https://fonts.googleapis.com/css2?family=Silkscreen&text=0123456789&display=swap');
+/* Rakamlar Silkscreen'den gelir (Pixelify'da 2/5/8 karisiyor); harfler Pixelify kalir. */
+:root{--px:"Silkscreen","Pixelify Sans","Courier New",monospace;--violet:#8c7bff}
 
 /* ---------- Gece gökyüzü arka planı ---------- */
 html{background:#070c11}

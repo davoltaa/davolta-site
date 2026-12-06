@@ -656,7 +656,7 @@
     _adlarCiz(liste) {
       const c = this.ctx, s = this.yaziS || this.s, ox0 = this.ox || 0;
       const fs = Math.max(Math.round(10 * (this.dpr || 1)), Math.round(s * 3.4));
-      const font = `600 ${fs}px "Pixelify Sans", ui-monospace, "Courier New", monospace`;
+      const font = `600 ${fs}px "Silkscreen", "Pixelify Sans", ui-monospace, "Courier New", monospace`;
       c.font = font; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
       const h = fs + Math.round(4 * (this.dpr || 1)), padX = Math.round(4 * (this.dpr || 1));
       const yerlesen = [];

@@ -60,7 +60,7 @@
   };
   const RENK = { muk: '#ffe25a', sup: '#ff8a2a', iyi: '#36e5d3', iska: '#ff4a7d', yazi: '#e9f1ff', soluk: '#8c97c4' };
   const AD = { muk: 'MÜKEMMEL!', sup: 'SÜPER!', iyi: 'İYİ', iska: 'ISKA' };
-  const FONT = "'Pixelify Sans', ui-monospace, monospace";
+  const FONT = "'Silkscreen', 'Pixelify Sans', ui-monospace, monospace";
   const $ = (id) => document.getElementById(id);
   const G = () => window.DV_GIRIS, ben_ = () => (G() && G().me()) || null;
   const simdi = () => performance.timeOrigin + performance.now();
@@ -854,7 +854,7 @@
     // misafir bağlantısı açıksa (maç dışında) kapat: sonraki maç Kick hesabıyla bağlansın
     if (ws && !(S.mod === 'online' && ['hazir', 'geri', 'oyun', 'tursonu'].includes(S.faz))) { try { ws.close(); } catch (e) {} }
   });
-  if (document.fonts && document.fonts.load) document.fonts.load('700 20px "Pixelify Sans"').catch(() => {});
+  if (document.fonts && document.fonts.load) document.fonts.load('700 20px "Pixelify Sans"').catch(() => {}); document.fonts.load('700 20px "Silkscreen"', '0').catch(() => {});
 
   sesDugme(); girisYaz(); siraGoster(); ekran('ekMenu');
   requestAnimationFrame(dongu);
