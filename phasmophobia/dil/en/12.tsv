@@ -1,0 +1,116 @@
+1gs267b	Appears in its room
+1vypd5s	Appears for a moment while you are in its room. Up to 3 s.
+0hocxv5	The Shade and Oni behave differently in events; the Kormos only does singing, lights and room appearances. Photos and videos of events earn money.
+0n4bhhu	Picked at random at the start of a contract. The ghost starts its wanders from here (5–11 m) and teleports back here ~1.5 s after each hunt. Ghost orbs only appear here. The room can change as difficulty rises and sanity drops. The Goryo's room never changes.
+00im95n	Fuse box
+013jjag	With the power on the ghost can turn the box off; with it off, it turns it on with a 1/5 chance. Leaves EMF on the box for 5 s.
+06ir3ln	Turn on too many lights and the breaker trips: 10 lights on a small map, 9 on medium, 8 on large.
+1dvjekh	The Jinn never turns it off; the Hantu only turns it off and uses it more often.
+1qikflu	With the power out no room counts as lit (sanity drops) and the Jinn can't use its power.
+1490zxs	Objectives and rewards
+1pnx3iy	<1>Identifying the ghost:</1> $100 on a small map, $150 on medium, $200 on large. Everyone must select the right ghost in their own journal.
+0wteysj	<1>Bone:</1> $25 / $35 / $50 when picked up (by map size).
+0n3j8j6	<1>Optional objectives:</1> 3 random ones on the whiteboard, $25 or $30 each. Whoever completes one counts for the team.
+041b3xk	<1>Investigation bonus:</1> if you identify the ghost and survive, the ghost + objective money is added once more.
+1xn3hca	<1>Perfect investigation:</1> correct ghost, 3 objectives, the bone and only unique entries in the journal (5 photos, 5 videos, 3 sounds): +$50.
+0i2xu8v	<1>Difficulty multiplier:</1> Amateur ×1, Intermediate ×2, Professional ×3, Nightmare ×4, Insanity ×6. Everything except the bone is multiplied by it. If you die, the multiplier doesn't apply and the money is halved.
+1mpw26f	Reward
+1sv1txb	Optional objective
+051w6xm	Needed
+0xn2rhi	Take a photo of an EMF reader showing any value (EMF 2+).
+127w8n1	EMF + Photo camera
+1jurtaw	Take a photo of the ghost (during an event, a hunt or as a D.O.T.S. silhouette).
+0ul8jwc	Photo camera
+07cnjko	Record a video of the ghost (during an event, a hunt or as a D.O.T.S. silhouette).
+15isdvf	Video camera
+0q7kmvo	Take 3 unique photos with the photo camera.
+0dj7yy0	Record 3 unique videos with the video camera.
+0i65kix	Record 2 unique paranormal sounds with the sound recorder.
+1xvqjqp	Sound recorder
+04ixla1	Have the ghost trigger a motion sensor you placed.
+15jywuo	Motion sensor
+101evia	Have a crucifix prevent a hunt.
+0af8x04	Have someone on the team witness a ghost event.
+0k4ejtl	Have the team escape a hunt: someone gets into the ghost's line of sight and nobody dies.
+03d5p7x	Get the team's average sanity to 25% or lower.
+0tbuli8	Hear a paranormal sound with the parabolic microphone.
+004e56n	Parabolic microphone
+0335kmw	Light incense near the ghost.
+0se4tkz	Incense + igniter
+09tas5r	Blind the ghost with incense while it is chasing someone.
+1bhu1wo	Have the ghost blow out a lit candle (Firelight).
+0zg19am	Firelight + igniter
+10zelao	Photo, video and sound rewards
+1o4bwv4	The journal has room for 5 photos, 5 videos and 3 sounds. The first capture of something counts as <1>unique</1> and pays in full; repeats pay less, some pay nothing (—). The photo camera detects evidence within 3.5 m and the ghost within 5.9 m.
+0kye0lv	What you captured
+1he7oba	First
+0zmo1wk	Repeat
+0scxfxy	Shadow ghost
+1dbauiz	Translucent ghost
+0q6vr11	Mist form
+03snooq	D.O.T.S. ghost
+1x7squy	Burnt crucifix
+1dlvlk9	Obake fingerprint
+0sjav0z	Dead body
+13g13k6	Dirty water
+191vrkl	Fingerprint
+0gv8jhh	Footprint
+1w8hsl2	Floating object
+0pe1pws	EMF reading (2–4)
+1hftws5	Any cursed possession
+1cly787	Hunting ghost
+0duegus	Obake shapeshift
+1xouhjx	Disturbed salt
+16zta8z	Light flicker
+1z0xyyx	Bursting light
+1ik413b	Ghost orbs
+18wrzjf	Door movement
+00kqdah	Thrown object
+13jvdaf	Light switch
+0z9z2pc	Extinguished fire
+1gzpcce	Fire interaction
+0lzybq3	Distorted music (radio)
+1ydr2m2	Rocking chair
+10134vk	Wall/chapel crucifix
+1a29e67	Ouija board
+1caxrlv	Mist form
+1nfxlp1	Banshee scream
+18f3rj5	Deogen breathing
+0gxyfy7	Spirit Box answer
+0fshkce	Moaning
+04spx3w	Laughing
+1qg51u5	Talking
+1f2d6k3	Whispering
+14xh97j	Possessed toy
+18yj1ex	Distorted music
+0api539	=
+15mop1m	The hunting ghost and the Obake shapeshift only count as videos (the hunting ghost also as a sound); in photos they are not a separate category. Tier 2 equipment adds +$1 per capture, Tier 3 +$2. Capture money is multiplied by the difficulty multiplier.
+016zsxa	You can prestige once you reach level 100. If you don't prestige, levels go up to 9,999. Reaching 100 takes 283,432 XP in total. The XP you earn in a contract equals the contract money (excluding insurance).
+0z6bbmb	Prestiging resets your level, money, equipment and equipment upgrades. After Prestige 1 all maps and difficulties stay unlocked. Prestige 1–20 unlocks ID card themes and badges.
+0j70lob	Ranks: 0 Trainee
+0vdz70p	1 Recruit
+0k0s4nh	2 Investigator
+0fm56uf	3 Private Investigator
+0rqk5r5	4 Detective
+03i2uy2	5 Technician
+1f7dzgk	6 Specialist
+1s7k1z8	7 Analyst
+1ea93lx	8 Agent
+0gs37ax	9 Operator
+1a9mu8v	10+ Commissioner.
+05tjv1u	Money comes from contracts, daily and weekly tasks and selling items. The technical cap is $2,147,483,647.
+1vx4ia0	General facts about ghosts
+0iyifw7	Each contract has a single ghost; it can't leave the map and wakes up when the front door is first opened.
+0gry2ye	Gender is 50/50; the Banshee and Dayan are always female.
+1u1t5oo	Age at death 10–89, dead for 50–999 years.
+13en4ep	A normal ghost makes a paranormal sound every 80–127 s. During a hunt you hear its heartbeat if it is within 10 m with no wall in between (15 m for a Raiju).
+0j2i7j7	Phasmophobia challenge: this week's challenge and a challenge generator
+1cmk1z1	This week's Phasmophobia challenge, next week, all 26 challenges and a tool to create your own: random custom difficulty, equipment restrictions, team rules.
+0t4myo1	Weekly <1>Challenge</1>
+0w2zvbo	A new challenge arrives every Monday. Identify the ghost 3 times on the week's map for a one-time $5,000 bonus. No level requirement and you don't lose your own equipment.
+1tggnbc	This week
+1ejcopn	Next week
+0estjyn	Rules
+0l0xgen	Choose "Challenge Mode" in the lobby.
+0nqap62	The challenge gives you its own equipment; you lose nothing if you die.
+0ni4j4j	Reward at ×1 multiplier; $5,000 for 3 correct guesses (once per challenge).

@@ -53,7 +53,11 @@ function geriKoy(ceviri, etiketler, hata) {
 /* Satır içi bir parçayı çevirir; çevrilemiyorsa aynen bırakır ve eksik listesine yazar. */
 function parcaCevir(tokenlar, cevirFn, eksik) {
   const ham = tokenlar.join("");
-  if (!harfVar(tokenlar.filter((t) => t[0] !== "<").join(""))) return ham;
+  const duzMetin = tokenlar.filter((t) => t[0] !== "<").join("");
+  if (!harfVar(duzMetin)) { // harfsiz: sadece sayı biçimi (%50, 1,7, 3.000$) dile uyarlanır
+    if (!/%\d|\d,\d|\d\.\d{3}|\d\$/.test(duzMetin)) return ham;
+    return tokenlar.map((t) => (t[0] === "<" ? t : t.replace(/\S(?:[\s\S]*\S)?/, (x) => cevirFn(x) ?? x))).join("");
+  }
   const a = anahtarYap(tokenlar);
   if (!a) { // dengesiz etiket: metinleri tek tek çevir
     return tokenlar.map((t) => (t[0] === "<" ? t : parcaCevir([t], cevirFn, eksik))).join("");
@@ -187,7 +191,7 @@ export function cevirici(sozluk, kaliplar, sayiFn = (x) => x) {
     s = s.trim();
     if (s in sozluk) return sozluk[s];
     if (!harfVar(s)) return sayiFn(s);
-    if (derin > 5) return null;
+    if (derin > 30) return null;
     if (icParca(s)) {
       let tamam = true;
       const r = s.replace(IC, (m, n, ic) => { const v = f(ic, derin + 1); if (v == null) tamam = false; return `<${n}>${v}</${n}>`; });

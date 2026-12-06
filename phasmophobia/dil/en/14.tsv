@@ -1,0 +1,221 @@
+1efjeq4	1/3 sensitivity, 1.7 m range
+1cbzp10	2/3 sensitivity, 2 m, audio alert, 5 LEDs
+1oyypmm	3/3 sensitivity, 3.5 m, screen, direction and distance indicator, tracks 3 points
+02okz4g	5 m narrow spot, placed on the ground
+08q62ee	2.5 m area light
+0cr05a4	7 m wide spot, sweeps the area
+0c0ui2w	Narrow beam, 5 s charge
+1oud6xt	Snap glowstick: 60 s, area light
+06h2f4a	Wide beam, 1.5 s charge
+08b0p5b	Image 1/3, night vision
+1hbbth7	Image 2/3, video bonus +$1
+06jvt3v	Image 3/3, video bonus +$2
+0cplxuk	Writing chance 1/3, 3 m
+1aa9v7x	Audio and answers 1/3, 3 m
+1h77o3r	2/3, 4 m, screen
+0mbzijh	3/3, 5 m, dual-frequency screen
+077lv83	Accuracy and reading speed 1/3
+02gzlew	Brightness 1/3, narrow
+0mfhonu	2/3, narrow
+1dpl29e	3/3, wide
+1prelmc	3 s between photos
+1v37h2t	2 s, screen, photo bonus +$1
+0tin36w	1 s, photo bonus +$2
+0vzu9rx	3 m, 1 use
+0udbzxn	4 m, 2 uses
+1tkfu86	5 m, 2 uses, also prevents a cursed hunt
+17ihsoa	2 uses
+0vip3rb	3 uses
+01xym3z	3 uses, slows the ghost for 2 s during a hunt
+17yjera	20 m, wide
+0qvoue6	30 m, screen
+02ppjy1	30 m, direction and distance indicator
+1634qus	Line shape, light alert
+1xlxxcb	Line and narrow shape, light and sound
+0zjwnpg	1.5 m full area, sweeping
+0u4z06t	5 and 10 m
+1g1vkig	5 / 10 / 15 m, size set from the truck
+1j0igbt	Full, wide and side shapes
+1aagg85	5 m, screen, sound bonus +$1
+16yl8vc	5 m, direction and distance, sound bonus +$2
+0tkr0rs	2 m, 5 min, reduces sanity drain by 33%
+1aml3w0	10 min, 50%, works without holding
+0rutv87	Permanent, 66%, waterproof, whole contract
+19zl0gm	Matches: 10 uses, 10 s
+1sut4a6	Gas lighter, 5 min
+16kbl20	Permanent, 10 min, waterproof
+04x5v1a	3 m, blinds for 5 s
+0qmww8q	4 m, blinds + slows for 5 s
+1py1p01	5 m, permanent, blinds + stops for 5 s
+1wn1nxa	Restores over 20 s
+1h71qyx	Restores over 10 s
+1vtf7l9	10 s, 10 s of sprint speed
+0bjrl4l	Head camera, live feed to the truck
+1117fn1	Head torch
+0r0fvjf	Night vision goggles
+0swvufn	Fixed position
+16r0dlz	Can be rotated from the truck
+0ke23i9	Can be rotated from the truck, wider
+0ms8jds	The Sun
+1nosps6	Sanity becomes 100%.
+0n9e0hb	The Moon
+1v7bxyt	Sanity becomes 0%.
+1nvlasy	Wheel of Fortune
+1j40pmp	+25% or -25% sanity.
+0ma1d7e	The Hanged Man
+0j17j80	Kills whoever draws it.
+0ume68s	Death
+1k204tb	Starts a cursed hunt.
+18hwe02	The High Priestess
+0hvjlfk	Revives a dead teammate (or saves it for the next death).
+0c28y82	The Tower
+1chwak2	The ghost performs an interaction (not verified by the wiki).
+1sk460a	The Devil
+1h7vgmt	Triggers a ghost event (not verified by the wiki).
+1o4871h	The Hermit
+17rue98	Keeps the ghost in its room for a while (not verified by the wiki).
+1n1ivuw	The Fool
+0ptdtp3	Does nothing, disguised as another card (not verified by the wiki).
+0oleonb	Trainee
+08xv8iq	Recruit
+1l43lvb	Investigator
+1ga5ggk	Private Investigator
+1tc60st	Detective
+1geo4ql	Technician
+0igwcaq	Specialist
+1g44jq9	Analyst
+1pjk1np	Agent
+02jz55c	Operator
+1t1yyb1	Commissioner
+0y8l4mw	Ghost ·
+1gq8d8a	level
+1i9jgd3	=
+046xkot	Timer
+0v4rb6f	smudge incense timer hunt cooldown
+0wejh28	Speed meter (BPM)
+0qtw2f3	bpm speed footsteps
+1ixhyes	Sanity calculator
+1y7sorm	sanity drain
+01qcyce	Difficulty table
+0flasrl	difficulty nightmare insanity apocalypse
+1edkh6r	hunt hiding survive
+0c1ioa2	Spirit Box questions
+06uap1k	spirit box questions
+18rek75	Zero evidence
+0i0oe2k	zero evidence no evidence
+03zidqd	game guess quiz phasmodle
+0g3eemh	Page
+1un7eoe	No results
+00gmtsf	=
+0pnbict	Mark as ruled out
+05kwx0i	This one killed me
+1kl474s	Hunt:
+177gqvg	Hunt speed (
+1bsn35u	No line-of-sight speed-up
+1k0gbal	Test:
+1uyk1gi	Details
+0d2ejsb	No ghost matches this evidence. You may have marked an evidence wrong, or check the difficulty.
+03lv9ni	YES
+12opvsu	NO
+098ui1w	found
+0jmf3dq	ruled out
+069upzj	unmarked
+07xcjww	possible for the ghost
+18bm3tf	not on any remaining ghost
+0mf2wwq	Found:
+1vyenr3	possible ghosts
+0u76deb	Show ruled out
+0z62sxl	Noted:
+1pstc5e	killed you.
+1mendj0	Journal reset
+13u1am5	My Phasmophobia journal
+1tyle4t	Link copied
+1q22cxa	Start when you light it. Marks when it can hunt again.
+0coplbi	Others
+0f4ul6p	Hunt cooldown
+0orhunj	Start when a hunt ends: no new hunt comes during this time.
+1lr841w	Demon ready
+0112gqm	Start when a hunt begins (grace period not included).
+1rgm0x3	Start when the front door opens. No hunts during this time.
+0dar6kd	5 min (Amateur)
+1ss6vfr	2 min (Intermediate)
+0rg5xhu	Map size
+1pc07z5	Hunt length
+0yx96ug	Long (Pro+)
+1mrwsn5	s ·
+1t25oga	Start
+0lclr0x	Reset
+0cof9mq	Sound
+0ixid2x	A short beep when time is up and at the markers.
+0mikzli	🔇 Muted
+0xoc072	🔊 On
+08sps0p	Restart
+1svflnr	Normal ghosts
+13qzj8v	Normal (line of sight, top speed)
+1tibrpz	Aswang (start)
+01yfivk	Kormos (following sound)
+04d9s3q	Tap to the footsteps
+0s9v7b1	Click on every footstep or press F
+0wkkvqe	At least 4 taps needed. It restarts if you stop for 3 s.
+0nf848h	Ghost speed setting:
+01d6h0l	Ghosts matching the measured speed show up here.
+1thzfzl	taps… (at least 4)
+1942s6e	=
+1ujmu0s	taps:
+01abxtk	Matching this speed:
+1u253qf	No ghost matches this speed exactly; measure again.
+0vyv1og	% / minute
+1dpuq5c	To 50%:
+0w72v9c	already below
+1jgqdmj	· to 0%:
+0monr9k	(min:s)
+0c08q1k	en-US
+1aedfru	One of its evidence
+0dbbxmt	=
+1py44hj	= hunt
+0081o7q	↑ hunts earlier
+1x0a7ta	↓ hunts later
+1s3zwdk	speed: similar
+1gmqd43	speed: different
+0j1tod2	Ghost of the Day #
+1jgzn77	· Who is the hidden ghost?
+17ixhxf	Tries:
+1ltjaik	Choose a ghost
+1rxl5bi	Choose a ghost…
+0mqr1az	Guess
+0hyaxn9	Got it! Guesses:
+0ia1xyl	Not this time.
+1hdk792	The hidden ghost:
+0sclp87	. New ghost tomorrow.
+1tmpioo	Share result
+0cyctyg	video
+13p14a9	Result copied
+1norj22	played
+1u6ch30	win rate
+0ytiql0	streak
+0mpb9gk	best streak
+1m01o0o	Evidence:
+14epwit	Behavior:
+004mflu	Trait:
+0y68udu	· Score
+14ye6qn	Correct!
+1kysug8	Wrong, the answer was
+1vtixbd	Next question
+137wmei	Map:
+0zy583n	Week:
+0erq4ts	New challenge in about
+0h2g4o0	days
+08id520	hours (Monday).
+062g87t	Sanity pill restoration
+0ymyj3g	Infinite
+09ydc94	Flashlights
+0dz36ez	Ghost roaming
+1e77zi5	Favorite room changes
+16pppsb	Interaction amount
+01qqox5	Clear
+0891053	Sunrise
+10wyieg	Wind
+003ktu8	Light rain
+0xe05wb	Heavy rain
+1hagqbd	Snow
+17mqh05	Hiding places

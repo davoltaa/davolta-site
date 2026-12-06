@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phasmophobia tools: smudge timer, speed meter, sanity calculator · Davolta</title>
+<meta name="description" content="A smudge timer for Phasmophobia (Spirit 180 s, Demon 60 s), hunt cooldown counter, footstep BPM speed meter, sanity and earnings calculator.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://davoltamedia.com/en/phasmophobia/tools">
+<link rel="alternate" hreflang="tr" href="https://davoltamedia.com/phasmophobia/araclar">
+<link rel="alternate" hreflang="en" href="https://davoltamedia.com/en/phasmophobia/tools">
+<link rel="alternate" hreflang="x-default" href="https://davoltamedia.com/en/phasmophobia/tools">
+<link rel="icon" href="/favicon.png">
+<meta name="theme-color" content="#090c12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Davolta Media">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://davoltamedia.com/en/phasmophobia/tools">
+<meta property="og:title" content="Phasmophobia tools: smudge timer, speed meter, sanity calculator · Davolta">
+<meta property="og:description" content="A smudge timer for Phasmophobia (Spirit 180 s, Demon 60 s), hunt cooldown counter, footstep BPM speed meter, sanity and earnings calculator.">
+<meta property="og:image" content="https://davoltamedia.com/og/phasmo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phasmophobia tools: smudge timer, speed meter, sanity calculator · Davolta">
+<meta name="twitter:description" content="A smudge timer for Phasmophobia (Spirit 180 s, Demon 60 s), hunt cooldown counter, footstep BPM speed meter, sanity and earnings calculator.">
+<meta name="twitter:image" content="https://davoltamedia.com/og/phasmo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="/phasmophobia/ph.css?v=ph6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://davoltamedia.com/"},{"@type":"ListItem","position":2,"name":"Phasmophobia Guide","item":"https://davoltamedia.com/en/phasmophobia/"},{"@type":"ListItem","position":3,"name":"Tools","item":"https://davoltamedia.com/en/phasmophobia/tools"}]}</script>
+</head>
+<body>
+<a class="ph-gizli" href="#icerik">Skip to content</a>
+<header class="ph-ust">
+  <div class="ph-ust-ic">
+    <a class="ph-logo" href="/" aria-label="Davolta home page">DAV<span>O</span>LTA</a>
+    <a class="ph-baslik" href="/en/phasmophobia/"><svg class="pi " viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h4v1h-4zM2 1h8v1h-8zM1 2h10v1h-10zM1 3h2v1h-2zM5 3h2v1h-2zM9 3h2v1h-2zM0 4h3v1h-3zM5 4h2v1h-2zM9 4h3v1h-3zM0 5h12v1h-12zM0 6h12v1h-12zM0 7h5v1h-5zM7 7h5v1h-5zM0 8h12v1h-12zM0 9h12v1h-12zM0 10h2v1h-2zM3 10h3v1h-3zM7 10h3v1h-3zM11 10h1v1h-1zM0 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1z"/></svg>PHASMO GUIDE <i>English</i></a>
+    <div class="ph-sag">
+      <div class="ph-ara" role="search"><svg class="pi " viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h1v1h-1zM4 1h3v1h-3zM2 2h7v1h-7zM2 3h2v1h-2zM7 3h2v1h-2zM1 4h2v1h-2zM8 4h2v1h-2zM0 5h3v1h-3zM8 5h3v1h-3zM1 6h2v1h-2zM8 6h2v1h-2zM2 7h2v1h-2zM7 7h2v1h-2zM2 8h7v1h-7zM4 9h3v1h-3zM11 9h1v1h-1zM5 10h1v1h-1zM10 10h2v1h-2zM11 11h1v1h-1z"/></svg><input id="phAra" type="search" placeholder="Search: ghost, item, map…" aria-label="Search the guide" autocomplete="off"><div class="ph-ara-liste" id="phAraListe" hidden></div></div>
+      <details class="ph-dil"><summary aria-label="Language / Dil"><svg class="pi " viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h1v1h-1zM4 1h3v1h-3zM2 2h7v1h-7zM2 3h2v1h-2zM7 3h2v1h-2zM1 4h2v1h-2zM8 4h2v1h-2zM0 5h3v1h-3zM8 5h3v1h-3zM1 6h2v1h-2zM8 6h2v1h-2zM2 7h2v1h-2zM7 7h2v1h-2zM2 8h7v1h-7zM4 9h3v1h-3zM11 9h1v1h-1zM5 10h1v1h-1zM10 10h2v1h-2zM11 11h1v1h-1z"/></svg><span>EN</span></summary><div class="ph-dil-liste"><a href="/phasmophobia/araclar.html" hreflang="tr" lang="tr">Türkçe</a><a href="/en/phasmophobia/tools.html" hreflang="en" lang="en" aria-current="true">English</a></div></details>
+      <a class="ph-geri" href="/">← Back to site</a>
+    </div>
+  </div>
+  <nav class="ph-sekme" aria-label="Guide sections"><a href="/en/phasmophobia/">Ghost Identifier</a><a href="/en/phasmophobia/beginners.html">Beginners</a><a href="/en/phasmophobia/ghosts.html">Ghosts</a><a href="/en/phasmophobia/evidence.html">Evidence</a><a href="/en/phasmophobia/equipment.html">Equipment</a><a href="/en/phasmophobia/cursed-possessions.html">Cursed Possessions</a><a href="/en/phasmophobia/maps.html">Maps</a><a href="/en/phasmophobia/difficulty.html">Difficulty</a><a href="/en/phasmophobia/mechanics.html">Mechanics</a><a href="/en/phasmophobia/challenges.html">Challenges</a><a href="/en/phasmophobia/tools.html" aria-current="page">Tools</a><a href="/en/phasmophobia/ghost-of-the-day.html">Ghost of the Day</a><a href="/en/phasmophobia/videos.html">Videos</a></nav>
+</header>
+<main class="ph-ana" id="icerik">
+<p class="ph-kirinti"><a href="/">Home</a> / <a href="/en/phasmophobia/">Phasmophobia Guide</a> / Tools</p>
+<h1 class="ph-h1">Phasmophobia <em>tools</em></h1>
+<p class="ph-giris">Keep it open on a second screen while you play: smudge and hunt timers, a speed meter based on footsteps, a sanity and earnings calculator.</p>
+<h2 class="ph-h2" id="zamanlayici"><svg class="pi " viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h6v1h-6zM2 1h1v1h-1zM9 1h1v1h-1zM1 2h1v1h-1zM5 2h1v1h-1zM10 2h1v1h-1zM0 3h1v1h-1zM5 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM5 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM5 5h4v1h-4zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM2 9h1v1h-1zM9 9h1v1h-1zM3 10h6v1h-6z"/></svg> Timers</h2>
+<div class="zaman-izgara" data-zamanlayicilar></div>
+<h2 class="ph-h2" id="bpm"><svg class="pi " viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h4v1h-4zM2 1h8v1h-8zM1 2h10v1h-10zM1 3h2v1h-2zM5 3h2v1h-2zM9 3h2v1h-2zM0 4h3v1h-3zM5 4h2v1h-2zM9 4h3v1h-3zM0 5h12v1h-12zM0 6h12v1h-12zM0 7h5v1h-5zM7 7h5v1h-5zM0 8h12v1h-12zM0 9h12v1h-12zM0 10h2v1h-2zM3 10h3v1h-3zM7 10h3v1h-3zM11 10h1v1h-1zM0 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1z"/></svg> Footstep speed meter</h2>
+<div class="kutu" data-bpm></div>
+<h2 class="ph-h2" id="akil">Sanity calculator</h2>
+<div class="kutu" id="akilHesap">
+  <div class="form-satir"><label for="ahZorluk">Difficulty</label><select id="ahZorluk"><option value="0.5">Training (×0.5)</option><option value="1">Amateur (×1)</option><option value="1.5">Intermediate (×1.5)</option><option value="2" selected>Professional and above (×2)</option></select></div>
+  <div class="form-satir"><label for="ahBoyut">Map</label><select id="ahBoyut"><option value="kucuk">Small</option><option value="orta" selected>Intermediate</option><option value="buyuk">Large</option></select></div>
+  <div class="form-satir"><label for="ahBas">Starting sanity</label><select id="ahBas"><option>100</option><option>75</option><option>50</option></select></div>
+  <div class="form-satir onaylar"><label><input type="checkbox" id="ahSolo"> Solo</label><label><input type="checkbox" id="ahKan"> Blood Moon</label></div>
+  <p class="cikti" id="ahCikti">—</p>
+  <p class="not">If you stay in the dark the whole time after setup. A lit room and the truck stop the drain; ghost events and items drain extra.</p>
+</div>
+<h2 class="ph-h2" id="kazanc">Earnings calculator</h2>
+<div class="kutu" id="kazancHesap">
+  <div class="form-satir"><label for="kzZorluk">Difficulty</label><select id="kzZorluk"><option value="0">Training (×0)</option><option value="1">Amateur (×1)</option><option value="2">Intermediate (×2)</option><option value="3" selected>Professional (×3)</option><option value="4">Nightmare (×4)</option><option value="6">Insanity (×6)</option><option value="6">Apocalypse I (×6)</option><option value="10">Apocalypse II (×10)</option><option value="15">Apocalypse III (×15)</option></select></div>
+  <div class="form-satir"><label for="kzBoyut">Map</label><select id="kzBoyut"><option value="100">Small</option><option value="150" selected>Intermediate</option><option value="200">Large</option></select></div>
+  <div class="form-satir"><label for="kzGorev">Optional objectives completed</label><select id="kzGorev"><option>0</option><option>1</option><option>2</option><option selected>3</option></select></div>
+  <div class="form-satir"><label for="kzFoto">Photo + video + sound ($)</label><input type="number" id="kzFoto" value="60" min="0" max="400"></div>
+  <div class="form-satir onaylar"><label><input type="checkbox" id="kzKemik" checked> Bone found</label><label><input type="checkbox" id="kzDogru" checked> Ghost correct</label></div>
+  <p class="cikti" id="kzCikti">—</p>
+  <p class="not">Rough estimate: $25 per objective, bone $25/$35/$50 (added after the multiplier). XP earned equals the money.</p>
+</div>
+</main>
+<footer class="ph-alt">
+  <div class="ph-alt-ic">
+    <div>
+      <h4>Davolta Phasmophobia Guide</h4>
+      <p>Ghost identifier, wiki and tools for Phasmophobia. Information is based on game version v0.20 (Resonance), last updated December 6, 2026.</p>
+      <p class="not">This is a fan-made site and is not affiliated with Kinetic Games. Phasmophobia is a registered trademark of Kinetic Games. Game information was compiled from community wikis and written in our own words.</p>
+    </div>
+    <div><h4>Guide</h4><a href="/en/phasmophobia/">Ghost Identifier</a><a href="/en/phasmophobia/beginners.html">Beginners</a><a href="/en/phasmophobia/ghosts.html">Ghosts</a><a href="/en/phasmophobia/evidence.html">Evidence</a><a href="/en/phasmophobia/equipment.html">Equipment</a><a href="/en/phasmophobia/cursed-possessions.html">Cursed Possessions</a></div>
+    <div><h4>More</h4><a href="/en/phasmophobia/maps.html">Maps</a><a href="/en/phasmophobia/difficulty.html">Difficulty</a><a href="/en/phasmophobia/mechanics.html">Mechanics</a><a href="/en/phasmophobia/challenges.html">Challenges</a><a href="/en/phasmophobia/tools.html">Tools</a><a href="/en/phasmophobia/ghost-of-the-day.html">Ghost of the Day</a><a href="/en/phasmophobia/videos.html">Videos</a><a href="https://kick.com/davoltaa" rel="noopener" target="_blank">Watch live on Kick</a><a href="https://www.youtube.com/@davoltaa" rel="noopener" target="_blank">YouTube channel</a></div>
+  </div>
+</footer>
+<div class="vid-kap" id="vidKap" hidden><div class="vid-ic"><button type="button" class="dugme kucuk vid-kapat" id="vidKapat">Close ✕</button><div id="vidYer"></div></div></div>
+<script src="/en/phasmophobia/veri-hayalet.js?v=ph6"></script>
+<script src="/en/phasmophobia/veri-diger.js?v=ph6"></script>
+<script src="/phasmophobia/ikon.js?v=ph6"></script>
+<script src="/en/phasmophobia/ph.js?v=ph6"></script>
+<script src="/en/phasmophobia/araclar.js?v=ph6"></script>
+<script src="/en/phasmophobia/sayfalar.js?v=ph6"></script>
+</body>
+</html>

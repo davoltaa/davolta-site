@@ -1,0 +1,112 @@
+1wt8chw	=
+09pbydc	Evidence
+14a6boq	One of 7 signs that reveal the ghost type. Every ghost has 3 evidence.
+05fqxfy	=
+0oe75vw	Incense
+1mb44i1	Lighting it delays a hunt or blinds the ghost during a hunt.
+1vvtc5u	=
+0rcsgfz	Prevents a hunt that tries to start within its range.
+1l25h31	=
+1035xid	Ghost orb
+1opk7t4	A small light only visible on a video camera.
+0i5li6w	=
+0ki6sfb	Freezing temperatures
+1kjfew3	Below 0°C on the thermometer; your breath becomes visible.
+1yj8xky	=
+0bouict	UV (fingerprints)
+079opfx	A hand or footprint visible under UV light.
+0dw69go	=
+07b4m1c	Ghost writing
+015xkj2	Writing or a drawing in the book.
+01jt1pd	=
+0d88qwo	D.O.T.S. projector
+1xdnarc	The ghost's silhouette seen in a grid of green dots.
+1xhb3cz	Spirit Box
+0mfyco6	The ghost's voice answer when you ask questions in the dark.
+05fu4kg	=
+0e6yzkx	Favorite room / ghost room
+1eajbgk	The room where the ghost spends the most time.
+1ks8ta0	=
+192hm89	Ghost event
+1w69eg4	The ghost appearing, making a sound or bursting a light.
+0bdbsa3	=
+17jn6kq	Interaction
+0ug8gj4	Actions like opening doors, throwing objects or switching lights.
+1usgxua	=
+1ud81b7	The building's power. Trips when too many lights are on.
+1nk4s5c	=
+04ezf6l	Truck
+1m5ru7i	The vehicle you start in. Sanity doesn't drop inside.
+0fzlj6w	=
+0sxvzdp	The time at the start of a contract when the ghost can't hunt.
+0xrfu3c	=
+1283pkl	Line of sight
+0v1hfvm	Most ghosts speed up when they can see you.
+1rsdbrz	=
+09s3ptt	Fast but dangerous items like the Ouija or Tarot.
+0ifpeb3	=
+07gbh8w	Bone
+18yy7f0	Hidden on the map; finding and picking it up pays. A photo of it pays an extra $5.
+1qa6qyr	=
+1bnzifr	Loadout
+0p8v3y9	A list of equipment automatically placed in the truck.
+1pv6srt	=
+1icbxjo	Tier (equipment)
+1mo9lqj	Tier 1, 2 and 3 of an item; unlocked with your player level.
+0245188	=
+09uqxqu	Prestige
+0tc2i4b	Resetting after level 100 to earn a badge.
+040wo0x	Next steps
+155qhnn	Mark the evidence you found and see the remaining ghosts.
+0r6699v	How to find each of the 7 evidence types and what to watch out for.
+1cav7ke	Hunts, sanity, events and the deeper rules of the game.
+0flw8r2	Short guide videos for every ghost.
+12auhdz	Phasmophobia mechanics: hunts, sanity, events, rewards
+0haklww	Phasmophobia hunt durations, sanity drain, ghost events, favorite room, breaker, optional objectives, photo rewards, levels and prestige. A step-by-step contract for beginners.
+11la0kj	Phasmophobia <1>mechanics</1>
+0lkx1dz	Hunts, sanity, ghost events, favorite room, breaker, objectives, rewards and the level system. The rules behind the game.
+0jwvxmd	Hunts
+1c3kf7v	Events
+03v3vho	Favorite room
+12sl2z1	Objectives and rewards
+0qa453a	Levels and prestige
+1d2bemf	New to the game? Check the <1><2>Beginner's guide</2></1> first: your first contract step by step, first purchases, common mistakes and a glossary.
+0qrjjwf	How does a hunt start?
+06l56rx	If the team's average sanity is below the ghost's threshold (50% for most), the ghost rolls every 2–6 seconds. Below 25% the chance of a hunt goes up. There are no hunts during the setup phase.
+1blhtbw	During a hunt
+0opvkcb	<1>Doors:</1> Exit doors lock.
+1m2gwph	<1>Flickering:</1> Active electronics and lights within 10 m of the ghost flicker (15 m for a Raiju).
+0pxmgtt	<1>Speed:</1> Most ghosts walk at 1.7 m/s. If it keeps seeing you, it speeds up to ~2.8 m/s within 13 s. Some ghosts have different speeds: see the <2>speed table</2> for the Revenant, Jinn, Raiju, Hantu, Thaye, Moroi, Deogen and others.
+11bj7le	<1>Visibility:</1> The ghost blinks constantly during a hunt. A normal ghost is visible about a third of the time (31–33%). The Phantom is barely visible (12–14%); the Oni and Deogen are visible much more (53–63%).
+0qfd48c	<1>Hearing:</1> On the same floor it hears your voice from 9 m and active electronics in your hand from 7.5 m. The Yokai only hears from 2.5 m. The Raiju runs at 2.5 m/s near active electronics (6 m on small maps, 8 on medium, 10 on large).
+0wds7ni	Surviving
+1th46mv	Get in a locker, close the door, drop electronics, don't talk. Loop around long hallways. If you light incense near the ghost during a hunt, it is blinded for 5 s: it can't see you, can't kill you and wanders randomly. The Moroi is blinded for 7 s, the Gallu for 4 s when enraged and 6 s when weakened.
+0zxzzhe	Hunt duration (seconds)
+1lwzb3x	Short (Amateur)
+00gz0k0	Medium (Intermediate)
+0b5vuqx	Long (Professional+)
+0wh8ti9	Extra per death (Nightmare+)
+1kc1p94	Hunt grace period
+0v8g2tv	When a hunt starts, the ghost doesn't move and can't kill for a few seconds: Amateur 5 s, Intermediate 4 s, Professional 3 s, Nightmare and Insanity 2 s. Only 1 s for cursed possession hunts. The first use of the Voodoo Doll, Music Box, Tarot or Mirror adds +20 s to all hunts.
+1jg2fqj	Drain in the dark
+0cy6uyh	Sanity doesn't drop in a lit room, in the truck or while dead. Per second in the dark: small map 0.12%, medium 0.08%, large 0.05% (less during setup). Difficulty multiplier: Amateur ×1, Intermediate ×1.5, Professional and above ×2. Half speed if you're alone, +1 multiplier during the Blood Moon.
+0yrtkwq	Sudden drops
+19863i6	Touched during a ghost event: 10% (Oni 20%, Banshee singing 15%)
+17w1ztg	Jinn power: 25%
+15c8sa3	Yurei door: 15%
+09fx6c6	Poltergeist per object: 2%
+0ij2j3j	When a teammate dies: 15% for everyone
+0xmfurw	Cursed possessions: <1>on a separate page</1>
+04x0xa5	Medication
+0j5jsvo	Sanity restored: Amateur 40%, Intermediate 35%, Professional 30%, Nightmare 25%, Insanity 20%. Can't be taken above 95%. Lifts the Moroi curse. Sanity never goes above 100%.
+0mtydkg	Example: Professional, medium map, team: about 5 minutes from 100% to 50%. Calculate your own game with the <1>sanity calculator</1>.
+1fb0q0o	Ghost events
+1maphrr	Events happen outside hunts and target the player closest to you (15 m). A touch costs 10% sanity and ends the event. Five types are equally likely:
+0cb6tjr	Walks to you
+10g43jn	It appears and walks toward you; the room lights go out. 5–10 s.
+02pq57t	Sings
+0u4rvev	It stands still and sings. Up to 16 s.
+1jt7wuo	Lights
+07ayo9a	Lights go out, turn red or burst. 2–5 s.
+0agx9om	Mist
+0ok4yu0	The ghost is invisible; a gray mist drifts toward you. 5–10 s.

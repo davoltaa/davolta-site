@@ -575,7 +575,7 @@
 0txfspw	s	1	Hayaletleri süz
 0vi596w	s	1	Av değişken
 0j23nua	s	1	Kanıt tablosu
-16obrxh	s	6	Hayalet
+16obrxh	s	7	Hayalet
 1d718yz	s	1	★ Kâbus/Delilik'te her zaman kalan kanıt. * Mimic'in her zaman bıraktığı küre.
 1dlebtl	s	1	Hız ve av eşiği tablosu
 08bmlic	s	1	Av hızı (m/s)
@@ -1011,7 +1011,7 @@
 06l4xtq	s	13	Katlar
 1bzt3m4	s	6	Bodrum + zemin
 05rpcyl	s	13	Oda
-0he6ukw	s	18	Sigorta
+0he6ukw	s	19	Sigorta
 0hv1gc1	s	4	Garaj, bodrum
 0xxnxxq	s	15	Saklanma yeri
 1290l2o	s	19	Av süresi
@@ -1265,7 +1265,7 @@
 0bouict	s	1	UV (parmak izi)
 079opfx	s	1	UV ışıkta görünen el ya da ayak izi.
 0dw69go	s	1	Ghost Writing
-07b4m1c	s	6	Hayalet yazısı
+07b4m1c	s	7	Hayalet yazısı
 015xkj2	s	1	Deftere çizilen yazı ya da şekil.
 01jt1pd	s	1	D.O.T.S.
 0d88qwo	s	1	D.O.T.S. projektör
@@ -1279,7 +1279,7 @@
 192hm89	s	3	Hayalet olayı
 1w69eg4	s	1	Hayaletin görünmesi, ses çıkarması ya da ışığı patlatması.
 0bdbsa3	s	1	Interaction
-17jn6kq	s	2	Etkileşim
+17jn6kq	s	3	Etkileşim
 0ug8gj4	s	1	Kapı açma, eşya fırlatma, ışık açıp kapama gibi hareketler.
 1usgxua	s	1	Breaker / Fuse Box
 1ud81b7	s	1	Binanın elektriği. Çok ışık açılınca atar.
@@ -1389,7 +1389,7 @@
 0i65kix	s	2	Ses kaydediciyle 2 benzersiz paranormal ses kaydet.
 1xvqjqp	s	3	Ses kaydedici
 04ixla1	s	2	Hayalet koyduğun bir hareket sensörünü tetiklesin.
-15jywuo	s	3	Hareket sensörü
+15jywuo	s	4	Hareket sensörü
 101evia	s	2	Haç bir avı engellesin.
 0af8x04	s	2	Takımdan biri bir hayalet olayına tanık olsun.
 0k4ejtl	s	2	Takım avdan kaçsın: biri hayaletin görüşüne girsin, kimse ölmesin.
@@ -1406,34 +1406,34 @@
 0kye0lv	s	3	Ne kaydettin
 1he7oba	s	3	İlk
 0zmo1wk	s	3	Tekrar
-0scxfxy	s	3	Gölge hayalet
-1dbauiz	s	3	Yarı saydam hayalet
-0q6vr11	s	3	Sis hâli (mist)
-03snooq	s	3	D.O.T.S. hayaleti
-1x7squy	s	5	Yanmış haç
+0scxfxy	s	4	Gölge hayalet
+1dbauiz	s	4	Yarı saydam hayalet
+0q6vr11	s	4	Sis hâli (mist)
+03snooq	s	4	D.O.T.S. hayaleti
+1x7squy	s	6	Yanmış haç
 1dlvlk9	s	2	Obake parmak izi
-0sjav0z	s	3	Ceset
+0sjav0z	s	4	Ceset
 13g13k6	s	2	Kirli su
 191vrkl	s	2	Parmak izi
 0gv8jhh	s	2	Ayak izi
 1w8hsl2	s	2	Havada süzülen eşya
 0pe1pws	s	2	EMF okuması (2–4)
 1hftws5	s	2	Her lanetli eşya
-1cly787	s	3	Avdaki hayalet
-0duegus	s	1	Obake şekil değiştirmesi
-1xouhjx	s	1	Bozulan tuz
-16zta8z	s	1	Işık titremesi
-1z0xyyx	s	1	Patlayan ışık
-1ik413b	s	1	Hayalet küreleri
-18wrzjf	s	1	Kapı hareketi
-00kqdah	s	1	Fırlatılan eşya
-13jvdaf	s	1	Işık açma/kapama
-0z9z2pc	s	3	Söndürülen ateş
-1gzpcce	s	1	Ateşle etkileşim
-0lzybq3	s	1	Bozuk müzik (radyo)
-1ydr2m2	s	1	Sallanan sandalye
-10134vk	s	1	Duvar/şapel haçı
-1a29e67	s	1	Ouija tahtası
+1cly787	s	4	Avdaki hayalet
+0duegus	s	2	Obake şekil değiştirmesi
+1xouhjx	s	2	Bozulan tuz
+16zta8z	s	2	Işık titremesi
+1z0xyyx	s	2	Patlayan ışık
+1ik413b	s	2	Hayalet küreleri
+18wrzjf	s	2	Kapı hareketi
+00kqdah	s	2	Fırlatılan eşya
+13jvdaf	s	2	Işık açma/kapama
+0z9z2pc	s	4	Söndürülen ateş
+1gzpcce	s	2	Ateşle etkileşim
+0lzybq3	s	2	Bozuk müzik (radyo)
+1ydr2m2	s	2	Sallanan sandalye
+10134vk	s	2	Duvar/şapel haçı
+1a29e67	s	2	Ouija tahtası
 1caxrlv	s	2	Sis hâli
 1nfxlp1	s	2	Banshee çığlığı
 18f3rj5	s	2	Deogen nefesi
@@ -1707,6 +1707,7 @@
 00gmtsf	j	1	Davolta video
 0pnbict	j	1	Elendi olarak işaretle
 05kwx0i	j	1	Beni bu öldürdü
+1mi0end	j	1	Beni öldürdü:
 1kl474s	j	1	Av:
 177gqvg	j	1	Av hızı (
 1bsn35u	j	1	Görünce hızlanmaz

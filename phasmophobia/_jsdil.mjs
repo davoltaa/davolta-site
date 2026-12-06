@@ -9,7 +9,7 @@ const OZ = /((?:title|aria-label|alt|placeholder|data-ipucu)=\\?")([^"\\<>$]*?)(
 function metinIsle(statik, fn, kacir) {
   const tek = (p) => {
     const m = p.match(/^(\s*)([\s\S]*?)(\s*)$/);
-    if (!m[2] || !/\p{L}/u.test(m[2])) return p;
+    if (!m[2] || (!/\p{L}/u.test(m[2]) && !/^[%\d][\d%.,\s–/-]*$/.test(m[2]))) return p; // harfsiz: sadece sayı/yüzde
     const r = fn(m[2]);
     return r == null ? p : m[1] + kacir(r) + m[3];
   };

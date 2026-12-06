@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phasmophobia mechanics: hunts, sanity, events, rewards · Davolta</title>
+<meta name="description" content="Phasmophobia hunt durations, sanity drain, ghost events, favorite room, breaker, optional objectives, photo rewards, levels and prestige. A step-by-step contract for beginners.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://davoltamedia.com/en/phasmophobia/mechanics">
+<link rel="alternate" hreflang="tr" href="https://davoltamedia.com/phasmophobia/mekanikler">
+<link rel="alternate" hreflang="en" href="https://davoltamedia.com/en/phasmophobia/mechanics">
+<link rel="alternate" hreflang="x-default" href="https://davoltamedia.com/en/phasmophobia/mechanics">
+<link rel="icon" href="/favicon.png">
+<meta name="theme-color" content="#090c12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Davolta Media">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://davoltamedia.com/en/phasmophobia/mechanics">
+<meta property="og:title" content="Phasmophobia mechanics: hunts, sanity, events, rewards · Davolta">
+<meta property="og:description" content="Phasmophobia hunt durations, sanity drain, ghost events, favorite room, breaker, optional objectives, photo rewards, levels and prestige. A step-by-step contract for beginners.">
+<meta property="og:image" content="https://davoltamedia.com/og/phasmo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phasmophobia mechanics: hunts, sanity, events, rewards · Davolta">
+<meta name="twitter:description" content="Phasmophobia hunt durations, sanity drain, ghost events, favorite room, breaker, optional objectives, photo rewards, levels and prestige. A step-by-step contract for beginners.">
+<meta name="twitter:image" content="https://davoltamedia.com/og/phasmo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="/phasmophobia/ph.css?v=ph6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://davoltamedia.com/"},{"@type":"ListItem","position":2,"name":"Phasmophobia Guide","item":"https://davoltamedia.com/en/phasmophobia/"},{"@type":"ListItem","position":3,"name":"Mechanics","item":"https://davoltamedia.com/en/phasmophobia/mechanics"}]}</script>
+</head>
+<body>
+<a class="ph-gizli" href="#icerik">Skip to content</a>
+<header class="ph-ust">
+  <div class="ph-ust-ic">
+    <a class="ph-logo" href="/" aria-label="Davolta home page">DAV<span>O</span>LTA</a>
+    <a class="ph-baslik" href="/en/phasmophobia/"><svg class="pi " viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M4 0h4v1h-4zM2 1h8v1h-8zM1 2h10v1h-10zM1 3h2v1h-2zM5 3h2v1h-2zM9 3h2v1h-2zM0 4h3v1h-3zM5 4h2v1h-2zM9 4h3v1h-3zM0 5h12v1h-12zM0 6h12v1h-12zM0 7h5v1h-5zM7 7h5v1h-5zM0 8h12v1h-12zM0 9h12v1h-12zM0 10h2v1h-2zM3 10h3v1h-3zM7 10h3v1h-3zM11 10h1v1h-1zM0 11h1v1h-1zM4 11h1v1h-1zM8 11h1v1h-1z"/></svg>PHASMO GUIDE <i>English</i></a>
+    <div class="ph-sag">
+      <div class="ph-ara" role="search"><svg class="pi " viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h1v1h-1zM4 1h3v1h-3zM2 2h7v1h-7zM2 3h2v1h-2zM7 3h2v1h-2zM1 4h2v1h-2zM8 4h2v1h-2zM0 5h3v1h-3zM8 5h3v1h-3zM1 6h2v1h-2zM8 6h2v1h-2zM2 7h2v1h-2zM7 7h2v1h-2zM2 8h7v1h-7zM4 9h3v1h-3zM11 9h1v1h-1zM5 10h1v1h-1zM10 10h2v1h-2zM11 11h1v1h-1z"/></svg><input id="phAra" type="search" placeholder="Search: ghost, item, map…" aria-label="Search the guide" autocomplete="off"><div class="ph-ara-liste" id="phAraListe" hidden></div></div>
+      <details class="ph-dil"><summary aria-label="Language / Dil"><svg class="pi " viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h1v1h-1zM4 1h3v1h-3zM2 2h7v1h-7zM2 3h2v1h-2zM7 3h2v1h-2zM1 4h2v1h-2zM8 4h2v1h-2zM0 5h3v1h-3zM8 5h3v1h-3zM1 6h2v1h-2zM8 6h2v1h-2zM2 7h2v1h-2zM7 7h2v1h-2zM2 8h7v1h-7zM4 9h3v1h-3zM11 9h1v1h-1zM5 10h1v1h-1zM10 10h2v1h-2zM11 11h1v1h-1z"/></svg><span>EN</span></summary><div class="ph-dil-liste"><a href="/phasmophobia/mekanikler.html" hreflang="tr" lang="tr">Türkçe</a><a href="/en/phasmophobia/mechanics.html" hreflang="en" lang="en" aria-current="true">English</a></div></details>
+      <a class="ph-geri" href="/">← Back to site</a>
+    </div>
+  </div>
+  <nav class="ph-sekme" aria-label="Guide sections"><a href="/en/phasmophobia/">Ghost Identifier</a><a href="/en/phasmophobia/beginners.html">Beginners</a><a href="/en/phasmophobia/ghosts.html">Ghosts</a><a href="/en/phasmophobia/evidence.html">Evidence</a><a href="/en/phasmophobia/equipment.html">Equipment</a><a href="/en/phasmophobia/cursed-possessions.html">Cursed Possessions</a><a href="/en/phasmophobia/maps.html">Maps</a><a href="/en/phasmophobia/difficulty.html">Difficulty</a><a href="/en/phasmophobia/mechanics.html" aria-current="page">Mechanics</a><a href="/en/phasmophobia/challenges.html">Challenges</a><a href="/en/phasmophobia/tools.html">Tools</a><a href="/en/phasmophobia/ghost-of-the-day.html">Ghost of the Day</a><a href="/en/phasmophobia/videos.html">Videos</a></nav>
+</header>
+<main class="ph-ana" id="icerik">
+<p class="ph-kirinti"><a href="/">Home</a> / <a href="/en/phasmophobia/">Phasmophobia Guide</a> / Mechanics</p>
+<h1 class="ph-h1">Phasmophobia <em>mechanics</em></h1>
+<p class="ph-giris">Hunts, sanity, ghost events, favorite room, breaker, objectives, rewards and the level system. The rules behind the game.</p>
+<nav class="secim" aria-label="On this page" style="margin-bottom:10px"><a class="dugme kucuk" href="/en/phasmophobia/beginners.html">Beginners</a><a class="dugme kucuk" href="#av">Hunts</a><a class="dugme kucuk" href="#akil">Sanity</a><a class="dugme kucuk" href="#olay">Events</a><a class="dugme kucuk" href="#oda">Favorite room</a><a class="dugme kucuk" href="#sigorta">Breaker</a><a class="dugme kucuk" href="#gorev">Objectives and rewards</a><a class="dugme kucuk" href="#seviye">Levels and prestige</a></nav>
+
+<p class="kutu" style="margin:0 0 6px">New to the game? Check the <a href="/en/phasmophobia/beginners.html"><b>Beginner's guide</b></a> first: your first contract step by step, first purchases, common mistakes and a glossary.</p>
+
+<h2 class="ph-h2" id="av">Hunts</h2>
+<div class="izgara">
+  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">How does a hunt start?</h3><p>If the team's average sanity is below the ghost's threshold (50% for most), the ghost rolls every 2–6 seconds. Below 25% the chance of a hunt goes up. There are no hunts during the setup phase.</p></div>
+  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">During a hunt</h3><ul class="liste"><li><b>Doors:</b> Exit doors lock.</li><li><b>Flickering:</b> Active electronics and lights within 10 m of the ghost flicker (15 m for a Raiju).</li><li><b>Speed:</b> Most ghosts walk at 1.7 m/s. If it keeps seeing you, it speeds up to ~2.8 m/s within 13 s. Some ghosts have different speeds: see the <a href="/en/phasmophobia/ghosts.html#hiz-tablosu">speed table</a> for the Revenant, Jinn, Raiju, Hantu, Thaye, Moroi, Deogen and others.</li><li><b>Visibility:</b> The ghost blinks constantly during a hunt. A normal ghost is visible about a third of the time (31–33%). The Phantom is barely visible (12–14%); the Oni and Deogen are visible much more (53–63%).</li><li><b>Hearing:</b> On the same floor it hears your voice from 9 m and active electronics in your hand from 7.5 m. The Yokai only hears from 2.5 m. The Raiju runs at 2.5 m/s near active electronics (6 m on small maps, 8 on medium, 10 on large).</li></ul></div>
+  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Surviving</h3><p>Get in a locker, close the door, drop electronics, don't talk. Loop around long hallways. If you light incense near the ghost during a hunt, it is blinded for 5 s: it can't see you, can't kill you and wanders randomly. The Moroi is blinded for 7 s, the Gallu for 4 s when enraged and 6 s when weakened.</p></div>
+</div>
+<h3 class="ph-h3">Cooldown between hunts</h3>
+<div class="tablo-kap"><table class="tb"><thead><tr><th>Situation</th><th>When can a new hunt come?</th></tr></thead><tbody>
+<tr><td><b>If no incense was lit</b></td><td>No new hunt for <b>25 s</b> after a hunt ends. <b>20 s</b> for a Demon.</td></tr>
+<tr><td><b>If incense was lit</b> (before or during a hunt, near the ghost)</td><td>No hunt for <b>90 s</b> from the moment you light the incense. <b>180 s (3 min)</b> for a Spirit, <b>60 s</b> for a Demon.</td></tr>
+<tr><td><b>If a crucifix prevented the hunt</b></td><td>The ghost tries again after <b>25 s</b> (Demon 20 s).</td></tr>
+<tr><td><b>Cursed possession hunt</b></td><td>Ignores these timers. Items like the Voodoo Doll, Ouija and Tarot can start a hunt immediately.</td></tr>
+</tbody></table></div>
+<p class="not">A second incense lit before the previous one's protection ends doesn't extend or reset the timer. The blinding during a hunt does restart, though: back-to-back incense can keep the ghost blinded for up to 20 s.</p>
+<h3 class="ph-h3">Hunt duration (seconds)</h3>
+<div class="tablo-kap"><table class="tb"><thead><tr><th>Map</th><th>Short (Amateur)</th><th>Medium (Intermediate)</th><th>Long (Professional+)</th><th>Extra per death (Nightmare+)</th></tr></thead><tbody><tr><td><b>Small</b></td><td class="sayi">15</td><td class="sayi">20</td><td class="sayi">30</td><td class="sayi">+15</td></tr><tr><td><b>Intermediate</b></td><td class="sayi">30</td><td class="sayi">40</td><td class="sayi">50</td><td class="sayi">+20</td></tr><tr><td><b>Large</b></td><td class="sayi">40</td><td class="sayi">50</td><td class="sayi">60</td><td class="sayi">+25</td></tr></tbody></table></div>
+<h3 class="ph-h3">Hunt grace period</h3>
+<p>When a hunt starts, the ghost doesn't move and can't kill for a few seconds: Amateur 5 s, Intermediate 4 s, Professional 3 s, Nightmare and Insanity 2 s. Only 1 s for cursed possession hunts. The first use of the Voodoo Doll, Music Box, Tarot or Mirror adds +20 s to all hunts.</p>
+
+<h2 class="ph-h2" id="akil">Sanity</h2>
+<div class="izgara">
+  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Drain in the dark</h3><p>Sanity doesn't drop in a lit room, in the truck or while dead. Per second in the dark: small map 0.12%, medium 0.08%, large 0.05% (less during setup). Difficulty multiplier: Amateur ×1, Intermediate ×1.5, Professional and above ×2. Half speed if you're alone, +1 multiplier during the Blood Moon.</p></div>
+  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Sudden drops</h3><ul class="liste"><li>Touched during a ghost event: 10% (Oni 20%, Banshee singing 15%)</li><li>Jinn power: 25% · Yurei door: 15%</li><li>Poltergeist per object: 2%</li><li>When a teammate dies: 15% for everyone</li><li>Cursed possessions: <a href="/en/phasmophobia/cursed-possessions.html">on a separate page</a></li></ul></div>
+  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Medication</h3><p>Sanity restored: Amateur 40%, Intermediate 35%, Professional 30%, Nightmare 25%, Insanity 20%. Can't be taken above 95%. Lifts the Moroi curse. Sanity never goes above 100%.</p></div>
+</div>
+<p class="not">Example: Professional, medium map, team: about 5 minutes from 100% to 50%. Calculate your own game with the <a href="/en/phasmophobia/tools.html#akil">sanity calculator</a>.</p>
+
+<h2 class="ph-h2" id="olay">Ghost events</h2>
+<p>Events happen outside hunts and target the player closest to you (15 m). A touch costs 10% sanity and ends the event. Five types are equally likely:</p>
+<div class="tablo-kap"><table class="tb"><tbody><tr><td><b>Walks to you</b></td><td>It appears and walks toward you; the room lights go out. 5–10 s.</td></tr><tr><td><b>Sings</b></td><td>It stands still and sings. Up to 16 s.</td></tr><tr><td><b>Lights</b></td><td>Lights go out, turn red or burst. 2–5 s.</td></tr><tr><td><b>Mist</b></td><td>The ghost is invisible; a gray mist drifts toward you. 5–10 s.</td></tr><tr><td><b>Appears in its room</b></td><td>Appears for a moment while you are in its room. Up to 3 s.</td></tr></tbody></table></div>
+<p class="not">The Shade and Oni behave differently in events; the Kormos only does singing, lights and room appearances. Photos and videos of events earn money.</p>
+
+<h2 class="ph-h2" id="oda">Favorite room</h2>
+<p>Picked at random at the start of a contract. The ghost starts its wanders from here (5–11 m) and teleports back here ~1.5 s after each hunt. Ghost orbs only appear here. The room can change as difficulty rises and sanity drops. The Goryo's room never changes.</p>
+
+<h2 class="ph-h2" id="sigorta">Fuse box</h2>
+<ul class="liste"><li>With the power on the ghost can turn the box off; with it off, it turns it on with a 1/5 chance. Leaves EMF on the box for 5 s.</li><li>Turn on too many lights and the breaker trips: 10 lights on a small map, 9 on medium, 8 on large.</li><li>The Jinn never turns it off; the Hantu only turns it off and uses it more often.</li><li>With the power out no room counts as lit (sanity drops) and the Jinn can't use its power.</li></ul>
+
+<h2 class="ph-h2" id="gorev">Objectives and rewards</h2>
+<ul class="liste"><li><b>Identifying the ghost:</b> $100 on a small map, $150 on medium, $200 on large. Everyone must select the right ghost in their own journal.</li><li><b>Bone:</b> $25 / $35 / $50 when picked up (by map size).</li><li><b>Optional objectives:</b> 3 random ones on the whiteboard, $25 or $30 each. Whoever completes one counts for the team.</li><li><b>Investigation bonus:</b> if you identify the ghost and survive, the ghost + objective money is added once more.</li><li><b>Perfect investigation:</b> correct ghost, 3 objectives, the bone and only unique entries in the journal (5 photos, 5 videos, 3 sounds): +$50.</li><li><b>Difficulty multiplier:</b> Amateur ×1, Intermediate ×2, Professional ×3, Nightmare ×4, Insanity ×6. Everything except the bone is multiplied by it. If you die, the multiplier doesn't apply and the money is halved.</li></ul>
+<div class="tablo-kap"><table class="tb"><thead><tr><th>Reward</th><th>Optional objective</th><th>Needed</th></tr></thead><tbody><tr><td class="sayi">$25</td><td>Take a photo of an EMF reader showing any value (EMF 2+).</td><td>EMF + Photo camera</td></tr><tr><td class="sayi">$25</td><td>Take a photo of the ghost (during an event, a hunt or as a D.O.T.S. silhouette).</td><td>Photo camera</td></tr><tr><td class="sayi">$25</td><td>Record a video of the ghost (during an event, a hunt or as a D.O.T.S. silhouette).</td><td>Video camera</td></tr><tr><td class="sayi">$25</td><td>Take 3 unique photos with the photo camera.</td><td>Photo camera</td></tr><tr><td class="sayi">$25</td><td>Record 3 unique videos with the video camera.</td><td>Video camera</td></tr><tr><td class="sayi">$25</td><td>Record 2 unique paranormal sounds with the sound recorder.</td><td>Sound recorder</td></tr><tr><td class="sayi">$25</td><td>Have the ghost trigger a motion sensor you placed.</td><td>Motion sensor</td></tr><tr><td class="sayi">$25</td><td>Have a crucifix prevent a hunt.</td><td>Crucifix</td></tr><tr><td class="sayi">$25</td><td>Have someone on the team witness a ghost event.</td><td>None</td></tr><tr><td class="sayi">$25</td><td>Have the team escape a hunt: someone gets into the ghost's line of sight and nobody dies.</td><td>None</td></tr><tr><td class="sayi">$25</td><td>Get the team's average sanity to 25% or lower.</td><td>None</td></tr><tr><td class="sayi">$25</td><td>Hear a paranormal sound with the parabolic microphone.</td><td>Parabolic microphone</td></tr><tr><td class="sayi">$30</td><td>Light incense near the ghost.</td><td>Incense + igniter</td></tr><tr><td class="sayi">$30</td><td>Blind the ghost with incense while it is chasing someone.</td><td>Incense + igniter</td></tr><tr><td class="sayi">$30</td><td>Have the ghost blow out a lit candle (Firelight).</td><td>Firelight + igniter</td></tr></tbody></table></div>
+<h3 class="ph-h3" id="medya">Photo, video and sound rewards</h3>
+<p>The journal has room for 5 photos, 5 videos and 3 sounds. The first capture of something counts as <b>unique</b> and pays in full; repeats pay less, some pay nothing (—). The photo camera detects evidence within 3.5 m and the ghost within 5.9 m.</p>
+<h4 class="ph-h4">Photo camera</h4><div class="tablo-kap"><table class="tb"><thead><tr><th>What you captured</th><th>First</th><th>Repeat</th></tr></thead><tbody><tr><td>Ghost · Shadow ghost · Translucent ghost</td><td class="sayi">$15</td><td class="sayi">$3</td></tr><tr><td>Mist form</td><td class="sayi">$15</td><td class="sayi">—</td></tr><tr><td>D.O.T.S. ghost · Burnt crucifix · Ghost writing · Obake fingerprint</td><td class="sayi">$10</td><td class="sayi">$2</td></tr><tr><td>EMF 5 · Freezing temperatures</td><td class="sayi">$10</td><td class="sayi">—</td></tr><tr><td>Dead body · Dirty water · Fingerprint · Footprint · Floating object</td><td class="sayi">$5</td><td class="sayi">$1</td></tr><tr><td>Bone · EMF reading (2–4) · Any cursed possession</td><td class="sayi">$5</td><td class="sayi">—</td></tr></tbody></table></div><h4 class="ph-h4">Video camera</h4><div class="tablo-kap"><table class="tb"><thead><tr><th>What you captured</th><th>First</th><th>Repeat</th></tr></thead><tbody><tr><td>Hunting ghost · Obake shapeshift</td><td class="sayi">$20</td><td class="sayi">$5</td></tr><tr><td>Ghost · Shadow ghost · Translucent ghost</td><td class="sayi">$15</td><td class="sayi">$3</td></tr><tr><td>Mist form</td><td class="sayi">$15</td><td class="sayi">—</td></tr><tr><td>D.O.T.S. ghost · Burnt crucifix · Disturbed salt · Ghost writing · Light flicker · Bursting light</td><td class="sayi">$10</td><td class="sayi">$2</td></tr><tr><td>Ghost orbs</td><td class="sayi">$10</td><td class="sayi">—</td></tr><tr><td>Door movement · Interaction · Thrown object · Light switch · Breaker · Motion sensor · Extinguished fire · Fire interaction · Distorted music (radio) · Rocking chair · Dead body · Wall/chapel crucifix</td><td class="sayi">$5</td><td class="sayi">$1</td></tr><tr><td>Ouija board</td><td class="sayi">$5</td><td class="sayi">—</td></tr></tbody></table></div><h4 class="ph-h4">Sound recorder</h4><div class="tablo-kap"><table class="tb"><thead><tr><th>What you captured</th><th>First</th><th>Repeat</th></tr></thead><tbody><tr><td>Hunting ghost</td><td class="sayi">$20</td><td class="sayi">$5</td></tr><tr><td>Ghost event · Mist form</td><td class="sayi">$15</td><td class="sayi">$3</td></tr><tr><td>Banshee scream · Deogen breathing · Spirit Box answer · Burnt crucifix · EMF 5 · Ghost writing</td><td class="sayi">$10</td><td class="sayi">$2</td></tr><tr><td>Moaning · Laughing · Talking · Whispering · Possessed toy · Distorted music · Extinguished fire · Music Box · Ouija</td><td class="sayi">$5</td><td class="sayi">$1</td></tr></tbody></table></div>
+<p class="not">The hunting ghost and the Obake shapeshift only count as videos (the hunting ghost also as a sound); in photos they are not a separate category. Tier 2 equipment adds +$1 per capture, Tier 3 +$2. Capture money is multiplied by the difficulty multiplier.</p>
+
+<h2 class="ph-h2" id="seviye">Levels and prestige</h2>
+<ul class="liste">
+  <li>You can prestige once you reach level 100. If you don't prestige, levels go up to 9,999. Reaching 100 takes 283,432 XP in total. The XP you earn in a contract equals the contract money (excluding insurance).</li>
+  <li>Prestiging resets your level, money, equipment and equipment upgrades. After Prestige 1 all maps and difficulties stay unlocked. Prestige 1–20 unlocks ID card themes and badges.</li>
+  <li>Ranks: 0 Trainee · 1 Recruit · 2 Investigator · 3 Private Investigator · 4 Detective · 5 Technician · 6 Specialist · 7 Analyst · 8 Agent · 9 Operator · 10+ Commissioner.</li>
+  <li>Money comes from contracts, daily and weekly tasks and selling items. The technical cap is $2,147,483,647.</li>
+</ul>
+
+<h2 class="ph-h2">General facts about ghosts</h2>
+<ul class="liste"><li>Each contract has a single ghost; it can't leave the map and wakes up when the front door is first opened.</li><li>Gender is 50/50; the Banshee and Dayan are always female.</li><li>Age at death 10–89, dead for 50–999 years.</li><li>A normal ghost makes a paranormal sound every 80–127 s. During a hunt you hear its heartbeat if it is within 10 m with no wall in between (15 m for a Raiju).</li></ul>
+</main>
+<footer class="ph-alt">
+  <div class="ph-alt-ic">
+    <div>
+      <h4>Davolta Phasmophobia Guide</h4>
+      <p>Ghost identifier, wiki and tools for Phasmophobia. Information is based on game version v0.20 (Resonance), last updated December 6, 2026.</p>
+      <p class="not">This is a fan-made site and is not affiliated with Kinetic Games. Phasmophobia is a registered trademark of Kinetic Games. Game information was compiled from community wikis and written in our own words.</p>
+    </div>
+    <div><h4>Guide</h4><a href="/en/phasmophobia/">Ghost Identifier</a><a href="/en/phasmophobia/beginners.html">Beginners</a><a href="/en/phasmophobia/ghosts.html">Ghosts</a><a href="/en/phasmophobia/evidence.html">Evidence</a><a href="/en/phasmophobia/equipment.html">Equipment</a><a href="/en/phasmophobia/cursed-possessions.html">Cursed Possessions</a></div>
+    <div><h4>More</h4><a href="/en/phasmophobia/maps.html">Maps</a><a href="/en/phasmophobia/difficulty.html">Difficulty</a><a href="/en/phasmophobia/mechanics.html">Mechanics</a><a href="/en/phasmophobia/challenges.html">Challenges</a><a href="/en/phasmophobia/tools.html">Tools</a><a href="/en/phasmophobia/ghost-of-the-day.html">Ghost of the Day</a><a href="/en/phasmophobia/videos.html">Videos</a><a href="https://kick.com/davoltaa" rel="noopener" target="_blank">Watch live on Kick</a><a href="https://www.youtube.com/@davoltaa" rel="noopener" target="_blank">YouTube channel</a></div>
+  </div>
+</footer>
+<div class="vid-kap" id="vidKap" hidden><div class="vid-ic"><button type="button" class="dugme kucuk vid-kapat" id="vidKapat">Close ✕</button><div id="vidYer"></div></div></div>
+<script src="/en/phasmophobia/veri-hayalet.js?v=ph6"></script>
+<script src="/en/phasmophobia/veri-diger.js?v=ph6"></script>
+<script src="/phasmophobia/ikon.js?v=ph6"></script>
+<script src="/en/phasmophobia/ph.js?v=ph6"></script>
+
+</body>
+</html>

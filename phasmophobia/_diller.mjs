@@ -18,16 +18,16 @@ import { jsCevir, jsAdaylar } from "./_jsdil.mjs";
 
 export const DILLER = [
   { kod: "tr", hl: "tr", ad: "Türkçe", og: "tr_TR", ondalik: "," },
-  { kod: "en", hl: "en", ad: "English", og: "en_US", ondalik: "." },
-  { kod: "es", hl: "es", ad: "Español", og: "es_ES", ondalik: "," },
-  { kod: "pt-br", hl: "pt-BR", ad: "Português (Brasil)", og: "pt_BR", ondalik: "," },
-  { kod: "de", hl: "de", ad: "Deutsch", og: "de_DE", ondalik: "," },
-  { kod: "fr", hl: "fr", ad: "Français", og: "fr_FR", ondalik: "," },
-  { kod: "ru", hl: "ru", ad: "Русский", og: "ru_RU", ondalik: "," },
-  { kod: "pl", hl: "pl", ad: "Polski", og: "pl_PL", ondalik: "," },
-  { kod: "ja", hl: "ja", ad: "日本語", og: "ja_JP", ondalik: "." },
-  { kod: "ko", hl: "ko", ad: "한국어", og: "ko_KR", ondalik: "." },
-  { kod: "zh-cn", hl: "zh-Hans", ad: "简体中文", og: "zh_CN", ondalik: "." },
+  { kod: "en", hl: "en", ad: "English", og: "en_US", ondalik: ".", binlik: ",", yuzde: "", paraOnde: true },
+  { kod: "es", hl: "es", ad: "Español", og: "es_ES", ondalik: ",", binlik: ".", yuzde: " ", paraOnde: true },
+  { kod: "pt-br", hl: "pt-BR", ad: "Português (Brasil)", og: "pt_BR", ondalik: ",", binlik: ".", yuzde: "", paraOnde: true },
+  { kod: "de", hl: "de", ad: "Deutsch", og: "de_DE", ondalik: ",", binlik: ".", yuzde: " ", paraOnde: false },
+  { kod: "fr", hl: "fr", ad: "Français", og: "fr_FR", ondalik: ",", binlik: " ", yuzde: " ", paraOnde: false },
+  { kod: "ru", hl: "ru", ad: "Русский", og: "ru_RU", ondalik: ",", binlik: " ", yuzde: " ", paraOnde: false },
+  { kod: "pl", hl: "pl", ad: "Polski", og: "pl_PL", ondalik: ",", binlik: " ", yuzde: "", paraOnde: false },
+  { kod: "ja", hl: "ja", ad: "日本語", og: "ja_JP", ondalik: ".", binlik: ",", yuzde: "", paraOnde: true },
+  { kod: "ko", hl: "ko", ad: "한국어", og: "ko_KR", ondalik: ".", binlik: ",", yuzde: "", paraOnde: true },
+  { kod: "zh-cn", hl: "zh-Hans", ad: "简体中文", og: "zh_CN", ondalik: ".", binlik: ",", yuzde: "", paraOnde: true },
 ];
 // Türkçe sayfa adı → yabancı dillerdeki adres (İngilizce kısa ad, tüm dillerde aynı)
 const SLUG = {
@@ -70,7 +70,7 @@ const tsvOku = (f) => {
 const kac = (v) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const kacAc = (v) => v.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const KORU = new Set(["id", "renk", "ikon", "kanit", "zorunlu", "ekstra", "hiz", "tur", "boyut", "video", "img", "url"]);
-const ceviriLazim = (v) => /\p{L}/u.test(v) && !/^[a-z0-9_-]+$/.test(v);
+const ceviriLazim = (v) => (/\p{L}/u.test(v) && !/^[a-z0-9_-]+$/.test(v)) || /%\d|\d[.,]\d/.test(v);
 
 /* Veri nesnesini gezip çevrilecek metinleri bulur / çevirir. */
 function veriGez(o, fn, anahtar = "") {
@@ -78,7 +78,7 @@ function veriGez(o, fn, anahtar = "") {
   if (Array.isArray(o)) return o.map((x) => veriGez(x, fn, anahtar));
   if (o && typeof o === "object") {
     const y = {};
-    for (const [k, v] of Object.entries(o)) y[k] = KORU.has(k) ? v : veriGez(v, fn, k);
+    for (const [k, v] of Object.entries(o)) y[k] = KORU.has(k) && (v === null || typeof v !== "object") ? v : veriGez(v, fn, k);
     return y;
   }
   return o;
@@ -108,9 +108,12 @@ function ceviriKur(KOK, d) {
     has: (_, s) => kimlik(s) in soz,
     get: (_, s) => { const v = soz[kimlik(s)]; return v === "=" ? s : v; },
   });
-  const kaliplar = kaliplariOku(KOK).map((k) => [k, soz[kimlik(k)]]).filter(([, v]) => v != null).map(([k, v]) => [k, v === "=" ? k : v]);
+  const kaliplar = kaliplariOku(KOK).map((k) => [k, soz[kimlik(k)]]).filter(([, v]) => v != null).map(([k, v]) => [k, v === "=" ? k.replace(/\{[#*]([a-z])\}/g, "{$1}") : v]);
   // Harfsiz parçalar (sayılar) dilin ondalık işaretine çevrilir
-  const sayi = (s) => (d.ondalik === "." ? s.replace(/(\d),(\d)/g, "$1.$2") : s);
+  // Türkçe kaynakta "." binlik, "," ondalık, yüzde işareti önde (%50)
+  const sayi = (s) => s.replace(/(\d)\.(\d{3})(?!\d)/g, "$1\u0001$2").replace(/(\d),(\d)/g, "$1" + d.ondalik + "$2")
+    .split("\u0001").join(d.binlik).replace(/%(\d+(?:[.,]\d+)?)/g, "$1" + d.yuzde + "%")
+    .replace(/(\d(?:[\d.,\u00a0\u202f]*\d)?)\$/g, (m, n) => (d.paraOnde ? "$" + n : n + "\u00a0$"));
   return { soz, f: cevirici(sozluk, kaliplar, sayi), sayi };
 }
 
@@ -177,7 +180,7 @@ export async function hepsiniYaz({ KOK, SITE, SURUM, SAYFALAR, PH, ctx }) {
     h = h.replace('<meta property="og:locale" content="tr_TR">', `<meta property="og:locale" content="${d.og}">`);
     h = h.replace("<!--HREFLANG-->", hazir.map((x) => `<link rel="alternate" hreflang="${x.hl}" href="${SITE}${yol(x.kod, ad, true)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${yol(xDef.kod, ad, true)}">`);
     if (d.kod !== "tr") h = sssKur(h);
-    h = h.replace("<!--DILSEC-->", hazir.length < 2 ? "" : `<details class="ph-dil"><summary aria-label="Language / Dil">${PH.ikon("orb").replace("<svg", '<svg aria-hidden="true"')}<span>${d.kod === "zh-cn" ? "中文" : d.kod.toUpperCase()}</span></summary><div class="ph-dil-liste">${hazir.map((x) => `<a href="${yol(x.kod, ad)}" hreflang="${x.hl}" lang="${x.hl}"${x.kod === d.kod ? ' aria-current="true"' : ""}>${x.ad}</a>`).join("")}</div></details>`);
+    h = h.replace("<!--DILSEC-->", hazir.length < 2 ? "" : `<details class="ph-dil"><summary aria-label="Language / Dil">${PH.ikon("orb")}<span>${d.kod === "zh-cn" ? "中文" : d.kod.toUpperCase()}</span></summary><div class="ph-dil-liste">${hazir.map((x) => `<a href="${yol(x.kod, ad)}" hreflang="${x.hl}" lang="${x.hl}"${x.kod === d.kod ? ' aria-current="true"' : ""}>${x.ad}</a>`).join("")}</div></details>`);
     if (d.kod !== "tr") h = h.replace(new RegExp(`src="/phasmophobia/(${CEVRILEN_JS.join("|")})\\.js\\?v=`, "g"), `src="/${d.kod}/phasmophobia/$1.js?v=`);
     return h;
   };
@@ -212,6 +215,7 @@ export async function hepsiniYaz({ KOK, SITE, SURUM, SAYFALAR, PH, ctx }) {
     for (const f of CEVRILEN_JS.filter((x) => !x.startsWith("veri-"))) {
       const set = parcalar.get(f);
       let s = jsCevir(fs.readFileSync(path.join(KOK, f + ".js"), "utf8"), (p) => {
+        if (!/\p{L}/u.test(p)) return /%\d|\d,\d/.test(p) ? c.sayi(p) : null; // "%50", "1,5" gibi sayılar
         if (!set.has(p)) return null;
         const r = c.f(p.replace(/\s+/g, " ").trim());
         return r == null ? null : r.replace(/<\/?\d+\/?>/g, "");

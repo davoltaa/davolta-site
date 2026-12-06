@@ -48,7 +48,7 @@
   const kanitCip = (id, h) => `<span class="kc${h.zorunlu === id ? " zorunlu" : ""}${h.ekstra === id ? " ekstra" : ""}" data-kc="${id}" style="--kr:${K[id].renk}" title="${PH.esc(K[id].ad)}">${PH.ikon(id)}${PH.esc(K[id].kisa)}</span>`;
   kartKap.innerHTML = HY.map((h) => `<article class="hk" data-h="${h.id}">
     <div class="hk-ust"><div class="hk-sprite" style="--gr:${h.renk}">${PH.ikon("hayalet")}</div><div><a class="hk-ad" href="/phasmophobia/hayalet/${h.id}.html">${PH.esc(h.ad)}</a><span class="hk-koken">${PH.esc(h.koken)}</span></div>
-      <div class="hk-araclar"><button type="button" class="ib" data-ele aria-pressed="false" title="Elendi olarak işaretle" aria-label="${PH.esc(h.ad)} elendi">✕</button><button type="button" class="ib" data-oldu aria-pressed="false" title="Beni bu öldürdü" aria-label="${PH.esc(h.ad)} beni öldürdü">${PH.ikon("kurukafa")}</button></div></div>
+      <div class="hk-araclar"><button type="button" class="ib" data-ele aria-pressed="false" title="Elendi olarak işaretle" aria-label="${PH.esc(h.ad)} elendi">✕</button><button type="button" class="ib" data-oldu aria-pressed="false" title="Beni bu öldürdü" aria-label="Beni öldürdü: ${PH.esc(h.ad)}">${PH.ikon("kurukafa")}</button></div></div>
     <div class="hk-kanit">${h.kanit.map((k) => kanitCip(k, h)).join("")}${h.ekstra ? kanitCip(h.ekstra, h) : ""}</div>
     <div class="hk-bilgi"><span class="etiket sari" title="Avlanma eşiği">Av: ${PH.esc(h.avNot)}</span><span class="etiket ms" title="Av hızı (${PH.msTur[h.ms.tur].toLowerCase()}): ${PH.msLos(h)}">${PH.msYazi(h)}</span>${h.gorus ? "" : '<span class="etiket mor">Görünce hızlanmaz</span>'}</div>
     <p class="hk-ozet">${PH.esc(h.ozet)}</p>
