@@ -1,0 +1,104 @@
+0upe3g0	But du jeu
+0akbsc9	Premier contrat
+0s7vs0d	Liste de contrôle
+1jvrl45	Équipement de départ
+1djah61	Quand une chasse arrive
+08l2a85	Erreurs fréquentes
+1qloaql	Ordre des cartes
+1buy9jv	Glossaire
+1k2r8ei	1. Trouvez le type de fantôme
+0gwnfbd	La maison abrite l'un des 30 types de fantômes. Chaque type a 3 preuves. Trouvez les preuves avec votre équipement et cochez le type dans la liste du journal.
+0d9mlw7	2. Remplissez les objectifs
+13jh5eb	Le tableau indique 3 objectifs optionnels (voir un événement fantôme, purifier près du fantôme, prendre le fantôme en photo, etc.). Chacun rapporte 25 $ ou 30 $.
+0c1mgs4	3. Sortez vivant
+1lnbgms	Plus votre santé mentale baisse, plus le fantôme chasse. Pendant une chasse, cachez-vous ou fuyez. Si vous mourez, vous perdez l'équipement apporté.
+1el4kzn	Premier contrat : pas à pas
+1qls2j2	<1>Dans le camion :</1> lisez sur le tableau le type de réponse du fantôme (à tous / seulement à un joueur seul) et les objectifs optionnels. Prenez votre équipement.
+1j4b1ej	<1>Trouvez la pièce du fantôme :</1> cherchez la pièce froide au thermomètre, utilisez le capteur sonore et le micro parabolique, guettez l'EMF et les portes qui bougent. Le Miroir hanté ou la Boîte à musique sont un raccourci.
+0layvqs	<1>Installez la pièce :</1> laissez-y une caméra vidéo (pour les orbes), un projecteur D.O.T.S., un livre d'écriture et un lecteur EMF. Passez la lampe UV sur les poignées et les interrupteurs.
+16htkkb	<1>Spirit Box :</1> éteignez les lumières et posez vos questions seul dans la pièce.
+1e76yqt	<1>Sécurité :</1> posez un crucifix au milieu de la pièce, gardez encens et médicaments sur vous. Quand la santé mentale passe sous 50 %, préparez-vous aux chasses.
+1rac1p1	<1>Notez :</1> entrez les preuves trouvées dans le journal. Vous pouvez aussi utiliser l'<2>Identificateur de fantômes</2> pour voir quels fantômes restent. Départagez les autres avec des tests.
+01rwxay	<1>Photos et os :</1> trouvez l'os et ramassez-le, photographiez les preuves, terminez les objectifs. Choisissez le type de fantôme dans le journal, retournez au camion et partez.
+1mbjeaq	Liste de contrôle du contrat
+1hrp8o8	Lire sur le tableau le nom du fantôme et son type de réponse
+1nrzwf5	Noter les 3 objectifs optionnels
+1ec79ha	Trouver la pièce du fantôme au thermomètre et à l'EMF
+0lk8zgz	Installer la caméra vidéo, le D.O.T.S. et le livre dans la pièce
+0xshx7f	Passer l'UV sur les poignées et interrupteurs
+1yoeex6	Éteindre la lumière et essayer la Spirit Box
+03b5y29	Poser un crucifix au milieu de la pièce
+1qdpx5j	Entrer les preuves trouvées dans le journal
+1eulhp9	Trouver l'os et le ramasser
+0okovg9	Choisir le type de fantôme dans le journal, retourner au camion
+1xbncam	Vos cases cochées restent sur cet appareil.
+00yzbp0	Vider la liste
+0z7fbld	Équipement de départ : avec quoi vous commencez et ce qui se débloque quand
+10a9ybi	Ce que vous avez dès le départ
+0zt77to	Un nouveau profil a gratuitement un exemplaire de chacun de ces objets dans le camion :
+0oi5z0d	Ce qui se débloque en montant de niveau
+1a4i6ok	Quoi acheter avec votre premier argent ?
+0fttu9q	<1>Appareil photo</1> (niv. 2) : les photos de preuves et de l'os sont l'argent le plus facile.
+18zymo2	<1>Crucifix</1> (niv. 7) : votre première assurance vie.
+0kngun8	<1>Sel</1> (niv. 8) : le test du Spectre et les traces de pas.
+18mwzbg	<1>Encens et briquet</1> (niv. 12–14) : la clé pour survivre aux chasses.
+1uc8ofc	<1>Médicaments</1> (niv. 14) : rendent votre santé mentale sur les longs contrats.
+0dob5fi	Ne vous précipitez pas sur les améliorations d'équipement (niveau 2–3). Ayez d'abord 2–3 exemplaires de chaque objet.
+01ez1ma	Que faire quand une chasse commence ?
+04wrwkz	Signes d'une chasse
+1c88xbn	La porte d'entrée se verrouille.
+03uvqn1	Les lampes et les lumières clignotent.
+0krdmaq	On entend les pas et la voix du fantôme.
+0k3yf0k	L'électronique grésille.
+0ykagow	À faire tout de suite
+1d24312	Lâchez ou éteignez l'appareil électronique que vous tenez.
+114m5p0	Entrez dans le casier ou la cachette la plus proche et fermez la porte.
+0m4fc90	Ne parlez pas (il vous entend si votre micro est activé).
+06g6fms	S'il n'y a pas de cachette, courez en boucle sur un long trajet et allumez de l'encens.
+00lxgc8	Après la chasse
+14o7bj4	Si vous n'avez pas purifié, aucune nouvelle chasse pendant 25 s après la fin d'une chasse (Démon 20 s). Si vous avez purifié, ce délai passe à 90 s (Esprit 3 min, Démon 60 s). Profitez-en pour prendre des médicaments et ramasser votre équipement. Vous pouvez suivre la durée de la chasse avec le <1>minuteur de chasse</1>.
+1nv2hag	Délai entre les chasses
+0b1cy2u	Situation
+0vha7al	Quand une nouvelle chasse peut-elle arriver ?
+1cfabi6	Sans encens
+0spd6xj	Aucune nouvelle chasse pendant <1>25 s</1> après la fin d'une chasse. Pour le Démon, <2>20 s</2>.
+17llrug	<1>Avec encens</1> (avant ou pendant la chasse, près du fantôme)
+06qgrul	Aucune chasse pendant <1>90 s</1> à partir du moment où vous allumez l'encens. Pour l'Esprit, <2>180 s (3 min)</2> ; pour le Démon, <3>60 s</3>.
+097s513	Si un crucifix a empêché la chasse
+1fuo78o	Le fantôme réessaie après <1>25 s</1> (Démon 20 s).
+192fy6a	Chasse d'objet maudit
+1dzejmf	Ne respecte pas ces délais. Des objets comme la Poupée vaudou, la Ouija et le Tarot peuvent lancer une chasse immédiatement.
+0zaz0tp	Un deuxième encens allumé avant la fin de la protection du premier ne prolonge pas et ne réinitialise pas le délai. En revanche, l'aveuglement pendant une chasse redémarre : avec des encens enchaînés, vous pouvez garder le fantôme aveuglé jusqu'à 20 s.
+1kuphy4	Les 10 erreurs les plus fréquentes
+0e7z99e	Essayer la Spirit Box dans la pièce du fantôme avec les lumières allumées. Éteignez la lumière.
+0a02yv6	Disperser l'équipement partout avant d'avoir trouvé le fantôme. Trouvez d'abord la pièce, puis installez.
+0haegqi	Parler pendant une chasse ou se cacher avec un appareil allumé en main. Le fantôme vous entend.
+0hd2222	Entrer dans un casier sans fermer la porte.
+0mcc2rv	Poser le crucifix au bord de la pièce. Posez-le là où se tient le fantôme, au milieu de la pièce.
+1ib79fy	Deviner avec une seule preuve. Sans tests, impossible de distinguer un Djinn d'une Ombre.
+1kuzl6i	Traîner dans la pièce du fantôme avec une santé mentale sous 50 %.
+10tqsyy	Faire sauter le disjoncteur en allumant trop de lumières et rester dans le noir.
+0o35bun	Utiliser tout l'encens avant une chasse. Gardez-en au moins un en main pendant une chasse.
+1ht4lig	Oublier l'os, les photos et les vidéos. Une grande partie de l'argent vient de là.
+10ejpko	Par quelle carte commencer ?
+030t2xm	Sur les petites cartes, la pièce du fantôme est facile à trouver et l'itinéraire de fuite pendant les chasses est clair. Jouez vos 10 premiers contrats sur de petites cartes en Amateur.
+03lrnkg	Déblocage
+0wrp3m7	Si vous jouez en équipe
+1i1yvt9	Éclaireur
+1hfddew	Trouve la pièce du fantôme : thermomètre, EMF, capteur sonore.
+106decs	Installateur
+16tn42i	Installe la caméra, le D.O.T.S. et le livre dans la pièce et cherche les empreintes à l'UV.
+0myyxux	Photographe
+0yoxbbj	Photographie l'os, l'objet maudit et les preuves, et suit les objectifs.
+0is4d0x	Soutien au camion
+0c7i624	Surveille les moniteurs de santé mentale et d'activité et suit les caméras. Important aussi pour les fantômes qui ne répondent qu'à un joueur seul.
+0lcj6w9	Glossaire (anglais → français)
+0zg7pr5	Dans le jeu
+0irfqyi	En français
+08s81uz	Signification
+1qxf2ro	=
+0onc0y6	Chasse
+1u3mzmk	La période pendant laquelle le fantôme essaie de tuer les joueurs. Les portes se verrouillent et les lumières clignotent.
+0c701qz	=
+0jlvfye	Santé mentale
+07h8zjc	Baisse dans le noir et lors des événements fantômes. Plus elle est basse, plus une chasse est probable.

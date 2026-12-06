@@ -1,0 +1,104 @@
+0upe3g0	Objetivo do jogo
+0akbsc9	Primeiro contrato
+0s7vs0d	Checklist
+1jvrl45	Equipamento inicial
+1djah61	Quando vem uma caçada
+08l2a85	Erros comuns
+1qloaql	Ordem dos mapas
+1buy9jv	Glossário
+1k2r8ei	1. Descubra o tipo de fantasma
+0gwnfbd	A casa tem um dentre 30 tipos de fantasma. Cada tipo tem 3 evidências. Encontre as evidências com o equipamento e marque o tipo na lista do seu diário.
+0d9mlw7	2. Cumpra os objetivos
+13jh5eb	O quadro mostra 3 objetivos opcionais (ver um evento do fantasma, acender incenso perto do fantasma, tirar uma foto do fantasma etc.). Cada um paga $25 ou $30.
+0c1mgs4	3. Saia vivo
+1lnbgms	Conforme sua sanidade cai, o fantasma caça. Durante a caçada, esconda-se ou fuja. Se você morrer, perde o equipamento que levou.
+1el4kzn	Primeiro contrato: passo a passo
+1qls2j2	<1>No caminhão:</1> Leia no quadro o tipo de resposta do fantasma (para todos / só para quem está sozinho) e os objetivos opcionais. Pegue o equipamento.
+1j4b1ej	<1>Ache o cômodo do fantasma:</1> Procure o cômodo frio com o termômetro, use o sensor de som e o microfone parabólico, observe o EMF e as portas se mexendo. O Espelho Assombrado ou a Caixa de Música são um atalho.
+0layvqs	<1>Monte o cômodo:</1> Deixe nele uma câmera de vídeo (para orbes), um projetor D.O.T.S., um livro de escrita e um leitor de EMF. Passe a luz UV nas maçanetas e interruptores.
+16htkkb	<1>Spirit Box:</1> Apague as luzes e faça perguntas sozinho no cômodo.
+1e76yqt	<1>Segurança:</1> Ponha um crucifixo no meio do cômodo e leve incenso e remédio. Quando a sanidade cair abaixo de 50%, fique pronto para caçadas.
+1rac1p1	<1>Marque:</1> Registre no diário as evidências que achar. Você também pode usar o <2>Identificador de fantasmas</2> para ver quais fantasmas restam. Diferencie o resto com testes.
+01rwxay	<1>Fotos e osso:</1> Ache o osso e pegue-o, fotografe as evidências, termine os objetivos. Escolha o tipo de fantasma no diário, volte ao caminhão e saia.
+1mbjeaq	Checklist do contrato
+1hrp8o8	Leia no quadro o nome do fantasma e o tipo de resposta
+1nrzwf5	Anote os 3 objetivos opcionais
+1ec79ha	Ache o cômodo do fantasma com o termômetro e o EMF
+0lk8zgz	Monte a câmera de vídeo, o D.O.T.S. e o livro no cômodo
+0xshx7f	Passe a luz UV nas maçanetas e interruptores
+1yoeex6	Apague a luz e tente a Spirit Box
+03b5y29	Ponha um crucifixo no meio do cômodo
+1qdpx5j	Registre no diário as evidências encontradas
+1eulhp9	Ache o osso e pegue-o
+0okovg9	Escolha o tipo de fantasma no diário e volte ao caminhão
+1xbncam	Suas marcações ficam salvas neste dispositivo.
+00yzbp0	Limpar a lista
+0z7fbld	Equipamento inicial: com o que você começa e o que desbloqueia quando
+10a9ybi	O que você tem desde o início
+0zt77to	Um perfil novo tem de graça um de cada destes no caminhão:
+0oi5z0d	O que desbloqueia ao subir de nível
+1a4i6ok	O que comprar com o primeiro dinheiro?
+0fttu9q	<1>Câmera Fotográfica</1> (nv. 2): fotos de evidências e do osso são o dinheiro mais fácil.
+18zymo2	<1>Crucifixo</1> (nv. 7): seu primeiro seguro de vida.
+0kngun8	<1>Sal</1> (nv. 8): o teste do Espectro e pegadas.
+18mwzbg	<1>Incenso e isqueiro</1> (nv. 12–14): a chave para sobreviver às caçadas.
+1uc8ofc	<1>Remédio de Sanidade</1> (nv. 14): recupera sua sanidade em contratos longos.
+0dob5fi	Não tenha pressa com as melhorias de equipamento (nível 2–3). Primeiro tenha 2–3 de cada item.
+01ez1ma	O que fazer quando começa uma caçada?
+04wrwkz	Sinais de uma caçada
+1c88xbn	A porta da frente tranca.
+03uvqn1	Lanternas e luzes piscam.
+0krdmaq	Dá para ouvir os passos e a voz do fantasma.
+0k3yf0k	Os eletrônicos chiam.
+0ykagow	Faça na hora
+1d24312	Solte ou desligue o eletrônico que estiver na mão.
+114m5p0	Entre no armário ou esconderijo mais próximo e feche a porta.
+0m4fc90	Não fale (ele ouve se o microfone estiver ligado).
+06g6fms	Se não houver onde se esconder, corra em um circuito longo e acenda incenso.
+00lxgc8	Depois da caçada
+14o7bj4	Se você não acendeu incenso, nenhuma caçada nova vem por 25 s depois que uma caçada termina (Demônio 20 s). Se acendeu, esse tempo vira 90 s (Espírito 3 min, Demônio 60 s). Use esse tempo para tomar remédio e juntar o equipamento. Você pode acompanhar a duração da caçada com o <1>cronômetro de caçada</1>.
+1nv2hag	Espera entre caçadas
+0b1cy2u	Situação
+0vha7al	Quando pode vir uma nova caçada?
+1cfabi6	Se não foi aceso incenso
+0spd6xj	Nenhuma caçada nova por <1>25 s</1> depois que a caçada termina. Com o Demônio, <2>20 s</2>.
+17llrug	<1>Se foi aceso incenso</1> (antes ou durante a caçada, perto do fantasma)
+06qgrul	Nenhuma caçada por <1>90 s</1> a partir do momento em que você acende o incenso. Com o Espírito, <2>180 s (3 min)</2>; com o Demônio, <3>60 s</3>.
+097s513	Se um crucifixo impediu a caçada
+1fuo78o	O fantasma tenta de novo após <1>25 s</1> (Demônio 20 s).
+192fy6a	Caçada de item amaldiçoado
+1dzejmf	Não segue esses tempos. Itens como o Boneco de Vodu, o Tabuleiro Ouija e o Tarô podem começar uma caçada na hora.
+0zaz0tp	Um segundo incenso aceso antes de acabar a proteção do anterior não estende nem reinicia o tempo. Já a cegueira durante a caçada reinicia: com incensos seguidos dá para manter o fantasma cego por até 20 s.
+1kuphy4	Os 10 erros mais comuns
+0e7z99e	Testar a Spirit Box no cômodo do fantasma com as luzes acesas. Apague a luz.
+0a02yv6	Espalhar equipamento por toda parte antes de achar o fantasma. Primeiro ache o cômodo, depois monte.
+0haegqi	Falar durante a caçada ou se esconder com um eletrônico ligado na mão. O fantasma ouve você.
+0hd2222	Entrar no armário e não fechar a porta.
+0mcc2rv	Pôr o crucifixo no canto do cômodo. Ponha onde o fantasma fica, no meio do cômodo.
+1ib79fy	Chutar com uma única evidência. Sem testes você não diferencia um Jinn de uma Sombra.
+1kuzl6i	Ficar enrolando no cômodo do fantasma com a sanidade abaixo de 50%.
+10tqsyy	Desarmar o disjuntor acendendo luzes demais e ficar no escuro.
+0o35bun	Gastar todo o incenso antes de uma caçada. Tenha pelo menos um na mão durante a caçada.
+1ht4lig	Esquecer o osso, as fotos e os vídeos. Boa parte do dinheiro vem deles.
+10ejpko	Com qual mapa começar?
+030t2xm	Em mapas pequenos é fácil achar o cômodo do fantasma e a rota de fuga na caçada é clara. Jogue seus 10 primeiros contratos em mapas pequenos e no Amador.
+03lrnkg	Desbloqueio
+0wrp3m7	Se você joga em equipe
+1i1yvt9	Batedor
+1hfddew	Acha o cômodo do fantasma: termômetro, EMF, sensor de som.
+106decs	Montador
+16tn42i	Monta a câmera, o D.O.T.S. e o livro no cômodo e procura marcas com a UV.
+0myyxux	Fotógrafo
+0yoxbbj	Fotografa o osso, o item amaldiçoado e as evidências, e acompanha os objetivos.
+0is4d0x	Suporte no caminhão
+0c7i624	Observa os monitores de sanidade e de atividade e acompanha as câmeras. Também é importante com fantasmas que só respondem a quem está sozinho.
+0lcj6w9	Glossário (inglês → português)
+0zg7pr5	No jogo
+0irfqyi	Em português
+08s81uz	O que significa?
+1qxf2ro	=
+0onc0y6	Caçada
+1u3mzmk	O período em que o fantasma tenta matar os jogadores. As portas trancam e as luzes piscam.
+0c701qz	=
+0jlvfye	Sanidade
+07h8zjc	Cai no escuro e nos eventos do fantasma. Quanto mais baixa, maior a chance de caçada.

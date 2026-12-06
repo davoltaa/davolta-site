@@ -1,0 +1,104 @@
+0upe3g0	Objetivo del juego
+0akbsc9	Primer contrato
+0s7vs0d	Lista de control
+1jvrl45	Equipo inicial
+1djah61	Cuando llega una cacería
+08l2a85	Errores comunes
+1qloaql	Orden de mapas
+1buy9jv	Glosario
+1k2r8ei	1. Descubre el tipo de fantasma
+0gwnfbd	En la casa hay uno de 30 tipos de fantasma. Cada tipo tiene 3 pruebas. Encuentra las pruebas con tu equipo y marca el tipo en la lista de tu diario.
+0d9mlw7	2. Cumple los objetivos
+13jh5eb	La pizarra muestra 3 objetivos opcionales (presenciar un evento del fantasma, quemar incienso cerca del fantasma, hacerle una foto, etc.). Cada uno da $25 o $30.
+0c1mgs4	3. Sal con vida
+1lnbgms	A medida que baja tu cordura, el fantasma caza. Durante la cacería, escóndete o huye. Si mueres, pierdes el equipo que llevaste.
+1el4kzn	Primer contrato: paso a paso
+1qls2j2	<1>En el camión:</1> Lee en la pizarra el tipo de respuesta del fantasma (a todos / solo a quien está solo) y los objetivos opcionales. Coge el equipo.
+1j4b1ej	<1>Encuentra la habitación del fantasma:</1> Busca la habitación fría con el termómetro, usa el sensor de sonido y el micrófono parabólico y fíjate en el EMF y en las puertas que se mueven. El Espejo encantado o la Caja de música son un atajo.
+0layvqs	<1>Prepara la habitación:</1> Deja en ella una videocámara (para los orbes), un proyector D.O.T.S., un libro de escritura y un lector EMF. Pasa la luz UV por los pomos y los interruptores.
+16htkkb	<1>Spirit Box:</1> Apaga las luces y pregunta a solas en la habitación.
+1e76yqt	<1>Seguridad:</1> Pon un crucifijo en el centro de la habitación y lleva incienso y medicación encima. Cuando la cordura baje del 50 %, prepárate para las cacerías.
+1rac1p1	<1>Márcalo:</1> Anota en el diario las pruebas que encuentres. También puedes usar el <2>Identificador de fantasmas</2> para ver qué fantasmas quedan. Distingue el resto con pruebas.
+01rwxay	<1>Fotos y hueso:</1> Encuentra el hueso y recógelo, fotografía las pruebas y termina los objetivos. Elige el tipo de fantasma en el diario, vuelve al camión y vete.
+1mbjeaq	Lista de control del contrato
+1hrp8o8	Lee en la pizarra el nombre del fantasma y su tipo de respuesta
+1nrzwf5	Apunta los 3 objetivos opcionales
+1ec79ha	Encuentra la habitación del fantasma con el termómetro y el EMF
+0lk8zgz	Coloca la videocámara, el D.O.T.S. y el libro en la habitación
+0xshx7f	Pasa la luz UV por pomos e interruptores
+1yoeex6	Apaga la luz y prueba la Spirit Box
+03b5y29	Pon un crucifijo en el centro de la habitación
+1qdpx5j	Anota en el diario las pruebas encontradas
+1eulhp9	Encuentra el hueso y recógelo
+0okovg9	Elige el tipo de fantasma en el diario y vuelve al camión
+1xbncam	Tus marcas se guardan en este dispositivo.
+00yzbp0	Vaciar la lista
+0z7fbld	Equipo inicial: con qué empiezas y qué se desbloquea cuándo
+10a9ybi	Lo que tienes desde el principio
+0zt77to	Un perfil nuevo tiene gratis uno de cada uno de estos en el camión:
+0oi5z0d	Lo que se desbloquea al subir de nivel
+1a4i6ok	¿Qué comprar con tu primer dinero?
+0fttu9q	<1>Cámara de fotos</1> (nv. 2): las fotos de pruebas y del hueso son el dinero más fácil.
+18zymo2	<1>Crucifijo</1> (nv. 7): tu primer seguro de vida.
+0kngun8	<1>Sal</1> (nv. 8): la prueba del Espectro y las huellas de pasos.
+18mwzbg	<1>Incienso y encendedor</1> (nv. 12–14): la clave para sobrevivir a las cacerías.
+1uc8ofc	<1>Medicación de cordura</1> (nv. 14): te devuelve cordura en contratos largos.
+0dob5fi	No te des prisa con las mejoras de equipo (nivel 2–3). Primero ten 2–3 unidades de cada objeto.
+01ez1ma	¿Qué hacer cuando empieza una cacería?
+04wrwkz	Señales de una cacería
+1c88xbn	La puerta principal se cierra con llave.
+03uvqn1	Las linternas y las luces parpadean.
+0krdmaq	Se oyen los pasos y la voz del fantasma.
+0k3yf0k	Los aparatos electrónicos chisporrotean.
+0ykagow	Hazlo enseguida
+1d24312	Suelta o apaga el aparato electrónico que lleves en la mano.
+114m5p0	Métete en la taquilla o escondite más cercano y cierra la puerta.
+0m4fc90	No hables (te oye si tienes el micrófono activado).
+06g6fms	Si no hay dónde esconderse, corre en un circuito largo y enciende incienso.
+00lxgc8	Después de la cacería
+14o7bj4	Si no quemaste incienso, no llega otra cacería hasta 25 s después de que termine (Demon 20 s). Si lo quemaste, ese tiempo pasa a 90 s (Espíritu 3 min, Demon 60 s). Aprovecha para tomar medicación y recoger tu equipo. Puedes seguir la duración de la cacería con el <1>temporizador de cacería</1>.
+1nv2hag	Espera entre cacerías
+0b1cy2u	Situación
+0vha7al	¿Cuándo puede llegar otra cacería?
+1cfabi6	Si no se encendió incienso
+0spd6xj	No hay otra cacería hasta <1>25 s</1> después de que termine. Con el Demon, <2>20 s</2>.
+17llrug	<1>Si se encendió incienso</1> (antes o durante la cacería, cerca del fantasma)
+06qgrul	No hay cacería durante <1>90 s</1> desde que enciendes el incienso. Con el Espíritu, <2>180 s (3 min)</2>; con el Demon, <3>60 s</3>.
+097s513	Si un crucifijo evitó la cacería
+1fuo78o	El fantasma vuelve a intentarlo tras <1>25 s</1> (Demon 20 s).
+192fy6a	Cacería por objeto maldito
+1dzejmf	No respeta estos tiempos. Objetos como el Muñeco vudú, la Ouija o el Tarot pueden empezar una cacería al instante.
+0zaz0tp	Un segundo incienso encendido antes de que acabe la protección del anterior no alarga ni reinicia el tiempo. La ceguera durante la cacería sí se reinicia: con incienso tras incienso puedes tener al fantasma ciego hasta 20 s.
+1kuphy4	Los 10 errores más comunes
+0e7z99e	Probar la Spirit Box en la habitación del fantasma con las luces encendidas. Apaga la luz.
+0a02yv6	Repartir el equipo por todas partes antes de encontrar al fantasma. Primero encuentra la habitación y luego prepárala.
+0haegqi	Hablar durante una cacería o esconderse con un aparato encendido en la mano. El fantasma te oye.
+0hd2222	Meterse en una taquilla y no cerrar la puerta.
+0mcc2rv	Poner el crucifijo en un rincón de la habitación. Ponlo donde está el fantasma, en el centro.
+1ib79fy	Adivinar con una sola prueba. Sin pruebas no puedes distinguir un Jinn de una Sombra.
+1kuzl6i	Quedarse en la habitación del fantasma con la cordura por debajo del 50 %.
+10tqsyy	Hacer saltar los fusibles encendiendo demasiadas luces y quedarse a oscuras.
+0o35bun	Gastar todo el incienso antes de una cacería. Ten siempre al menos uno a mano en la cacería.
+1ht4lig	Olvidar el hueso, las fotos y los vídeos. Gran parte del dinero sale de ahí.
+10ejpko	¿Con qué mapa empezar?
+030t2xm	En los mapas pequeños es fácil encontrar la habitación del fantasma y la ruta de escape en las cacerías está clara. Juega tus 10 primeros contratos en mapas pequeños y en Aficionado.
+03lrnkg	Desbloqueo
+0wrp3m7	Si juegas en equipo
+1i1yvt9	Explorador
+1hfddew	Encuentra la habitación del fantasma: termómetro, EMF, sensor de sonido.
+106decs	Montador
+16tn42i	Coloca la cámara, el D.O.T.S. y el libro en la habitación y busca huellas con la UV.
+0myyxux	Fotógrafo
+0yoxbbj	Fotografía el hueso, el objeto maldito y las pruebas, y sigue los objetivos.
+0is4d0x	Apoyo en el camión
+0c7i624	Vigila los monitores de cordura y actividad y sigue las cámaras. También es clave con los fantasmas que solo responden a quien está solo.
+0lcj6w9	Glosario (inglés → español)
+0zg7pr5	En el juego
+0irfqyi	En español
+08s81uz	¿Qué significa?
+1qxf2ro	=
+0onc0y6	Cacería
+1u3mzmk	El periodo en que el fantasma intenta matar a los jugadores. Las puertas se cierran y las luces parpadean.
+0c701qz	=
+0jlvfye	Cordura
+07h8zjc	Baja en la oscuridad y con los eventos del fantasma. Cuanto más baja, más probable es una cacería.
