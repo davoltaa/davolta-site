@@ -1,0 +1,135 @@
+0fxzre3	Ce site est réalisé par des fans et n'est pas affilié à Kinetic Games. Phasmophobia est une marque déposée de Kinetic Games. Les informations du jeu proviennent des wikis de la communauté et ont été rédigées avec nos propres mots.
+1cd80bt	Guide
+0mp2sov	Plus
+0ezx5de	Regarder en direct sur Kick
+1crdg5o	Chaîne YouTube
+0d7orhh	Fermer ✕
+0fogdmw	Esprit (Spirit)
+0d4lugm	Le fantôme le plus ordinaire. Sa seule différence : une faiblesse face à l'encens.
+0tetrl3	Accueil
+1lge6y9	Guide Phasmophobia
+11jwlq0	Une âme errante
+0mjn5ri	=
+191vmgj	=
+0bkqai8	<1/>Écriture
+1q024a0	Seuil de chasse
+1ebejs4	Constante
+04y5hnk	1,7 m/s, accélère en vous voyant
+0rcvzin	En vous voyant
+1m9f131	Protection de l'encens
+0txq8hu	Forces et faiblesses
+0wndv6y	Force
+1uo69c4	Aucun pouvoir particulier.
+0kgou67	Faiblesse
+0vnuejs	Ne peut pas chasser pendant 180 secondes après l'encens (90 s normalement).
+003qgwi	Comment le reconnaître ? (tests)
+16ouy15	Utilisez l'encens et lancez un chrono : s'il chasse entre 90 et 180 s, ce n'est PAS un Esprit.
+03ifiih	Allumer deux encens à 160–170 s d'intervalle est une fenêtre de test sûre.
+18mozlb	Comportement et chiffres
+18hyxld	Hors chasse, l'encens protège 180 s ; un second encens pendant ce temps ne change rien.
+0rd3qbz	Pendant une chasse, l'encens l'aveugle 5 s et lance la protection de 180 s.
+0bybswm	Une chasse déclenchée par un objet maudit ignore l'encens.
+184amie	▶ Regarder
+1ipsabb	Vidéo courte : preuves, tests et astuces en une minute (en turc).
+11sy0xi	Peut être confondu avec
+001ibse	=
+0ztf2yn	=
+1dt80cz	=
+1p7zkog	=
+0gquuve	Cauchemar (Mare)
+0j84os5	Moroï (Moroi)
+02yiyc3	=
+1njkjlh	=
+0n45rfu	Ombre (Shade)
+0o80l7r	Les Jumeaux (The Twins)
+1agusp2	Spectre (Wraith)
+1e22t1z	Retour à l'identificateur de fantômes
+0fqq747	Questions fréquentes
+1kx53jo	Les fantômes normaux chassent quand la santé mentale moyenne de l'équipe est à 50 % ou moins.
+03n7478	constante
+06wwibf	À titre de comparaison : la plupart des fantômes marchent à 1,7 m/s ; les joueurs marchent à 1,6 m/s et sprintent à 3 m/s.
+0n14h6d	Autres fantômes
+1wyosb9	Tous les fantômes
+0lyb6jn	Se téléporte près d'un joueur et ne marche jamais dans le sel.
+1lieekq	Un spectre vengeur
+03zj1j3	=
+1jh6640	Peut se téléporter à moins de 3 m d'un joueur vivant au hasard.
+1ixufwz	Laisse de l'EMF là où il se téléporte, donc facile à repérer.
+0dzfr2f	Relevé EMF près d'un joueur, loin de la pièce du fantôme → soupçon de Spectre.
+12ad676	Versez du sel dans une porte : si le fantôme passe et que le sel reste intact, c'est un Spectre.
+0wut77m	Ne se téléporte pas pendant une chasse, ni si la cible est morte ou dehors (camion compris).
+1br4lq4	Ne marche jamais dans le sel et ne laisse pas d'empreintes.
+0hrsse3	Le sel de niveau 3 ne le ralentit pas pendant une chasse.
+0mfz6q3	=
+092kn2z	=
+0ncjwsi	Fantôme (Phantom)
+02cseim	=
+1maoa3w	=
+19pp36h	À peine visible pendant les chasses ; le regarder fait perdre de la santé mentale.
+1ocy3oe	Une apparition
+1cvamyo	=
+1ppswyb	Le regarder fait chuter votre santé mentale rapidement.
+0se9wsc	Disparaît quand on le prend en photo ; clignote très rarement pendant les chasses.
+1fi0vnn	Clignotements espacés de plus d'1 seconde pendant une chasse → Fantôme (Phantom).
+0k7aln0	Prenez-le en photo quand il est visible : s'il disparaît aussitôt, c'est un Fantôme (Phantom).
+0a8x01l	Visible environ 12 % du temps pendant les chasses (31 % pour un fantôme normal). Clignote toutes les 1,1–2,0 s.
+1ir6s5y	Chaque joueur qui entend son battement de cœur (10 m, ligne de vue) ajoute 0,5 % de perte de santé mentale par seconde à l'équipe.
+06ekdu4	Hors chasse, il marche vers un joueur au hasard, s'arrête à moins de 5 m et laisse de l'EMF.
+0jhiolb	=
+1wi5n34	=
+1tqyp21	=
+0h7lj29	Le Mimic
+1dkfgqh	Lance des objets ; peut en projeter plusieurs à la fois.
+0doa5jw	Un esprit tapageur
+0iomjrk	Projette tous les objets proches d'un coup et fait baisser la santé mentale.
+15jrt09	Sans objets autour, son pouvoir ne sert à rien.
+06mt4bf	Rassemblez beaucoup d'objets : si plusieurs volent en même temps et que votre santé mentale baisse de 2 % chacun, c'est un Poltergeist.
+1rft9yg	Des objets qui volent sans arrêt pendant une chasse : signe fort.
+0zjnq6u	Pouvoir d'explosion : chaque objet à portée coûte 2 % de santé mentale à tous ceux dans la pièce.
+0znuiym	Lance un objet toutes les demi-secondes pendant une chasse (~2 par seconde, ~1 normalement).
+13y0t2p	Les objets qu'il lance volent bien plus fort que la normale.
+0xeaekp	Depuis Resonance (novembre 2026), il peut aussi toucher des objets au lieu de seulement les lancer.
+1940754	Démon (Demon)
+05tqr3p	Choisit un seul joueur comme cible ; ignore la moyenne de l'équipe.
+1l0s9w4	Santé mentale de sa cible : 50 %
+0z3zjuj	Une femme qui gémit
+0uz8smp	<1/>Orbe
+13gtn0r	Ne regarde que la santé mentale de sa cible ; passe à côté des autres joueurs.
+0g1uqup	Pousse des cris uniques au micro parabolique.
+0pw4dcy	Si vous entendez un cri au micro parabolique, c'est une Banshee.
+0k7medk	Si pendant une chasse elle passe devant le joueur à côté pour en poursuivre un autre, c'est une Banshee.
+0cx6cqx	Si le fantôme est un homme, ce n'est sûrement PAS une Banshee.
+1ocyoff	Toujours une femme.
+1av1cyt	Choisit une nouvelle cible si la sienne meurt, sort ou si une chasse commence sans cible.
+0vvs0wd	1/3 de ses événements sont des chants ; toucher le chant coûte 15 % de santé mentale (10 % normalement).
+1qb4d38	Environ 1/3 de ses sons paranormaux sont son cri unique.
+1bpv5r3	=
+12homx7	=
+1b4vfey	Thayé (Thaye)
+0te0os1	=
+0bidpoo	Djinn (Jinn)
+1axfmk8	Courant allumé, il arrive très vite de loin.
+0n1ua4d	Un génie
+0xo3kt6	<1/>Froid
+197wju6	Conditionnelle
+0wigkxd	2,5 m/s constants si le courant est allumé et que vous êtes à plus de 3 m
+1yxeuzh	Courant allumé, il fonce sur une cible éloignée à 2,5 m/s.
+1r9rzvf	Coupez le disjoncteur : il perd sa vitesse et son pouvoir.
+1dc5ek0	Courant allumé, s'il arrive très vite de loin pendant une chasse et ralentit en s'approchant, c'est un Djinn.
+0qj9n1t	Santé mentale soudain en baisse de exactement 25 % → soupçon de Djinn.
+0wf6kv7	Si le disjoncteur se coupe tout seul, ce n'est PAS un Djinn.
+0o56ajr	Son pouvoir (courant allumé) : prend 25 % de santé mentale à un joueur dans sa pièce ou à moins de 3 m, et laisse de l'EMF sur le disjoncteur.
+0z2ezde	Ne coupe jamais le disjoncteur (il peut l'allumer).
+111a3xa	À moins de 3 m, il revient à la vitesse normale et l'accélération en ligne de vue prend le relais.
+0ja8lce	conditionnelle
+065da8b	Aime l'obscurité et éteint aussitôt les lumières que vous allumez.
+1ev9llc	60 % si sa pièce est sombre, 40 % si la lumière est allumée
+13xvn41	Chasse plus tôt (60 %) dans le noir.
+0ylbxah	Chasse plus tard (40 %) dans une pièce éclairée.
+0qpjkte	Allumez une lumière : si elle s'éteint aussitôt avec le fantôme à proximité, c'est un Cauchemar.
+1b0faoe	S'il chasse à 60 % lumière allumée, ce n'est PAS un Cauchemar.
+0qz26qn	N'allume jamais la lumière.
+0ket56v	Peut éteindre aussitôt une lumière que vous avez allumée s'il est proche (moins de 4 m, 1 chance sur 7).
+13ut9t2	Fait souvent éclater les ampoules lors des événements de lumière (5/9).
+1tmtfgp	Lampes et interrupteurs muraux comptent comme lumières ; télévisions, ordinateurs et feux de camp non.
+0dlxl52	=
