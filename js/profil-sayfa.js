@@ -11,6 +11,7 @@
         mine_h:"Bu senin profilin mi?",mine_p:"Kick ile giriş yap, isminin rengini kendin seç.",
         none_h:"Henüz veri yok",none_p:"{n} henüz sıralamaya girmemiş. Yayına gel, sohbete katıl; ilk 20'ye girince istatistiklerin burada görünür.",go:"Yayına git",lb:"Sıralamaya bak",
         nou_h:"Kimin profili?",nou_p:"Bir izleyicinin profilini görmek için sitedeki ismine tıkla ya da Kick ile giriş yapıp kendi sayfana bak.",
+        kn_h:"🎁 2026 Karnem",kn_h2:"🎁 2026 Karnesi",kn_ac:"Kartımı aç",kn_bak:"Kartına bak",kn_m:"mesaj yazdı",kn_mb:"mesaj yazdın",kn_s:"sohbette sıra",kn_sahip:"kanalın sahibi",kn_g:"yayın gecesine geldi",kn_seri:"en uzun seri",kn_gece:"gece",kn_emo:"en sevdiği emote",kn_p:"Davolta yayınında 2026 özeti. Kartı aç, indir, paylaş.",kn_az:"Bu yıl sohbette pek görünmedin (3 mesajdan az). 2027'de gel, yaz; kartın dolsun!",
         login:"Kick ile giriş",upd:"Veriler Botrix ve Kick'ten, her gün 06:00'da güncellenir.",h:"sa",d:"gün",title:"Profil"},
     en:{back:"← Back to ranking",mrank:"This month",arank:"All-time",follow:"days following",since:"Following since",lvl:"Level",xp:"XP",hrs:"Hours watched",msg:"Messages (month)",gift:"Gifted subs",score:"Total score",vip:"VIP",gm:"Gifter of the month",
         sy_h:"Last stream",kr_yap:"🎮 Create your character",kr_duz:"Edit character",rz_h:"Badges",streak:"streams",st_ay:"months",st_yeni:"New",st_takip:"following",st_enaz:"at least",st_abone:"subscribed (seen on stream)",st_saat:"watched",st_mesaj:"chat messages",cn_top:"DavCoin earned in total",cn_ay:"DavCoin earned this month",cn_bas:"DavCoin · starts 1 Dec",seri:"day login streak",kb:"🎣 Fish collection",km:"⛏️ Mining collection",kbul:"found",st_den:" onward",st_not:"Follow and watch time from Botrix (top 20). Subs and messages add up stream by stream.",sy_chat:"chat rank",sy_msgs:"messages",sy_sub:"Subscribed",sy_resub:" month sub",sy_gift:"gifted subs",sy_kicks:"KICKs sent",sy_fol:"New follower",
@@ -18,6 +19,7 @@
         mine_h:"Is this your profile?",mine_p:"Log in with Kick and pick your own name color.",
         none_h:"No data yet",none_p:"{n} isn't in the ranking yet. Come to the stream and chat; once you're in the top 20 your stats show up here.",go:"Go to stream",lb:"See the ranking",
         nou_h:"Whose profile?",nou_p:"Click a viewer's name on the site, or log in with Kick to see your own page.",
+        kn_h:"🎁 My 2026",kn_h2:"🎁 Their 2026",kn_ac:"Open my card",kn_bak:"See their card",kn_m:"messages written",kn_mb:"messages written",kn_s:"chat rank",kn_sahip:"channel owner",kn_g:"stream nights joined",kn_seri:"longest streak",kn_gece:"nights",kn_emo:"favorite emote",kn_p:"Their 2026 on Davolta's stream. Download the card, share it.",kn_az:"We barely saw you in chat this year (under 3 messages). Come chat in 2027 and fill your card!",
         login:"Log in with Kick",upd:"Data from Botrix and Kick, updated daily at 06:00.",h:"h",d:"days",title:"Profile"}};
   const t=()=>T[document.documentElement.lang==="en"?"en":"tr"];
   const q=new URLSearchParams(location.search).get("u")||"";
@@ -68,6 +70,19 @@
       ${list.length?`<div class="rzg">${list.map(b=>{ const d=Z.defs[b.id]; if(!d) return ""; return `<div class="rzc" title="${esc(E?d.den:d.dtr)}"><span class="ri">${d.i}</span><div><b>${esc(E?d.en:d.tr)}</b><span>${esc(ex(b)||(E?d.den:d.dtr))}</span></div></div>`; }).join("")}</div>`:""}
       <p class="foot" style="text-align:left;margin-top:10px">${x.st_not}</p></div>`;
   }
+  // 2026 Karnem (yilsonu.js): sohbet geçmişinden yıl özeti; tam kart yilsonu.html?u=AD sayfasında
+  function karneHtml(name,own,loc){
+    const Y=window.DAVOLTA_YIL, x=t(); if(!Y||!Y.u) return "";
+    const k=Y.u[lc(name)], fN=n=>Number(n).toLocaleString(loc);
+    if(!k){ return own&&Y.az&&Y.az.includes(lc(name))?`<div class="sec karne" data-nopn><h2>${x.kn_h}</h2><p>${x.kn_az}</p></div>`:""; }
+    const it=[`<div><b>💬 ${fN(k.m)}</b><span>${own?x.kn_mb:x.kn_m}</span></div>`,
+      `<div><b>${lc(k.ad)==="davoltaa"?"👑":"#"+fN(k.s)}</b><span>${lc(k.ad)==="davoltaa"?x.kn_sahip:x.kn_s}</span></div>`];
+    if(k.g) it.push(`<div><b>🌙 ${fN(k.g)}</b><span>${x.kn_g}</span></div>`);
+    if(k.seri>1) it.push(`<div><b>🔥 ${fN(k.seri)} ${x.kn_gece}</b><span>${x.kn_seri}</span></div>`);
+    if(k.emo) it.push(`<div><b class="kn-emo">${/^\d+$/.test(k.emo[0])?`<img src="https://files.kick.com/emotes/${k.emo[0]}/fullsize" alt="" width="24" height="24" loading="lazy" referrerpolicy="no-referrer">`:""}${esc(k.emo[1])} <small>×${fN(k.emo[2])}</small></b><span>${x.kn_emo}</span></div>`);
+    return `<div class="sec karne" data-nopn><h2>${own?x.kn_h:x.kn_h2}</h2><p>${x.kn_p}</p><div class="sy">${it.join("")}</div>
+      <div class="row" style="margin-top:14px"><a class="btn pri" href="yilsonu.html?u=${encodeURIComponent(k.ad)}">${own?x.kn_ac:x.kn_bak} →</a></div></div>`;
+  }
   function colorPicker(name){
     const x=t(), cur=window.DV_ISIM.renk(name), P=window.DV_ISIM.PALET;
     return `<div class="sec" id="colsec" data-nopn><h2>${x.col_h}</h2><p>${x.col_p}</p>
@@ -100,7 +115,7 @@
     const d=find(name), shown=d?d.name:name;
     document.title=`${shown} · Davolta`;
     if(!d){
-      app.innerHTML=`<div class="card"><div class="empty" data-nopn><img class="av" src="${esc(avImg(shown))}" alt="" referrerpolicy="no-referrer"><h1 class="nm">${esc(shown)}</h1><p>${esc(x.none_p).replace("{n}",`<b>${esc(shown)}</b>`)}</p><div class="row" style="justify-content:center"><a class="btn kick" href="index.html#canli">${x.go}</a><a class="btn" href="index.html#topluluk">${x.lb}</a></div></div></div>${own?colorPicker(shown):""}`;
+      app.innerHTML=`<div class="card"><div class="empty" data-nopn><img class="av" src="${esc(avImg(shown))}" alt="" referrerpolicy="no-referrer"><h1 class="nm">${esc(shown)}</h1><p>${esc(x.none_p).replace("{n}",`<b>${esc(shown)}</b>`)}</p><div class="row" style="justify-content:center"><a class="btn kick" href="index.html#canli">${x.go}</a><a class="btn" href="index.html#topluluk">${x.lb}</a></div></div></div>${karneHtml(shown,own,loc)}${own?colorPicker(shown):""}`;
       bind(shown); return;
     }
     const l=d.l||{}, isVip=lc(shown)==="nerisssaa";
@@ -123,7 +138,7 @@
         <div class="who"><img class="av" src="${esc(avImg(shown))}" alt="" referrerpolicy="no-referrer"><div><h1 class="nm">${esc(shown)}</h1><div class="chips">${chips}</div></div></div>
         <div class="grid">${st(f(l.level),x.lvl,true)}${st(f(l.xp),x.xp)}${st(l.hours!=null?f(l.hours)+` <small style="font-size:16px">${x.h}</small>`:"–",x.hrs)}${st(f(d.msg),x.msg)}${st(f(d.gifts),x.gift)}${st(f(l.score),x.score)}</div>
         ${d.since?`<p class="foot">${x.since}: ${new Date(d.since+"T12:00:00").toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"})}</p>`:""}
-      </div>${rozetHtml(shown,loc)}${syHtml}
+      </div>${karneHtml(shown,own,loc)}${rozetHtml(shown,loc)}${syHtml}
       ${own?colorPicker(shown):(!me?`<div class="sec"><h2>${x.mine_h}</h2><p>${x.mine_p}</p><div class="row"><button type="button" class="btn kick" id="lg">${x.login}</button></div></div>`:"")}
       <p class="foot">${x.upd}</p>`;
     const lg=document.getElementById("lg"); if(lg) lg.addEventListener("click",()=>G.login());
