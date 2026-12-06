@@ -1,0 +1,42 @@
+# Türkçe kalıplar. {a} her şey, {#a} sadece sayı, {*a} virgüllü liste. Çevirisi dil/<kod>.tsv içinde bu satırın kimliğiyle.
+{a} (Phasmophobia): kanıtlar, testler, av hızı · Davolta
+Phasmophobia {a} rehberi: {*b}. {c} Av eşiği: {d}. Hız ve {e} nasıl anlaşılır.
+{a} hangi kanıtları verir?
+{a} ne zaman avlanır?
+{a} ne kadar hızlı?
+{a} nasıl anlaşılır?
+{a}; {*b} kanıtlarını verir.
+Kâbus ve Delilik'te {a} kanıtı her zaman kalır.
+Ayrıca her zaman {a} bırakır.
+Av eşiği: {a}.
+Av hızı {a} ({b}); {c}.
+Not: {a}.
+<1>Ana sayfa</1> / <2>Phasmophobia Rehberi</2> / <3>Hayaletler</3> / {a}
+<1>Ana sayfa</1> / <2>Phasmophobia Rehberi</2> / {a}
+← {a}
+{a} →
+Davolta'nın {a} rehberi
+{a} hayalet rehberi videosunu oynat
+{a} hayalet rehberi
+{a} videosunu oynat
+Ortak: {*a} · Fark: {b} → {*c}, {d} → {*e}
+Av hızı ({a}): {b}
+Av hızı · {a}
+görünce en fazla {#a} m/s
+en fazla {#a} m/s
+{#a} m/s
+{#a} sn
+{#a} m
+{#a} dk
+Sv {#a}
+Seviye {#a}
+x{#a}
+Av {#a}
+Av: {a}
+{#a}$ · karavanda en fazla {#b}
+{#a}$ · karavanda en fazla {#b} · başlangıçta {#c} bedava
+{#a} hayalet
+{#a} bölüm
+{#a} / {#b} / {#c} sn (kısa / orta / uzun)
+Bu kanıtı veren hayaletler: {a}
+{a} · {b}

@@ -47,7 +47,7 @@ function sayfa({ ad, baslik, aciklama, icerik, js = [], ld = [], kirinti = null,
   const ldAll = [...ld];
   if (kirinti) ldAll.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: kirinti.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: u })) });
   return `<!doctype html>
-<html lang="tr">
+<html lang="tr"><!--SAYFA:${ad}-->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,6 +56,7 @@ function sayfa({ ad, baslik, aciklama, icerik, js = [], ld = [], kirinti = null,
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="${canon}">
+<!--HREFLANG-->
 <link rel="icon" href="/favicon.png">
 <meta name="theme-color" content="#090c12">
 <meta property="og:type" content="website">
@@ -85,6 +86,7 @@ ${ldAll.map((o) => `<script type="application/ld+json">${JSON.stringify(o).repla
     <a class="ph-baslik" href="/phasmophobia/">${ik("hayalet")}PHASMO REHBER <i>Türkçe</i></a>
     <div class="ph-sag">
       <div class="ph-ara" role="search">${ik("orb")}<input id="phAra" type="search" placeholder="Ara: hayalet, eşya, harita…" aria-label="Rehberde ara" autocomplete="off"><div class="ph-ara-liste" id="phAraListe" hidden></div></div>
+      <!--DILSEC-->
       <a class="ph-geri" href="/">← Siteye dön</a>
     </div>
   </div>
@@ -116,11 +118,8 @@ ${js.map((f) => `<script src="/phasmophobia/${f}?v=${SURUM}"></script>`).join("\
 `;
 }
 
-const yaz = (ad, html) => {
-  const f = path.join(KOK, ad.endsWith(".html") ? ad : ad + ".html");
-  fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, html);
-};
+const SAYFALAR = new Map(); // ad → Türkçe HTML (dil işlemi en sonda, _diller.mjs)
+const yaz = (ad, html) => { SAYFALAR.set(ad, html); };
 const KR = (n, s) => [n, s];
 const KOKK = [["Ana sayfa", `${SITE}/`], ["Phasmophobia Rehberi", `${SITE}/phasmophobia/`]];
 
@@ -218,10 +217,10 @@ PH.hayaletler.forEach((h, i) => {
     return `<a href="/phasmophobia/hayalet/${o.id}.html"><span><b>${esc(o.ad)}</b><br><small>Ortak: ${ortak.map((k) => K[k].kisa).join(", ")} · Fark: ${h.ad} → ${benimFark.map((k) => K[k].kisa).join(", ")}, ${o.ad} → ${fark.map((k) => K[k].kisa).join(", ")}</small></span><span aria-hidden="true">→</span></a>`;
   }).join("");
   const sss = [
-    [`${h.ad} hangi kanıtları verir?`, `${h.ad}; ${h.kanit.map((k) => K[k].ad).join(", ")} kanıtlarını verir.${h.zorunlu ? ` Kâbus ve Delilik'te ${K[h.zorunlu].ad} kanıtı her zaman kalır.` : ""}${h.ekstra ? ` Ayrıca her zaman ${K[h.ekstra].ad} bırakır.` : ""}`],
-    [`${h.ad} ne zaman avlanır?`, `${h.avNot}. Normal hayaletler takımın ortalama akıl sağlığı %50 ya da altındayken avlanır.`],
-    [`${h.ad} ne kadar hızlı?`, `Av hızı ${PH.msYazi(h)} (${PH.msTur[h.ms.tur].toLowerCase()}); ${PH.msLos(h)}. ${h.hizNot}. Karşılaştırma: çoğu hayalet 1,7 m/s yürür, oyuncu 1,6 m/s yürür ve 3 m/s koşar.`],
-    [`${h.ad} nasıl anlaşılır?`, h.testler.join(" ")],
+    [`${h.ad} hangi kanıtları verir?`, [`${h.ad}; ${h.kanit.map((k) => K[k].ad).join(", ")} kanıtlarını verir.`, h.zorunlu && `Kâbus ve Delilik'te ${K[h.zorunlu].ad} kanıtı her zaman kalır.`, h.ekstra && `Ayrıca her zaman ${K[h.ekstra].ad} bırakır.`]],
+    [`${h.ad} ne zaman avlanır?`, [`Av eşiği: ${h.avNot}.`, "Normal hayaletler takımın ortalama akıl sağlığı %50 ya da altındayken avlanır."]],
+    [`${h.ad} ne kadar hızlı?`, [`Av hızı ${PH.msYazi(h)} (${PH.msTur[h.ms.tur].toLowerCase()}); ${PH.msLos(h)}.`, `Not: ${h.hizNot}.`, "Karşılaştırma: çoğu hayalet 1,7 m/s yürür, oyuncu 1,6 m/s yürür ve 3 m/s koşar."]],
+    [`${h.ad} nasıl anlaşılır?`, h.testler],
   ];
   const icerik = `
 <div class="hd-ust">
@@ -251,14 +250,14 @@ PH.hayaletler.forEach((h, i) => {
   </aside>
 </div>
 <h2 class="ph-h2">Sık sorulanlar</h2>
-${sss.map(([s, c]) => `<details class="ak"><summary>${esc(s)}</summary><div>${esc(c)}</div></details>`).join("")}
+${sss.map(([s, c]) => `<details class="ak"><summary>${esc(s)}</summary><div>${c.filter(Boolean).map((p) => `<span>${esc(p)}</span>`).join(" ")}</div></details>`).join("")}
 <nav class="sayfa-gecis" aria-label="Diğer hayaletler"><a class="dugme" href="/phasmophobia/hayalet/${onceki.id}.html">← ${esc(onceki.ad)}</a><a class="dugme" href="/phasmophobia/hayaletler.html">Tüm hayaletler</a><a class="dugme" href="/phasmophobia/hayalet/${sonraki.id}.html">${esc(sonraki.ad)} →</a></nav>`;
   yaz(`hayalet/${h.id}`, sayfa({
     ad: `hayalet/${h.id}`, baslik: `${h.ad} (Phasmophobia): kanıtlar, testler, av hızı`,
-    aciklama: `Phasmophobia ${h.ad} rehberi: ${h.kanit.map((k) => K[k].kisa).join(", ")}. ${h.ozet} Av eşiği ${h.avNot.toLowerCase()}, hız ve ${h.ad} nasıl anlaşılır.`.slice(0, 300),
+    aciklama: `Phasmophobia ${h.ad} rehberi: ${h.kanit.map((k) => K[k].kisa).join(", ")}. ${h.ozet} Av eşiği: ${h.avNot}. Hız ve ${h.ad} nasıl anlaşılır.`,
     icerik,
     kirinti: [...KOKK, ["Hayaletler", `${SITE}/phasmophobia/hayaletler`], [h.ad, `${SITE}/phasmophobia/hayalet/${h.id}`]],
-    ld: [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: sss.map(([s, c]) => ({ "@type": "Question", name: s, acceptedAnswer: { "@type": "Answer", text: c } })) }],
+    ld: [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: sss.map(([s, c]) => ({ "@type": "Question", name: s, acceptedAnswer: { "@type": "Answer", text: c.filter(Boolean).join(" ") } })) }],
   }));
 });
 
@@ -630,4 +629,4 @@ ${[["foto", "Fotoğraf makinesi"], ["video", "Video kamera"], ["ses", "Ses kayde
 // Site haritası parçası
 const urls = [...SEKMELER.map(([s]) => temizUrl(s)), ...PH.hayaletler.map((h) => `${SITE}/phasmophobia/hayalet/${h.id}`)];
 fs.writeFileSync(path.join(KOK, "_sitemap-parca.txt"), urls.join("\n") + "\n");
-console.log("ok", 12 + PH.hayaletler.length, "sayfa");
+await import("./_diller.mjs").then((m) => m.hepsiniYaz({ KOK, SITE, SURUM, SAYFALAR, PH, ctx }));

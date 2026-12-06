@@ -423,3 +423,13 @@ a.kart-link p { margin: 6px 0 0; color: #c3ccdb; font-size: 14px; }
 .cho-alt { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--cizgi); }
 @media (max-width: 640px) { .cho-harita img { width: 112px; height: 63px; } .cho-baslik h3 { font-size: 24px; } }
 .izgara:has(> .lk) { grid-auto-flow: dense; }
+/* Dil seçici */
+.ph-dil { position: relative; }
+.ph-dil summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 1px solid var(--cizgi2); border-radius: 8px; background: var(--kart); color: var(--soluk); font-size: 13px; font-weight: 600; }
+.ph-dil summary::-webkit-details-marker { display: none; }
+.ph-dil summary:hover, .ph-dil[open] summary { color: var(--yazi); }
+.ph-dil summary svg { width: 15px; height: 15px; }
+.ph-dil-liste { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 190px; background: var(--kart); border: 1px solid var(--cizgi2); border-radius: 10px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.5); display: grid; }
+.ph-dil-liste a { padding: 7px 10px; border-radius: 6px; color: var(--yazi); text-decoration: none; font-size: 14px; }
+.ph-dil-liste a:hover { background: var(--kart2); }
+.ph-dil-liste a[aria-current] { color: var(--yesil); }

@@ -9,7 +9,7 @@
     const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = m;
     document.body.appendChild(t); setTimeout(() => t.remove(), 2200);
   };
-  const kucult = (s) => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
+  const kucult = (s) => s.toLocaleLowerCase(document.documentElement.lang || "tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
   PH.kucult = kucult;
 
   /* ---------- Arama ---------- */
