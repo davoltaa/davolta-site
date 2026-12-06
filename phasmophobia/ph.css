@@ -52,6 +52,7 @@ button, input, select { font: inherit; color: inherit; }
 .ph-h2 { font: 700 24px/1.2 'Pixelify Sans', var(--govde); margin: 34px 0 12px; display: flex; align-items: center; gap: 10px; }
 .ph-h2 .pi { color: var(--yesil); }
 .ph-h3 { font: 700 18px/1.3 var(--govde); margin: 18px 0 8px; }
+.ph-h4 { font: 700 16px/1.3 var(--govde); margin: 16px 0 6px; color: var(--soluk, inherit); letter-spacing: .02em; }
 .ph-kirinti { font-size: 13px; color: var(--soluk2); margin: 0 0 10px; }
 .ph-kirinti a { color: var(--soluk); text-decoration: none; }
 .ph-kirinti a:hover { color: var(--yazi); }

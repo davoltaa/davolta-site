@@ -313,22 +313,42 @@
     ["Tag! You're it!", "Brownstone", "%0 başlangıç, ilaç yok, sen %50 hızlı, hayalet avın 1. saniyesinde öldürebilir."],
   ];
 
-  // Opsiyonel görevler: [seviye, ödül, görev]
+  // Opsiyonel görevler: [ödül $, görev, gereken ekipman]  (kaynak: Phasmophobia wiki "Objectives")
   PH.gorevler = [
-    [0, 25, "Herhangi bir değer gösteren EMF okuyucunun fotoğrafını çek."], [0, 25, "Bir takım arkadaşı avdan kaçsın (kimse ölmeden)."],
-    [0, 25, "Takımın ortalama aklı %25 ya da altına insin."], [0, 25, "Takım bir hayalet olayına tanık olsun."],
-    [2, 25, "Ses kaydediciyle 2. farklı paranormal sesi kaydet."], [3, 25, "Hayaletin fotoğrafını çek."],
-    [3, 25, "Hayaletin yeni bir videosunu çek."], [3, 25, "Fotoğraf makinesiyle 3. farklı fotoğrafı çek."],
-    [3, 25, "Video kamerayla 3. farklı videoyu çek."], [5, 25, "Hayalet koyduğun bir hareket sensörünü tetiklesin."],
-    [7, 25, "Parabolik mikrofonla paranormal ses duy."], [8, 25, "Haç avı engelleyip yansın."],
-    [12, 30, "Hayalet yanan bir kamp ışığını söndürsün."], [14, 30, "Tütsüyü hayalete ulaşacak kadar yakında yak."],
-    [14, 30, "Avda tütsü hayalete ulaşsın."],
+    [25, "Herhangi bir değer (EMF 2+) gösteren EMF okuyucunun fotoğrafını çek.", "EMF + Fotoğraf makinesi"],
+    [25, "Hayaletin fotoğrafını çek (olayda, avda ya da D.O.T.S. silueti).", "Fotoğraf makinesi"],
+    [25, "Hayaletin videosunu çek (olayda, avda ya da D.O.T.S. silueti).", "Video kamera"],
+    [25, "Fotoğraf makinesiyle 3 benzersiz fotoğraf çek.", "Fotoğraf makinesi"],
+    [25, "Video kamerayla 3 benzersiz video çek.", "Video kamera"],
+    [25, "Ses kaydediciyle 2 benzersiz paranormal ses kaydet.", "Ses kaydedici"],
+    [25, "Hayalet koyduğun bir hareket sensörünü tetiklesin.", "Hareket sensörü"],
+    [25, "Haç bir avı engellesin.", "Haç"],
+    [25, "Takımdan biri bir hayalet olayına tanık olsun.", "Yok"],
+    [25, "Takım avdan kaçsın: biri hayaletin görüşüne girsin, kimse ölmesin.", "Yok"],
+    [25, "Takımın ortalama aklı %25 ya da altına insin.", "Yok"],
+    [25, "Parabolik mikrofonla paranormal ses duy.", "Parabolik mikrofon"],
+    [30, "Hayaletin yakınında tütsü yak.", "Tütsü + çakmak"],
+    [30, "Hayalet birini kovalarken onu tütsüyle kör et.", "Tütsü + çakmak"],
+    [30, "Hayalet yanan bir mumu (Firelight) söndürsün.", "Firelight + çakmak"],
   ];
-  PH.fotoOdul = [
-    ["Av sırasında hayalet · Şekil değiştirme", 20, 5], ["Hayalet · Sis hâli · Gölge hayalet · Yarı saydam hayalet", 15, 3],
-    ["Yanmış haç · D.O.T.S. hayaleti · EMF 5 · Dondurucu soğuk · Hayalet yazısı · Obake izi", 10, 2],
-    ["Parmak/ayak izi · Etkileşim · Fırlatılan eşya · Kemik · Ceset · Lanetli eşya", 5, 1],
-  ];
+  // Kayıt ödülleri: [ne, ilk ($), tekrar ($ ya da null)]  (kaynak: Phasmophobia wiki "Media" + tybayn phasmo-cheat-sheet)
+  PH.medya = {
+    foto: [
+      ["Hayalet · Gölge hayalet · Yarı saydam hayalet", 15, 3], ["Sis hâli (mist)", 15, null],
+      ["D.O.T.S. hayaleti · Yanmış haç · Hayalet yazısı · Obake parmak izi", 10, 2], ["EMF 5 · Dondurucu soğuk", 10, null],
+      ["Ceset · Kirli su · Parmak izi · Ayak izi · Havada süzülen eşya", 5, 1], ["Kemik · EMF okuması (2–4) · Her lanetli eşya", 5, null],
+    ],
+    video: [
+      ["Avdaki hayalet · Obake şekil değiştirmesi", 20, 5], ["Hayalet · Gölge hayalet · Yarı saydam hayalet", 15, 3], ["Sis hâli (mist)", 15, null],
+      ["D.O.T.S. hayaleti · Yanmış haç · Bozulan tuz · Hayalet yazısı · Işık titremesi · Patlayan ışık", 10, 2], ["Hayalet küreleri", 10, null],
+      ["Kapı hareketi · Etkileşim · Fırlatılan eşya · Işık açma/kapama · Sigorta · Hareket sensörü · Söndürülen ateş · Ateşle etkileşim · Bozuk müzik (radyo) · Sallanan sandalye · Ceset · Duvar/şapel haçı", 5, 1], ["Ouija tahtası", 5, null],
+    ],
+    ses: [
+      ["Avdaki hayalet", 20, 5], ["Hayalet olayı · Sis hâli", 15, 3],
+      ["Banshee çığlığı · Deogen nefesi · Spirit Box cevabı · Yanmış haç · EMF 5 · Hayalet yazısı", 10, 2],
+      ["İnleme · Gülme · Konuşma · Fısıltı · Ele geçirilmiş oyuncak · Bozuk müzik · Söndürülen ateş · Müzik Kutusu · Ouija", 5, 1],
+    ],
+  };
 
   // Hayalet olayları
   PH.olaylar = [

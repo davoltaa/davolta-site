@@ -27,7 +27,7 @@
       zayif: "Tütsü yakıldıktan sonra 180 saniye avlanamaz (normalde 90 sn).",
       ozellikler: [
         "Tütsü av dışında 180 sn korur; bu süre içinde ikinci tütsü bir şey değiştirmez.",
-        "Av sırasında tütsü onu 5 sn durdurur ve 180 sn'lik korumayı başlatır.",
+        "Av sırasında tütsü onu 5 sn kör eder ve 180 sn'lik korumayı başlatır.",
         "Lanetli eşyanın başlattığı av tütsüyü dinlemez.",
       ],
       testler: [

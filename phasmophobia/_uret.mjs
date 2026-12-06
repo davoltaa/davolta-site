@@ -12,7 +12,7 @@ for (const f of ["veri-hayalet.js", "veri-diger.js", "ikon.js"]) vm.runInContext
 const PH = ctx.PH;
 const SITE = "https://davoltamedia.com";
 const GUNCEL = "6 Aralık 2026";
-const SURUM = "ph4";
+const SURUM = "ph5";
 const GORSEL_NOT = '<p class="not gorsel-not">Görseller oyundan alınmış ekran görüntüleridir (© Kinetic Games). Kaynak: Phasmophobia Fandom ve Fextralife wikileri.</p>';
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const K = Object.fromEntries(PH.kanitlar.map((k) => [k.id, k]));
@@ -280,7 +280,7 @@ ${sss.map(([s, c]) => `<details class="ak"><summary>${esc(s)}</summary><div>${es
 ${matris}
 <h2 class="ph-h2" id="hiz-tablosu">Hız ve av eşiği tablosu</h2>
 <div class="tablo-kap"><table class="tb"><thead><tr><th>Hayalet</th><th>Av eşiği</th><th>Av hızı</th><th>Görünce hızlanır</th><th>Tütsü koruması</th></tr></thead><tbody>${hizSira.map((h) => `<tr><td><a href="/phasmophobia/hayalet/${h.id}.html">${esc(h.ad)}</a></td><td>${esc(h.avNot)}</td><td>${esc(h.hizNot)}</td><td>${h.gorus ? "Evet" : "Hayır"}</td><td class="sayi">${h.tutsu} sn</td></tr>`).join("")}</tbody></table></div>
-<p class="not">Normal hayalet 1,7 m/s yürür, seni görünce ~2,8 m/s'ye kadar hızlanır. Oyuncu yürüme 1,6, koşma 3 m/s civarındadır.</p>`;
+<p class="not">Çoğu hayalet 1,7 m/s yürür, seni görmeye devam ederse ~2,8 m/s'ye kadar hızlanır; hızı farklı olanlar tabloda. Oyuncu yürüme 1,6, koşma 3 m/s civarındadır.</p>`;
   yaz("hayaletler", sayfa({ ad: "hayaletler", baslik: "Phasmophobia hayaletleri: 30 hayaletin kanıtları ve hızları", aciklama: "Phasmophobia'daki 30 hayaletin hepsi: kanıt tablosu, av eşikleri, hız tablosu, güçlü ve zayıf yanları. Türkçe.", icerik, js: ["sayfalar.js"], kirinti: [...KOKK, ["Hayaletler", `${SITE}/phasmophobia/hayaletler`]] }));
 }
 
@@ -403,17 +403,17 @@ ${GORSEL_NOT}`;
   const baslangic = PH.ekipman.filter((e) => e.baslangic);
   const acilis = PH.ekipman.filter((e) => !e.baslangic && e.sv && e.sv[0] && e.sv[0][0] > 0).sort((a, b) => a.sv[0][0] - b.sv[0][0]);
   const haritaSira = [...PH.haritalar].sort((a, b) => a.seviye - b.seviye);
-  const SOZLUK = [["Hunt", "Av", "Hayaletin oyuncuları öldürmeye çalıştığı süre. Kapılar kilitlenir, ışıklar titrer."], ["Sanity", "Akıl sağlığı", "Karanlıkta ve hayalet olaylarında düşer. Düştükçe av ihtimali artar."], ["Evidence", "Kanıt", "Hayaletin türünü gösteren 7 işaretten biri. Her hayaletin 3 kanıtı var."], ["Smudge / Incense", "Tütsü", "Yakınca avı geciktirir ya da avdaki hayaleti kör eder."], ["Crucifix", "Haç", "Menzilinde başlamak isteyen avı engeller."], ["Ghost Orb", "Hayalet küresi", "Sadece video kamerada görünen küçük ışık."], ["Freezing Temperatures", "Dondurucu soğuk", "Termometrede 0°C altı; nefesin buharlaşır."], ["Ultraviolet", "UV (parmak izi)", "UV ışıkta görünen el ya da ayak izi."], ["Ghost Writing", "Hayalet yazısı", "Deftere çizilen yazı ya da şekil."], ["D.O.T.S.", "D.O.T.S. projektör", "Yeşil nokta ızgarasında görünen hayalet silueti."], ["Spirit Box", "Ruh kutusu", "Karanlıkta soru sorunca hayaletin sesle cevabı."], ["Favorite Room", "Favori oda / hayalet odası", "Hayaletin en çok vakit geçirdiği oda."], ["Ghost Event", "Hayalet olayı", "Hayaletin görünmesi, ses çıkarması ya da ışığı patlatması."], ["Interaction", "Etkileşim", "Kapı açma, eşya fırlatma, ışık açıp kapama gibi hareketler."], ["Breaker / Fuse Box", "Sigorta", "Binanın elektriği. Çok ışık açılınca atar."], ["Truck / Van", "Karavan", "Başladığın araç. İçeride akıl düşmez."], ["Grace Period", "Hazırlık süresi", "Kontrat başında hayaletin avlanamadığı süre."], ["Line of Sight (LoS)", "Görüş hattı", "Hayalet seni görüyorsa çoğu hayalet hızlanır."], ["Cursed Possession", "Lanetli eşya", "Ouija, Tarot gibi hızlı ama tehlikeli eşyalar."], ["Bone", "Kemik", "Haritada saklı; bulup fotoğraflarsan para verir."], ["Loadout", "Hazır set", "Karavana otomatik konan ekipman listesi."], ["Tier", "Seviye (ekipman)", "Ekipmanın 1, 2 ve 3. seviyesi; oyuncu seviyenle açılır."], ["Prestige", "Prestij", "Seviye 100'den sonra sıfırlanıp rozet almak."]];
-  const HATA = ["Hayalet odasında Spirit Box'ı ışıklar açıkken denemek. Işığı kapat.", "Hayaleti bulmadan ekipmanı her yere dağıtmak. Önce odayı bul, sonra kur.", "Avda konuşmak ya da elinde açık elektronikle saklanmak. Hayalet seni duyar.", "Dolaba girip kapıyı kapatmamak.", "Haçı odanın kenarına koymak. Hayaletin durduğu yere, odanın ortasına koy.", "Tek bir kanıtla tahmin etmek. Test yapmadan Jinn ile Shade'i ayıramazsın.", "Akıl %50'nin altındayken hayalet odasında oyalanmak.", "Sigortayı çok ışık açarak attırıp karanlıkta kalmak.", "Tütsüyü avdan önce boşa yakmak. Av gelince elinde olsun.", "Kemik ve fotoğrafları unutmak. Paranın büyük kısmı oradan gelir."];
-  const KONTROL = ["Panoda hayaletin adını ve cevap tipini oku", "Opsiyonel 3 görevi not et", "Termometre ve EMF ile hayalet odasını bul", "Video kamera, D.O.T.S. ve defteri odaya kur", "Kapı kolu ve anahtarlara UV tut", "Işığı kapatıp Spirit Box dene", "Haçı odanın ortasına koy", "Bulduğun kanıtları Hayalet Bulucu'ya gir", "Kemiği bul ve fotoğrafla", "Hayaleti panoya yaz, karavana dön"];
+  const SOZLUK = [["Hunt", "Av", "Hayaletin oyuncuları öldürmeye çalıştığı süre. Kapılar kilitlenir, ışıklar titrer."], ["Sanity", "Akıl sağlığı", "Karanlıkta ve hayalet olaylarında düşer. Düştükçe av ihtimali artar."], ["Evidence", "Kanıt", "Hayaletin türünü gösteren 7 işaretten biri. Her hayaletin 3 kanıtı var."], ["Smudge / Incense", "Tütsü", "Yakınca avı geciktirir ya da avdaki hayaleti kör eder."], ["Crucifix", "Haç", "Menzilinde başlamak isteyen avı engeller."], ["Ghost Orb", "Hayalet küresi", "Sadece video kamerada görünen küçük ışık."], ["Freezing Temperatures", "Dondurucu soğuk", "Termometrede 0°C altı; nefesin buharlaşır."], ["Ultraviolet", "UV (parmak izi)", "UV ışıkta görünen el ya da ayak izi."], ["Ghost Writing", "Hayalet yazısı", "Deftere çizilen yazı ya da şekil."], ["D.O.T.S.", "D.O.T.S. projektör", "Yeşil nokta ızgarasında görünen hayalet silueti."], ["Spirit Box", "Ruh kutusu", "Karanlıkta soru sorunca hayaletin sesle cevabı."], ["Favorite Room", "Favori oda / hayalet odası", "Hayaletin en çok vakit geçirdiği oda."], ["Ghost Event", "Hayalet olayı", "Hayaletin görünmesi, ses çıkarması ya da ışığı patlatması."], ["Interaction", "Etkileşim", "Kapı açma, eşya fırlatma, ışık açıp kapama gibi hareketler."], ["Breaker / Fuse Box", "Sigorta", "Binanın elektriği. Çok ışık açılınca atar."], ["Truck / Van", "Karavan", "Başladığın araç. İçeride akıl düşmez."], ["Grace Period", "Hazırlık süresi", "Kontrat başında hayaletin avlanamadığı süre."], ["Line of Sight (LoS)", "Görüş hattı", "Hayalet seni görüyorsa çoğu hayalet hızlanır."], ["Cursed Possession", "Lanetli eşya", "Ouija, Tarot gibi hızlı ama tehlikeli eşyalar."], ["Bone", "Kemik", "Haritada saklı; bulup yerden alırsan para verir. Fotoğrafı ayrıca 5$."], ["Loadout", "Hazır set", "Karavana otomatik konan ekipman listesi."], ["Tier", "Seviye (ekipman)", "Ekipmanın 1, 2 ve 3. seviyesi; oyuncu seviyenle açılır."], ["Prestige", "Prestij", "Seviye 100'den sonra sıfırlanıp rozet almak."]];
+  const HATA = ["Hayalet odasında Spirit Box'ı ışıklar açıkken denemek. Işığı kapat.", "Hayaleti bulmadan ekipmanı her yere dağıtmak. Önce odayı bul, sonra kur.", "Avda konuşmak ya da elinde açık elektronikle saklanmak. Hayalet seni duyar.", "Dolaba girip kapıyı kapatmamak.", "Haçı odanın kenarına koymak. Hayaletin durduğu yere, odanın ortasına koy.", "Tek bir kanıtla tahmin etmek. Test yapmadan Jinn ile Shade'i ayıramazsın.", "Akıl %50'nin altındayken hayalet odasında oyalanmak.", "Sigortayı çok ışık açarak attırıp karanlıkta kalmak.", "Bütün tütsüleri avdan önce harcamak. Avda en az bir tane elinde olsun.", "Kemiği, fotoğrafları ve videoları unutmak. Paranın önemli bir kısmı oradan gelir."];
+  const KONTROL = ["Panoda hayaletin adını ve cevap tipini oku", "Opsiyonel 3 görevi not et", "Termometre ve EMF ile hayalet odasını bul", "Video kamera, D.O.T.S. ve defteri odaya kur", "Kapı kolu ve anahtarlara UV tut", "Işığı kapatıp Spirit Box dene", "Haçı odanın ortasına koy", "Bulduğun kanıtları günlüğe gir", "Kemiği bul ve yerden al", "Günlükte hayaletin türünü seç, karavana dön"];
   const icerik = `<h1 class="ph-h1">Phasmophobia'ya <em>yeni başlayanlar</em></h1>
 <p class="ph-giris">İlk kontratına mı giriyorsun? Burada oyunun mantığı, ilk kontrat adım adım, hangi ekipmanı ne zaman alacağın, sık yapılan hatalar ve oyun terimlerinin Türkçesi var.</p>
 <nav class="secim" aria-label="Bu sayfada" style="margin-bottom:10px"><a class="dugme kucuk" href="#amac">Oyunun amacı</a><a class="dugme kucuk" href="#adim">İlk kontrat</a><a class="dugme kucuk" href="#kontrol">Kontrol listesi</a><a class="dugme kucuk" href="#ekipman">İlk ekipman</a><a class="dugme kucuk" href="#av">Av gelince</a><a class="dugme kucuk" href="#hata">Sık hatalar</a><a class="dugme kucuk" href="#harita">Harita sırası</a><a class="dugme kucuk" href="#sozluk">Sözlük</a></nav>
 
 <h2 class="ph-h2" id="amac">Oyunun amacı</h2>
 <div class="izgara">
-  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">1. Hayaletin türünü bul</h3><p>Evde 30 türden biri var. Her türün 3 kanıtı var. Ekipmanla kanıtları bul, türü karavandaki panoya yaz. Doğru bilirsen büyük ödül.</p></div>
-  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">2. Görevleri yap</h3><p>Panoda 3 opsiyonel görev yazar (hayalet olayını gör, tütsüle, akıl ilacı içme gibi). Her biri ek para verir.</p></div>
+  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">1. Hayaletin türünü bul</h3><p>Evde 30 türden biri var. Her türün 3 kanıtı var. Ekipmanla kanıtları bul, türü günlüğündeki listeden işaretle.</p></div>
+  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">2. Görevleri yap</h3><p>Panoda 3 opsiyonel görev yazar (hayalet olayını gör, hayaletin yakınında tütsü yak, hayaletin fotoğrafını çek gibi). Her biri 25 ya da 30$ verir.</p></div>
   <div class="kutu"><h3 class="ph-h3" style="margin-top:0">3. Sağ çık</h3><p>Akıl sağlığın düştükçe hayalet avlanır. Avda saklan ya da kaç. Ölürsen getirdiğin ekipmanı kaybedersin.</p></div>
 </div>
 
@@ -424,8 +424,8 @@ ${GORSEL_NOT}`;
   <li><b>Odaya kur:</b> Video kamera (küre için), D.O.T.S. projektör, yazı defteri ve EMF'i odaya bırak. Kapı kollarına ve ışık anahtarlarına UV tut.</li>
   <li><b>Spirit Box:</b> Işıkları kapat, odada tek başına soru sor.</li>
   <li><b>Güvenlik:</b> Haçı odanın ortasına koy, tütsü ve ilacı yanında taşı. Akıl %50'nin altına inince avlara hazır ol.</li>
-  <li><b>İşaretle:</b> Bulduğun kanıtları <a href="/phasmophobia/">hayalet bulucuya</a> gir. Kalan hayaletleri testlerle ayırt et.</li>
-  <li><b>Fotoğraf ve kemik:</b> Kemiği bul, kanıt fotoğrafları çek, görevleri bitir. Karavana dön, hayaleti panoya yaz ve çık.</li>
+  <li><b>İşaretle:</b> Bulduğun kanıtları günlüğe gir. Hangi hayaletlerin kaldığını görmek için <a href="/phasmophobia/">Hayalet Bulucu</a>yu da kullanabilirsin. Kalanları testlerle ayırt et.</li>
+  <li><b>Fotoğraf ve kemik:</b> Kemiği bulup yerden al, kanıtların fotoğrafını çek, görevleri bitir. Günlükte hayaletin türünü seç, karavana dön ve çık.</li>
 </ol>
 
 <h2 class="ph-h2" id="kontrol">Kontrat kontrol listesi</h2>
@@ -443,8 +443,16 @@ ${GORSEL_NOT}`;
 <div class="izgara">
   <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Avın işaretleri</h3><ul class="liste"><li>Ön kapı kilitlenir.</li><li>El feneri ve ışıklar titrer.</li><li>Hayaletin ayak sesleri ve sesi duyulur.</li><li>Elektronikler cızırdar.</li></ul></div>
   <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Hemen yap</h3><ol class="liste"><li>Elindeki elektroniği bırak ya da kapat.</li><li>En yakın dolaba ya da saklanma yerine gir, kapıyı kapat.</li><li>Konuşma (mikrofon açıksa duyar).</li><li>Saklanacak yer yoksa uzun bir döngüde koş, tütsü yak.</li></ol></div>
-  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Avdan sonra</h3><p>Av bittikten sonra 25 saniye yeni av gelmez (Demon'da 20 sn). Bu sürede ilaç iç, ekipmanını topla. Avın uzunluğunu <a href="/phasmophobia/araclar.html#zamanlayici">av zamanlayıcısıyla</a> takip edebilirsin.</p></div>
+  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Avdan sonra</h3><p>Tütsü yakmadıysan av bittikten sonra 25 sn yeni av gelmez (Demon 20 sn). Tütsü yaktıysan bu süre 90 sn olur (Spirit 3 dk, Demon 60 sn). Bu sürede ilaç iç, ekipmanını topla. Avın uzunluğunu <a href="/phasmophobia/araclar.html#zamanlayici">av zamanlayıcısıyla</a> takip edebilirsin.</p></div>
 </div>
+<h3 class="ph-h3">Avlar arası bekleme</h3>
+<div class="tablo-kap"><table class="tb"><thead><tr><th>Durum</th><th>Yeni av ne zaman gelebilir?</th></tr></thead><tbody>
+<tr><td><b>Tütsü yakılmadıysa</b></td><td>Av bittikten sonra <b>25 sn</b> yeni av gelmez. Demon'da <b>20 sn</b>.</td></tr>
+<tr><td><b>Tütsü yakıldıysa</b> (avdan önce ya da avda, hayaletin yakınında)</td><td>Tütsüyü yaktığın andan itibaren <b>90 sn</b> av gelmez. Spirit'te <b>180 sn (3 dk)</b>, Demon'da <b>60 sn</b>.</td></tr>
+<tr><td><b>Haç avı engellediyse</b></td><td>Hayalet <b>25 sn</b> sonra yeniden dener (Demon 20 sn).</td></tr>
+<tr><td><b>Lanetli eşya avı</b></td><td>Bu sürelere uymaz. Vudu, Ouija, Tarot gibi eşyalar avı hemen başlatabilir.</td></tr>
+</tbody></table></div>
+<p class="not">Önceki tütsünün koruması bitmeden yakılan ikinci tütsü süreyi uzatmaz ya da sıfırlamaz. Avdaki körlük ise yeniden başlar: arka arkaya tütsüyle hayaleti 20 sn'ye kadar kör tutabilirsin.</p>
 
 <h2 class="ph-h2" id="hata">En sık yapılan 10 hata</h2>
 <ol class="liste hata-liste">${HATA.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>
@@ -486,9 +494,17 @@ ${GORSEL_NOT}`;
 <h2 class="ph-h2" id="av">Avlar</h2>
 <div class="izgara">
   <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Av nasıl başlar?</h3><p>Takımın ortalama aklı hayaletin eşiğinin altındaysa (çoğunda %50), hayalet her 2–6 saniyede bir zar atar. %25'in altında av ihtimali artar. Hazırlık süresinde av olmaz.</p></div>
-  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Av sırasında</h3><p>Kapılar kilitlenir, 10 m içindeki elektronikler titrer. Hayalet 1,7 m/s yürür, seni görünce ~2,8 m/s'ye kadar hızlanır. Avın yaklaşık %31'inde görünür. Konuşmayı 9 m'den, elindeki elektroniği 7,5 m'den duyar.</p></div>
-  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Hayatta kalmak</h3><p>Dolaba gir, kapıyı kapat, elektroniği bırak, konuşma. Uzun koridorlarda döngü yap. Tütsü yakarsan hayalet 5 sn kör olur. Avdan sonra 25 sn yeni av gelmez (Demon 20 sn).</p></div>
+  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Av sırasında</h3><ul class="liste"><li><b>Kapılar:</b> Çıkış kapıları kilitlenir.</li><li><b>Titreme:</b> Hayaletin 10 m yakınındaki açık elektronikler ve ışıklar titrer (Raiju\'da 15 m).</li><li><b>Hız:</b> Çoğu hayalet 1,7 m/s yürür. Seni görmeye devam ederse 13 sn içinde ~2,8 m/s\'ye kadar hızlanır. Bazı hayaletlerin hızı farklıdır: Revenant, Jinn, Raiju, Hantu, Thaye, Moroi, Deogen ve diğerleri için <a href="/phasmophobia/hayaletler.html#hiz-tablosu">hız tablosuna</a> bak.</li><li><b>Görünme:</b> Avda hayalet sürekli yanıp söner. Normal bir hayalet zamanın yaklaşık üçte birinde (%31–33) görünür. Phantom çok az görünür (%12–14), Oni ve Deogen çok daha fazla görünür (%53–63).</li><li><b>Duyma:</b> Aynı kattaysa konuşmanı 9 m\'den, elindeki açık elektroniği 7,5 m\'den duyar. Yokai sadece 2,5 m\'den duyar. Raiju açık elektroniğin yakınındayken (küçük haritada 6, ortada 8, büyükte 10 m) 2,5 m/s koşar.</li></ul></div>
+  <div class="kutu"><h3 class="ph-h3" style="margin-top:0">Hayatta kalmak</h3><p>Dolaba gir, kapıyı kapat, elektroniği bırak, konuşma. Uzun koridorlarda döngü yap. Avda hayaletin yakınında tütsü yakarsan hayalet 5 sn kör olur: seni göremez, öldüremez ve rastgele dolaşır. Moroi 7 sn, Gallu öfkeliyken 4 sn, zayıfken 6 sn kör olur.</p></div>
 </div>
+<h3 class="ph-h3">Avlar arası bekleme</h3>
+<div class="tablo-kap"><table class="tb"><thead><tr><th>Durum</th><th>Yeni av ne zaman gelebilir?</th></tr></thead><tbody>
+<tr><td><b>Tütsü yakılmadıysa</b></td><td>Av bittikten sonra <b>25 sn</b> yeni av gelmez. Demon'da <b>20 sn</b>.</td></tr>
+<tr><td><b>Tütsü yakıldıysa</b> (avdan önce ya da avda, hayaletin yakınında)</td><td>Tütsüyü yaktığın andan itibaren <b>90 sn</b> av gelmez. Spirit'te <b>180 sn (3 dk)</b>, Demon'da <b>60 sn</b>.</td></tr>
+<tr><td><b>Haç avı engellediyse</b></td><td>Hayalet <b>25 sn</b> sonra yeniden dener (Demon 20 sn).</td></tr>
+<tr><td><b>Lanetli eşya avı</b></td><td>Bu sürelere uymaz. Vudu, Ouija, Tarot gibi eşyalar avı hemen başlatabilir.</td></tr>
+</tbody></table></div>
+<p class="not">Önceki tütsünün koruması bitmeden yakılan ikinci tütsü süreyi uzatmaz ya da sıfırlamaz. Avdaki körlük ise yeniden başlar: arka arkaya tütsüyle hayaleti 20 sn'ye kadar kör tutabilirsin.</p>
 <h3 class="ph-h3">Av süresi (saniye)</h3>
 <div class="tablo-kap"><table class="tb"><thead><tr><th>Harita</th><th>Kısa (Amatör)</th><th>Orta (Orta)</th><th>Uzun (Profesyonel+)</th><th>Ölüm başına ek (Kâbus+)</th></tr></thead><tbody>${["kucuk", "orta", "buyuk"].map((b) => `<tr><td><b>${B[b].ad}</b></td>${B[b].av.map((v) => `<td class="sayi">${v}</td>`).join("")}<td class="sayi">+${B[b].olum}</td></tr>`).join("")}</tbody></table></div>
 <h3 class="ph-h3">Av başı hazırlık (grace) süresi</h3>
@@ -514,23 +530,23 @@ ${GORSEL_NOT}`;
 <ul class="liste"><li>Elektrik açıkken hayalet kutuyu kapatabilir; kapalıyken 1/5 ihtimalle açar. Kutuda 5 sn EMF bırakır.</li><li>Çok fazla ışık açarsan sigorta atar: küçük haritada 10, ortada 9, büyükte 8 ışık.</li><li>Jinn kapatmaz; Hantu sadece kapatır ve daha sık kullanır.</li><li>Elektrik kesikken hiçbir oda ışıklı sayılmaz (akıl düşer), Jinn gücünü kullanamaz.</li></ul>
 
 <h2 class="ph-h2" id="gorev">Görevler ve ödüller</h2>
-<p>Hayaleti doğru bilmek: küçük 100$, orta 150$, büyük 200$. Kemik: 25 / 35 / 50$. 3 opsiyonel görev rastgele gelir; birini kim yaparsa takım için sayılır.</p>
-<div class="tablo-kap"><table class="tb"><thead><tr><th>Seviye</th><th>Ödül</th><th>Opsiyonel görev</th></tr></thead><tbody>${PH.gorevler.map(([l, o, g]) => `<tr><td class="sayi">${l}</td><td class="sayi">${o}$</td><td>${esc(g)}</td></tr>`).join("")}</tbody></table></div>
-<h3 class="ph-h3">Fotoğraf ödülleri</h3>
-<p>Günlükte 5 fotoğraf, 5 video, 3 ses yeri var. Her türün ilki tam para, tekrarları az verir. Kanıt fotoğrafı 3,5 m içinden çekilmeli.</p>
-<div class="tablo-kap"><table class="tb"><thead><tr><th>Ne çektin</th><th>İlk</th><th>Tekrar</th></tr></thead><tbody>${PH.fotoOdul.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td class="sayi">${b}$</td><td class="sayi">${c}$</td></tr>`).join("")}</tbody></table></div>
-<p class="not">Kusursuz soruşturma (doğru hayalet, 3 görev, kemik, 13 benzersiz kayıt): +50$. Seviye 2 kamera kayıt başına +1$, Seviye 3 +2$. Hepsi zorluk çarpanıyla çarpılır.</p>
+<ul class="liste"><li><b>Hayaleti doğru bilmek:</b> küçük haritada 100$, ortada 150$, büyükte 200$. Herkes kendi günlüğünde doğru hayaleti seçmeli.</li><li><b>Kemik:</b> yerden alınca 25 / 35 / 50$ (harita boyutuna göre).</li><li><b>Opsiyonel görevler:</b> panoda 3 tane rastgele gelir, her biri 25 ya da 30$. Birini kim yaparsa takım için sayılır.</li><li><b>Soruşturma bonusu:</b> hayaleti doğru bilip sağ çıkarsan, hayalet + görev parası bir kez daha eklenir.</li><li><b>Kusursuz soruşturma:</b> doğru hayalet, 3 görev, kemik ve günlükte sadece benzersiz kayıtlar (5 foto, 5 video, 3 ses): +50$.</li><li><b>Zorluk çarpanı:</b> Amatör x1, Orta x2, Profesyonel x3, Kâbus x4, Delilik x6. Kemik hariç hepsi bununla çarpılır. Ölürsen çarpan uygulanmaz ve para yarıya iner.</li></ul>
+<div class="tablo-kap"><table class="tb"><thead><tr><th>Ödül</th><th>Opsiyonel görev</th><th>Gereken</th></tr></thead><tbody>${PH.gorevler.map(([o, g, e]) => `<tr><td class="sayi">${o}$</td><td>${esc(g)}</td><td>${esc(e)}</td></tr>`).join("")}</tbody></table></div>
+<h3 class="ph-h3" id="medya">Fotoğraf, video ve ses ödülleri</h3>
+<p>Günlükte 5 fotoğraf, 5 video ve 3 ses yeri var. Bir şeyin ilk kaydı <b>benzersiz</b> sayılır ve tam para verir; aynı şeyin tekrarı az verir, bazıları hiç vermez (—). Fotoğraf makinesi kanıtları 3,5 m, hayaleti 5,9 m içinden algılar.</p>
+${[["foto", "Fotoğraf makinesi"], ["video", "Video kamera"], ["ses", "Ses kaydedici"]].map(([k, ad]) => `<h4 class="ph-h4">${ad}</h4><div class="tablo-kap"><table class="tb"><thead><tr><th>Ne kaydettin</th><th>İlk</th><th>Tekrar</th></tr></thead><tbody>${PH.medya[k].map(([a, b, c]) => `<tr><td>${esc(a)}</td><td class="sayi">${b}$</td><td class="sayi">${c == null ? "—" : c + "$"}</td></tr>`).join("")}</tbody></table></div>`).join("")}
+<p class="not">Avdaki hayalet ve Obake\'nin şekil değiştirmesi sadece video (avdaki hayalet ayrıca ses) olarak sayılır, fotoğrafta bu ayrı bir kategori değildir. Seviye 2 ekipmanla kayıt başına +1$, Seviye 3 ile +2$. Kayıt parası zorluk çarpanıyla çarpılır.</p>
 
 <h2 class="ph-h2" id="seviye">Seviye ve prestij</h2>
 <ul class="liste">
-  <li>En yüksek seviye 100. 100'e kadar toplam 283.432 XP gerekir. Kontratta kazandığın XP, kazandığın paraya eşittir (sigorta hariç).</li>
-  <li>100'de prestij yapabilirsin: seviye, para ve tüm ekipman yükseltmeleri sıfırlanır. Prestij 1'den sonra tüm haritalar ve zorluklar açık kalır. Prestij 1–20 kimlik kartı temaları ve rozetler açar.</li>
+  <li>Seviye 100'e ulaşınca prestij yapabilirsin. Prestij yapmazsan seviye 9.999'a kadar çıkar. 100'e kadar toplam 283.432 XP gerekir. Kontratta kazandığın XP, kontrat parasıyla aynıdır (sigorta hariç).</li>
+  <li>Prestij yapınca seviye, para, ekipman ve ekipman yükseltmeleri sıfırlanır. Prestij 1'den sonra tüm haritalar ve zorluklar açık kalır. Prestij 1–20 kimlik kartı temaları ve rozetler açar.</li>
   <li>Rütbeler: ${PH.rutbe.map(([p, r]) => `${p}${p === 10 ? "+" : ""} ${r}`).join(" · ")}.</li>
-  <li>Para sadece kontratlardan gelir; en fazla 1.000.000.000$ biriktirebilirsin.</li>
+  <li>Para kontratlardan, günlük ve haftalık görevlerden ve eşya satışından gelir. Teknik sınır 2.147.483.647$.</li>
 </ul>
 
 <h2 class="ph-h2">Hayaletler hakkında genel bilgiler</h2>
-<ul class="liste"><li>Her kontratta tek hayalet vardır, haritadan çıkamaz, ön kapı ilk açılınca uyanır.</li><li>Cinsiyet yarı yarıya; Banshee ve Dayan hep kadın.</li><li>Ölüm yaşı 10–89, ölü olduğu süre 50–999 yıl.</li><li>Normal hayalet her 80–127 sn'de paranormal ses çıkarır; kalp atışı 10 m'den duyulur.</li></ul>`;
+<ul class="liste"><li>Her kontratta tek hayalet vardır, haritadan çıkamaz, ön kapı ilk açılınca uyanır.</li><li>Cinsiyet yarı yarıya; Banshee ve Dayan hep kadın.</li><li>Ölüm yaşı 10–89, ölü olduğu süre 50–999 yıl.</li><li>Normal hayalet her 80–127 sn'de paranormal ses çıkarır. Avda hayalet 10 m yakınındaysa ve arada duvar yoksa kalp atışını duyarsın (Raiju\'da 15 m).</li></ul>`;
   yaz("mekanikler", sayfa({ ad: "mekanikler", baslik: "Phasmophobia mekanikleri: av, akıl sağlığı, olaylar, ödüller", aciklama: "Phasmophobia av süreleri, akıl sağlığı kaybı, hayalet olayları, favori oda, sigorta, opsiyonel görevler, fotoğraf ödülleri, seviye ve prestij. Yeni başlayanlar için adım adım kontrat.", icerik, kirinti: [...KOKK, ["Mekanikler", `${SITE}/phasmophobia/mekanikler`]] }));
 }
 
