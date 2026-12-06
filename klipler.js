@@ -4,7 +4,7 @@ window.DAVOLTA_CLIPS=[
   "title": "bilek güreşi 2-0 dan 2-3 ",
   "thumb": "https://clips.kick.com/clips/7c/clip_01M91H546FJ2D7Y0M5PCR70RKH/thumbnail.webp",
   "dur": 180,
-  "views": 0,
+  "views": 3,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-12-05",
@@ -15,7 +15,7 @@ window.DAVOLTA_CLIPS=[
   "title": "Drift işinde varız ",
   "thumb": "https://clips.kick.com/clips/6f/clip_01M8SY92VW0ND50ZB19EV8HT8Z/thumbnail.webp",
   "dur": 40,
-  "views": 2,
+  "views": 3,
   "game": "CarX Street",
   "by": "Davoltaa",
   "at": "2026-12-02",
@@ -37,7 +37,7 @@ window.DAVOLTA_CLIPS=[
   "title": "Maniac",
   "thumb": "https://clips.kick.com/clips/53/clip_01M8CG4XSZA8DA0V5CQXGNKRXJ/thumbnail.webp",
   "dur": 39,
-  "views": 5,
+  "views": 6,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-11-26",
@@ -48,7 +48,7 @@ window.DAVOLTA_CLIPS=[
   "title": "Mahşer yerinden nasıl kurtulduk ak ",
   "thumb": "https://clips.kick.com/clips/17/clip_01M7P6F68NMPTZE0XWMARFQMBP/thumbnail.webp",
   "dur": 42,
-  "views": 10,
+  "views": 13,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-11-18",
@@ -70,7 +70,7 @@ window.DAVOLTA_CLIPS=[
   "title": "La ibo çok kötü düşen ha",
   "thumb": "https://clips.kick.com/clips/9f/clip_01M7N5A6SWE6XG1PFW9VZNRY3H/thumbnail.webp",
   "dur": 41,
-  "views": 2,
+  "views": 3,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-11-17",
@@ -81,11 +81,11 @@ window.DAVOLTA_CLIPS=[
   "title": "Problem",
   "thumb": "https://clips.kick.com/clips/0a/clip_01M7AFYKZDXEW200RDR48KRT32/thumbnail.webp",
   "dur": 180,
-  "views": 2,
+  "views": 3,
   "game": "Wardogs",
   "by": "Davoltaa",
   "at": "2026-11-13",
   "zaman": "2026-11-13T16:01:57+03:00"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-05T02:08:16+03:00","denendi":"2026-12-05T02:08:16+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-06T04:30:15+03:00","denendi":"2026-12-06T04:30:15+03:00"};
