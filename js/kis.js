@@ -428,6 +428,11 @@
   function sesleriHazirla(){   // ilk tıklamada bu ziyaretin varyasyonlarını seç ve önceden yükle (kapı açılınca bekleme olmasın)
     secili = {};
     for (const k in SESLER){ const l = SESLER[k]; if (!l.length) continue; const a = new Audio(l[Math.floor(Math.random() * l.length)]); a.preload = "auto"; secili[k] = a; }
+    // Telefon tarayıcıları (özellikle iPhone) tıklamadan sonra gecikmeli başlayan sesi engeller.
+    // Bu yüzden tıklama anında her sesi sessizce başlatıp durduruyoruz: o andan sonra istediğimiz zaman çalabilir.
+    for (const k in secili){ const a = secili[k]; a._kilit = true; a.muted = true;
+      try { const p = a.play(); if (p && p.then) p.then(() => { if (a._kilit){ a.pause(); a.currentTime = 0; a.muted = false; a._kilit = false; } }, () => { a.muted = false; a._kilit = false; }); }
+      catch (e) { a.muted = false; a._kilit = false; } }
   }
   function konus(anahtar, ms, bitince){   // kayıt varsa çalar; konuşurken ağız oynar; kapı kapanırsa (jeton değişir) devam etmez
     const ev = evEl(), jeton = kapiSira; let bitti = false;
@@ -436,7 +441,7 @@
     const a = secili && secili[anahtar];
     if (a){
       if (sesNesne && sesNesne !== a) sesNesne.pause();
-      sesNesne = a; a.currentTime = 0; a.onended = son; a.onerror = () => zaman(son, ms);
+      sesNesne = a; a._kilit = false; a.muted = false; a.currentTime = 0; a.onended = son; a.onerror = () => zaman(son, ms);
       a.play().catch(() => zaman(son, ms));
       zaman(son, 12000);   // emniyet
     } else zaman(son, ms);
