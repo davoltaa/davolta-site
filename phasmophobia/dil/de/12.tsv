@@ -1,0 +1,116 @@
+1gs267b	Erscheint im Raum
+1vypd5s	Erscheint kurz, während du in seinem Raum bist. Bis zu 3 s.
+0hocxv5	Shade und Oni verhalten sich bei Events anders; der Kormos singt nur, macht Licht-Events und erscheint im Raum. Fotos und Videos von Events bringen Geld.
+0n4bhhu	Wird zu Beginn des Auftrags zufällig gewählt. Der Geist startet seine Streifzüge von hier (5–11 m) und teleportiert sich ~1,5 s nach jeder Jagd hierher zurück. Orbs erscheinen nur hier. Der Raum kann sich ändern, je höher die Schwierigkeit und je niedriger der Verstand. Beim Goryo ändert er sich nie.
+00im95n	Sicherungskasten
+013jjag	Bei Strom kann der Geist den Sicherungskasten ausschalten; ist er aus, schaltet er ihn mit 1/5 Wahrscheinlichkeit ein. Hinterlässt 5 s lang EMF am Kasten.
+06ir3ln	Wenn du zu viele Lichter einschaltest, fliegt die Sicherung raus: 10 Lichter auf einer kleinen Karte, 9 auf einer mittleren, 8 auf einer großen.
+1dvjekh	Der Dschinn schaltet ihn nie aus; der Hantu schaltet ihn nur aus und benutzt ihn öfter.
+1qikflu	Ohne Strom gilt kein Raum als beleuchtet (der Verstand sinkt) und der Dschinn kann seine Fähigkeit nicht nutzen.
+1490zxs	Ziele und Belohnungen
+1pnx3iy	<1>Geist richtig erraten:</1> 100 $ auf einer kleinen Karte, 150 $ auf einer mittleren, 200 $ auf einer großen. Jeder muss im eigenen Tagebuch den richtigen Geist wählen.
+0wteysj	<1>Knochen:</1> 25 $ / 35 $ / 50 $ beim Aufheben (je nach Kartengröße).
+0n3j8j6	<1>Optionale Ziele:</1> 3 zufällige auf der Tafel, je 25 $ oder 30 $. Egal wer sie erfüllt, sie zählen für das Team.
+041b3xk	<1>Ermittlungsbonus:</1> Wenn du den Geist richtig hast und überlebst, wird das Geld für Geist und Ziele noch einmal addiert.
+1xn3hca	<1>Perfekte Ermittlung:</1> richtiger Geist, 3 Ziele, der Knochen und nur einzigartige Tagebucheinträge (5 Fotos, 5 Videos, 3 Töne): +50 $.
+0i2xu8v	<1>Schwierigkeitsmultiplikator:</1> Amateur ×1, Fortgeschritten ×2, Profi ×3, Albtraum ×4, Wahnsinn ×6. Alles außer dem Knochen wird damit multipliziert. Wenn du stirbst, gilt der Multiplikator nicht und das Geld wird halbiert.
+1mpw26f	Belohnung
+1sv1txb	Optionales Ziel
+051w6xm	Benötigt
+0xn2rhi	Fotografiere ein EMF-Messgerät, das irgendeinen Wert zeigt (EMF 2+).
+127w8n1	EMF + Fotokamera
+1jurtaw	Fotografiere den Geist (bei einem Event, einer Jagd oder als Silhouette im D.O.T.S.).
+0ul8jwc	Fotokamera
+07cnjko	Nimm ein Video vom Geist auf (bei einem Event, einer Jagd oder als Silhouette im D.O.T.S.).
+15isdvf	Videokamera
+0q7kmvo	Mach 3 einzigartige Fotos mit der Fotokamera.
+0dj7yy0	Nimm 3 einzigartige Videos mit der Videokamera auf.
+0i65kix	Nimm 2 einzigartige paranormale Töne mit dem Tonaufnahmegerät auf.
+1xvqjqp	Tonaufnahmegerät
+04ixla1	Lass den Geist einen von dir platzierten Bewegungssensor auslösen.
+15jywuo	Bewegungssensor
+101evia	Lass ein Kruzifix eine Jagd verhindern.
+0af8x04	Jemand im Team muss ein Geister-Event miterleben.
+0k4ejtl	Das Team muss einer Jagd entkommen: Jemand gerät in die Sichtlinie des Geistes und niemand stirbt.
+03d5p7x	Senke den durchschnittlichen Verstand des Teams auf 25 % oder weniger.
+0tbuli8	Hör einen paranormalen Ton mit dem Parabolmikrofon.
+004e56n	Parabolmikrofon
+0335kmw	Zünde Räucherwerk in der Nähe des Geistes an.
+0se4tkz	Räucherwerk + Feuerzeug
+09tas5r	Blende den Geist mit Räucherwerk, während er jemanden jagt.
+1bhu1wo	Lass den Geist eine brennende Kerze (Firelight) auspusten.
+0zg19am	Kerze + Feuerzeug
+10zelao	Belohnungen für Fotos, Videos und Töne
+1o4bwv4	Das Tagebuch hat Platz für 5 Fotos, 5 Videos und 3 Töne. Die erste Aufnahme von etwas gilt als <1>einzigartig</1> und zahlt den vollen Betrag; Wiederholungen zahlen weniger, manche gar nichts (—). Die Fotokamera erkennt Beweise innerhalb von 3,5 m und den Geist innerhalb von 5,9 m.
+0kye0lv	Was du aufgenommen hast
+1he7oba	Erstes
+0zmo1wk	Wiederholung
+0scxfxy	Schattengeist
+1dbauiz	Durchsichtiger Geist
+0q6vr11	Nebelgestalt (mist)
+03snooq	Geist im D.O.T.S.
+1x7squy	Verbranntes Kruzifix
+1dlvlk9	Obake-Fingerabdruck
+0sjav0z	Leiche
+13g13k6	Schmutziges Wasser
+191vrkl	Fingerabdruck
+0gv8jhh	Fußabdruck
+1w8hsl2	Schwebender Gegenstand
+0pe1pws	EMF-Wert (2–4)
+1hftws5	Beliebiger verfluchter Gegenstand
+1cly787	Jagender Geist
+0duegus	Obake-Gestaltwandel
+1xouhjx	Betretenes Salz
+16zta8z	Flackerndes Licht
+1z0xyyx	Platzende Glühbirne
+1ik413b	Geister-Orbs
+18wrzjf	Türbewegung
+00kqdah	Geworfener Gegenstand
+13jvdaf	Lichtschalter
+0z9z2pc	Gelöschtes Feuer
+1gzpcce	Interaktion mit Feuer
+0lzybq3	Verzerrte Musik (Radio)
+1ydr2m2	Schaukelstuhl
+10134vk	Wand-/Kapellenkruzifix
+1a29e67	Ouija-Brett
+1caxrlv	Nebelgestalt
+1nfxlp1	Schrei der Banshee
+18f3rj5	Atmen des Deogen
+0gxyfy7	Antwort der Spirit Box
+0fshkce	Stöhnen
+04spx3w	Lachen
+1qg51u5	Sprechen
+1f2d6k3	Flüstern
+14xh97j	Besessenes Spielzeug
+18yj1ex	Verzerrte Musik
+0api539	=
+15mop1m	Jagender Geist und Obake-Gestaltwandel zählen nur als Video (jagender Geist auch als Ton); bei Fotos sind sie keine eigene Kategorie. Ausrüstung Stufe 2 gibt +1 $ pro Aufnahme, Stufe 3 +2 $. Das Geld für Aufnahmen wird mit dem Schwierigkeitsmultiplikator multipliziert.
+016zsxa	Ab Level 100 kannst du Prestige machen. Wenn nicht, steigt das Level bis 9.999. Bis Level 100 brauchst du insgesamt 283.432 XP. Die XP eines Auftrags entsprechen dem Geld des Auftrags (ohne Versicherung).
+0z6bbmb	Prestige setzt Level, Geld, Ausrüstung und Upgrades zurück. Nach Prestige 1 bleiben alle Karten und Schwierigkeiten freigeschaltet. Prestige 1–20 schaltet Ausweis-Designs und Abzeichen frei.
+0j70lob	Ränge: 0 Praktikant
+0vdz70p	1 Rekrut
+0k0s4nh	2 Ermittler
+0fm56uf	3 Privatdetektiv
+0rqk5r5	4 Detektiv
+03i2uy2	5 Techniker
+1f7dzgk	6 Spezialist
+1s7k1z8	7 Analyst
+1ea93lx	8 Agent
+0gs37ax	9 Operator
+1a9mu8v	10+ Kommissar.
+05tjv1u	Geld gibt es für Aufträge, tägliche und wöchentliche Aufgaben und den Verkauf von Gegenständen. Die technische Obergrenze liegt bei 2.147.483.647 $.
+1vx4ia0	Allgemeine Fakten über Geister
+0iyifw7	Pro Auftrag gibt es genau einen Geist; er kann die Karte nicht verlassen und wacht auf, wenn die Haustür zum ersten Mal geöffnet wird.
+0gry2ye	Das Geschlecht ist 50/50; Banshee und Dayan sind immer weiblich.
+1u1t5oo	Alter beim Tod: 10–89; seit 50–999 Jahren tot.
+13en4ep	Ein normaler Geist macht alle 80–127 s einen paranormalen Ton. Bei einer Jagd hörst du seinen Herzschlag, wenn er bis zu 10 m entfernt ist und keine Wand dazwischen liegt (15 m beim Raiju).
+0j2i7j7	Phasmophobia Challenge: die Challenge dieser Woche und ein Challenge-Generator
+1cmk1z1	Die Phasmophobia-Challenge dieser Woche, die der nächsten, alle 26 Challenges und ein Werkzeug für deine eigene: zufällige benutzerdefinierte Schwierigkeit, Ausrüstungsgrenzen und Teamregeln.
+0t4myo1	Wöchentliche <1>Challenge</1>
+0w2zvbo	Jeden Montag kommt eine neue Challenge. Errate den Geist 3-mal auf der Karte der Woche und hol dir einmalig 5.000 $ Bonus. Kein Mindestlevel, und du verlierst deine Ausrüstung nicht.
+1tggnbc	Diese Woche
+1ejcopn	Nächste Woche
+0estjyn	Regeln
+0l0xgen	Wähle &quot;Challenge Mode&quot; in der Lobby.
+0nqap62	Die Challenge gibt dir eigene Ausrüstung; wenn du stirbst, verlierst du nichts.
+0ni4j4j	Belohnung mit Multiplikator ×1; 5.000 $ für 3 richtige Tipps (einmal pro Challenge).

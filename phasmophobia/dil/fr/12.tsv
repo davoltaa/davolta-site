@@ -1,0 +1,116 @@
+1gs267b	Apparaît dans la pièce
+1vypd5s	Apparaît un instant pendant que vous êtes dans sa pièce. Jusqu'à 3 s.
+0hocxv5	L'Ombre et l'Oni se comportent différemment pendant les événements ; le Kormos ne fait que chanter, faire des événements de lumière et apparaître dans la pièce. Les photos et vidéos d'événements rapportent de l'argent.
+0n4bhhu	Choisie au hasard au début du contrat. Le fantôme part errer d'ici (5–11 m) et s'y téléporte ~1,5 s après chaque chasse. Les orbes n'apparaissent qu'ici. La pièce peut changer quand la difficulté monte et que la santé mentale baisse. Celle du Goryo ne change jamais.
+00im95n	Disjoncteur
+013jjag	Avec le courant, le fantôme peut couper le disjoncteur ; coupé, il le rallume avec 1 chance sur 5. Laisse de l'EMF sur le disjoncteur pendant 5 s.
+06ir3ln	Si vous allumez trop de lumières, le disjoncteur saute : 10 lumières sur une petite carte, 9 sur une moyenne, 8 sur une grande.
+1dvjekh	Le Djinn ne le coupe jamais ; le Hantu ne fait que le couper et l'utilise plus souvent.
+1qikflu	Sans courant, aucune pièce ne compte comme éclairée (la santé mentale baisse) et le Djinn ne peut pas utiliser son pouvoir.
+1490zxs	Objectifs et récompenses
+1pnx3iy	<1>Trouver le bon fantôme :</1> 100 $ sur une petite carte, 150 $ sur une moyenne, 200 $ sur une grande. Chacun doit choisir le bon fantôme dans son propre journal.
+0wteysj	<1>Os :</1> 25 $ / 35 $ / 50 $ en le ramassant (selon la taille de la carte).
+0n3j8j6	<1>Objectifs facultatifs :</1> 3 au hasard sur le tableau, 25 $ ou 30 $ chacun. Peu importe qui les remplit, ils comptent pour l'équipe.
+041b3xk	<1>Bonus d'enquête :</1> si vous trouvez le bon fantôme et survivez, l'argent du fantôme et des objectifs est ajouté une fois de plus.
+1xn3hca	<1>Enquête parfaite :</1> bon fantôme, 3 objectifs, l'os et uniquement des entrées uniques dans le journal (5 photos, 5 vidéos, 3 sons) : +50 $.
+0i2xu8v	<1>Multiplicateur de difficulté :</1> Amateur ×1, Intermédiaire ×2, Professionnel ×3, Cauchemar ×4, Folie ×6. Tout sauf l'os est multiplié. Si vous mourez, le multiplicateur ne s'applique pas et l'argent est divisé par deux.
+1mpw26f	Récompense
+1sv1txb	Objectif facultatif
+051w6xm	Il faut
+0xn2rhi	Photographiez un lecteur EMF qui affiche une valeur (EMF 2+).
+127w8n1	EMF + Appareil photo
+1jurtaw	Photographiez le fantôme (pendant un événement, une chasse ou en silhouette dans le D.O.T.S.).
+0ul8jwc	Appareil photo
+07cnjko	Filmez le fantôme (pendant un événement, une chasse ou en silhouette dans le D.O.T.S.).
+15isdvf	Caméra vidéo
+0q7kmvo	Prenez 3 photos uniques avec l'appareil photo.
+0dj7yy0	Enregistrez 3 vidéos uniques avec la caméra vidéo.
+0i65kix	Enregistrez 2 sons paranormaux uniques avec l'enregistreur.
+1xvqjqp	Enregistreur
+04ixla1	Faites déclencher par le fantôme un détecteur de mouvement que vous avez posé.
+15jywuo	Détecteur de mouvement
+101evia	Faites empêcher une chasse par un crucifix.
+0af8x04	Quelqu'un de l'équipe doit assister à un événement du fantôme.
+0k4ejtl	L'équipe doit échapper à une chasse : quelqu'un entre dans la ligne de vue du fantôme et personne ne meurt.
+03d5p7x	Faites descendre la santé mentale moyenne de l'équipe à 25 % ou moins.
+0tbuli8	Entendez un son paranormal avec le micro parabolique.
+004e56n	Micro parabolique
+0335kmw	Allumez de l'encens près du fantôme.
+0se4tkz	Encens + briquet
+09tas5r	Aveuglez le fantôme avec de l'encens pendant qu'il poursuit quelqu'un.
+1bhu1wo	Faites éteindre une bougie allumée (Firelight) par le fantôme.
+0zg19am	Bougie + briquet
+10zelao	Récompenses des photos, vidéos et sons
+1o4bwv4	Le journal a de la place pour 5 photos, 5 vidéos et 3 sons. La première capture de quelque chose compte comme <1>unique</1> et rapporte le plein tarif ; les répétitions rapportent moins, certaines rien (—). L'appareil photo détecte les preuves à moins de 3,5 m et le fantôme à moins de 5,9 m.
+0kye0lv	Ce que vous avez capturé
+1he7oba	Première
+0zmo1wk	Répétée
+0scxfxy	Fantôme d'ombre
+1dbauiz	Fantôme translucide
+0q6vr11	Forme de brume (mist)
+03snooq	Fantôme dans le D.O.T.S.
+1x7squy	Crucifix brûlé
+1dlvlk9	Empreinte d'Obake
+0sjav0z	Cadavre
+13g13k6	Eau sale
+191vrkl	Empreinte digitale
+0gv8jhh	Empreinte de pas
+1w8hsl2	Objet flottant
+0pe1pws	Valeur EMF (2–4)
+1hftws5	N'importe quel objet maudit
+1cly787	Fantôme en chasse
+0duegus	Métamorphose de l'Obake
+1xouhjx	Sel piétiné
+16zta8z	Lumière qui clignote
+1z0xyyx	Ampoule qui éclate
+1ik413b	Orbes fantomatiques
+18wrzjf	Porte qui bouge
+00kqdah	Objet lancé
+13jvdaf	Interrupteur
+0z9z2pc	Feu éteint
+1gzpcce	Interaction avec le feu
+0lzybq3	Musique déformée (radio)
+1ydr2m2	Fauteuil à bascule
+10134vk	Crucifix mural/de chapelle
+1a29e67	Ouija
+1caxrlv	Forme de brume
+1nfxlp1	Cri de la Banshee
+18f3rj5	Respiration du Deogen
+0gxyfy7	Réponse de la Spirit Box
+0fshkce	Gémissement
+04spx3w	Rire
+1qg51u5	Parole
+1f2d6k3	Chuchotement
+14xh97j	Jouet possédé
+18yj1ex	Musique déformée
+0api539	=
+15mop1m	Le fantôme en chasse et la métamorphose de l'Obake ne comptent qu'en vidéo (le fantôme en chasse aussi en son) ; en photo, ce n'est pas une catégorie à part. L'équipement de niveau 2 donne +1 $ par capture, le niveau 3 +2 $. L'argent des captures est multiplié par le multiplicateur de difficulté.
+016zsxa	Au niveau 100, vous pouvez passer prestige. Sinon, le niveau monte jusqu'à 9 999. Atteindre 100 demande 283 432 XP au total. L'XP d'un contrat est égale à l'argent du contrat (sans l'assurance).
+0z6bbmb	Le prestige remet à zéro le niveau, l'argent, l'équipement et ses améliorations. Après le Prestige 1, toutes les cartes et difficultés restent débloquées. Les prestiges 1–20 débloquent des thèmes de carte d'identité et des badges.
+0j70lob	Grades : 0 Stagiaire
+0vdz70p	1 Recrue
+0k0s4nh	2 Enquêteur
+0fm56uf	3 Détective privé
+0rqk5r5	4 Inspecteur
+03i2uy2	5 Technicien
+1f7dzgk	6 Spécialiste
+1s7k1z8	7 Analyste
+1ea93lx	8 Agent
+0gs37ax	9 Opérateur
+1a9mu8v	10+ Commissaire.
+05tjv1u	L'argent vient des contrats, des tâches quotidiennes et hebdomadaires et de la vente d'objets. La limite technique est de 2 147 483 647 $.
+1vx4ia0	Faits généraux sur les fantômes
+0iyifw7	Chaque contrat a un seul fantôme ; il ne peut pas quitter la carte et se réveille quand la porte d'entrée s'ouvre pour la première fois.
+0gry2ye	Le sexe est à 50/50 ; la Banshee et la Dayan sont toujours des femmes.
+1u1t5oo	Âge au décès : 10–89 ; mort depuis 50–999 ans.
+13en4ep	Un fantôme normal fait un son paranormal toutes les 80–127 s. Pendant une chasse, vous entendez son cœur s'il est à moins de 10 m sans mur entre vous (15 m pour le Raiju).
+0j2i7j7	Défi Phasmophobia : le défi de la semaine et un générateur de défis
+1cmk1z1	Le défi Phasmophobia de cette semaine, celui de la semaine prochaine, les 26 défis et un outil pour créer le vôtre : difficulté personnalisée aléatoire, limites d'équipement et règles d'équipe.
+0t4myo1	<1>Défi</1> hebdomadaire
+0w2zvbo	Chaque lundi, un nouveau défi arrive. Trouvez le fantôme 3 fois sur la carte de la semaine et gagnez un bonus unique de 5 000 $. Aucun niveau requis, et vous ne perdez pas votre équipement.
+1tggnbc	Cette semaine
+1ejcopn	La semaine prochaine
+0estjyn	Règles
+0l0xgen	Choisissez &quot;Challenge Mode&quot; dans le lobby.
+0nqap62	Le défi fournit son propre équipement ; si vous mourez, vous ne perdez rien.
+0ni4j4j	Récompense avec multiplicateur ×1 ; 5 000 $ pour 3 bonnes réponses (une fois par défi).
