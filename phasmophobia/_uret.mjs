@@ -12,7 +12,7 @@ for (const f of ["veri-hayalet.js", "veri-diger.js", "ikon.js"]) vm.runInContext
 const PH = ctx.PH;
 const SITE = "https://davoltamedia.com";
 const GUNCEL = "6 Aralık 2026";
-const SURUM = "ph5";
+const SURUM = "ph6";
 const GORSEL_NOT = '<p class="not gorsel-not">Görseller oyundan alınmış ekran görüntüleridir (© Kinetic Games). Kaynak: Phasmophobia Fandom ve Fextralife wikileri.</p>';
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const K = Object.fromEntries(PH.kanitlar.map((k) => [k.id, k]));
@@ -34,6 +34,7 @@ function hayaletKanit(h) {
   return h.kanit.map((k) => kanitCip(k, { zorunlu: h.zorunlu === k })).join("") + (h.ekstra ? kanitCip(h.ekstra, { ekstra: true }) : "");
 }
 const hizAd = { yavas: "Yavaş", normal: "Normal", hizli: "Hızlı" };
+const msEtiket = (h) => `<span class="etiket ms" title="Av hızı (${esc(PH.msTur[h.ms.tur].toLowerCase())}): ${esc(PH.msLos(h))}">${esc(PH.msYazi(h))}</span>`;
 function vidOnizleme(id, baslik, dikey) {
   if (!id) return "";
   return `<button type="button" class="vid-onizleme" data-vid="${id}" aria-label="${esc(baslik)} videosunu oynat"${dikey ? ' style="aspect-ratio:9/14"' : ""}><img src="https://i.ytimg.com/vi/${id}/${dikey ? "hqdefault" : "mqdefault"}.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="oynat"><b>▶ İzle</b></span><span class="vb">${esc(baslik)}</span></button>`;
@@ -219,7 +220,7 @@ PH.hayaletler.forEach((h, i) => {
   const sss = [
     [`${h.ad} hangi kanıtları verir?`, `${h.ad}; ${h.kanit.map((k) => K[k].ad).join(", ")} kanıtlarını verir.${h.zorunlu ? ` Kâbus ve Delilik'te ${K[h.zorunlu].ad} kanıtı her zaman kalır.` : ""}${h.ekstra ? ` Ayrıca her zaman ${K[h.ekstra].ad} bırakır.` : ""}`],
     [`${h.ad} ne zaman avlanır?`, `${h.avNot}. Normal hayaletler takımın ortalama akıl sağlığı %50 ya da altındayken avlanır.`],
-    [`${h.ad} ne kadar hızlı?`, `${h.hizNot}.`],
+    [`${h.ad} ne kadar hızlı?`, `Av hızı ${PH.msYazi(h)} (${PH.msTur[h.ms.tur].toLowerCase()}); ${PH.msLos(h)}. ${h.hizNot}. Karşılaştırma: çoğu hayalet 1,7 m/s yürür, oyuncu 1,6 m/s yürür ve 3 m/s koşar.`],
     [`${h.ad} nasıl anlaşılır?`, h.testler.join(" ")],
   ];
   const icerik = `
@@ -231,8 +232,8 @@ PH.hayaletler.forEach((h, i) => {
     ${h.ekstra ? `<p class="not">Hayalet küresi Mimic'in asıl kanıtı değildir ama her zaman çıkar; kanıt sayısı azaltılsa bile görünür.</p>` : ""}
     <div class="hd-veri">
       <div><span>Avlanma eşiği</span><b>${esc(h.avNot)}</b></div>
-      <div><span>Av hızı</span><b>${esc(h.hizNot)}</b></div>
-      <div><span>Görünce hızlanır mı?</span><b>${h.gorus ? "Evet" : "Hayır"}</b></div>
+      <div><span>Av hızı · ${esc(PH.msTur[h.ms.tur])}</span><b>${esc(PH.msYazi(h))}</b><small>${esc(h.hizNot)}</small></div>
+      <div><span>Seni görünce</span><b>${h.ms.los ? "en fazla " + esc(String(h.ms.los).replace(".", ",")) + " m/s" : "Hızlanmaz"}</b></div>
       <div><span>Tütsü koruması</span><b>${h.tutsu} sn</b></div>
     </div>
     <h2 class="ph-gizli">Güçlü ve zayıf yanı</h2>
@@ -268,9 +269,9 @@ ${sss.map(([s, c]) => `<details class="ak"><summary>${esc(s)}</summary><div>${es
     <div class="hk-ust"><div class="hk-sprite" style="--gr:${h.renk}">${ik("hayalet")}</div><div><a class="hk-ad" href="/phasmophobia/hayalet/${h.id}.html">${esc(h.ad)}</a><span class="hk-koken">${esc(h.koken)}</span></div></div>
     <div class="hk-kanit">${hayaletKanit(h)}</div>
     <p class="hk-ozet">${esc(h.ozet)}</p>
-    <div class="hk-bilgi"><span class="etiket sari">Av ${esc(h.av.length > 3 ? "değişken" : h.av.map((v) => "%" + v).join(" / "))}</span>${h.hiz.map((v) => `<span class="etiket">${hizAd[v]}</span>`).join("")}</div>
+    <div class="hk-bilgi"><span class="etiket sari">Av ${esc(h.av.length > 3 ? "değişken" : h.av.map((v) => "%" + v).join(" / "))}</span>${msEtiket(h)}</div>
   </article>`).join("");
-  const matris = `<div class="tablo-kap"><table class="tb matris"><thead><tr><th>Hayalet</th>${PH.kanitlar.map((k) => `<th title="${esc(k.ad)}" style="text-align:center">${esc(k.kisa)}</th>`).join("")}<th>Av eşiği</th><th>Hız</th></tr></thead><tbody>${hy.map((h) => `<tr><td><a href="/phasmophobia/hayalet/${h.id}.html">${esc(h.ad)}</a></td>${PH.kanitlar.map((k) => { const var_ = h.kanit.includes(k.id) || h.ekstra === k.id; return `<td class="k${var_ ? "" : " yok"}" style="--kr:${k.renk}">${var_ ? ik(k.id) + (h.zorunlu === k.id ? "★" : h.ekstra === k.id ? "*" : "") : "·"}</td>`; }).join("")}<td>${esc(h.avNot)}</td><td>${esc(h.hizNot)}</td></tr>`).join("")}</tbody></table></div><p class="not">★ Kâbus/Delilik'te her zaman kalan kanıt. * Mimic'in her zaman bıraktığı küre.</p>`;
+  const matris = `<div class="tablo-kap"><table class="tb matris"><thead><tr><th>Hayalet</th>${PH.kanitlar.map((k) => `<th title="${esc(k.ad)}" style="text-align:center">${esc(k.kisa)}</th>`).join("")}<th>Av eşiği</th><th>Hız</th></tr></thead><tbody>${hy.map((h) => `<tr><td><a href="/phasmophobia/hayalet/${h.id}.html">${esc(h.ad)}</a></td>${PH.kanitlar.map((k) => { const var_ = h.kanit.includes(k.id) || h.ekstra === k.id; return `<td class="k${var_ ? "" : " yok"}" style="--kr:${k.renk}">${var_ ? ik(k.id) + (h.zorunlu === k.id ? "★" : h.ekstra === k.id ? "*" : "") : "·"}</td>`; }).join("")}<td>${esc(h.avNot)}</td><td class="sayi">${esc(PH.msYazi(h))}</td></tr>`).join("")}</tbody></table></div><p class="not">★ Kâbus/Delilik'te her zaman kalan kanıt. * Mimic'in her zaman bıraktığı küre.</p>`;
   const hizSira = [...PH.hayaletler].sort((a, b) => a.ad.localeCompare(b.ad));
   const icerik = `<h1 class="ph-h1">Phasmophobia <em>hayaletleri</em></h1>
 <p class="ph-giris">Oyundaki ${PH.hayaletler.length} hayaletin hepsi: kanıtları, ne zaman avlandıkları, ne kadar hızlı oldukları ve nasıl anlaşıldıkları. Bir hayalete tıkla, tüm ayrıntıları ve Davolta'nın rehber videosunu gör.</p>
@@ -279,8 +280,8 @@ ${sss.map(([s, c]) => `<details class="ak"><summary>${esc(s)}</summary><div>${es
 <h2 class="ph-h2" id="kanit-tablosu">Kanıt tablosu</h2>
 ${matris}
 <h2 class="ph-h2" id="hiz-tablosu">Hız ve av eşiği tablosu</h2>
-<div class="tablo-kap"><table class="tb"><thead><tr><th>Hayalet</th><th>Av eşiği</th><th>Av hızı</th><th>Görünce hızlanır</th><th>Tütsü koruması</th></tr></thead><tbody>${hizSira.map((h) => `<tr><td><a href="/phasmophobia/hayalet/${h.id}.html">${esc(h.ad)}</a></td><td>${esc(h.avNot)}</td><td>${esc(h.hizNot)}</td><td>${h.gorus ? "Evet" : "Hayır"}</td><td class="sayi">${h.tutsu} sn</td></tr>`).join("")}</tbody></table></div>
-<p class="not">Çoğu hayalet 1,7 m/s yürür, seni görmeye devam ederse ~2,8 m/s'ye kadar hızlanır; hızı farklı olanlar tabloda. Oyuncu yürüme 1,6, koşma 3 m/s civarındadır.</p>`;
+<div class="tablo-kap"><table class="tb"><thead><tr><th>Hayalet</th><th>Av eşiği</th><th>Av hızı (m/s)</th><th>Tür</th><th>Seni görünce en fazla</th><th>Hız ne zaman değişir</th><th>Tütsü koruması</th></tr></thead><tbody>${hizSira.map((h) => `<tr><td><a href="/phasmophobia/hayalet/${h.id}.html">${esc(h.ad)}</a></td><td>${esc(h.avNot)}</td><td class="sayi">${esc(PH.msYazi(h))}</td><td>${esc(PH.msTur[h.ms.tur])}</td><td class="sayi">${h.ms.los ? esc(String(h.ms.los).replace(".", ",")) + " m/s" : "Hızlanmaz"}</td><td>${esc(h.hizNot)}</td><td class="sayi">${h.tutsu} sn</td></tr>`).join("")}</tbody></table></div>
+<p class="not">Değerler oyunda Hayalet hızı %100 iken geçerlidir (%150'de 1,5 katı). <b>Sabit:</b> tek hız. <b>Aralık:</b> iki değer arasında sürekli değişir. <b>Koşullu:</b> duruma göre birkaç ayrı hız. Çoğu hayalet 1,7 m/s yürür; seni 13 sn görmeye devam ederse 2,81 m/s'ye kadar hızlanır. Kanlı Ay havasında hepsi %15 hızlıdır. Oyuncu 1,6 m/s yürür, 3 m/s koşar.</p>`;
   yaz("hayaletler", sayfa({ ad: "hayaletler", baslik: "Phasmophobia hayaletleri: 30 hayaletin kanıtları ve hızları", aciklama: "Phasmophobia'daki 30 hayaletin hepsi: kanıt tablosu, av eşikleri, hız tablosu, güçlü ve zayıf yanları. Türkçe.", icerik, js: ["sayfalar.js"], kirinti: [...KOKK, ["Hayaletler", `${SITE}/phasmophobia/hayaletler`]] }));
 }
 
@@ -305,7 +306,7 @@ ${matris}
 <p class="not">Saklanmayan kanıtlar: Hantu → Dondurucu soğuk, Goryo → D.O.T.S., Obake → UV, Moroi ve Deogen → Spirit Box. Mimic'in küresi de hiç saklanmaz.</p>
 <h2 class="ph-h2" id="sifir-kanit">Sıfır kanıt: davranışla tanıma</h2>
 <p class="ph-giris" style="font-size:15px">Apocalypse III ve "Detectives only" gibi challenge'larda hiç kanıt yok. Hayaleti sadece davranışından tanırsın. Her hayalet için en güvenilir test:</p>
-<div class="tablo-kap"><table class="tb"><thead><tr><th>Hayalet</th><th>En iyi test</th><th>Av eşiği</th><th>Hız</th></tr></thead><tbody>${[...PH.hayaletler].sort((a, b) => a.ad.localeCompare(b.ad)).map((h) => `<tr><td><a href="/phasmophobia/hayalet/${h.id}.html">${esc(h.ad)}</a></td><td>${esc(h.testler[0])}</td><td>${esc(h.avNot)}</td><td>${esc(h.hizNot)}</td></tr>`).join("")}</tbody></table></div>
+<div class="tablo-kap"><table class="tb"><thead><tr><th>Hayalet</th><th>En iyi test</th><th>Av eşiği</th><th>Hız</th></tr></thead><tbody>${[...PH.hayaletler].sort((a, b) => a.ad.localeCompare(b.ad)).map((h) => `<tr><td><a href="/phasmophobia/hayalet/${h.id}.html">${esc(h.ad)}</a></td><td>${esc(h.testler[0])}</td><td>${esc(h.avNot)}</td><td class="sayi">${esc(PH.msYazi(h))}</td></tr>`).join("")}</tbody></table></div>
 <div class="izgara" style="margin-top:14px">${vidOnizleme("StXlChhKwu0", "10x SIFIR KANIT: hayalete kafayı gömdüm")}${vidOnizleme("lYtLbmlpGkU", "10x SIFIR KANIT: Willow Street")}</div>`;
   yaz("kanitlar", sayfa({ ad: "kanitlar", baslik: "Phasmophobia kanıtları: 7 kanıt nasıl bulunur", aciklama: "Phasmophobia'daki 7 kanıt (EMF 5, D.O.T.S., UV, hayalet küresi, yazı, Spirit Box, dondurucu soğuk) nasıl bulunur, nerede yanılırsın, sıfır kanıt testleri. Türkçe rehber.", icerik, kirinti: [...KOKK, ["Kanıtlar", `${SITE}/phasmophobia/kanitlar`]] }));
 }

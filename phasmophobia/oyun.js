@@ -21,7 +21,7 @@
 
   const gizle = (s) => s.replace(new RegExp(hedef.ad.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "???");
   const ipuclari = [
-    ["Av eşiği", hedef.avNot], ["Hız", hedef.hizNot], ["Güçlü yanı", gizle(hedef.guclu)], ["Zayıf yanı", gizle(hedef.zayif)],
+    ["Av eşiği", hedef.avNot], ["Hız", PH.msYazi(hedef) + " · " + hedef.hizNot], ["Güçlü yanı", gizle(hedef.guclu)], ["Zayıf yanı", gizle(hedef.zayif)],
     ["Kanıtlardan biri", K[hedef.kanit[no % 3]].ad], ["Test", gizle(hedef.testler[0])],
   ];
   const maxAv = (h) => Math.max(...h.av);

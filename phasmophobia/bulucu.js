@@ -15,7 +15,7 @@
     if (p.has("n")) S.n = Math.max(0, Math.min(3, +p.get("n") || 0));
   }
   const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(S)); } catch (e) {} };
-  const hizPuan = (h) => h.hiz.reduce((t, v) => t + ({ yavas: 1, normal: 2, hizli: 3 }[v]), 0) / h.hiz.length;
+  const hizPuan = (h) => Math.max(...h.ms.v);
   const hizAd = { yavas: "Yavaş", normal: "Normal", hizli: "Hızlı" };
 
   function kanitUyar(h, d, n) {
@@ -50,7 +50,7 @@
     <div class="hk-ust"><div class="hk-sprite" style="--gr:${h.renk}">${PH.ikon("hayalet")}</div><div><a class="hk-ad" href="/phasmophobia/hayalet/${h.id}.html">${PH.esc(h.ad)}</a><span class="hk-koken">${PH.esc(h.koken)}</span></div>
       <div class="hk-araclar"><button type="button" class="ib" data-ele aria-pressed="false" title="Elendi olarak işaretle" aria-label="${PH.esc(h.ad)} elendi">✕</button><button type="button" class="ib" data-oldu aria-pressed="false" title="Beni bu öldürdü" aria-label="${PH.esc(h.ad)} beni öldürdü">${PH.ikon("kurukafa")}</button></div></div>
     <div class="hk-kanit">${h.kanit.map((k) => kanitCip(k, h)).join("")}${h.ekstra ? kanitCip(h.ekstra, h) : ""}</div>
-    <div class="hk-bilgi"><span class="etiket sari" title="Avlanma eşiği">Av: ${PH.esc(h.avNot)}</span>${h.hiz.map((v) => `<span class="etiket">${hizAd[v]}</span>`).join("")}${h.gorus ? "" : '<span class="etiket mor">Görünce hızlanmaz</span>'}</div>
+    <div class="hk-bilgi"><span class="etiket sari" title="Avlanma eşiği">Av: ${PH.esc(h.avNot)}</span><span class="etiket ms" title="Av hızı (${PH.msTur[h.ms.tur].toLowerCase()}): ${PH.msLos(h)}">${PH.msYazi(h)}</span>${h.gorus ? "" : '<span class="etiket mor">Görünce hızlanmaz</span>'}</div>
     <p class="hk-ozet">${PH.esc(h.ozet)}</p>
     <p class="hk-test"><b>Test:</b> ${PH.esc(h.testler[0])}</p>
     <div class="hk-alt"><a class="dugme kucuk" href="/phasmophobia/hayalet/${h.id}.html">Ayrıntılar</a>${h.video ? `<button type="button" class="dugme kucuk" data-vid="${h.video}">▶ Video</button>` : ""}</div>
