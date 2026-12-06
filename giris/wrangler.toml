@@ -10,6 +10,12 @@ KICK_CLIENT_ID = "01M7KXZJ6V1PF8SRRZ3TCBRPYW"
 ADMIN_ID = "84788537"
 ODUL_AKTIF = "1"   # Kick sadakat ödülleri (giris/odul.js)
 # Web Push (VAPID) açık anahtarı. Özel anahtar sadece secret: VAPID_JWK
+# Discord: Kick abonesine otomatik ABONE rolü (giris/discord.js). Gizli olanlar sadece secret: DISCORD_CLIENT_SECRET, DISCORD_BOT_TOKEN
+DISCORD_CLIENT_ID = "1579041509913665586"
+DISCORD_GUILD_ID = "368711393274363904"   # CrippledLeavers
+DISCORD_ABONE_ROL = "1507881232900296765"  # ABONE
+DISCORD_DAVET = "https://discord.gg/WA62z3Hj5D"
+# Yayın duyurusu kapalı: BotRix zaten #yayın-haberleri kanalına yazıyor. Açmak için DISCORD_YAYIN_KANAL = "kanal no"
 VAPID_PUBLIC = "BCgfsEFkCl0oE9q80Z3FKKIA7N8v9PXRG_ePM3JaYA21VSVM2CwNyaS8uBy61qa4Pm5tKHpJuAoOhcTS-9K3SCM"
 
 [[kv_namespaces]]

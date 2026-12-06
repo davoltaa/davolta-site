@@ -79,6 +79,8 @@
   window.addEventListener("pagehide",()=>{ if(me()&&navigator.sendBeacon) navigator.sendBeacon(API+"/ayril", new Blob([tok()],{type:"text/plain"})); });
   // Günlük ödül: artık otomatik verilmez. 30 günlük takvim paneli açılır, kişi tıklayarak alır (gunluk-odul.js)
   try{ const gs=document.createElement("script"); gs.src="gunluk-odul.js"; gs.defer=true; document.head.appendChild(gs); }catch(e){}
+  // Discord'u bağla satırı (Kick abonesine otomatik Discord rolü): discord-bagla.js
+  try{ const ds=document.createElement("script"); ds.src="discord-bagla.js"; ds.defer=true; document.head.appendChild(ds); }catch(e){}
   // Oturum belgesini arka uçta doğrulat (sahteyse çıkış yap)
   if(tok()) fetch(API+"/me",{headers:{Authorization:"Bearer "+tok()}}).then(r=>{ if(r.status===401){ put(null); renderGiris(); } }).catch(()=>{});
   // Anonim ziyaret sayacı (ziyaret.js: OBS/yönetim sayfalarını kendisi atlar)

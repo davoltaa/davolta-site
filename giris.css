@@ -39,3 +39,9 @@
 .kg-odul span{color:#a9b8bb}
 .kg-odul.on{transform:translate(-50%,0);opacity:1}
 @media(prefers-reduced-motion:reduce){.kg-odul{transition:none}}
+.kg-dc{margin-top:12px;padding:10px 12px;border:1px solid rgba(88,101,242,.35);background:rgba(88,101,242,.08);border-radius:12px;display:flex;flex-direction:column;gap:6px}
+.kg-dc small{font-size:12px;color:var(--muted);line-height:1.4}.kg-dc small.on{color:#ffd25a}
+.kg-dc-btn{background:#5865f2;color:#fff;border:0;border-radius:999px;font:700 13px var(--body);padding:8px 12px;cursor:pointer}.kg-dc-btn:hover{filter:brightness(1.1)}
+.kg-dc-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}.kg-dc-ad{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kg-dc-row button{background:none;border:1px solid var(--line);color:var(--muted);font:600 11.5px var(--body);padding:4px 10px;border-radius:999px;cursor:pointer;flex:none}.kg-dc-row button:hover{color:var(--text)}
+.kg-dc button:disabled{opacity:.6;cursor:wait}.kg-dc-git{font:600 12.5px var(--body);color:#aab2ff}

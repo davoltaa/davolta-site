@@ -1,3 +1,4 @@
+import { dcYayin } from "./discord.js";
 // Web Push: "Davolta yayında!" bildirimi.
 // Bildirim gövdesiz (payload yok) gönderilir; sitedeki sw.js bildirimi gösterirken başlık/oyunu /canli'dan okur.
 // Bu sayede şifreleme gerekmez, sadece VAPID imzası (ES256) yeterli.
@@ -57,6 +58,7 @@ export async function bildirimCron(env, canliDurum) {
   const yeniYayin = now.live && (!prev.live || (now.started && now.started !== prev.started));
   if (now.live !== prev.live || now.started !== prev.started) await env.RENK.put("push-durum", JSON.stringify(now));
   if (yeniYayin) {
+    await dcYayin(env, d).catch((e) => console.log("discord duyuru:", e && e.message));   // Discord #yayın-bildirimi
     const r = await hepsineGonder(env);
     console.log("bildirim gönderildi:", JSON.stringify(r));
   }

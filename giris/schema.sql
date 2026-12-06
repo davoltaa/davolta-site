@@ -128,3 +128,8 @@ CREATE TABLE IF NOT EXISTS bot_sarki (id INTEGER PRIMARY KEY AUTOINCREMENT, t IN
 CREATE INDEX IF NOT EXISTS bot_sarki_durum ON bot_sarki(durum, id);
 CREATE TABLE IF NOT EXISTS bot_sayac (k TEXT PRIMARY KEY, v INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS bot_log (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER NOT NULL, tur TEXT NOT NULL, metin TEXT NOT NULL);
+-- Discord bağlama + Kick abonesine otomatik rol (giris/discord.js)
+CREATE TABLE IF NOT EXISTS discord_bag (kick_id TEXT PRIMARY KEY, kick_ad TEXT NOT NULL, kick_ad_lc TEXT NOT NULL, discord_id TEXT NOT NULL UNIQUE, discord_ad TEXT NOT NULL DEFAULT '', rol INTEGER NOT NULL DEFAULT 0, t INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS discord_bag_ad ON discord_bag(kick_ad_lc);
+-- uid = Kick kullanıcı no ya da elle eklenenler için "ad:kullaniciadi"; bitis = ms
+CREATE TABLE IF NOT EXISTS kick_abone (uid TEXT PRIMARY KEY, ad TEXT NOT NULL, bitis INTEGER NOT NULL, t INTEGER NOT NULL);
