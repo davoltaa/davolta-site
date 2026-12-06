@@ -1,0 +1,127 @@
+1af7xn1	Nunca escribe durante una cacería. La Sombra solo escribe con la habitación vacía.
+1wh4ack	<1>Ojo:</1> el fantasma puede lanzar el libro; lanzarlo no cuenta como escribir.
+0agtp02	<1/> Caja espectral (Spirit Box)
+0qmnu4i	Equipo: Spirit Box
+06wnfkr	Enciende la Spirit Box en la habitación del fantasma con las luces apagadas y haz una pregunta. La respuesta llega como voz y como señal en la pantalla.
+17ildmz	Estate en la misma habitación y cerca del fantasma (nivel 1 3 m, 2 4 m, 3 5 m).
+16r50i1	Apaga las luces (si no hay corriente, no pasa nada).
+17ufrk6	La mitad de los fantasmas solo responden a un jugador que está solo; aparece en la pizarra del camión.
+1x1qmql	Probabilidad de respuesta por pregunta: 60 % / 70 % / 80 %.
+0ppdwr5	<1>Ojo:</1> el Deogen puede responder con una respiración pesada a menos de 1 m. El Moroi puede maldecir al jugador al que responde.
+1pb2xgn	<1/> Temperaturas bajo cero
+16201yo	Equipo: Termómetro
+03vjf7z	La habitación del fantasma se enfría rápido al principio y luego ~2 °C por minuto. Solo los fantasmas con esta prueba bajan de 0 °C (mínimo -10 °C).
+0zhr91g	Ver menos de 0 °C es prueba; los demás fantasmas se quedan en 1 °C.
+09gnrf7	El termómetro puede marcar hasta 3 °C de más (2 °C en nivel 3).
+0viqsuq	Por debajo de 5 °C se ve el aliento del jugador.
+0e3qc51	<1>Ojo:</1> una habitación fría por sí sola no es prueba; el aliento helado del Hantu en las cacerías tampoco.
+12zr14i	Preguntas para la Spirit Box
+1jx0p4v	El reconocimiento de voz del juego funciona en el idioma que elijas. Si juegas en inglés, estas preguntas son seguras:
+10g0qji	Pregunta
+131mcwz	Significado
+1sedy1m	=
+04eneat	¿Dónde estás?
+1csioeh	=
+1uppb2z	¿Estás aquí?
+0rd5mhk	=
+06muikz	Danos una señal
+0lgzfne	=
+0n3j6ui	¿Cuántos años tienes?
+0nhsn15	=
+1kkywbv	¿Eres hombre o mujer?
+1ddmxcg	=
+0l18ddw	¿Qué quieres?
+12dm117	=
+1d2zn6x	¿Estás cerca?
+07sg5uh	=
+0pdct3r	¿Puedes hablar?
+1t2240a	=
+1243ucn	¿Hay alguien aquí?
+0ce56rt	Apaga las luces y quédate en la habitación del fantasma, cerca de él. La mitad de los fantasmas solo responden a quien está solo en la habitación.
+0vg1xh7	Pruebas que se muestran según la dificultad
+03egsje	Entrenamiento
+1w68ih2	Aficionado
+0tt2mdf	Intermedio
+11kuyfh	Profesional
+0pzr0xp	=
+1c3do0s	=
+0w6atn1	Pruebas que nunca se ocultan: Hantu → Temperaturas bajo cero, Goryo → D.O.T.S., Obake → UV, Moroi y Deogen → Spirit Box. El orbe del Mímico tampoco se oculta nunca.
+0z7qbr8	Cero pruebas: identificar por el comportamiento
+0lq5ibu	En Apocalypse III y en desafíos como "Detectives only" no hay ninguna prueba. Solo puedes identificar al fantasma por su comportamiento. El test más fiable para cada fantasma:
+063opdh	Mejor test
+1b5fo5n	=
+1mv30nd	=
+1911egb	Equipo de Phasmophobia: todos los niveles, precios y desbloqueos
+0svdoma	Estadísticas de nivel 1, 2 y 3 de los 21 objetos de equipo de Phasmophobia, niveles de desbloqueo, costes de mejora y qué prueba encuentran. Tabla completa en español.
+146a6us	<1>Equipo</1> de Phasmophobia
+0kccnmr	Los 3 niveles de los 21 objetos: para qué sirven, en qué nivel se desbloquean y cuánto cuesta mejorarlos. Elige tu nivel y se iluminará el equipo que ya tienes.
+041smbp	Tu nivel de jugador
+1g5y2th	Todas las mejoras cuestan $186.750 en total.
+0634ihv	Lista de equipo
+0q3jwa8	Lector EMF
+1i9k084	Mide el campo electromagnético. El nivel 5 es prueba.
+1km61k4	=
+015qxd8	Sensibilidad 1/3, alcance 1,7 m<1>Desbloqueado desde el inicio</1>
+0rpz36f	=
+0e8adwl	Sensibilidad 2/3, 2 m, aviso sonoro, 5 LED<1>Se desbloquea en el nivel 18
+1suyi9i	mejora $3.000</1>
+1rrbbga	=
+0z0r1y8	Sensibilidad 3/3, 3,5 m, pantalla, indicador de dirección y distancia, sigue 3 puntos<1>Se desbloquea en el nivel 46
+0y21ouk	mejora $4.500</1>
+1sq5rkv	Proyecta una cuadrícula de puntos verdes; la silueta del fantasma se ve cuando la atraviesa.
+1l090ns	Foco estrecho de 5 m, se coloca en el suelo<1>Desbloqueado desde el inicio</1>
+16c3mlx	Luz de área de 2,5 m<1>Se desbloquea en el nivel 27
+1awt3iv	Foco ancho de 7 m, hace barridos<1>Se desbloquea en el nivel 49
+0d90c6i	Linterna UV
+1dsdc8w	Hace visibles las huellas de dedos y pisadas.
+0xeg5yo	Haz estrecho, carga de 5 s<1>Desbloqueado desde el inicio</1>
+09ufd5k	Barra luminosa: 60 s, luz de área<1>Se desbloquea en el nivel 18
+0504p8s	Haz ancho, carga de 1,5 s<1>Se desbloquea en el nivel 46
+04yuvyf	mejora $2.000</1>
+0tbunvf	Videocámara
+08njqjk	Los orbes solo se ven por cámara. Se puede montar en un trípode y ver desde el camión.
+1s2acy7	Imagen 1/3, visión nocturna<1>Desbloqueado desde el inicio</1>
+0a52mtk	Imagen 2/3, bonus de vídeo +$1<1>Se desbloquea en el nivel 27
+1evk6gw	Imagen 3/3, bonus de vídeo +$2<1>Se desbloquea en el nivel 49
+1ns1hbt	Libro de escritura fantasma
+0jtj9vl	Déjalo en el suelo; el fantasma puede escribir en él.
+1rd9cnw	Probabilidad de escritura 1/3, 3 m<1>Desbloqueado desde el inicio</1>
+1vjoq5d	2/3, 4 m<1>Se desbloquea en el nivel 23
+1qti6c6	3/3, 5 m<1>Se desbloquea en el nivel 55
+1jwmo67	Escanea frecuencias de radio para que oigas las respuestas del fantasma.
+1cm5pjh	Audio y respuestas 1/3, 3 m<1>Desbloqueado desde el inicio</1>
+1hh6p00	2/3, 4 m, pantalla<1>Se desbloquea en el nivel 23
+0pl4zqv	3/3, 5 m, pantalla de doble frecuencia<1>Se desbloquea en el nivel 46
+1vn0jhf	Termómetro
+139kow9	Mide la temperatura de la habitación. Menos de 0 °C es prueba.
+0rfzgmj	Precisión y velocidad de lectura 1/3<1>Desbloqueado desde el inicio</1>
+1wj9ptd	Se desbloquea en el nivel 27
+0ecq82c	mejora $3.000
+010mvr7	Se desbloquea en el nivel 65
+1ru18cl	Linterna
+0oxek7a	Para ver en la oscuridad. Parpadea cuando el fantasma está cerca.
+18s8i4w	Brillo 1/3, estrecha<1>Desbloqueado desde el inicio</1>
+0w48ye3	2/3, estrecha<1>Se desbloquea en el nivel 18
+15q4zqh	3/3, ancha<1>Se desbloquea en el nivel 34
+0svhgbg	Cámara de fotos
+1x8fww8	Da dinero por fotos de pruebas, del fantasma y de objetos.
+0b3a1ms	3 s entre fotos<1>Se desbloquea en el nivel 2</1>
+0ezoie6	2 s, pantalla, bonus de foto +$1<1>Se desbloquea en el nivel 23
+0mtn77i	1 s, bonus de foto +$2<1>Se desbloquea en el nivel 55
+0fxzv8s	mejora $5.000</1>
+1igovmn	Crucifijo
+01fetbu	Impide una cacería que empiece dentro de su alcance, y se quema.
+19pcyws	3 m, 1 uso<1>Se desbloquea en el nivel 7</1>
+18u5ueg	4 m, 2 usos<1>Se desbloquea en el nivel 34
+00rmztx	mejora $4.000</1>
+0s69w6q	5 m, 2 usos, también impide una cacería maldita<1>Se desbloquea en el nivel 80
+0f0r3q9	mejora $20.000</1>
+038xuy0	Sal
+0b7mne3	Se echa en el suelo; si el fantasma la pisa, deja huellas.
+0xhh8jo	2 usos<1>Se desbloquea en el nivel 8</1>
+1w7gadn	3 usos<1>Se desbloquea en el nivel 39
+135afz2	mejora $2.500</1>
+0u5py7m	3 usos, ralentiza al fantasma 2 s en una cacería<1>Se desbloquea en el nivel 65
+18tk1cv	Micrófono parabólico
+0ogu32r	Capta sonidos paranormales lejanos (grito de la Banshee, Myling).
+0nobe2j	20 m, ancho<1>Se desbloquea en el nivel 5</1>
