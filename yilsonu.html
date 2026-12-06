@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://davolta-giris.davolta.workers.dev; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Karnem · Davolta</title>
+<meta name="description" content="Davolta yayınında 2026'n: kaç mesaj yazdın, kaç yayına geldin, en sevdiğin emote. Kartını al, paylaş.">
+<link rel="canonical" href="https://davoltamedia.com/yilsonu.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Davolta yayınında 2026'n · Karnen hazır">
+<meta property="og:description" content="Kaç mesaj yazdın, kaç yayına geldin, en sevdiğin emote ne? Kick adını yaz, kartını al.">
+<meta property="og:url" content="https://davoltamedia.com/yilsonu.html">
+<meta property="og:image" content="https://davoltamedia.com/og/yilsonu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<meta name="theme-color" content="#0d1214">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/yilsonu.css">
+<script src="js/profil-dil.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="index.html" class="logo">DAV<span class="o">O</span>LTA</a>
+    <nav class="nav">
+      <a class="back" href="index.html" data-t="back">← Ana sayfa</a>
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr">TR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="giris" id="giris">
+    <p class="ust" data-t="ust">2026 bitiyor</p>
+    <h1 data-t="h1">Davolta yayınında <span>2026'n</span></h1>
+    <p class="alt" data-t="alt">Kaç mesaj yazdın, kaç yayına geldin, en sevdiğin emote ne? Kick adını yaz, kartın hazır. Hikâyende paylaş.</p>
+    <form class="ara" id="ara" autocomplete="off">
+      <label class="gizli" for="ad" data-t="lbl">Kick kullanıcı adın</label>
+      <input id="ad" name="ad" maxlength="25" placeholder="Kick kullanıcı adın" data-tp="ph" spellcheck="false" autocapitalize="off">
+      <button type="submit" data-t="btn">Kartımı göster</button>
+    </form>
+    <p class="hata" id="hata" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="sonuc" id="sonuc" hidden>
+    <div class="kart-kutu">
+      <canvas id="kart" width="1080" height="1920" aria-label="Yıl sonu kartı"></canvas>
+    </div>
+    <div class="dugmeler">
+      <button type="button" class="ana" id="paylas" data-t="paylas">Paylaş</button>
+      <button type="button" id="indir" data-t="indir">Resmi indir</button>
+      <button type="button" id="kopyala" data-t="kopyala">Linki kopyala</button>
+      <button type="button" class="sade" id="baska" data-t="baska">Başka birine bak</button>
+    </div>
+    <p class="not" id="kopyalandi" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="kanal" id="kanal" hidden>
+    <h2 data-t="kh">Kanalın 2026'sı</h2>
+    <div class="kutular" id="kutular"></div>
+    <h3 data-t="k10">Sohbetin en çok yazan 10 kişisi</h3>
+    <ol class="ilk10" id="ilk10"></ol>
+    <p class="kaynak" id="kaynak"></p>
+  </section>
+</main>
+
+<script src="yayin-saati.js"></script>
+<script src="js/kufur.js"></script>
+<script src="yilsonu.js"></script>
+<script src="js/yilsonu-sayfa.js"></script>
+</body>
+</html>
