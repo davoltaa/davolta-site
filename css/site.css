@@ -401,3 +401,15 @@ footer .wrap.ft{align-items:center;gap:18px 32px}
 .ft-sos a{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--muted);transition:color .2s,border-color .2s,transform .15s}
 .ft-sos a:hover{color:var(--sc,var(--text))!important;border-color:var(--sc,var(--accent));transform:translateY(-2px)}
 @media(max-width:640px){footer .wrap.ft{flex-direction:column;align-items:flex-start}.ft-ilet{flex-direction:column;align-items:flex-start}}
+/* Takipçi hedef çubuğu (bolum-istat.js) + hedef geçilince konfeti */
+.hedef{margin-top:16px;display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;color:var(--text);font:inherit;cursor:pointer;transition:border-color .2s}
+.hedef:hover{border-color:#3a3546}
+.hedef .ht{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-size:14px;color:var(--muted)}
+.hedef .ht b{color:var(--text);font-variant-numeric:tabular-nums}
+.hedef .hb{display:block;margin-top:10px;height:10px;border-radius:6px;background:var(--bg3);overflow:hidden}
+.hedef .hb i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--kick),var(--accent));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.hedef.dolu .hb i{width:var(--w)}
+.hedef .hk{display:inline-block;margin-left:6px;color:var(--gold);font-weight:700}
+.konfeti{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.konfeti i{position:absolute;top:var(--y);left:var(--x);width:8px;height:12px;border-radius:2px;background:var(--c);opacity:0;animation:konfeti var(--s) cubic-bezier(.15,.6,.35,1) forwards}
+@keyframes konfeti{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}

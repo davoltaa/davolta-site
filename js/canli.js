@@ -17,8 +17,11 @@
   function fmt(ms,sec){ const s=Math.floor(ms/1000), h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60, p=n=>String(n).padStart(2,"0");
     if(en()) return h?`${h}h ${p(m)}m${sec?` ${p(x)}s`:""}`:`${m}m${sec?` ${p(x)}s`:""}`;
     return h?`${h} sa ${p(m)} dk${sec?` ${p(x)} sn`:""}`:`${m} dk${sec?` ${p(x)} sn`:""}`; }
+  // Canlıyken sekme başlığının başında kırmızı nokta: başka sekmedeyken de yayının açık olduğu görünür
+  const baslik=canli=>{ const t=document.title.replace(/^🔴 /,""), y=(canli?"🔴 ":"")+t; if(document.title!==y) document.title=y; };
   function render(){
     const E=en(), f=n=>Number(n||0).toLocaleString(E?"en-GB":"tr-TR");
+    baslik(!!S.live);
     if(S.live){
       badge.classList.add("on"); badge.title=S.title||"";
       lx.innerHTML=`<b>${E?"LIVE NOW":"ŞU AN CANLI"}</b>${S.game?`<span class="g"> · ${esc(S.game)}</span>`:""} · 👁 ${f(S.viewers)}`;
