@@ -1,0 +1,42 @@
+# İstemci betiklerindeki çevrilecek parçalar: otomatik seçime ek ("+ metin") ya da hariç ("- metin").
+# Çeviriler dil/<kod>.tsv içinde, kimlik = kimlik(metin).
+- ArrowDown
+- ArrowUp
+- Enter
+- Escape
+- Europe/Istanbul
+- ortak bulundu
++ Av:
++ bulundu
++ yok
++ VAR
++ YOK
++ 2 dk (Orta)
++ 🔇 Sessiz
++ % / dakika
++ %50'ye
++ · %0'a
++ (dk:sn)
++ tr-TR
++ · Puan
++ videosu
++ = av
++ saat (pazartesi).
++ Az
++ Av
++ sn ·
++ oyun
++ kazanma
++ seri
++ 5 sn
++ 4 sn
++ 3 sn
++ 2 sn
++ 1 sn
++ 0 sn
++ 300 sn
++ 240 sn
++ 180 sn
++ 120 sn
++ 60 sn
++ 30 sn

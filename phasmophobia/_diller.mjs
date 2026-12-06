@@ -5,7 +5,7 @@
 //
 // Sözlük:  dil/_birimler.tsv  (üretilir: kimlik, tür, Türkçe metin; çevrilecek her şey)
 //          dil/_kaliplar.txt  (elle: {a},{b} yer tutuculu Türkçe kalıplar; ör. "{a} ne zaman avlanır?")
-//          dil/_js.txt        (elle: "dosya<TAB>Türkçe parça", istemci betiklerindeki metinler)
+//          dil/_js.txt        (elle: betik metinlerinin otomatik seçimine ek "+ metin" / hariç "- metin")
 //          dil/<kod>.tsv      (çeviri: "kimlik<TAB>metin"; "=" Türkçesiyle aynı demek)
 // Komutlar: node phasmophobia/_uret.mjs            → sayfaları yazar (eksik çevirisi olan dili atlar)
 //           node phasmophobia/_uret.mjs --birimler → dil/_birimler.tsv'yi yeniler
@@ -14,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { cevirHtml, cevirici, kimlik, kalipDerle, atomlar } from "./_dil.mjs";
+import { jsCevir, jsAdaylar } from "./_jsdil.mjs";
 
 export const DILLER = [
   { kod: "tr", hl: "tr", ad: "Türkçe", og: "tr_TR", ondalik: "," },
@@ -84,10 +85,16 @@ function kaliplariOku(KOK) {
   const f = path.join(KOK, "dil", "_kaliplar.txt");
   return fs.existsSync(f) ? fs.readFileSync(f, "utf8").split(/\r?\n/).filter((s) => s.trim() && !s.startsWith("#")) : [];
 }
+/* İstemci betiklerindeki çevrilecek metin parçaları: dosya → Set */
 function jsParcalari(KOK) {
   const f = path.join(KOK, "dil", "_js.txt");
-  if (!fs.existsSync(f)) return [];
-  return fs.readFileSync(f, "utf8").split(/\r?\n/).filter((s) => s.trim() && !s.startsWith("#")).map((s) => { const i = s.indexOf("\t"); return [s.slice(0, i), s.slice(i + 1)]; });
+  const ekle = new Set(), atla = new Set();
+  if (fs.existsSync(f)) for (const sat of fs.readFileSync(f, "utf8").split(/\r?\n/)) {
+    if (sat.startsWith("+ ")) ekle.add(sat.slice(2)); else if (sat.startsWith("- ")) atla.add(sat.slice(2));
+  }
+  const m = new Map();
+  for (const ad of CEVRILEN_JS.filter((x) => !x.startsWith("veri-"))) m.set(ad, new Set(jsAdaylar(fs.readFileSync(path.join(KOK, ad + ".js"), "utf8"), ekle, atla)));
+  return m;
 }
 
 /* Bir dil için çeviri fonksiyonu kurar. */
@@ -128,7 +135,7 @@ export async function hepsiniYaz({ KOK, SITE, SURUM, SAYFALAR, PH, ctx }) {
     };
     for (const html of SAYFALAR.values()) cevirHtml(html, () => null, { add: (s) => ekle(s, "s") });
     for (const k of Object.keys(PH)) if (typeof PH[k] !== "function") veriGez(PH[k], (v) => { ekle(kac(v), "v"); return v; });
-    for (const [, p] of jsParcalari(KOK)) ekle(p, "j");
+    for (const set of jsParcalari(KOK).values()) for (const p of set) ekle(p, "j");
     const satirlar = ["# kimlik\ttür(k=kalıp s=sayfa v=veri j=betik)\tsayfa sayısı\tTürkçe"];
     for (const k of kaliplar) satirlar.push(`${kimlik(k)}\tk\t-\t${k}`);
     const kimlikler = new Map();
@@ -153,7 +160,7 @@ export async function hepsiniYaz({ KOK, SITE, SURUM, SAYFALAR, PH, ctx }) {
     const sayfalar = new Map();
     for (const [ad, html] of SAYFALAR) sayfalar.set(ad, cevirHtml(html, c.f, eksik));
     for (const k of Object.keys(PH)) if (typeof PH[k] !== "function") veriGez(PH[k], (v) => { if (c.f(kac(v)) == null) eksik.add(kac(v)); return v; });
-    for (const [, p] of jsParcalari(KOK)) if (c.f(p) == null) eksik.add(p);
+    for (const set of jsParcalari(KOK).values()) for (const p of set) if (c.f(p.replace(/\s+/g, " ").trim()) == null) eksik.add(p);
     if (arg[0] === "--eksik" && arg[1] === d.kod) { console.log([...eksik].map((s) => kimlik(s) + "\t" + s).join("\n")); }
     durum.push(`${d.kod}: ${eksik.size ? eksik.size + " eksik" : "tam"}`);
     if (eksik.size && !yarim) continue;
@@ -200,12 +207,12 @@ export async function hepsiniYaz({ KOK, SITE, SURUM, SAYFALAR, PH, ctx }) {
     }
     const parcalar = jsParcalari(KOK);
     for (const f of CEVRILEN_JS.filter((x) => !x.startsWith("veri-"))) {
-      let s = fs.readFileSync(path.join(KOK, f + ".js"), "utf8");
-      // uzun parçalar önce
-      for (const [, p] of parcalar.filter(([df]) => df === f + ".js").sort((a, b) => b[1].length - a[1].length)) {
-        if (!s.includes(p)) throw new Error(`${f}.js içinde yok: ${p}`);
-        const t = c.f(p) ?? p; s = s.split(p).join(t);
-      }
+      const set = parcalar.get(f);
+      let s = jsCevir(fs.readFileSync(path.join(KOK, f + ".js"), "utf8"), (p) => {
+        if (!set.has(p)) return null;
+        const r = c.f(p.replace(/\s+/g, " ").trim());
+        return r == null ? null : r.replace(/<\/?\d+\/?>/g, "");
+      });
       s = urlCevir(s, d.kod);
       try { new vm.Script(s); } catch (e) { throw new Error(`${d.kod}/${f}.js çeviriden sonra bozuldu: ${e.message}`); }
       yazDosya(path.join(KOK, "..", d.kod, "phasmophobia", f + ".js"), s);

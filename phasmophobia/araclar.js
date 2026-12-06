@@ -93,7 +93,7 @@
       const son = vurus.slice(-10); const ara = (son[son.length - 1] - son[0]) / (son.length - 1);
       const bpm = 60000 / ara; let ms = bpm / (60 + 0.075 * bpm); ms = ms / carpan;
       msEl.innerHTML = `${ms.toFixed(2)}<small>m/s</small>`;
-      yaz.textContent = `${Math.round(bpm)} BPM · ${son.length} vuruştan`;
+      yaz.textContent = `${Math.round(bpm)} BPM · vuruş: ${son.length}`;
       ok.style.left = Math.max(0, Math.min(100, yuzde(ms))) + "%";
       const uyan = HIZLAR.filter(([, v]) => v.some((x) => Math.abs(x - ms) <= 0.18)).map(([a]) => a);
       esl.innerHTML = uyan.length ? `<b style="color:var(--yazi)">Bu hıza uyanlar:</b> ${uyan.map(PH.esc).join(", ")}` : "Bu hıza tam uyan hayalet yok; tekrar ölç.";

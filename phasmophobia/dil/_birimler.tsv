@@ -57,14 +57,14 @@
 1xtlvac	s	86	Yeni Başlayanlar
 1x1y0dk	s	118	Hayaletler
 0bn1ak7	s	90	Kanıtlar
-0abslek	s	88	Ekipman
+0abslek	s	89	Ekipman
 0kz5orz	s	86	Lanetli Eşyalar
 1ric6mz	s	88	Haritalar
-1w898ak	s	91	Zorluk
+1w898ak	s	92	Zorluk
 1sqkpjm	s	89	Mekanikler
 1aivx0e	s	89	Challenge
 17c1ix5	s	88	Araçlar
-0l7p51n	s	88	Günün Hayaleti
+0l7p51n	s	89	Günün Hayaleti
 0n1utbn	s	89	Videolar
 0cqj8k9	s	19	Giriş
 1i2505v	s	1	Phasmophobia <1>Hayalet Bulucu</1>
@@ -104,14 +104,14 @@
 1will9f	s	1	Zorluk (verilen kanıt)
 0t5tc4r	s	1	Amatör–Profesyonel
 0fmm7jq	s	7	Kâbus
-1q2hnzv	s	4	Delilik
+1q2hnzv	s	5	Delilik
 0vqjte7	s	4	Apocalypse III
 1m2y299	s	1	Davranış filtreleri
 1taab7o	s	2	Av hızı
 14b75ny	s	2	Hepsi
-1m7ocn7	s	1	Yavaş
-0onobjm	s	1	Normal
-14fkr6f	s	1	Hızlı
+1m7ocn7	s	2	Yavaş
+0onobjm	s	2	Normal
+14fkr6f	s	2	Hızlı
 0ijl8ng	s	1	Görünce hızlanma
 1fftl63	s	1	Görünce: fark etmez
 149vgqc	s	1	Hızlanıyor
@@ -130,9 +130,9 @@
 0gf90xl	s	1	<1>30</1> olası hayalet
 0h3yzat	s	1	Sıralama
 08ln7qt	s	1	A–Z
-01721el	s	4	Av eşiği
-0p1a508	s	3	Hız
-1idphnf	s	1	Elenenleri gizle
+01721el	s	5	Av eşiği
+0p1a508	s	4	Hız
+1idphnf	s	2	Elenenleri gizle
 1pi0jhb	s	1	<1>Spirit</1>: EMF 5, Spirit Box, Yazı
 07f87mg	s	1	<1>Wraith</1>: EMF 5, Spirit Box, D.O.T.S
 1r4p6ms	s	1	<1>Phantom</1>: Spirit Box, UV, D.O.T.S
@@ -181,7 +181,7 @@
 0ezx5de	s	44	Kick'te canlı izle
 1crdg5o	s	43	YouTube kanalı
 0d7orhh	s	43	Kapat ✕
-0fogdmw	s	65	Spirit
+0fogdmw	s	66	Spirit
 0d4lugm	s	6	En sıradan hayalet. Tek farkı tütsüye karşı zayıf olması.
 0tetrl3	s	42	Ana sayfa
 1lge6y9	s	42	Phasmophobia Rehberi
@@ -189,15 +189,15 @@
 0mjn5ri	s	27	<1/>EMF 5
 191vmgj	s	29	<1/>Spirit Box
 0bkqai8	s	27	<1/>Yazı
-1q024a0	s	30	Avlanma eşiği
+1q024a0	s	31	Avlanma eşiği
 1ebejs4	s	33	Sabit
 04y5hnk	s	60	1,7 m/s, görünce hızlanır
 0rcvzin	s	30	Seni görünce
 1m9f131	s	31	Tütsü koruması
 0txq8hu	s	30	Güçlü ve zayıf yanı
-0wndv6y	s	30	Güçlü yanı
+0wndv6y	s	31	Güçlü yanı
 1uo69c4	s	2	Özel bir gücü yok.
-0kgou67	s	30	Zayıf yanı
+0kgou67	s	31	Zayıf yanı
 0vnuejs	s	2	Tütsü yakıldıktan sonra 180 saniye avlanamaz (normalde 90 sn).
 003qgwi	s	30	Nasıl anlaşılır? (testler)
 16ouy15	s	4	Tütsü yak, kronometreyi başlat: 90–180 sn arasında av gelirse Spirit DEĞİL.
@@ -209,16 +209,16 @@
 184amie	s	66	▶ İzle
 1ipsabb	s	29	Kısa video: kanıtlar, testler ve ipuçları tek dakikada.
 11sy0xi	s	30	Karıştırılabilecekler
-001ibse	s	62	Dayan
-0ztf2yn	s	60	Deildegast
-1dt80cz	s	65	Deogen
-1p7zkog	s	68	Gallu
+001ibse	s	63	Dayan
+0ztf2yn	s	61	Deildegast
+1dt80cz	s	66	Deogen
+1p7zkog	s	69	Gallu
 0gquuve	s	62	Mare
-0j84os5	s	65	Moroi
+0j84os5	s	66	Moroi
 02yiyc3	s	62	Myling
 1njkjlh	s	65	Poltergeist
 0n45rfu	s	62	Shade
-0o80l7r	s	62	The Twins
+0o80l7r	s	63	The Twins
 1agusp2	s	65	Wraith
 1e22t1z	s	30	Hayalet bulucuya dön
 0fqq747	s	30	Sık sorulanlar
@@ -240,7 +240,7 @@
 0mfz6q3	s	65	Goryo
 092kn2z	s	59	Oni
 0ncjwsi	s	62	Phantom
-02cseim	s	62	Raiju
+02cseim	s	63	Raiju
 1maoa3w	s	65	Yokai
 19pp36h	s	6	Avda çok az görünür, bakana akıl sağlığı kaybettirir.
 1ocy3oe	s	3	Fantom
@@ -254,7 +254,7 @@
 06ekdu4	s	2	Av dışında rastgele bir oyuncuya yürür, 5 m yakınında durur, EMF bırakır.
 0jhiolb	s	62	Banshee
 1wi5n34	s	65	Kormos
-1tqyp21	s	62	Obambo
+1tqyp21	s	63	Obambo
 0h7lj29	s	62	The Mimic
 1dkfgqh	s	6	Eşyaları fırlatır; aynı anda birden çok şeyi uçurabilir.
 0doa5jw	s	3	Gürültücü ruh
@@ -266,7 +266,7 @@
 0znuiym	s	2	Avda yarım saniyede bir eşya atar (saniyede ~2, normalde ~1).
 13y0t2p	s	2	Fırlattığı eşyalar normalden çok daha sert uçar.
 0xeaekp	s	2	Resonance (Kasım 2026) sonrası eşyalara sadece fırlatmak yerine dokunabiliyor da.
-1940754	s	62	Demon
+1940754	s	63	Demon
 05tqr3p	s	6	Tek bir oyuncuyu hedef seçer; takımın ortalamasına bakmaz.
 1l0s9w4	s	9	Hedefin kendi akıl sağlığı %50
 0z3zjuj	s	3	Feryatçı kadın
@@ -280,11 +280,11 @@
 1av1cyt	s	2	Hedef ölür, çıkar ya da hedefsiz av başlarsa yeni hedef seçer.
 0vvs0wd	s	2	Olaylarının 1/3'ü şarkı söyleme; şarkıya dokunursa %15 akıl sağlığı (normal %10).
 1qb4d38	s	2	Paranormal seslerinin yaklaşık 1/3'ü kendine has çığlık.
-1bpv5r3	s	59	Hantu
+1bpv5r3	s	60	Hantu
 12homx7	s	59	Obake
-1b4vfey	s	62	Thaye
+1b4vfey	s	63	Thaye
 0te0os1	s	59	Yurei
-0bidpoo	s	62	Jinn
+0bidpoo	s	63	Jinn
 1axfmk8	s	6	Elektrik açıkken uzaktan çok hızlı gelir.
 0n1ua4d	s	3	Cin
 0xo3kt6	s	25	<1/>Soğuk
@@ -310,7 +310,7 @@
 13ut9t2	s	2	Işık olayında ampulleri çoğu kez patlatır (5/9).
 1tmtfgp	s	2	Lamba ve duvar anahtarı ışık sayılır; TV, bilgisayar, kamp ateşi sayılmaz.
 0dlxl52	s	62	Onryo
-1mdadsq	s	59	Revenant
+1mdadsq	s	60	Revenant
 1mmo8qs	s	6	Avda seni görünce oyunun en hızlısı olur.
 1ttqtfv	s	3	Geri dönen
 0n8hqvx	s	4	Hedefsizken 1 m/s, seni görünce 3 m/s
@@ -640,7 +640,7 @@
 0e3qc51	s	1	<1>Dikkat:</1> Soğuk oda tek başına kanıt değil; Hantu'nun avda buhar çıkarması da kanıt değil.
 12zr14i	s	1	Spirit Box'a sorulacak sorular
 1jx0p4v	s	1	Oyunun ses tanıması seçtiğin dile göre çalışır. İngilizce oynuyorsan şu sorular güvenlidir:
-10g0qji	s	1	Soru
+10g0qji	s	2	Soru
 131mcwz	s	1	Anlamı
 1sedy1m	s	2	Where are you?
 04eneat	s	4	Neredesin?
@@ -664,7 +664,7 @@
 0vg1xh7	s	1	Zorluğa göre gösterilen kanıt
 03egsje	s	3	Eğitim
 1w68ih2	s	3	Amatör
-0tt2mdf	s	32	Orta
+0tt2mdf	s	34	Orta
 11kuyfh	s	3	Profesyonel
 0pzr0xp	s	3	Apocalypse I
 1c3do0s	s	3	Apocalypse II
@@ -926,7 +926,7 @@
 1n8uutr	s	2	Bilgi dileği, kanıtları daraltmak için en güvenli seçenek.
 11hl0nd	s	2	Ölüler pençeyi kullanamaz.
 0zvszp1	s	1	Haritalara göre lanetli eşya yerleri
-19w42z8	s	7	Harita
+19w42z8	s	9	Harita
 1prq8bp	s	4	6 Tanglewood Drive
 1sea2u2	s	8	Bodrum
 0jo2idd	s	8	Oturma odası
@@ -937,7 +937,7 @@
 0hk955l	s	6	Çamaşır odası
 1u3r1p4	s	2	Zemin kat
 0jhoo88	s	2	Kız çocuk odası
-1bpu91j	s	6	Koridor
+1bpu91j	s	7	Koridor
 14n5k06	s	2	Erkek çocuk odası
 154q1gi	s	4	42 Edgefield Road
 16mc2lm	s	2	Büyük mavi yatak odası
@@ -1002,8 +1002,8 @@
 1tvgar3	s	1	Sigortayı attıran ışık
 1ty4mhf	s	1	Karanlıkta akıl kaybı (hazırlık / sonra)
 08bo810	s	1	Raiju menzili
-0hlw5w6	s	14	Küçük
-0kayw7z	s	7	Büyük
+0hlw5w6	s	15	Küçük
+0kayw7z	s	8	Büyük
 000nrqr	s	1	* Sadece Kâbus ve Delilik'te (Apocalypse'te daha fazla). Diğer zorluklarda bir ölüm avı bitirir.
 1bvdvh6	s	1	Küçük haritalar
 1idytfw	s	1	6 Tanglewood Drive haritasından görüntü
@@ -1014,7 +1014,7 @@
 0he6ukw	s	18	Sigorta
 0hv1gc1	s	4	Garaj, bodrum
 0xxnxxq	s	15	Saklanma yeri
-1290l2o	s	17	Av süresi
+1290l2o	s	19	Av süresi
 1qt9k2s	s	2	Tek katlı ev, bodrum tek oda. Garaj dolabı ve Nancy'nin odası yanındaki giriş dolabı eşyayla kapatılamaz.
 0f1fgao	s	1	10 Ridgeview Court haritasından görüntü
 0myvdam	s	4	Bodrum + zemin + üst kat
@@ -1079,28 +1079,28 @@
 0mdyx60	s	2	Ayar
 1lhpe2b	s	2	Açılış seviyesi
 1n9o3g7	s	2	Ödül çarpanı
-01o43sk	s	5	Başlangıç aklı
-0be9yt0	s	4	Akıl kaybı hızı
+01o43sk	s	6	Başlangıç aklı
+0be9yt0	s	5	Akıl kaybı hızı
 0f286cb	s	2	İlaç verir
-0h0qh2v	s	4	Verilen kanıt
-1y3g5vx	s	5	Hazırlık süresi
-1bnh3zy	s	54	Yok
+0h0qh2v	s	5	Verilen kanıt
+1y3g5vx	s	7	Hazırlık süresi
+1bnh3zy	s	55	Yok
 0bf98d1	s	4	Kısa
 1uspga5	s	12	Uzun
 00jll1i	s	2	Av başı hazırlık (grace)
-06li3ez	s	4	Ölüm avı uzatır
+06li3ez	s	5	Ölüm avı uzatır
 028ewee	s	14	Hayır
-0njdm6a	s	12	Az
-0b6j6gw	s	24	Çok
-09za3vt	s	4	Hayalet hızı
-0mwq3c8	s	4	Oyuncu hızı
-0hinzj6	s	4	Koşma
+0njdm6a	s	13	Az
+0b6j6gw	s	25	Çok
+09za3vt	s	5	Hayalet hızı
+0mwq3c8	s	5	Oyuncu hızı
+0hinzj6	s	5	Koşma
 1toab1a	s	46	Var
 0p7o6g5	s	2	El feneri
 02f2g0g	s	2	Aktivite
-0au3s0e	s	20	Yüksek
-0i9h3un	s	24	Düşük
-17q11vi	s	2	Olay sıklığı
+0au3s0e	s	21	Yüksek
+0i9h3un	s	25	Düşük
+17q11vi	s	3	Olay sıklığı
 13wj0hc	s	2	Gezinme
 1414nfr	s	2	Favori oda değişir
 1hnr8jx	s	4	Parmak izi süresi
@@ -1108,14 +1108,14 @@
 0od7947	s	2	Açık başlayan kapı
 0bz3u6y	s	4	Çok fazla
 151m2sd	s	2	Fazla
-1db7ztd	s	2	Sigorta başlangıçta
-10fn6r5	s	6	Açık
-16xmknh	s	8	Kapalı
-0p0rp3k	s	4	Bozuk
+1db7ztd	s	3	Sigorta başlangıçta
+10fn6r5	s	7	Açık
+16xmknh	s	9	Kapalı
+0p0rp3k	s	5	Bozuk
 16ylpue	s	2	Sigorta haritada
-0dnu8zp	s	2	Akıl monitörü
-0queqwo	s	5	Lanetli eşya
-1cpv1k8	s	1	Özel zorluk ayarları
+0dnu8zp	s	3	Akıl monitörü
+0queqwo	s	6	Lanetli eşya
+1cpv1k8	s	2	Özel zorluk ayarları
 02be6xh	s	1	3 özel zorluk kaydedebilirsin. Ayarlar zorlaştıkça ödül çarpanı artar. Dost hayalet, ölünce eşya kaybetmeme, hayaleti seçmek, sınırsız koşu ve %0 akıl kaybı ödülü sıfırlar.
 13ksbl8	s	1	Seçenekler
 02olgwi	s	2	%0, 50, 100, 150, 200 (0 = pasif kayıp yok)
@@ -1123,11 +1123,11 @@
 17x284v	s	2	%0–100 arası 12 seçenek
 0vafdvc	s	2	Kapalı, açık, sınırsız
 0j569la	s	2	Düşük, orta, yüksek
-1kkka5x	s	2	Av başı hazırlık
+1kkka5x	s	3	Av başı hazırlık
 0qz3onv	s	2	Kapalı, az, orta, çok
-0ke8j5z	s	2	Parmak izi şansı
+0ke8j5z	s	3	Parmak izi şansı
 1p571kx	s	2	15 sn – sonsuz
-0xueicn	s	2	Hava
+0xueicn	s	3	Hava
 0f6xp1q	s	2	Rastgele ya da 7 havadan biri (Kan Ayı yok)
 0qxujw0	s	2	Bozuk, kapalı, açık
 0xgzrq4	s	2	0–7, rastgele ya da seçili
@@ -1242,16 +1242,16 @@
 0irfqyi	s	1	Türkçesi
 08s81uz	s	1	Ne demek?
 1qxf2ro	s	1	Hunt
-0onc0y6	s	1	Av
+0onc0y6	s	2	Av
 1u3mzmk	s	1	Hayaletin oyuncuları öldürmeye çalıştığı süre. Kapılar kilitlenir, ışıklar titrer.
 0c701qz	s	1	Sanity
 0jlvfye	s	3	Akıl sağlığı
 07h8zjc	s	1	Karanlıkta ve hayalet olaylarında düşer. Düştükçe av ihtimali artar.
 1wt8chw	s	1	Evidence
-09pbydc	s	1	Kanıt
+09pbydc	s	2	Kanıt
 14a6boq	s	1	Hayaletin türünü gösteren 7 işaretten biri. Her hayaletin 3 kanıtı var.
 05fqxfy	s	1	Smudge / Incense
-0oe75vw	s	3	Tütsü
+0oe75vw	s	4	Tütsü
 1mb44i1	s	1	Yakınca avı geciktirir ya da avdaki hayaleti kör eder.
 1vvtc5u	s	1	Crucifix
 0rcsgfz	s	1	Menzilinde başlamak isteyen avı engeller.
@@ -1314,7 +1314,7 @@
 0haklww	s	3	Phasmophobia av süreleri, akıl sağlığı kaybı, hayalet olayları, favori oda, sigorta, opsiyonel görevler, fotoğraf ödülleri, seviye ve prestij. Yeni başlayanlar için adım adım kontrat.
 11la0kj	s	1	Phasmophobia <1>mekanikleri</1>
 0lkx1dz	s	1	Avlar, akıl sağlığı, hayalet olayları, favori oda, sigorta, görevler, ödüller ve seviye sistemi. Oyunun arkasındaki kurallar.
-0jwvxmd	s	2	Avlar
+0jwvxmd	s	3	Avlar
 1c3kf7v	s	1	Olaylar
 03v3vho	s	2	Favori oda
 12sl2z1	s	1	Görevler ve ödül
@@ -1331,7 +1331,7 @@
 0wds7ni	s	1	Hayatta kalmak
 1th46mv	s	1	Dolaba gir, kapıyı kapat, elektroniği bırak, konuşma. Uzun koridorlarda döngü yap. Avda hayaletin yakınında tütsü yakarsan hayalet 5 sn kör olur: seni göremez, öldüremez ve rastgele dolaşır. Moroi 7 sn, Gallu öfkeliyken 4 sn, zayıfken 6 sn kör olur.
 0zxzzhe	s	1	Av süresi (saniye)
-1lwzb3x	s	1	Kısa (Amatör)
+1lwzb3x	s	2	Kısa (Amatör)
 00gz0k0	s	1	Orta (Orta)
 0b5vuqx	s	1	Uzun (Profesyonel+)
 0wh8ti9	s	1	Ölüm başına ek (Kâbus+)
@@ -1357,7 +1357,7 @@
 0u4rvev	s	2	Olduğu yerde durup şarkı söyler. 16 sn'ye kadar.
 1jt7wuo	s	2	Işıklar
 07ayo9a	s	2	Işıklar söner, kırmızıya döner ya da patlar. 2–5 sn.
-0agx9om	s	2	Sis
+0agx9om	s	3	Sis
 0ok4yu0	s	2	Hayalet görünmez; gri bir sis sana doğru süzülür. 5–10 sn.
 1gs267b	s	2	Odasında görünür
 1vypd5s	s	2	Sen odasındayken bir anlığına görünür. 3 sn'ye kadar.
@@ -1685,3 +1685,198 @@
 1pjk1np	v	1	Ajan
 02jz55c	v	1	Operatör
 1t1yyb1	v	1	Komiser
+0y8l4mw	j	1	Hayalet ·
+1gq8d8a	j	1	seviye
+1i9jgd3	j	1	Challenge ·
+046xkot	j	1	Zamanlayıcı
+0v4rb6f	j	1	tütsü smudge timer sayaç
+0wejh28	j	1	Hız ölçer (BPM)
+0qtw2f3	j	1	bpm hız ayak sesi
+1ixhyes	j	1	Akıl hesaplayıcı
+1y7sorm	j	1	akıl sanity
+01qcyce	j	1	Zorluk tablosu
+0flasrl	j	1	zorluk kabus delilik apocalypse
+1edkh6r	j	1	av hunt saklanma
+0c1ioa2	j	1	Spirit Box soruları
+06uap1k	j	1	spirit box soru
+18rek75	j	1	Sıfır kanıt
+0i0oe2k	j	1	sıfır kanıt kanıtsız
+03zidqd	j	1	oyun tahmin quiz phasmodle
+0g3eemh	j	1	Sayfa
+1un7eoe	j	1	Sonuç yok
+00gmtsf	j	1	Davolta video
+0pnbict	j	1	Elendi olarak işaretle
+05kwx0i	j	1	Beni bu öldürdü
+1kl474s	j	1	Av:
+177gqvg	j	1	Av hızı (
+1bsn35u	j	1	Görünce hızlanmaz
+1k0gbal	j	1	Test:
+1uyk1gi	j	1	Ayrıntılar
+0d2ejsb	j	1	Bu kanıtlarla eşleşen hayalet yok. Bir kanıtı yanlış işaretlemiş olabilirsin, ya da zorluğu kontrol et.
+03lv9ni	j	1	VAR
+12opvsu	j	1	YOK
+098ui1w	j	1	bulundu
+0jmf3dq	j	1	yok
+069upzj	j	1	işaretsiz
+07xcjww	j	1	hayalette olabilir
+18bm3tf	j	1	kalan hayaletlerde yok
+0mf2wwq	j	1	Bulundu:
+1vyenr3	j	1	olası hayalet
+0u76deb	j	1	Elenenleri göster
+0z62sxl	j	1	Not edildi:
+1pstc5e	j	1	seni öldürdü.
+1mendj0	j	1	Günlük sıfırlandı
+13u1am5	j	1	Phasmophobia günlüğüm
+1tyle4t	j	2	Bağlantı kopyalandı
+1q22cxa	j	1	Yaktığın an başlat. Avlanabilme anlarını işaretler.
+0coplbi	j	1	Diğerleri
+0f4ul6p	j	1	Av bekleme
+0orhunj	j	1	Av bitince başlat: bu sürede yeni av gelmez.
+1lr841w	j	1	Demon hazır
+0112gqm	j	1	Av başlayınca başlat (hazırlık dahil değil).
+1rgm0x3	j	1	Ön kapı açılınca başlat. Bu sürede av olmaz.
+0dar6kd	j	1	5 dk (Amatör)
+1ss6vfr	j	1	2 dk (Orta)
+0rg5xhu	j	1	Harita boyutu
+1pc07z5	j	1	Av uzunluğu
+0yx96ug	j	1	Uzun (Pro+)
+1mrwsn5	j	1	sn ·
+1t25oga	j	1	Başlat
+0lclr0x	j	1	Sıfırla
+0cof9mq	j	1	Ses
+0ixid2x	j	1	Süre bitince ve işaretlerde kısa bip.
+0mikzli	j	1	🔇 Sessiz
+0xoc072	j	1	🔊 Açık
+08sps0p	j	1	Yeniden
+1svflnr	j	1	Normal hayaletler
+13qzj8v	j	1	Normal (seni görünce, tepe)
+1tibrpz	j	1	Aswang (başlangıç)
+01yfivk	j	1	Kormos (sesi takip)
+04d9s3q	j	1	Ayak sesine bas
+0s9v7b1	j	1	Her ayak sesinde tıkla ya da F tuşuna bas
+0wkkvqe	j	1	En az 4 vuruş gerekli. 3 sn durursan yeniden başlar.
+0nf848h	j	1	Hayalet hızı ayarı:
+01d6h0l	j	1	Ölçünce bu hıza uyan hayaletler burada görünür.
+1thzfzl	j	1	vuruş… (en az 4)
+1942s6e	j	1	BPM
+1ujmu0s	j	1	vuruş:
+01abxtk	j	1	Bu hıza uyanlar:
+1u253qf	j	1	Bu hıza tam uyan hayalet yok; tekrar ölç.
+0vyv1og	j	1	% / dakika
+1dpuq5c	j	1	%50'ye
+0w72v9c	j	1	zaten altında
+1jgqdmj	j	1	· %0'a
+0monr9k	j	1	(dk:sn)
+0c08q1k	j	1	tr-TR
+1aedfru	j	1	Kanıtlardan biri
+0dbbxmt	j	1	Test
+1py44hj	j	1	= av
+0081o7q	j	1	↑ daha erken avlanır
+1x0a7ta	j	1	↓ daha geç avlanır
+1s3zwdk	j	1	hız: benzer
+1gmqd43	j	1	hız: farklı
+0j1tod2	j	1	Günün Hayaleti #
+1jgzn77	j	1	· Gizli hayalet kim?
+17ixhxf	j	1	Hak:
+1ltjaik	j	1	Hayalet seç
+1rxl5bi	j	1	Hayalet seç…
+0mqr1az	j	1	Tahmin et
+0hyaxn9	j	1	Bildin! Tahmin:
+0ia1xyl	j	1	Bu sefer olmadı.
+1hdk792	j	1	Gizli hayalet:
+0sclp87	j	1	. Yarın yeni hayalet.
+1tmpioo	j	1	Sonucu paylaş
+0cyctyg	j	1	videosu
+13p14a9	j	1	Sonuç kopyalandı
+1norj22	j	1	oyun
+1u6ch30	j	1	kazanma
+0ytiql0	j	1	seri
+0mpb9gk	j	1	en iyi seri
+1m01o0o	j	1	Kanıtları:
+14epwit	j	1	Davranış:
+004mflu	j	1	Özellik:
+0y68udu	j	1	· Puan
+14ye6qn	j	1	Doğru!
+1kysug8	j	1	Yanlış, cevap
+1vtixbd	j	1	Sonraki soru
+137wmei	j	2	Harita:
+0zy583n	j	1	Hafta:
+0erq4ts	j	1	Yeni challenge'a yaklaşık
+0h2g4o0	j	1	gün
+08id520	j	1	saat (pazartesi).
+062g87t	j	1	İlacın verdiği akıl
+0ymyj3g	j	1	Sınırsız
+09ydc94	j	1	El fenerleri
+0dz36ez	j	1	Hayaletin dolaşması
+1e77zi5	j	1	Favori oda değiştirme
+16pppsb	j	1	Etkileşim miktarı
+01qqox5	j	1	Açık hava
+0891053	j	1	Gün doğumu
+10wyieg	j	1	Rüzgâr
+003ktu8	j	1	Hafif yağmur
+0xe05wb	j	1	Şiddetli yağmur
+1hagqbd	j	1	Kar
+17mqh05	j	1	Saklanma yerleri
+1s4pvz9	j	1	Aktivite monitörü
+1kz8vci	j	1	Lanetli eşya sayısı
+1t56huo	j	1	Karavanda kimse beklemez; herkes içeride.
+0k2e5ow	j	1	Hayalet odasına aynı anda sadece 1 kişi girer.
+0hk4xoh	j	1	Avda dolaba saklanmak yasak; sadece kaçarak kurtul.
+1r5scic	j	1	Işık anahtarlarına dokunmak yasak.
+1o7knpp	j	1	Kemik bulunmadan çıkış yok.
+0zutzuw	j	1	3 opsiyonel görev bitmeden çıkış yok.
+1c6f8re	j	1	Tahmin etmeden önce en az 3 fotoğraf çek.
+0sa2qqh	j	1	Telsiz yasak; sadece yakın konuşma.
+10qsbwi	j	1	Ölen oyuncu karavandan ipucu veremez.
+0a7nhyu	j	1	Her avdan sonra 1 tütsü yakmak zorunlu.
+0ntc9dh	j	1	Hayalet Bulucu'yu kullanmak yasak; kanıtları ezberden bul.
+18yk60k	j	1	Bir ekipmanı yere bırakan onu geri alamaz.
+1h6yell	j	1	Kapıyı açık bırakan sıradaki avda yem olur: dolaba giremez.
+1iz4b2k	j	1	Ön kapıdan çıkmak sadece hazırlık süresi bitince serbest.
+0uxdhxk	j	1	Lanetli eşya bulunursa mutlaka bir kez kullanılır.
+1ii5ll8	j	1	Sessiz
+1akwqni	j	1	Karanlık
+1inp0du	j	1	Kör
+0buda01	j	1	Donmuş
+048asoq	j	1	Lanetli
+029kml1	j	1	Sisli
+0s6llye	j	1	Kanlı
+1eqr9mh	j	1	Yorgun
+0iis1sr	j	1	Son
+05n3byd	j	1	Unutulmuş
+0b2ul4p	j	1	Fısıldayan
+0tycx7l	j	1	Kayıp
+1v7g0nl	j	1	Gece
+1jo21go	j	1	Kontrat
+0vca7gc	j	1	Nöbet
+02yb8jz	j	1	Koşu
+0m2jvda	j	1	Mum
+0qej6g1	j	1	Dolap
+1ho3y9b	j	1	Vardiya
+0pp0iac	j	1	Ayin
+1h0mv3e	j	1	Çığlık
+18izysw	j	1	Misafir
+1nrs8fk	j	1	Isınma
+19y0cb1	j	1	Gergin
+1gvn6zv	j	1	Kâbus gibi
+0q103zv	j	1	👻 Davolta Challenge:
+07hl0br	j	1	Ekipman (Seviye
+0ui2ofj	j	1	Kurallar:
+1axcf5k	j	1	Rastgele
+0squi5n	j	1	Ekipman kısıtı
+1j7rbak	j	1	Takım kuralları
+16dgq54	j	1	🎲 Challenge oluştur
+0vvlr2q	j	1	Adı değiştir
+1bp2ti9	j	1	Haritayı değiştir
+0ja9exp	j	1	(lobide Özel zorluğu seç, bu değerleri gir)
+0bnx03v	j	1	Bu ayarı değiştir
+1ufaub0	j	1	Değiştir:
+14obfpi	j	1	Getirebileceğin ekipman
+1908whf	j	1	(hepsi Seviye
+0hy7yl1	j	1	; karavandan başka bir şey alma)
+1tzxrbt	j	1	Kuralları değiştir
+1nm42xz	j	1	Metni kopyala
+0bfrch9	j	1	Bağlantıyı paylaş
+0c0f9cm	j	1	Başarı: hayaleti doğru bil ve en az 1 kişi sağ çıksın.
+0umr7yu	j	1	Challenge kopyalandı
+1auv8ct	j	1	Davolta Challenge:
