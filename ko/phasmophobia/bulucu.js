@@ -47,13 +47,13 @@
   // Kartları bir kez çiz
   const kanitCip = (id, h) => `<span class="kc${h.zorunlu === id ? " zorunlu" : ""}${h.ekstra === id ? " ekstra" : ""}" data-kc="${id}" style="--kr:${K[id].renk}" title="${PH.esc(K[id].ad)}">${PH.ikon(id)}${PH.esc(K[id].kisa)}</span>`;
   kartKap.innerHTML = HY.map((h) => `<article class="hk" data-h="${h.id}">
-    <div class="hk-ust"><div class="hk-sprite" style="--gr:${h.renk}">${PH.ikon("hayalet")}</div><div><a class="hk-ad" href="/phasmophobia/hayalet/${h.id}.html">${PH.esc(h.ad)}</a><span class="hk-koken">${PH.esc(h.koken)}</span></div>
+    <div class="hk-ust"><div class="hk-sprite" style="--gr:${h.renk}">${PH.ikon("hayalet")}</div><div><a class="hk-ad" href="/ko/phasmophobia/ghost/${h.id}.html">${PH.esc(h.ad)}</a><span class="hk-koken">${PH.esc(h.koken)}</span></div>
       <div class="hk-araclar"><button type="button" class="ib" data-ele aria-pressed="false" title="제외로 표시" aria-label="${PH.esc(h.ad)} elendi">✕</button><button type="button" class="ib" data-oldu aria-pressed="false" title="이 유령에게 죽음" aria-label="이 유령에게 죽음: ${PH.esc(h.ad)}">${PH.ikon("kurukafa")}</button></div></div>
     <div class="hk-kanit">${h.kanit.map((k) => kanitCip(k, h)).join("")}${h.ekstra ? kanitCip(h.ekstra, h) : ""}</div>
     <div class="hk-bilgi"><span class="etiket sari" title="사냥 시작 정신력">사냥: ${PH.esc(h.avNot)}</span><span class="etiket ms" title="사냥 속도 (${PH.msTur[h.ms.tur].toLowerCase()}): ${PH.msLos(h)}">${PH.msYazi(h)}</span>${h.gorus ? "" : '<span class="etiket mor">시야 가속 없음</span>'}</div>
     <p class="hk-ozet">${PH.esc(h.ozet)}</p>
     <p class="hk-test"><b>테스트:</b> ${PH.esc(h.testler[0])}</p>
-    <div class="hk-alt"><a class="dugme kucuk" href="/phasmophobia/hayalet/${h.id}.html">자세히</a>${h.video ? `<button type="button" class="dugme kucuk" data-vid="${h.video}">▶ Video</button>` : ""}</div>
+    <div class="hk-alt"><a class="dugme kucuk" href="/ko/phasmophobia/ghost/${h.id}.html">자세히</a>${h.video ? `<button type="button" class="dugme kucuk" data-vid="${h.video}">▶ Video</button>` : ""}</div>
   </article>`).join("") + '<p class="bos" id="bosMesaj" hidden>이 증거에 맞는 유령이 없습니다. 증거를 잘못 표시했을 수 있으니 난이도도 확인하세요.</p>';
   const kartEl = Object.fromEntries([...kartKap.querySelectorAll(".hk")].map((e) => [e.dataset.h, e]));
 

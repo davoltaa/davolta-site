@@ -17,7 +17,7 @@
   if (girdi && liste) {
     const K = Object.fromEntries(PH.kanitlar.map((k) => [k.id, k]));
     const idx = [];
-    PH.hayaletler.forEach((h) => idx.push({ a: h.ad, alt: "유령 · " + h.kanit.map((k) => K[k].kisa).join(", "), u: `/phasmophobia/hayalet/${h.id}.html`, s: kucult(h.ad + " " + h.koken + " " + h.ozet) }));
+    PH.hayaletler.forEach((h) => idx.push({ a: h.ad, alt: "유령 · " + h.kanit.map((k) => K[k].kisa).join(", "), u: `/ko/phasmophobia/ghost/${h.id}.html`, s: kucult(h.ad + " " + h.koken + " " + h.ozet) }));
     PH.kanitlar.forEach((k) => idx.push({ a: k.ad, alt: "증거", u: `/ko/phasmophobia/evidence.html#${k.id}`, s: kucult(k.ad + " " + k.kisa + " " + k.ekipman) }));
     PH.ekipman.forEach((e) => idx.push({ a: e.ad, alt: "장비", u: `/ko/phasmophobia/equipment.html#${e.id}`, s: kucult(e.ad + " " + e.aciklama) }));
     PH.lanetli.forEach((l) => idx.push({ a: l.ad, alt: "저주받은 물건", u: `/ko/phasmophobia/cursed-possessions.html#${l.id}`, s: kucult(l.ad + " " + l.ozet) }));

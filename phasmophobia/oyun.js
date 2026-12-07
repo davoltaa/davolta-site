@@ -72,13 +72,14 @@
     let S = {}; try { S = JSON.parse(sessionStorage.getItem(OA) || "{}"); } catch (e) {}
     if (!Array.isArray(S.gorulen)) S = { gorulen: [], puan: 0, seri: 0 };
     S.gorulen = S.gorulen.filter((id) => QZ.some((q) => q.id === id));
+    S.puan = Math.max(0, parseInt(S.puan, 10) || 0); S.seri = Math.max(0, parseInt(S.seri, 10) || 0);
     let enSeri = 0; try { enSeri = Math.max(0, parseInt(localStorage.getItem(EA), 10) || 0); } catch (e) {}
     const sakla = () => { try { sessionStorage.setItem(OA, JSON.stringify(S)); localStorage.setItem(EA, String(enSeri)); } catch (e) {} };
     const ad = (id) => { const h = HY.find((x) => x.id === id); return h ? h.ad : id; };
     const tohum = () => Math.floor(Math.random() * 1e9);
-    const durum = () => `<div class="quiz-durum"><span>Soru <b>${Math.min(S.gorulen.length + 1, QZ.length)}</b> / ${QZ.length}</span><span>Puan <b>${S.puan}</b></span><span>Seri <b>${S.seri}</b></span><span>En iyi seri <b>${enSeri}</b></span></div>`;
+    const durum = (cevap) => `<div class="quiz-durum"><span>Soru <b>${Math.min(S.gorulen.length + (cevap ? 0 : 1), QZ.length)}</b> / ${QZ.length}</span><span>Puan <b>${S.puan}</b></span><span>Seri <b>${S.seri}</b></span><span>En iyi seri <b>${enSeri}</b></span></div>`;
     function son() {
-      qk.innerHTML = `${durum()}<p style="font-size:17px"><b>Tüm soruları bitirdin!</b> Puanın: <b>${S.puan}</b> / ${QZ.length}</p><button type="button" class="dugme ana" id="quizBastan">Baştan başla</button>`;
+      qk.innerHTML = `${durum(true)}<p style="font-size:17px"><b>Tüm soruları bitirdin!</b> Puanın: <b>${S.puan}</b> / ${QZ.length}</p><button type="button" class="dugme ana" id="quizBastan">Baştan başla</button>`;
       $("#quizBastan").addEventListener("click", () => { S = { gorulen: [], puan: 0, seri: 0 }; sakla(); yeni(); });
     }
     function yeni() {
@@ -94,7 +95,7 @@
         if (ok) { S.puan++; S.seri++; enSeri = Math.max(enSeri, S.seri); } else S.seri = 0;
         sakla();
         qk.querySelectorAll("[data-q]").forEach((x) => { x.disabled = true; if (x.dataset.q === q.c) x.classList.add("dogru"); else if (x === b) x.classList.add("yanlis"); });
-        qk.querySelector(".quiz-durum").outerHTML = durum();
+        qk.querySelector(".quiz-durum").outerHTML = durum(true);
         $("#quizSonuc").innerHTML = `<p><b class="${ok ? "q-dogru" : "q-yanlis"}">${ok ? "Doğru!" : "Yanlış."}</b> Cevap: <a href="/phasmophobia/hayalet/${q.c}.html">${PH.esc(ad(q.c))}</a></p><p class="not">${PH.esc(q.a)}</p><button type="button" class="dugme kucuk" id="quizSonraki">${S.gorulen.length < QZ.length ? "Sonraki soru →" : "Sonucu gör →"}</button>`;
         $("#quizSonraki").addEventListener("click", yeni); $("#quizSonraki").focus();
       }));

@@ -46,7 +46,7 @@
       <div class="ipucu-liste">${ipuclari.slice(0, bitti ? ipuclari.length : acik).map(([a, b]) => `<div><b style="color:var(--mor)">${a}:</b> ${PH.esc(b)}</div>`).join("")}</div>
       ${bitti ? "" : `<div class="tahmin-satir"><select id="tahminSec" aria-label="Choose a ghost"><option value="">Choose a ghost…</option>${kalanlar.map((h) => `<option value="${h.id}">${PH.esc(h.ad)}</option>`).join("")}</select><button type="button" class="dugme ana" id="tahminEt">Guess</button></div>`}
       <div class="tahminler">${D.tahmin.map(satir).join("")}</div>
-      ${bitti ? `<div class="sonuc-kutu${kazandi ? "" : " kayip"}"><b style="font-size:18px">${kazandi ? `Got it! Guesses: ${D.tahmin.length}` : "Not this time."}</b><p style="margin:6px 0 10px">The hidden ghost: <a href="/phasmophobia/hayalet/${hedef.id}.html"><b>${PH.esc(hedef.ad)}</b></a>. New ghost tomorrow.</p><button type="button" class="dugme ana" id="paylasSonuc">Share result</button>${hedef.video ? ` <button type="button" class="dugme" data-vid="${hedef.video}">▶ ${PH.esc(hedef.ad)} video</button>` : ""}</div>` : ""}`;
+      ${bitti ? `<div class="sonuc-kutu${kazandi ? "" : " kayip"}"><b style="font-size:18px">${kazandi ? `Got it! Guesses: ${D.tahmin.length}` : "Not this time."}</b><p style="margin:6px 0 10px">The hidden ghost: <a href="/en/phasmophobia/ghost/${hedef.id}.html"><b>${PH.esc(hedef.ad)}</b></a>. New ghost tomorrow.</p><button type="button" class="dugme ana" id="paylasSonuc">Share result</button>${hedef.video ? ` <button type="button" class="dugme" data-vid="${hedef.video}">▶ ${PH.esc(hedef.ad)} video</button>` : ""}</div>` : ""}`;
     const btn = $("#tahminEt");
     if (btn) { const tahmin = () => { const v = $("#tahminSec").value; if (!v) return; D.tahmin.push(v); if (v === hedef.id || D.tahmin.length >= HAK) bitir(v === hedef.id); kaydet(); ciz(); }; btn.addEventListener("click", tahmin); $("#tahminSec").addEventListener("keydown", (e) => { if (e.key === "Enter") tahmin(); }); }
     const p = $("#paylasSonuc");
@@ -65,26 +65,41 @@
   }
   ciz();
 
-  /* ---------- Hızlı test ---------- */
-  const qk = $("#quizKutu");
-  if (qk) {
-    let puan = 0, soru = 0;
-    const r = Math.random;
+  /* ---------- Hızlı test: hayaletlerin kendine özgü özellikleri (soru bankası: veri-quiz.js) ---------- */
+  const qk = $("#quizKutu"), QZ = PH.quiz || [];
+  if (qk && QZ.length) {
+    const OA = "ph_quiz_v2", EA = "ph_quiz_en";
+    let S = {}; try { S = JSON.parse(sessionStorage.getItem(OA) || "{}"); } catch (e) {}
+    if (!Array.isArray(S.gorulen)) S = { gorulen: [], puan: 0, seri: 0 };
+    S.gorulen = S.gorulen.filter((id) => QZ.some((q) => q.id === id));
+    S.puan = Math.max(0, parseInt(S.puan, 10) || 0); S.seri = Math.max(0, parseInt(S.seri, 10) || 0);
+    let enSeri = 0; try { enSeri = Math.max(0, parseInt(localStorage.getItem(EA), 10) || 0); } catch (e) {}
+    const sakla = () => { try { sessionStorage.setItem(OA, JSON.stringify(S)); localStorage.setItem(EA, String(enSeri)); } catch (e) {} };
+    const ad = (id) => { const h = HY.find((x) => x.id === id); return h ? h.ad : id; };
+    const tohum = () => Math.floor(Math.random() * 1e9);
+    const durum = (cevap) => `<div class="quiz-durum"><span>Question <b>${Math.min(S.gorulen.length + (cevap ? 0 : 1), QZ.length)}</b> / ${QZ.length}</span><span>Score <b>${S.puan}</b></span><span>Streak <b>${S.seri}</b></span><span>Best streak <b>${enSeri}</b></span></div>`;
+    function son() {
+      qk.innerHTML = `${durum(true)}<p style="font-size:17px"><b>You've answered every question!</b> Your score: <b>${S.puan}</b> / ${QZ.length}</p><button type="button" class="dugme ana" id="quizBastan">Start over</button>`;
+      $("#quizBastan").addEventListener("click", () => { S = { gorulen: [], puan: 0, seri: 0 }; sakla(); yeni(); });
+    }
     function yeni() {
-      const h = HY[Math.floor(r() * HY.length)];
-      const tip = Math.floor(r() * 3);
-      const soruMetni = tip === 0 ? `Evidence: <b>${h.kanit.map((k) => K[k].ad).join(", ")}</b>` : tip === 1 ? `Behavior: <b>${PH.esc(gizleAd(h, h.testler[0]))}</b>` : `Trait: <b>${PH.esc(gizleAd(h, h.ozet))}</b>`;
-      const secenek = karistir([h, ...karistir(HY.filter((x) => x.id !== h.id), Math.floor(r() * 1e9)).slice(0, 3)], Math.floor(r() * 1e9));
-      soru++;
-      qk.innerHTML = `<p class="not">Question ${soru} · Score ${puan}</p><p style="font-size:17px">${soruMetni}</p><div class="quiz-secenek">${secenek.map((x) => `<button type="button" data-q="${x.id}">${PH.esc(x.ad)}</button>`).join("")}</div><p id="quizSonuc" class="not" style="margin-top:10px"></p>`;
+      const kalan = QZ.filter((q) => !S.gorulen.includes(q.id));
+      if (!kalan.length) return son();
+      const q = kalan[Math.floor(Math.random() * kalan.length)];
+      const secenek = karistir([q.c, ...q.y], tohum());
+      qk.innerHTML = `${durum()}<p class="quiz-soru">${PH.esc(q.s)}</p><div class="quiz-secenek">${secenek.map((id) => `<button type="button" data-q="${id}">${PH.esc(ad(id))}</button>`).join("")}</div><div id="quizSonuc" class="quiz-sonuc" aria-live="polite"></div>`;
       qk.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", () => {
-        const ok = b.dataset.q === h.id; if (ok) puan++;
-        qk.querySelectorAll("[data-q]").forEach((x) => { x.disabled = true; if (x.dataset.q === h.id) x.classList.add("dogru"); else if (x === b) x.classList.add("yanlis"); });
-        $("#quizSonuc").innerHTML = `${ok ? "Correct!" : `Wrong, the answer was <a href="/phasmophobia/hayalet/${h.id}.html">${PH.esc(h.ad)}</a>.`} <button type="button" class="dugme kucuk" id="quizSonraki">Next question →</button>`;
+        if (S.gorulen.includes(q.id)) return;
+        const ok = b.dataset.q === q.c;
+        S.gorulen.push(q.id);
+        if (ok) { S.puan++; S.seri++; enSeri = Math.max(enSeri, S.seri); } else S.seri = 0;
+        sakla();
+        qk.querySelectorAll("[data-q]").forEach((x) => { x.disabled = true; if (x.dataset.q === q.c) x.classList.add("dogru"); else if (x === b) x.classList.add("yanlis"); });
+        qk.querySelector(".quiz-durum").outerHTML = durum(true);
+        $("#quizSonuc").innerHTML = `<p><b class="${ok ? "q-dogru" : "q-yanlis"}">${ok ? "Correct!" : "Wrong."}</b> Answer: <a href="/en/phasmophobia/ghost/${q.c}.html">${PH.esc(ad(q.c))}</a></p><p class="not">${PH.esc(q.a)}</p><button type="button" class="dugme kucuk" id="quizSonraki">${S.gorulen.length < QZ.length ? "Next question →" : "See result →"}</button>`;
         $("#quizSonraki").addEventListener("click", yeni); $("#quizSonraki").focus();
       }));
     }
-    const gizleAd = (h, s) => s.replace(new RegExp(h.ad.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), "???");
     yeni();
   }
 })();

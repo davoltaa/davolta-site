@@ -47,13 +47,13 @@
   // Kartları bir kez çiz
   const kanitCip = (id, h) => `<span class="kc${h.zorunlu === id ? " zorunlu" : ""}${h.ekstra === id ? " ekstra" : ""}" data-kc="${id}" style="--kr:${K[id].renk}" title="${PH.esc(K[id].ad)}">${PH.ikon(id)}${PH.esc(K[id].kisa)}</span>`;
   kartKap.innerHTML = HY.map((h) => `<article class="hk" data-h="${h.id}">
-    <div class="hk-ust"><div class="hk-sprite" style="--gr:${h.renk}">${PH.ikon("hayalet")}</div><div><a class="hk-ad" href="/phasmophobia/hayalet/${h.id}.html">${PH.esc(h.ad)}</a><span class="hk-koken">${PH.esc(h.koken)}</span></div>
+    <div class="hk-ust"><div class="hk-sprite" style="--gr:${h.renk}">${PH.ikon("hayalet")}</div><div><a class="hk-ad" href="/fr/phasmophobia/ghost/${h.id}.html">${PH.esc(h.ad)}</a><span class="hk-koken">${PH.esc(h.koken)}</span></div>
       <div class="hk-araclar"><button type="button" class="ib" data-ele aria-pressed="false" title="Marquer comme écarté" aria-label="${PH.esc(h.ad)} elendi">✕</button><button type="button" class="ib" data-oldu aria-pressed="false" title="C'est lui qui m'a tué" aria-label="C'est lui qui m'a tué : ${PH.esc(h.ad)}">${PH.ikon("kurukafa")}</button></div></div>
     <div class="hk-kanit">${h.kanit.map((k) => kanitCip(k, h)).join("")}${h.ekstra ? kanitCip(h.ekstra, h) : ""}</div>
     <div class="hk-bilgi"><span class="etiket sari" title="Seuil de chasse">Chasse : ${PH.esc(h.avNot)}</span><span class="etiket ms" title="Vitesse de chasse (${PH.msTur[h.ms.tur].toLowerCase()}): ${PH.msLos(h)}">${PH.msYazi(h)}</span>${h.gorus ? "" : '<span class="etiket mor">N\'accélère pas en vous voyant</span>'}</div>
     <p class="hk-ozet">${PH.esc(h.ozet)}</p>
     <p class="hk-test"><b>Test :</b> ${PH.esc(h.testler[0])}</p>
-    <div class="hk-alt"><a class="dugme kucuk" href="/phasmophobia/hayalet/${h.id}.html">Détails</a>${h.video ? `<button type="button" class="dugme kucuk" data-vid="${h.video}">▶ Video</button>` : ""}</div>
+    <div class="hk-alt"><a class="dugme kucuk" href="/fr/phasmophobia/ghost/${h.id}.html">Détails</a>${h.video ? `<button type="button" class="dugme kucuk" data-vid="${h.video}">▶ Video</button>` : ""}</div>
   </article>`).join("") + '<p class="bos" id="bosMesaj" hidden>Aucun fantôme ne correspond à ces preuves. Vous avez peut-être mal coché une preuve, ou vérifiez la difficulté.</p>';
   const kartEl = Object.fromEntries([...kartKap.querySelectorAll(".hk")].map((e) => [e.dataset.h, e]));
 

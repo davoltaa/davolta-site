@@ -47,13 +47,13 @@
   // Kartları bir kez çiz
   const kanitCip = (id, h) => `<span class="kc${h.zorunlu === id ? " zorunlu" : ""}${h.ekstra === id ? " ekstra" : ""}" data-kc="${id}" style="--kr:${K[id].renk}" title="${PH.esc(K[id].ad)}">${PH.ikon(id)}${PH.esc(K[id].kisa)}</span>`;
   kartKap.innerHTML = HY.map((h) => `<article class="hk" data-h="${h.id}">
-    <div class="hk-ust"><div class="hk-sprite" style="--gr:${h.renk}">${PH.ikon("hayalet")}</div><div><a class="hk-ad" href="/phasmophobia/hayalet/${h.id}.html">${PH.esc(h.ad)}</a><span class="hk-koken">${PH.esc(h.koken)}</span></div>
+    <div class="hk-ust"><div class="hk-sprite" style="--gr:${h.renk}">${PH.ikon("hayalet")}</div><div><a class="hk-ad" href="/zh-cn/phasmophobia/ghost/${h.id}.html">${PH.esc(h.ad)}</a><span class="hk-koken">${PH.esc(h.koken)}</span></div>
       <div class="hk-araclar"><button type="button" class="ib" data-ele aria-pressed="false" title="标记为排除" aria-label="${PH.esc(h.ad)} elendi">✕</button><button type="button" class="ib" data-oldu aria-pressed="false" title="就是它杀了我" aria-label="杀死我的是： ${PH.esc(h.ad)}">${PH.ikon("kurukafa")}</button></div></div>
     <div class="hk-kanit">${h.kanit.map((k) => kanitCip(k, h)).join("")}${h.ekstra ? kanitCip(h.ekstra, h) : ""}</div>
     <div class="hk-bilgi"><span class="etiket sari" title="猎杀阈值">猎杀： ${PH.esc(h.avNot)}</span><span class="etiket ms" title="猎杀速度（${PH.msTur[h.ms.tur].toLowerCase()}): ${PH.msLos(h)}">${PH.msYazi(h)}</span>${h.gorus ? "" : '<span class="etiket mor">看到你不加速</span>'}</div>
     <p class="hk-ozet">${PH.esc(h.ozet)}</p>
     <p class="hk-test"><b>测试：</b> ${PH.esc(h.testler[0])}</p>
-    <div class="hk-alt"><a class="dugme kucuk" href="/phasmophobia/hayalet/${h.id}.html">详情</a>${h.video ? `<button type="button" class="dugme kucuk" data-vid="${h.video}">▶ Video</button>` : ""}</div>
+    <div class="hk-alt"><a class="dugme kucuk" href="/zh-cn/phasmophobia/ghost/${h.id}.html">详情</a>${h.video ? `<button type="button" class="dugme kucuk" data-vid="${h.video}">▶ Video</button>` : ""}</div>
   </article>`).join("") + '<p class="bos" id="bosMesaj" hidden>没有鬼魂符合这些证据。你可能标错了某项证据，或者检查一下难度。</p>';
   const kartEl = Object.fromEntries([...kartKap.querySelectorAll(".hk")].map((e) => [e.dataset.h, e]));
 
