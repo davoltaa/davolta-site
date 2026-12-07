@@ -1,0 +1,156 @@
+# Hızlı test (veri-quiz.js) ve arayüzü
+1erfird	Recommencer
+0qjwh1y	Réponse :
+1pb82mc	Meilleure série
+02yfcfd	Score
+0p2a914	Ton score :
+1ydv778	Série
+11v5qj3	Voir le résultat
+0se8naf	Tu as répondu à toutes les questions !
+0kgtqr1	Faux.
+1av2f8t	74 questions sur le comportement propre à chaque fantôme : vitesse, seuil de chasse, encens, sel, lumières et plus encore. Après chaque réponse, une courte explication et le lien vers la page du fantôme. Suis ton score et ta série.
+0f4nkb4	Quel fantôme ne peut pas chasser pendant 180 secondes après l'allumage de l'encens ?
+1jir7i8	L'encens protège normalement 90 s ; contre ce fantôme, c'est deux fois plus long.
+16lnbso	Une chasse a commencé 100 secondes après l'encens. Lequel ne peut pas être le fantôme ?
+1a6gbqt	Ce fantôme ne peut pas chasser pendant 180 s après l'encens.
+1mp689g	Quel fantôme ne marche jamais dans le sel et n'y laisse aucune trace de pas ?
+0xihdtg	Comme il ne touche jamais le sel, le sel de niveau 3 ne le ralentit pas non plus en chasse.
+008r9lg	Quel fantôme peut se téléporter à 3 m d'un joueur vivant choisi au hasard ?
+0p5jn8w	Il laisse de l'EMF là où il se téléporte ; jamais pendant une chasse.
+0q5jl2n	Quel fantôme disparaît quand tu le prends en photo alors qu'il est visible ?
+0eyk7qi	Prends-le en photo pendant qu'il est visible et il disparaît aussitôt.
+0e0kn3i	Quel fantôme est le plus dur à voir en chasse, avec plus d'1 seconde entre les clignotements ?
+05f0wfi	En chasse, il est visible environ 12 % du temps ; un fantôme normal, environ 31 %.
+0imlntg	Quel fantôme fait vite baisser ta santé mentale quand tu le regardes ?
+0urxunh	Chaque joueur qui entend son battement de cœur ajoute 0,5 % de perte par seconde à l'équipe.
+017mloz	Quel fantôme projette tous les objets autour de lui d'un coup et fait baisser la santé mentale de la pièce ?
+0yqvnah	Chaque objet projeté coûte 2 % de santé mentale à tous ceux de la pièce.
+1any9d3	Quel fantôme projette un objet toutes les demi-secondes pendant une chasse ?
+0mrg6ni	Un fantôme normal projette environ 1 objet par seconde en chasse ; lui en projette 2.
+0kh6p3r	Quel fantôme chasse selon la santé mentale d'une seule cible et non la moyenne de l'équipe ?
+12vslju	Il peut chasser quand sa cible tombe à 50 % ; il passe à côté des autres joueurs.
+0ss9qbx	Quel fantôme pousse des cris uniques au micro parabolique ?
+1ha2nm8	Environ un tiers de ses sons paranormaux sont ce cri.
+0b94hbc	Quel fantôme retire 15 % de santé mentale au joueur qu'il touche pendant un événement de chant ?
+04f69dt	Un tiers de ses événements sont des chants ; un événement normal retire 10 %.
+1qgv2hk	Quel fantôme court à 2,5 m/s vers une cible éloignée quand le courant est allumé, puis ralentit à 3 m ?
+0c7ha2w	Coupe le disjoncteur et il perd cette vitesse et son pouvoir.
+0jm9isg	Quel fantôme peut rallumer le disjoncteur mais ne le coupe jamais ?
+1hg9f4u	Son pouvoir dépend de l'électricité, il ne coupe donc jamais le courant lui-même.
+0rnlf0f	Quel fantôme utilise son pouvoir pour retirer exactement 25 % de santé mentale à un joueur proche ?
+0r8xdjc	Le pouvoir exige le courant allumé ; il laisse de l'EMF sur le disjoncteur.
+02xjzdl	Quel fantôme chasse à 60 % quand sa pièce est sombre mais à 40 % lumière allumée ?
+1dtgg1h	Il aime le noir ; dans une pièce éclairée, il chasse tard.
+0jbujjf	Quel fantôme n'allume jamais la lumière et peut éteindre aussitôt celle que tu allumes ?
+1blca62	S'il est proche (4 m), il peut éteindre ta lumière tout de suite.
+18g6tcc	Quel fantôme fait souvent éclater l'ampoule lors d'un événement lumineux ?
+02ush1y	Il fait éclater l'ampoule dans environ 5/9 de ses événements lumineux.
+0evp4cx	Quel fantôme marche à 1 m/s sans cible en chasse mais bondit à 3 m/s dès qu'il te voit ?
+1iv09cf	Il accélère instantanément, pas progressivement. Se cacher est la meilleure défense.
+1e6iht5	Quel fantôme redescend à 1 m/s environ 2,7 secondes après t'avoir perdu de vue ?
+139c73u	Quel fantôme ne lance pas de chasse si un joueur est dans sa pièce et chasse à 35 % ?
+119dj5e	Le fantôme le plus timide du jeu ; s'il a chassé au-dessus de 35 %, ce n'est pas lui.
+0wtsrdq	Quel fantôme ne touche ni portes, ni lumières, ni objets, ni écriture tant que quelqu'un est dans sa pièce ?
+1v786g5	Il n'écrit aussi que lorsque la pièce est vide.
+10bgir0	Quel fantôme ne fait jamais l'événement de chant ?
+05p6y45	Quel fantôme n'est protégé par l'encens que 60 secondes hors chasse ?
+0i8zagx	S'il a chassé 60–90 s après l'encens, c'est très probablement ce fantôme.
+14hee3q	Quel fantôme n'attend que 20 secondes entre deux chasses (normalement 25) ?
+0um2fps	Son pouvoir peut aussi lancer une chasse quelle que soit la santé mentale.
+0vtdt7t	Quel fantôme a une portée de crucifix multipliée par 1,5 (4,5 / 6 / 7,5 m) ?
+06dodfz	Un crucifix qui brûle de plus loin que d'habitude est un signe fort.
+087zflx	Quel fantôme claque la porte de sa pièce et fait perdre 15 % de santé mentale à tous dans un rayon de 7,5 m ?
+0l526tt	Le pouvoir ne marche qu'avec une porte ouverte ; porte fermée, rien ne se passe.
+1k1ttee	Quel fantôme reste dans sa pièce 90 secondes après l'allumage de l'encens ?
+0m9sd8a	Pendant ce temps, il ne se promène pas et n'apparaît pas au D.O.T.S.
+07ewol2	Quel fantôme retire 20 % de santé mentale au joueur qu'il touche pendant un événement ?
+0vjhu6r	Le contact d'un événement normal retire 10 %.
+0l4yygo	Quel fantôme est visible environ 64 % du temps en chasse (normalement 31 %) ?
+1s778ml	Presque toujours visible en chasse ; il ne fait jamais non plus l'événement de brume.
+0x0ffpa	Quel fantôme peut chasser à 80 % quand on parle dans sa pièce ?
+0s4ihmd	Si tu restes silencieux, il revient au seuil normal de 50 %.
+1r23pb8	Quel fantôme n'entend les voix et l'électronique qu'à 2,5 m pendant une chasse ?
+0rvgyy1	Il a du mal à te trouver même si tu parles juste à côté de lui.
+1jxfmn7	Quel fantôme accélère dans les pièces froides et ralentit dans les pièces chaudes ?
+1akxl48	1,4 m/s au-dessus de 15 °C, 2,7 m/s sous 0 °C ; pas d'accélération en ligne de vue.
+0odbvtr	Quel fantôme souffle de la vapeur en chasse quand le courant est coupé ?
+0dp65ym	Le souffle froid ne se voit que disjoncteur coupé.
+0hwmjnz	Quel fantôme utilise le disjoncteur plus souvent et ne fait que le couper ?
+0axmt94	Couper le courant et refroidir la maison le rend plus rapide.
+17oihxg	Quel fantôme n'apparaît au D.O.T.S. qu'à travers une caméra et pièce vide ?
+1jr7r50	Si le D.O.T.S. est apparu avec quelqu'un dans la pièce, ce n'est pas ce fantôme.
+01zwe7k	Quel fantôme ne change jamais de pièce favorite ?
+08qfg16	Même le vœu de santé mentale de la Patte de singe ne déplace pas sa pièce.
+1bs7lki	De quel fantôme n'entend-on les pas qu'à 12 m en chasse (normalement 20 m) ?
+1kodddu	L'électronique grésille, mais tu entends les pas tard.
+0dd7odc	Quel fantôme fait des sons paranormaux au micro parabolique plus souvent que d'habitude (toutes les 64–127 s) ?
+0iwafgz	Normalement, ces sons arrivent toutes les 80–127 s.
+05f7t5f	Quel fantôme chasse quelle que soit la santé mentale toutes les trois flammes qu'il éteint ?
+0b656nz	Il éteint les flammes dans un rayon de 5 m et n'allume jamais de feu.
+1pbw5ey	Quel fantôme voit sa chasse annulée si une flamme brûle dans un rayon de 4 m ?
+10cx6tt	Quel fantôme chasse à 40 % avec une flamme allumée près de lui, sinon à 60 % ?
+0d6r3cy	Il craint le feu ; allumer une bougie le retarde.
+03o3074	Quel fantôme peut faire une seconde interaction ailleurs avec 1–2 secondes de décalage ?
+0xzha0u	Environ 3/10 de ses interactions viennent de loin.
+0ymx5v5	Quel fantôme commence chaque chasse à 1,5 ou à 1,9 m/s ?
+1dot4os	Une vitesse qui change d'une chasse à l'autre est un signe fort.
+1fkfupw	Quel fantôme court à 2,5 m/s constants près d'un appareil électronique allumé ?
+08nizz9	La portée dépend de la carte : 6 / 8 / 10 m.
+0dgxn6s	Quel fantôme perturbe l'électronique à 15 m en chasse (normalement 10 m) ?
+1eikkx9	Son battement de cœur s'entend aussi à 15 m.
+1ev6boz	Quel fantôme chasse à 65 % si un appareil électronique allumé est proche ?
+1emcs6n	Avec l'électronique loin, il chasse à 50 % comme un fantôme normal.
+0h0jk55	Quel fantôme laisse parfois une empreinte de main à six doigts ?
+00rdtk5	Environ 1/6 de ses empreintes sont bizarres : six doigts, ou 2 ou 5 bouts de doigts.
+14dnh51	Quel fantôme se change en un autre modèle de fantôme sur certains clignotements en chasse ?
+0f74s96	Si son apparence a changé un instant, c'est un signe sûr.
+1k53wj5	Quel fantôme copie le comportement d'un autre fantôme toutes les 30–120 secondes ?
+0zba613	Il utilise la durée d'encens, la portée de crucifix et le seuil de chasse du fantôme copié.
+192nk61	Quel fantôme montre toujours des orbes fantomatiques, même en Cauchemar avec moins de preuves ?
+1ihc8r8	Les orbes ne sont pas sa vraie preuve, mais ils apparaissent toujours et le trahissent.
+0ypbav4	Quel fantôme maudit le joueur qui obtient une réponse de la Spirit Box, faisant chuter sa santé mentale deux fois plus vite ?
+1jtv3kf	Un joueur maudit perd de la santé mentale même dans une pièce éclairée ; les médicaments lèvent la malédiction.
+0caibok	Quel fantôme l'encens arrête-t-il 7 secondes en chasse (normalement 5) ?
+08xjz9e	Il est sensible à l'encens ; en chasse, il reste aveuglé plus longtemps.
+17kupsk	Quel fantôme accélère à mesure que la santé mentale de l'équipe baisse (de 1,5 à 2,25 m/s) ?
+0boln9v	Sous 5 % de santé mentale, il atteint sa forme la plus rapide.
+0wff59a	Quel fantôme sait toujours où tu es en chasse mais ralentit à 0,4 m/s en s'approchant ?
+16j9dty	Se cacher ne sert à rien ; tu peux t'échapper en tournant autour de lui.
+0tgljv2	Quel fantôme peut répondre à la Spirit Box à moins d'1 m par une respiration lourde et rauque ?
+0b9fm4s	Il répond ainsi une fois sur trois aux questions posées de près.
+0x2t3r3	Quel fantôme vieillit pendant que tu restes près de lui, devenant plus lent et chassant moins ?
+1ue6s62	Il vieillit toutes les 60–120 s si un joueur est à 3 m, jusqu'à 10 fois.
+1adcvpi	Quel fantôme donne à la Ouija un âge plus élevé au fil de la partie ?
+0kkgicx	Demande-lui son âge deux fois : s'il a augmenté, c'est un signe sûr.
+1r2gfba	Quel fantôme commence avec un seuil de chasse de 74 % qui baisse de 6 % à chaque vieillissement ?
+0dp9m4i	Sa vitesse baisse aussi de 0,175 m/s à chaque âge.
+0vvdf5g	Quel fantôme devient furieux et plus rapide quand on utilise du sel, de l'encens ou un crucifix ?
+034jw2o	Furieux, il chasse à 60 % et se déplace à 1,955 m/s.
+102l215	Quel fantôme voit sa portée de crucifix tomber à 1 / 2 / 3 m quand il est furieux ?
+18w75ka	Affaibli, la portée augmente au contraire : 4 / 5 / 6 m.
+1bwdfrl	Quel fantôme se fatigue après une chasse furieuse, devenant plus lent et chassant plus tard ?
+0ofxa62	Affaibli, il chasse à 40 % et se déplace à 1,36 m/s.
+1gsftrq	Quel fantôme accélère si le joueur proche bouge et ralentit à 1,2 m/s si tu restes figé ?
+136z8g1	Même marcher contre un mur compte comme bouger.
+0rejfp0	Le fantôme est un homme. Lequel ne peut-il pas être ?
+1ynlykq	Ce fantôme est toujours une femme.
+0w7klom	Quel fantôme chasse à 65 % si le joueur le plus proche dans un rayon de 10 m bouge, ou à 45 % s'il reste immobile ?
+0gsvooj	Il compte aussi les joueurs derrière un mur ou à un autre étage.
+0b1a967	Quel fantôme alterne entre un état calme et un état agressif toutes les 2 minutes ?
+1pct841	Il est calme pendant les 60 premières s après l'ouverture de la porte.
+1j0tbj7	Quel fantôme ne chasse qu'à 10 % dans son état calme ?
+05mim5c	Dans son état agressif, il chasse à 65 %.
+1be19kx	Quel fantôme ne peut pas tuer un joueur caché dans un casier et met fin à la chasse en le trouvant ?
+0j05b18	Mais il se souvient de ce joueur et fonce droit sur lui à la chasse suivante.
+0irlrsa	Quel fantôme démarre lentement à 1,53 m/s mais accélère le plus fort en te voyant ?
+12c6rig	Il atteint 2,52 m/s en environ 8,7 s et met environ 65 s à ralentir.
+1ut4lpi	Quel fantôme entend courir à 30 m en chasse et vise d'abord celui qui court ?
+1hj9jqa	La marche s'entend à 15 m, l'accroupissement à 10 m (même étage).
+0rv6bx1	Quel fantôme ne voit qu'à 5 m mais tue par contact quiconque à 0,5 m ?
+0axpc7k	Il a du mal à atteindre ceux qui restent silencieux.
+1ddu8h4	Quel fantôme chasse à 70 % si quelqu'un court dans sa pièce ?
+13ysb97	Il ne fait que des événements de chant, de lumière et d'apparition.
+0rsnx9i	Quel fantôme court à 3 m/s lors de sa première chasse et ralentit de 0,1 m/s pour chaque objet différent utilisé par l'équipe ?
+1cs6uwl	Minimum 0,4 m/s ; après une chasse, sa vitesse revient à 3.
+1vh7uts	Quel fantôme a une vitesse qui dépend du nombre de choses utilisées par l'équipe, comme les interrupteurs, les robinets et le disjoncteur ?
+1ug85t6	Les portes, l'équipement et les objets maudits ne comptent pas.

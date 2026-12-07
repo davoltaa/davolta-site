@@ -1,0 +1,156 @@
+# Hızlı test (veri-quiz.js) ve arayüzü
+1erfird	Neu starten
+0qjwh1y	Antwort:
+1pb82mc	Beste Serie
+02yfcfd	Punkte
+0p2a914	Dein Ergebnis:
+1ydv778	Serie
+11v5qj3	Ergebnis ansehen
+0se8naf	Du hast alle Fragen beantwortet!
+0kgtqr1	Falsch.
+1av2f8t	74 Fragen zum einzigartigen Verhalten jedes Geists: Tempo, Jagdschwelle, Räucherwerk, Salz, Licht und mehr. Nach jeder Antwort gibt es eine kurze Erklärung und einen Link zur Seite des Geists. Behalte Punkte und Serie im Blick.
+0f4nkb4	Welcher Geist kann 180 Sekunden nach dem Anzünden von Räucherwerk nicht jagen?
+1jir7i8	Räucherwerk schützt normalerweise 90 s; bei diesem Geist doppelt so lange.
+16lnbso	Eine Jagd begann 100 Sekunden nach dem Räucherwerk. Welcher dieser Geister kann es nicht sein?
+1a6gbqt	Dieser Geist kann nach Räucherwerk 180 s lang nicht jagen.
+1mp689g	Welcher Geist tritt nie in Salz und hinterlässt darin keine Fußspuren?
+0xihdtg	Da er Salz nie berührt, bremst ihn auch Salz der Stufe 3 bei Jagden nicht.
+008r9lg	Welcher Geist kann sich bis auf 3 m an einen zufälligen lebenden Spieler teleportieren?
+0p5jn8w	Er hinterlässt dort EMF; während einer Jagd teleportiert er sich nie.
+0q5jl2n	Welcher Geist verschwindet, wenn du ihn fotografierst, während er sichtbar ist?
+0eyk7qi	Fotografiere ihn, während er sichtbar ist, und er verschwindet sofort.
+0e0kn3i	Welcher Geist ist bei Jagden am schwersten zu sehen, mit über 1 Sekunde zwischen dem Flackern?
+05f0wfi	Bei Jagden ist er etwa 12 % der Zeit sichtbar; ein normaler Geist etwa 31 %.
+0imlntg	Welcher Geist senkt deinen Verstand schnell, wenn du ihn ansiehst?
+0urxunh	Jeder Spieler, der seinen Herzschlag hört, fügt dem Team 0,5 % Zusatzverlust pro Sekunde hinzu.
+017mloz	Welcher Geist wirft alle Gegenstände um sich herum auf einmal und senkt den Verstand im Raum?
+0yqvnah	Jeder geworfene Gegenstand kostet alle im Raum 2 % Verstand.
+1any9d3	Welcher Geist wirft während einer Jagd jede halbe Sekunde einen Gegenstand?
+0mrg6ni	Ein normaler Geist wirft bei Jagden etwa 1 Gegenstand pro Sekunde; dieser 2.
+0kh6p3r	Welcher Geist jagt nach dem Verstand eines einzelnen Ziels statt nach dem Teamdurchschnitt?
+12vslju	Er kann jagen, sobald sein Ziel bei 50 % ist; an anderen Spielern geht er vorbei.
+0ss9qbx	Welcher Geist stößt im Parabolmikrofon eigene Schreie aus?
+1ha2nm8	Etwa ein Drittel seiner paranormalen Geräusche ist dieser Schrei.
+0b94hbc	Welcher Geist nimmt einem berührten Spieler beim Singen-Ereignis 15 % Verstand?
+04f69dt	Ein Drittel seiner Ereignisse ist Singen; ein normales Ereignis nimmt 10 %.
+1qgv2hk	Welcher Geist rennt bei eingeschaltetem Strom mit 2,5 m/s auf ein fernes Ziel zu und wird auf 3 m langsamer?
+0c7ha2w	Schalte den Sicherungskasten aus, dann verliert er dieses Tempo und seine Kraft.
+0jm9isg	Welcher Geist kann den Sicherungskasten einschalten, schaltet ihn aber nie aus?
+1hg9f4u	Seine Kraft hängt am Strom, deshalb schaltet er ihn nie selbst ab.
+0rnlf0f	Welcher Geist nimmt mit seiner Kraft einem nahen Spieler genau 25 % Verstand?
+0r8xdjc	Die Kraft braucht eingeschalteten Strom; am Sicherungskasten bleibt EMF.
+02xjzdl	Welcher Geist jagt bei 60 %, wenn sein Raum dunkel ist, aber bei 40 % mit Licht?
+1dtgg1h	Er liebt die Dunkelheit; in einem hellen Raum jagt er spät.
+0jbujjf	Welcher Geist schaltet nie Licht ein und kann dein eingeschaltetes Licht sofort ausmachen?
+1blca62	Ist er nah (4 m), kann er dein Licht sofort ausschalten.
+18g6tcc	Welcher Geist lässt bei einem Licht-Ereignis meist die Glühbirne platzen?
+02ush1y	Bei etwa 5/9 seiner Licht-Ereignisse platzt die Birne.
+0evp4cx	Welcher Geist geht bei Jagden ohne Ziel 1 m/s, springt aber auf 3 m/s, sobald er dich sieht?
+1iv09cf	Er beschleunigt sofort, nicht allmählich. Verstecken ist die beste Verteidigung.
+1e6iht5	Welcher Geist fällt etwa 2,7 Sekunden nachdem er dich aus den Augen verliert auf 1 m/s zurück?
+139c73u	Welcher Geist startet keine Jagd, solange ein Spieler in seinem Raum ist, und jagt bei 35 %?
+119dj5e	Der schüchternste Geist im Spiel; jagte er über 35 %, ist er es nicht.
+0wtsrdq	Welcher Geist rührt Türen, Licht, Gegenstände und Schrift nicht an, solange jemand in seinem Raum ist?
+1v786g5	Er schreibt auch nur, wenn der Raum leer ist.
+10bgir0	Welcher Geist macht nie das Singen-Ereignis?
+05p6y45	Welchen Geist schützt Räucherwerk außerhalb von Jagden nur 60 Sekunden?
+0i8zagx	Jagte er 60–90 s nach dem Räucherwerk, ist es sehr wahrscheinlich dieser Geist.
+14hee3q	Welcher Geist wartet zwischen zwei Jagden nur 20 Sekunden (normalerweise 25)?
+0um2fps	Seine Kraft kann eine Jagd auch unabhängig vom Verstand starten.
+0vtdt7t	Welcher Geist hat 1,5-fache Kruzifix-Reichweite (4,5 / 6 / 7,5 m)?
+06dodfz	Brennt ein Kruzifix aus größerer Entfernung als üblich, ist das ein starkes Zeichen.
+087zflx	Welcher Geist knallt die Tür seines Raums zu und senkt bei allen im Umkreis von 7,5 m den Verstand um 15 %?
+0l526tt	Die Kraft wirkt nur bei offener Tür; bei geschlossener Tür passiert nichts.
+1k1ttee	Welcher Geist bleibt nach dem Anzünden von Räucherwerk 90 Sekunden in seinem Raum?
+0m9sd8a	In dieser Zeit wandert er nicht und zeigt kein D.O.T.S.
+07ewol2	Welcher Geist nimmt einem bei einem Ereignis berührten Spieler 20 % Verstand?
+0vjhu6r	Die Berührung bei einem normalen Ereignis nimmt 10 %.
+0l4yygo	Welcher Geist ist bei Jagden etwa 64 % der Zeit sichtbar (normalerweise 31 %)?
+1s778ml	Bei Jagden fast immer sichtbar; das Nebel-Ereignis macht er auch nie.
+0x0ffpa	Welcher Geist kann bei 80 % jagen, wenn in seinem Raum gesprochen wird?
+0s4ihmd	Bleibst du still, gilt wieder die normale Schwelle von 50 %.
+1r23pb8	Welcher Geist hört bei Jagden Stimmen und Elektronik nur aus 2,5 m?
+0rvgyy1	Er findet dich kaum, selbst wenn du direkt neben ihm sprichst.
+1jxfmn7	Welcher Geist wird in kalten Räumen schneller und in warmen langsamer?
+1akxl48	1,4 m/s über 15 °C, 2,7 m/s unter 0 °C; bei Sichtkontakt kein Beschleunigen.
+0odbvtr	Welcher Geist atmet bei Jagden Dampf aus, während der Strom aus ist?
+0dp65ym	Der kalte Atem ist nur bei ausgeschaltetem Sicherungskasten zu sehen.
+0hwmjnz	Welcher Geist nutzt den Sicherungskasten öfter und schaltet ihn nur aus?
+0axmt94	Strom aus und ein abgekühltes Haus machen ihn schneller.
+17oihxg	Welcher Geist erscheint im D.O.T.S. nur durch eine Kamera und bei leerem Raum?
+1jr7r50	Zeigte sich D.O.T.S. mit jemandem im Raum, ist es nicht dieser Geist.
+01zwe7k	Welcher Geist wechselt nie seinen Lieblingsraum?
+08qfg16	Nicht einmal der Verstand-Wunsch der Affenpfote verlegt seinen Raum.
+1bs7lki	Welchen Geist hört man bei Jagden nur aus 12 m (normalerweise 20 m)?
+1kodddu	Die Elektronik knistert, aber die Schritte hörst du spät.
+0dd7odc	Welcher Geist macht im Parabolmikrofon öfter als üblich paranormale Geräusche (alle 64–127 s)?
+0iwafgz	Normalerweise kommen diese Geräusche alle 80–127 s.
+05f7t5f	Welcher Geist jagt bei jeder dritten gelöschten Flamme unabhängig vom Verstand?
+0b656nz	Er löscht Flammen im Umkreis von 5 m und zündet selbst nie Feuer an.
+1pbw5ey	Bei welchem Geist wird die Jagd abgebrochen, wenn im Umkreis von 4 m eine Flamme brennt?
+10cx6tt	Welcher Geist jagt bei 40 %, wenn in der Nähe eine Flamme brennt, sonst bei 60 %?
+0d6r3cy	Er fürchtet Feuer; eine angezündete Kerze verzögert ihn.
+03o3074	Welcher Geist kann mit 1–2 Sekunden Verzögerung eine zweite Interaktion an anderer Stelle auslösen?
+0xzha0u	Etwa 3/10 seiner Interaktionen kommen aus der Ferne.
+0ymx5v5	Welcher Geist startet jede Jagd mit entweder 1,5 oder 1,9 m/s?
+1dot4os	Wechselt das Tempo von Jagd zu Jagd, ist das ein starkes Zeichen.
+1fkfupw	Welcher Geist rennt in der Nähe eines eingeschalteten Elektrogeräts konstant mit 2,5 m/s?
+08nizz9	Die Reichweite hängt von der Karte ab: 6 / 8 / 10 m.
+0dgxn6s	Welcher Geist stört bei Jagden Elektronik aus 15 m (normalerweise 10 m)?
+1eikkx9	Auch sein Herzschlag ist aus 15 m zu hören.
+1ev6boz	Welcher Geist jagt bei 65 %, wenn in der Nähe ein laufendes Elektrogerät ist?
+1emcs6n	Ist die Elektronik weit weg, jagt er wie ein normaler Geist bei 50 %.
+0h0jk55	Welcher Geist hinterlässt manchmal einen Handabdruck mit sechs Fingern?
+00rdtk5	Etwa 1/6 seiner Abdrücke sind seltsam: sechs Finger oder 2 bzw. 5 Fingerkuppen.
+14dnh51	Welcher Geist verwandelt sich bei manchen Flackern während einer Jagd in ein anderes Geistermodell?
+0f74s96	Hat sich sein Aussehen kurz verändert, ist das ein sicheres Zeichen.
+1k53wj5	Welcher Geist kopiert alle 30–120 Sekunden das Verhalten eines anderen Geists?
+0zba613	Er nutzt Räucherwerk-Dauer, Kruzifix-Reichweite und Jagdschwelle des kopierten Geists.
+192nk61	Welcher Geist zeigt immer Geisterkugeln, sogar auf Albtraum mit weniger Beweisen?
+1ihc8r8	Die Kugeln sind nicht sein echter Beweis, tauchen aber immer auf und verraten ihn.
+0ypbav4	Welcher Geist verflucht einen Spieler, der eine Geisterbox-Antwort bekommt, sodass dessen Verstand doppelt so schnell sinkt?
+1jtv3kf	Ein verfluchter Spieler verliert auch in hellen Räumen Verstand; Medikamente heben den Fluch auf.
+0caibok	Welchen Geist stoppt Räucherwerk bei Jagden 7 Sekunden lang (normalerweise 5)?
+08xjz9e	Er ist anfällig für Räucherwerk; bei Jagden bleibt er länger geblendet.
+17kupsk	Welcher Geist wird schneller, je weiter der Verstand des Teams sinkt (1,5 bis 2,25 m/s)?
+0boln9v	Unter 5 % Verstand erreicht er seine schnellste Form.
+0wff59a	Welcher Geist weiß bei Jagden immer, wo du bist, wird aber in deiner Nähe auf 0,4 m/s langsamer?
+16j9dty	Verstecken hilft nicht; du kannst entkommen, indem du ihn umkreist.
+0tgljv2	Welcher Geist kann der Geisterbox aus unter 1 m mit schwerem, rasselndem Atem antworten?
+0b9fm4s	Auf Fragen aus der Nähe antwortet er in einem von drei Fällen so.
+0x2t3r3	Welcher Geist altert, während du in seiner Nähe bist, und wird dabei langsamer und jagt seltener?
+1ue6s62	Er altert alle 60–120 s, wenn ein Spieler im Umkreis von 3 m ist, höchstens 10 Mal.
+1adcvpi	Welcher Geist nennt dem Ouija-Brett im Lauf der Partie ein höheres Alter?
+0kkgicx	Frag zweimal nach seinem Alter: Ist es gestiegen, ist das ein sicheres Zeichen.
+1r2gfba	Welcher Geist beginnt mit einer Jagdschwelle von 74 %, die mit jedem Altern um 6 % sinkt?
+0dp9m4i	Sein Tempo sinkt außerdem mit jedem Alter um 0,175 m/s.
+0vvdf5g	Welcher Geist wird wütend und schneller, wenn Salz, Räucherwerk oder ein Kruzifix benutzt wird?
+034jw2o	Wütend jagt er bei 60 % und bewegt sich mit 1,955 m/s.
+102l215	Bei welchem Geist sinkt die Kruzifix-Reichweite im wütenden Zustand auf 1 / 2 / 3 m?
+18w75ka	Geschwächt wächst die Reichweite dagegen: 4 / 5 / 6 m.
+1bwdfrl	Welcher Geist wird nach einer wütenden Jagd müde, langsamer und jagt später?
+0ofxa62	Geschwächt jagt er bei 40 % und bewegt sich mit 1,36 m/s.
+1gsftrq	Welcher Geist wird schneller, wenn sich der nahe Spieler bewegt, und fällt auf 1,2 m/s, wenn du erstarrst?
+136z8g1	Selbst gegen eine Wand laufen zählt als Bewegung.
+0rejfp0	Der Geist ist männlich. Welcher dieser Geister kann es nicht sein?
+1ynlykq	Dieser Geist ist immer weiblich.
+0w7klom	Welcher Geist jagt bei 65 %, wenn sich der nächste Spieler im Umkreis von 10 m bewegt, und bei 45 %, wenn er stillsteht?
+0gsvooj	Er berücksichtigt auch Spieler hinter Wänden oder auf einem anderen Stockwerk.
+0b1a967	Welcher Geist wechselt alle 2 Minuten zwischen einem ruhigen und einem aggressiven Zustand?
+1pct841	In den ersten 60 s nach dem Öffnen der Tür ist er ruhig.
+1j0tbj7	Welcher Geist jagt im ruhigen Zustand nur bei 10 %?
+05mim5c	Im aggressiven Zustand jagt er bei 65 %.
+1be19kx	Welcher Geist kann einen im Spind versteckten Spieler nicht töten und beendet die Jagd, wenn er ihn findet?
+0j05b18	Aber er merkt sich diesen Spieler und geht in der nächsten Jagd direkt auf ihn los.
+0irlrsa	Welcher Geist startet langsam mit 1,53 m/s, beschleunigt aber am stärksten, sobald er dich sieht?
+12c6rig	Er erreicht 2,52 m/s in etwa 8,7 s und braucht etwa 65 s zum Abbremsen.
+1ut4lpi	Welcher Geist hört Rennen bei Jagden aus 30 m und verfolgt zuerst den, der rennt?
+1hj9jqa	Gehen hört er aus 15 m, Ducken aus 10 m (gleiches Stockwerk).
+0rv6bx1	Welcher Geist sieht nur 5 m weit, tötet aber jeden im Umkreis von 0,5 m durch Berührung?
+0axpc7k	Wer still bleibt, ist für ihn schwer zu erreichen.
+1ddu8h4	Welcher Geist jagt bei 70 %, wenn jemand in seinem Raum rennt?
+13ysb97	Er macht nur Singen-, Licht- und Erscheinungs-Ereignisse.
+0rsnx9i	Welcher Geist rennt in seiner ersten Jagd mit 3 m/s und wird für jeden anderen benutzten Gegenstand des Teams 0,1 m/s langsamer?
+1cs6uwl	Minimum 0,4 m/s; nach einer Jagd steigt sein Tempo wieder auf 3.
+1vh7uts	Bei welchem Geist hängt das Tempo davon ab, wie viele Dinge wie Lichtschalter, Wasserhähne oder den Sicherungskasten das Team benutzt?
+1ug85t6	Türen, Ausrüstung und verfluchte Gegenstände zählen nicht.

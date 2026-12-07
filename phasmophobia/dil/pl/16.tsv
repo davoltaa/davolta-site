@@ -1,0 +1,156 @@
+# Hızlı test (veri-quiz.js) ve arayüzü
+1erfird	Zacznij od nowa
+0qjwh1y	Odpowiedź:
+1pb82mc	Najlepsza seria
+02yfcfd	Punkty
+0p2a914	Twój wynik:
+1ydv778	Seria
+11v5qj3	Zobacz wynik
+0se8naf	Odpowiedziałeś na wszystkie pytania!
+0kgtqr1	Źle.
+1av2f8t	74 pytania o wyjątkowe zachowanie każdego ducha: prędkość, próg polowania, kadzidło, sól, światło i więcej. Po każdej odpowiedzi zobaczysz krótkie wyjaśnienie i link do strony ducha. Śledź swoje punkty i serię.
+0f4nkb4	Który duch nie może polować przez 180 sekund po zapaleniu kadzidła?
+1jir7i8	Kadzidło zwykle chroni przez 90 s; przed tym duchem dwa razy dłużej.
+16lnbso	Polowanie zaczęło się 100 sekund po kadzidle. Którym z nich duch nie może być?
+1a6gbqt	Ten duch nie może polować przez 180 s po kadzidle.
+1mp689g	Który duch nigdy nie wchodzi w sól i nie zostawia w niej śladów?
+0xihdtg	Skoro nie dotyka soli, sól poziomu 3 też nie spowalnia go podczas polowania.
+008r9lg	Który duch może teleportować się na 3 m od losowego żywego gracza?
+0p5jn8w	Zostawia EMF tam, gdzie się teleportuje; podczas polowania tego nie robi.
+0q5jl2n	Który duch znika, gdy zrobisz mu zdjęcie, kiedy jest widoczny?
+0eyk7qi	Zrób mu zdjęcie, gdy jest widoczny, a od razu zniknie.
+0e0kn3i	Którego ducha najtrudniej zobaczyć podczas polowania, z przerwą ponad 1 sekundy między mignięciami?
+05f0wfi	Podczas polowania jest widoczny ok. 12% czasu; zwykły duch ok. 31%.
+0imlntg	Który duch szybko obniża poczytalność, gdy na niego patrzysz?
+0urxunh	Każdy gracz słyszący jego bicie serca dodaje drużynie 0,5% dodatkowej utraty na sekundę.
+017mloz	Który duch rzuca naraz wszystkimi przedmiotami wokół i obniża poczytalność w pokoju?
+0yqvnah	Każdy rzucony przedmiot zabiera 2% poczytalności wszystkim w pokoju.
+1any9d3	Który duch rzuca przedmiotem co pół sekundy podczas polowania?
+0mrg6ni	Zwykły duch rzuca podczas polowania ok. 1 przedmiot na sekundę; ten 2.
+0kh6p3r	Który duch poluje według poczytalności jednego celu, a nie średniej drużyny?
+12vslju	Może polować, gdy jego cel spadnie do 50%; mija pozostałych graczy.
+0ss9qbx	Który duch wydaje wyjątkowe krzyki w mikrofonie parabolicznym?
+1ha2nm8	Około jednej trzeciej jego paranormalnych dźwięków to ten krzyk.
+0b94hbc	Który duch zabiera 15% poczytalności graczowi, którego dotknie podczas zdarzenia ze śpiewem?
+04f69dt	Jedna trzecia jego zdarzeń to śpiew; zwykłe zdarzenie zabiera 10%.
+1qgv2hk	Który duch przy włączonym prądzie biegnie 2,5 m/s do odległego celu i zwalnia w odległości 3 m?
+0c7ha2w	Wyłącz bezpieczniki, a straci i tę prędkość, i moc.
+0jm9isg	Który duch może włączyć bezpieczniki, ale nigdy ich nie wyłącza?
+1hg9f4u	Jego moc zależy od prądu, więc sam nigdy go nie odcina.
+0rnlf0f	Który duch swoją mocą zabiera dokładnie 25% poczytalności pobliskiemu graczowi?
+0r8xdjc	Moc wymaga włączonego prądu; na skrzynce z bezpiecznikami zostaje EMF.
+02xjzdl	Który duch poluje przy 60%, gdy jego pokój jest ciemny, ale przy 40% przy zapalonym świetle?
+1dtgg1h	Kocha ciemność; w oświetlonym pokoju poluje późno.
+0jbujjf	Który duch nigdy nie zapala światła i może od razu zgasić to, które zapalisz?
+1blca62	Jeśli jest blisko (4 m), może od razu zgasić twoje światło.
+18g6tcc	Który duch zwykle rozbija żarówkę podczas zdarzenia ze światłem?
+02ush1y	Rozbija żarówkę w ok. 5/9 swoich zdarzeń ze światłem.
+0evp4cx	Który duch bez celu chodzi 1 m/s, ale gdy cię zobaczy, od razu skacze do 3 m/s?
+1iv09cf	Przyspiesza natychmiast, nie stopniowo. Ukrycie się to najlepsza obrona.
+1e6iht5	Który duch wraca do 1 m/s ok. 2,7 sekundy po tym, jak straci cię z oczu?
+139c73u	Który duch nie zaczyna polowania, gdy w jego pokoju jest gracz, i poluje przy 35%?
+119dj5e	Najbardziej nieśmiały duch w grze; jeśli polował powyżej 35%, to nie on.
+0wtsrdq	Który duch nie rusza drzwi, świateł, przedmiotów ani pisma, gdy ktoś jest w jego pokoju?
+1v786g5	Pisze też tylko wtedy, gdy pokój jest pusty.
+10bgir0	Który duch nigdy nie robi zdarzenia ze śpiewem?
+05p6y45	Którego ducha kadzidło poza polowaniem chroni tylko 60 sekund?
+0i8zagx	Jeśli polował 60–90 s po kadzidle, to najpewniej ten duch.
+14hee3q	Który duch czeka między polowaniami tylko 20 sekund (zwykle 25)?
+0um2fps	Swoją mocą może też zacząć polowanie bez względu na poczytalność.
+0vtdt7t	Który duch ma 1,5 raza większy zasięg krucyfiksu (4,5 / 6 / 7,5 m)?
+06dodfz	Krucyfiks spalony z większej odległości niż zwykle to mocny znak.
+087zflx	Który duch trzaska drzwiami swojego pokoju i obniża o 15% poczytalność wszystkim w promieniu 7,5 m?
+0l526tt	Moc działa tylko przy otwartych drzwiach; przy zamkniętych nic się nie dzieje.
+1k1ttee	Który duch po zapaleniu kadzidła zostaje w swoim pokoju przez 90 sekund?
+0m9sd8a	W tym czasie nie wędruje i nie pokazuje się na D.O.T.S.
+07ewol2	Który duch zabiera 20% poczytalności graczowi, którego dotknie podczas zdarzenia?
+0vjhu6r	Dotyk podczas zwykłego zdarzenia zabiera 10%.
+0l4yygo	Który duch jest widoczny podczas polowania przez ok. 64% czasu (zwykle 31%)?
+1s778ml	Podczas polowania widoczny prawie cały czas; nie robi też zdarzenia z mgłą.
+0x0ffpa	Który duch może polować przy 80%, gdy ktoś mówi w jego pokoju?
+0s4ihmd	Jeśli będziesz cicho, wraca do zwykłego progu 50%.
+1r23pb8	Który duch podczas polowania słyszy głosy i elektronikę tylko z 2,5 m?
+0rvgyy1	Trudno mu cię znaleźć, nawet gdy mówisz tuż obok.
+1jxfmn7	Który duch przyspiesza w zimnych pokojach i zwalnia w ciepłych?
+1akxl48	1,4 m/s powyżej 15°C, 2,7 m/s poniżej 0°C; nie przyspiesza na widok gracza.
+0odbvtr	Któremu duchowi podczas polowania przy wyłączonym prądzie leci para z ust?
+0dp65ym	Zimny oddech widać tylko przy wyłączonych bezpiecznikach.
+0hwmjnz	Który duch częściej używa bezpieczników i tylko je wyłącza?
+0axmt94	Odcięcie prądu i wychłodzenie domu go przyspieszają.
+17oihxg	Który duch pojawia się na D.O.T.S. tylko przez kamerę i przy pustym pokoju?
+1jr7r50	Jeśli D.O.T.S. pojawił się, gdy ktoś był w pokoju, to nie ten duch.
+01zwe7k	Który duch nigdy nie zmienia ulubionego pokoju?
+08qfg16	Nawet życzenie poczytalności z Małpiej łapy nie zmienia jego pokoju.
+1bs7lki	Którego ducha kroki podczas polowania słychać tylko z 12 m (zwykle 20 m)?
+1kodddu	Elektronika trzeszczy, ale kroki słyszysz późno.
+0dd7odc	Który duch częściej niż zwykle wydaje paranormalne dźwięki w mikrofonie parabolicznym (co 64–127 s)?
+0iwafgz	Zwykle te dźwięki pojawiają się co 80–127 s.
+05f7t5f	Który duch poluje bez względu na poczytalność po każdym trzecim zgaszonym płomieniu?
+0b656nz	Gasi płomienie w promieniu 5 m i sam nigdy nie rozpala ognia.
+1pbw5ey	Któremu duchowi polowanie zostaje anulowane, jeśli w promieniu 4 m pali się płomień?
+10cx6tt	Który duch poluje przy 40%, gdy w pobliżu pali się płomień, a bez niego przy 60%?
+0d6r3cy	Boi się ognia; zapalona świeca go opóźnia.
+03o3074	Który duch może wykonać drugą interakcję w innym miejscu z opóźnieniem 1–2 sekund?
+0xzha0u	Ok. 3/10 jego interakcji pochodzi z daleka.
+0ymx5v5	Który duch zaczyna każde polowanie z prędkością 1,5 albo 1,9 m/s?
+1dot4os	Zmiana prędkości między polowaniami to mocny znak.
+1fkfupw	Który duch biegnie ze stałą prędkością 2,5 m/s w pobliżu włączonej elektroniki?
+08nizz9	Zasięg zależy od mapy: 6 / 8 / 10 m.
+0dgxn6s	Który duch podczas polowania zakłóca elektronikę z 15 m (zwykle 10 m)?
+1eikkx9	Jego bicie serca też słychać z 15 m.
+1ev6boz	Który duch poluje przy 65%, jeśli w pobliżu działa elektronika?
+1emcs6n	Gdy elektronika jest daleko, poluje przy 50% jak zwykły duch.
+0h0jk55	Który duch czasem zostawia odcisk dłoni z sześcioma palcami?
+00rdtk5	Ok. 1/6 jego odcisków jest dziwnych: sześć palców albo 2 lub 5 opuszków.
+14dnh51	Który duch przy niektórych mignięciach podczas polowania zmienia się w model innego ducha?
+0f74s96	Jeśli jego wygląd zmienił się na moment, to pewny znak.
+1k53wj5	Który duch co 30–120 sekund kopiuje zachowanie innego ducha?
+0zba613	Używa czasu kadzidła, zasięgu krucyfiksu i progu polowania kopiowanego ducha.
+192nk61	Który duch zawsze pokazuje kule ducha, nawet na Koszmarze z mniejszą liczbą dowodów?
+1ihc8r8	Kule nie są jego prawdziwym dowodem, ale zawsze się pojawiają i go zdradzają.
+0ypbav4	Który duch przeklina gracza, który dostał odpowiedź ze Spirit Box, przez co jego poczytalność spada dwa razy szybciej?
+1jtv3kf	Przeklęty gracz traci poczytalność nawet w oświetlonym pokoju; leki zdejmują klątwę.
+0caibok	Którego ducha kadzidło podczas polowania zatrzymuje na 7 sekund (zwykle 5)?
+08xjz9e	Jest słaby na kadzidło; podczas polowania dłużej pozostaje oślepiony.
+17kupsk	Który duch przyspiesza wraz ze spadkiem poczytalności drużyny (od 1,5 do 2,25 m/s)?
+0boln9v	Poniżej 5% poczytalności osiąga najszybszą formę.
+0wff59a	Który duch podczas polowania zawsze wie, gdzie jesteś, ale blisko zwalnia do 0,4 m/s?
+16j9dty	Chowanie się nie pomaga; możesz uciec, krążąc wokół niego.
+0tgljv2	Który duch może odpowiedzieć przez Spirit Box z odległości do 1 m ciężkim, chrapliwym oddechem?
+0b9fm4s	Tak odpowiada na pytania zadane z bliska raz na trzy razy.
+0x2t3r3	Który duch starzeje się, gdy przebywasz obok, przez co zwalnia i rzadziej poluje?
+1ue6s62	Starzeje się co 60–120 s, gdy gracz jest w promieniu 3 m, maksymalnie 10 razy.
+1adcvpi	Który duch podaje Tablicy Ouija coraz wyższy wiek w miarę gry?
+0kkgicx	Zapytaj o wiek dwa razy: jeśli wzrósł, to pewny znak.
+1r2gfba	Który duch zaczyna z progiem polowania 74%, który spada o 6% przy każdym starzeniu?
+0dp9m4i	Jego prędkość też spada o 0,175 m/s z każdym wiekiem.
+0vvdf5g	Który duch wpada w furię i przyspiesza, gdy użyjesz soli, kadzidła lub krucyfiksu?
+034jw2o	W furii poluje przy 60% i porusza się z prędkością 1,955 m/s.
+102l215	Któremu duchowi w furii zasięg krucyfiksu spada do 1 / 2 / 3 m?
+18w75ka	Osłabiony ma odwrotnie, większy zasięg: 4 / 5 / 6 m.
+1bwdfrl	Który duch po polowaniu w furii męczy się, zwalnia i poluje później?
+0ofxa62	Osłabiony poluje przy 40% i porusza się z prędkością 1,36 m/s.
+1gsftrq	Który duch przyspiesza, gdy pobliski gracz się rusza, i zwalnia do 1,2 m/s, gdy zamrzesz?
+136z8g1	Nawet chodzenie w ścianę liczy się jako ruch.
+0rejfp0	Duch okazał się mężczyzną. Którym z nich nie może być?
+1ynlykq	Ten duch jest zawsze kobietą.
+0w7klom	Który duch poluje przy 65%, gdy najbliższy gracz w promieniu 10 m się rusza, a przy 45%, gdy stoi?
+0gsvooj	Liczy też graczy za ścianą lub na innym piętrze.
+0b1a967	Który duch co 2 minuty przełącza się między stanem spokojnym a agresywnym?
+1pct841	Przez pierwsze 60 s po otwarciu drzwi jest spokojny.
+1j0tbj7	Który duch w stanie spokojnym poluje tylko przy 10%?
+05mim5c	W stanie agresywnym poluje przy 65%.
+1be19kx	Który duch nie może zabić gracza ukrytego w szafce i kończy polowanie, gdy go znajdzie?
+0j05b18	Ale zapamiętuje tego gracza i w następnym polowaniu idzie prosto do niego.
+0irlrsa	Który duch zaczyna wolno, od 1,53 m/s, ale najmocniej przyspiesza, gdy cię zobaczy?
+12c6rig	Osiąga 2,52 m/s w ok. 8,7 s, a zwalnianie zajmuje mu ok. 65 s.
+1ut4lpi	Który duch podczas polowania słyszy bieg z 30 m i najpierw ściga biegnącego?
+1hj9jqa	Chód słyszy z 15 m, kucanie z 10 m (to samo piętro).
+0rv6bx1	Który duch widzi tylko na 5 m, ale zabija dotykiem każdego w promieniu 0,5 m?
+0axpc7k	Trudno mu dotrzeć do kogoś, kto stoi cicho.
+1ddu8h4	Który duch poluje przy 70%, jeśli ktoś biega w jego pokoju?
+13ysb97	Robi tylko zdarzenia ze śpiewem, światłem i pojawieniem się.
+0rsnx9i	Który duch w pierwszym polowaniu biegnie 3 m/s i zwalnia o 0,1 m/s za każdy inny przedmiot użyty przez drużynę?
+1cs6uwl	Minimum 0,4 m/s; po polowaniu jego prędkość wraca do 3.
+1vh7uts	Którego ducha prędkość zależy od tego, ilu rzeczy, takich jak włączniki, krany i bezpieczniki, używa drużyna?
+1ug85t6	Drzwi, sprzęt i przeklęte przedmioty się nie liczą.
