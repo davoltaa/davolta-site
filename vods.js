@@ -1,5 +1,16 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "4dd27aec-a29c-4bf1-8904-2b4ef562cbf7",
+  "title": "Sitede çok güzel yenilikler var !dc !site",
+  "game": "Just Chatting",
+  "start": "2026-12-06",
+  "baslangic": "2026-12-06T21:55:59+03:00",
+  "bitis": "2026-12-07T05:11:16+03:00",
+  "dur": 26117,
+  "views": 72,
+  "img": null
+ },
+ {
   "uuid": "4a2303db-a55d-4c79-8c58-38907dad5e06",
   "title": "Var mı ekleyelim dediğiniz bir şey ? www.davoltamedia.com !dc",
   "game": "Wardogs",
@@ -31,17 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 17791,
   "views": 56,
   "img": null
- },
- {
-  "uuid": "86259592-31d7-4b4b-b60c-03943b1c06b6",
-  "title": "Sitemizden aramıza katılabilirsin",
-  "game": "CarX Street",
-  "start": "2026-12-01",
-  "baslangic": "2026-12-01T22:02:17+03:00",
-  "bitis": "2026-12-02T05:22:14+03:00",
-  "dur": 26397,
-  "views": 88,
-  "img": null
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-06T04:30:14+03:00","denendi":"2026-12-06T04:30:14+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-07T05:13:34+03:00","denendi":"2026-12-07T05:13:34+03:00"};
