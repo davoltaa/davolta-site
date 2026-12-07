@@ -1,14 +1,14 @@
 window.DAVOLTA_ISTAT={
  "takipci": {
   "kick": {
-   "n": 526,
+   "n": 528,
    "kaynak": "oto",
-   "tarih": "2026-12-06"
+   "tarih": "2026-12-07"
   },
   "youtube": {
    "n": 1530,
    "kaynak": "oto",
-   "tarih": "2026-12-05"
+   "tarih": "2026-12-06"
   },
   "instagram": {
    "n": 1375,
@@ -21,11 +21,11 @@ window.DAVOLTA_ISTAT={
    "tarih": "2026-11-30"
   }
  },
- "toplam_takipci": 3690,
+ "toplam_takipci": 3692,
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 88,
-  "toplam_izlenme": 285680,
+  "toplam_izlenme": 285705,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -183,7 +183,7 @@ window.DAVOLTA_ISTAT={
     "title": "GTA6 TÜRKÇE ALTYAZILI Bölüm #1 Sktredin kimse izlemedi",
     "url": "https://www.youtube.com/watch?v=m4BNMGFhgVM",
     "img": "https://i.ytimg.com/vi/m4BNMGFhgVM/mqdefault.jpg",
-    "views": 38,
+    "views": 39,
     "dur": 2680,
     "date": "2026-11-19",
     "ts": "2026-11-19T08:39:54+03:00",
@@ -195,7 +195,7 @@ window.DAVOLTA_ISTAT={
     "title": "Bu Dedeye Bulaşmayın! | Scary Game 2",
     "url": "https://www.youtube.com/watch?v=M5R8bby6OHw",
     "img": "https://i.ytimg.com/vi/M5R8bby6OHw/mqdefault.jpg",
-    "views": 55,
+    "views": 56,
     "dur": 2361,
     "date": "2026-11-16",
     "ts": "2026-11-16T20:48:00+03:00",
@@ -204,9 +204,9 @@ window.DAVOLTA_ISTAT={
   ]
  },
  "kick": {
-  "yayin_sayisi": 13,
-  "klip_sayisi": 120,
+  "yayin_sayisi": 14,
+  "klip_sayisi": 123,
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-06T06:47:28+03:00","denendi":"2026-12-06T06:47:28+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-07T06:55:41+03:00","denendi":"2026-12-07T06:55:41+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
