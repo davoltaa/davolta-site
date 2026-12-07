@@ -51,7 +51,7 @@ export async function karakterApi(req, env, url, { verify, cors, okOrigin, secre
     let out;
     if (url.searchParams.has("son")) {
       const n = Math.max(1, Math.min(60, parseInt(url.searchParams.get("son"), 10) || 40));
-      const rows = (await env.DB.prepare("SELECT ad, json, at FROM karakter ORDER BY at DESC LIMIT ?").bind(n).all()).results || [];
+      const rows = (await env.DB.prepare("SELECT ad, json, at FROM karakter WHERE ad_lc NOT IN (SELECT ad_lc FROM kamp_ban) ORDER BY at DESC LIMIT ?").bind(n).all()).results || [];
       out = { items: rows.map((r) => ({ ad: r.ad, g: JSON.parse(r.json), at: r.at })) };
     } else {
       const adlar = [...new Set(String(url.searchParams.get("u") || "").toLowerCase().split(",").map((s) => s.trim()).filter((s) => /^[a-z0-9_]{2,25}$/.test(s)))].slice(0, 40);

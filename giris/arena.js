@@ -71,21 +71,27 @@ export async function yayinKayit(env, tur, ad, n = 1, ek = null) {
   await env.DB.prepare("INSERT INTO yayin_kayit(yayin_id, t, tur, ad, n, ek) VALUES (?,?,?,?,?,?)").bind(y.id, Date.now(), tur, String(ad).slice(0, 40), n, ek).run();
 }
 
+async function banliSet(env) {
+  try { return new Set(((await env.DB.prepare("SELECT ad_lc FROM kamp_ban").all()).results || []).map((r) => r.ad_lc)); } catch { return new Set(); }
+}
+
 async function ozet(env) {
   const y = (await acikYayin(env)) || (await env.DB.prepare("SELECT * FROM yayin ORDER BY id DESC LIMIT 1").first());
   if (!y) return { ok: true, yayin: null };
   const id = y.id, bit = y.bit || Date.now(), basIso = new Date(y.bas).toISOString(), bitIso = new Date(bit + 60000).toISOString();
   const tum = async (sql, ...b) => (await env.DB.prepare(sql).bind(...b).all()).results || [];
   const sureDk = Math.max(1, Math.round((bit - y.bas) / 60000));
-  const kisi = await tum(`SELECT ad, mesaj, MIN(${izleSql()}, ?) dk FROM yayin_kisi WHERE yayin_id=?`, Math.floor(bit / 60000), sureDk, id);
-  const kayit = await tum("SELECT tur, ad, n, ek FROM yayin_kayit WHERE yayin_id=? ORDER BY t", id);
+  // Süresiz banlananlar (kamp_ban) jenerikte/özette hiçbir listede görünmez
+  const ban = await banliSet(env), temiz = (ad) => !ban.has(String(ad || "").toLowerCase());
+  const kisi = (await tum(`SELECT ad, mesaj, MIN(${izleSql()}, ?) dk FROM yayin_kisi WHERE yayin_id=?`, Math.floor(bit / 60000), sureDk, id)).filter((k) => temiz(k.ad));
+  const kayit = (await tum("SELECT tur, ad, n, ek FROM yayin_kayit WHERE yayin_id=? ORDER BY t", id)).filter((k) => temiz(k.ad));
   const adOf = {}; kisi.forEach((k) => { adOf[k.ad.toLowerCase()] = k.ad; });
   const coin = (await tum("SELECT ad_lc, SUM(miktar) n FROM hareket WHERE at >= ? AND at <= ? AND miktar > 0 AND sebep NOT IN ('tahmin-iade','duello-iade','cekilis-iade') GROUP BY ad_lc ORDER BY n DESC LIMIT 10", basIso, bitIso))
-    .filter((r) => !BOT.has(r.ad_lc)).map((r) => ({ ad: adOf[r.ad_lc] || r.ad_lc, n: r.n }));
+    .filter((r) => !BOT.has(r.ad_lc) && !ban.has(r.ad_lc)).map((r) => ({ ad: adOf[r.ad_lc] || r.ad_lc, n: r.n }));
   const tekil = (tur) => { const g = {}; kayit.filter((k) => k.tur === tur).forEach((k) => { g[k.ad] = (g[k.ad] || 0) + (k.n || 1); }); return Object.entries(g).map(([ad, n]) => ({ ad, n })); };
   const duello = tekil("duello").sort((a, b) => b.n - a.n);
   let balik = null;
-  try { const b = await env.DB.prepare("SELECT ad, esya, nadir FROM ganimet_akis WHERE t >= ? AND t <= ? AND tur='balik' ORDER BY nadir DESC, t ASC LIMIT 1").bind(y.bas, bit).first(); if (b && b.nadir > 0) balik = { ad: b.ad, id: String(b.esya).split(":")[1] || b.esya, nadir: b.nadir }; } catch {}
+  try { const b = await env.DB.prepare("SELECT ad, esya, nadir FROM ganimet_akis WHERE t >= ? AND t <= ? AND tur='balik' ORDER BY nadir DESC, t ASC LIMIT 1").bind(y.bas, bit).first(); if (b && b.nadir > 0 && temiz(b.ad)) balik = { ad: b.ad, id: String(b.esya).split(":")[1] || b.esya, nadir: b.nadir }; } catch {}
   const takip = [...new Set(kayit.filter((k) => k.tur === "takip").map((k) => k.ad))];
   const abone = tekil("abone"), hediye = tekil("hediye");
   const mesajT = kisi.reduce((a, k) => a + k.mesaj, 0);
@@ -114,7 +120,8 @@ export async function ayinSira(env, limit = 20) {
   const al = (lc, ad) => (K[lc] = K[lc] || { name: ad, mesaj: 0, dk: 0, sayilan: 0, hediye: 0, abone: 0 });
   for (const r of kisi) Object.assign(al(r.ad_lc, r.ad), { name: r.ad, mesaj: r.mesaj, dk: r.dk, sayilan: r.sayilan });
   for (const r of kayit) al(r.ad_lc, r.ad)[r.tur] += r.n;
-  const top = Object.entries(K).filter(([lc]) => !BOT.has(lc) && lc !== "gizli")
+  const ban = await banliSet(env);
+  const top = Object.entries(K).filter(([lc]) => !BOT.has(lc) && lc !== "gizli" && !ban.has(lc))
     .map(([, x]) => ({ name: x.name, mesaj: x.mesaj, dk: x.dk, saat: Math.round(x.dk / 6) / 10, hediye: x.hediye, abone: x.abone,
       puan: x.dk * P.dk + x.sayilan * P.mesaj + x.hediye * P.hediye + x.abone * P.abone }))
     .filter((x) => x.puan > 0).sort((a, b) => b.puan - a.puan || b.mesaj - a.mesaj).slice(0, limit);

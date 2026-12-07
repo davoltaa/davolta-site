@@ -30,12 +30,12 @@ export async function aktif(req, env, url, { verify, cors, okOrigin, secret, can
     const isler = {}; rows.forEach((r) => { if (r.tur) isler[r.ad] = r.tur; });
     // Yayın açıkken bu yayında Kick chat'ine yazan ve kamp karakteri olan herkes de aktif (siteyi açmasa bile; yayın bitince düşer)
     try {
-      const sohbet = (await env.DB.prepare("SELECT k.ad FROM yayin y JOIN yayin_kisi p ON p.yayin_id = y.id AND p.mesaj > 0 JOIN karakter k ON k.ad_lc = p.ad_lc WHERE y.bit IS NULL ORDER BY y.id DESC LIMIT 300").all()).results || [];
+      const sohbet = (await env.DB.prepare("SELECT k.ad FROM yayin y JOIN yayin_kisi p ON p.yayin_id = y.id AND p.mesaj > 0 JOIN karakter k ON k.ad_lc = p.ad_lc WHERE y.bit IS NULL AND k.ad_lc NOT IN (SELECT ad_lc FROM kamp_ban) ORDER BY y.id DESC LIMIT 300").all()).results || [];
       const var_ = new Set(rows.map((r) => String(r.ad).toLowerCase()));
       sohbet.forEach((r) => { const k = String(r.ad).toLowerCase(); if (!var_.has(k)) { var_.add(k); rows.push({ ad: r.ad }); } });
     } catch (e) {}
     let akis = [];
-    try { akis = ((await env.DB.prepare("SELECT t, ad, tur, esya, nadir FROM ganimet_akis WHERE t > ? ORDER BY t DESC LIMIT 30").bind(Date.now() - 180000).all()).results || []).map((r) => ({ t: r.t, ad: r.ad, tur: r.tur, id: r.esya, nadir: r.nadir })); } catch (e) {}
+    try { akis = ((await env.DB.prepare("SELECT t, ad, tur, esya, nadir FROM ganimet_akis WHERE t > ? AND LOWER(ad) NOT IN (SELECT ad_lc FROM kamp_ban) ORDER BY t DESC LIMIT 30").bind(Date.now() - 180000).all()).results || []).map((r) => ({ t: r.t, ad: r.ad, tur: r.tur, id: r.esya, nadir: r.nadir })); } catch (e) {}
     let kamp = { sira: [], olaylar: [] }; try { kamp = await kampAkis(env); } catch (e) {}
     const res = new Response(JSON.stringify({ items: rows.map((r) => r.ad), isler, akis, sira: kamp.sira, olaylar: kamp.olaylar }), { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=8" } });
     await caches.default.put(key, res.clone());
