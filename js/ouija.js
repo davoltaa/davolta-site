@@ -176,10 +176,11 @@
     kos: { ad: M("q_kos"), em: "🏃", tur: "yap" },
     dolap: { ad: M("q_dolap"), em: "🗄️", tur: "yap" },
     bekle: { ad: M("q_bekle"), em: "⏳", tur: "yap" },
+    kamera: { ad: M("q_kamera"), em: "📹", tur: "yap" },
   };
   const KLIP = new Set(["hiz", "gor", "yakin", "kos"]);
   // Kâbus'ta özel tepkiler %35 ihtimalle gelmez; o zaman sıradan cevap verilir.
-  const SIRADAN = { dinle: "_", gorun: "_", tutsu: "90", tuz: "basti", isik: "_", mum: "_", sigorta: "_", radyo: "_", esya: "tek", kapi: "_", foto: "var", konus: "_", dolap: "gecti", bekle: "olay" };
+  const SIRADAN = { dinle: "_", gorun: "_", tutsu: "90", tuz: "basti", isik: "_", mum: "_", sigorta: "_", radyo: "_", esya: "tek", kapi: "_", foto: "var", konus: "_", dolap: "gecti", bekle: "olay", kamera: "yok" };
 
   let ayar = { zorluk: "normal", mod: "rastgele" };
   let H = null, D = null, rnd = Math.random, kalanSoru = 10, kalanTahmin = 2, tahminNo = 0, soruNo = 0, mesgul = false;
@@ -217,7 +218,7 @@
   const bpm = (v) => (60 * v) / (1 - 0.075 * v);
   function esikHesap(g, S) {
     switch (g) {
-      case "onryo": return 60;
+      case "onryo": return S.mum ? 40 : 60; // rehber: yakında yanan alev varsa %40
       case "mare": return S.isik ? 40 : 60;
       case "yokai": return S.konustu ? 80 : 50;
       case "raiju": return S.elektronik ? 65 : 50;
@@ -246,12 +247,14 @@
       case "konus": return g === "yokai" ? "ofke" : "_";
       case "dolap": return g === "aswang" ? "bitti" : g === "deogen" ? "dogrudan" : "gecti";
       case "bekle": return g === "shade" ? "sessiz" : "olay";
+      // Kanıtsız modda bile Mimic hayalet küresi (ghost orb) bırakır: gerçek oyundaki tek kesin işareti.
+      case "kamera": return g === "mimic" ? "orb" : "yok";
     }
     return "_";
   }
   function anlik(hareket) {
     return { sigorta: D.sigorta, isik: D.isik, elektronik: D.elektronik, sicaklik: D.sicaklik, esya: D.esya, yas: D.yas, gallu: D.gallu,
-      obambo: Math.floor(soruNo / 3) % 2 === 1, twins: D.twins, akil, konustu: D.konustu, kos: soruNo - D.kosSon <= 1, hareket: !!hareket };
+      obambo: Math.floor(soruNo / 3) % 2 === 1, twins: D.twins, akil, konustu: D.konustu, kos: soruNo - D.kosSon <= 1, hareket: !!hareket, mum: mumlar.some(Boolean) };
   }
 
   /* ---------- Ayak sesi kayıtları ---------- */
@@ -279,7 +282,7 @@
     do { r = m(har[k] || false); if (k % 5 === 0) orn.push(r.v); k++; } while (!r.son);
     return orn;
   }
-  let sonHareket = 0;
+  let sonHareket = 0, kosuyor = false;
   addEventListener("pointermove", () => { sonHareket = performance.now(); }, { passive: true });
   const adimKutu = $("#adimlar"), adimNokta = $("#adimNokta"), adimHiz = $("#adimHiz");
   function adimCal(e) {
@@ -294,9 +297,9 @@
     o = o || {};
     return new Promise((bitir) => {
       const m = motor(g, S, tur), har = [], orn = [], olay = [], pan = (Math.random() - 0.5) * 1.4, t0 = performance.now(); let k = 0, gordu = false;
-      adimKutu.hidden = false; adimKutu.classList.remove("gordu"); adimHiz.textContent = "";
+      adimKutu.hidden = false; adimKutu.classList.remove("gordu"); adimHiz.textContent = ""; ritimSifirla();
       const iv = setInterval(() => {
-        const h = performance.now() - sonHareket < 300; har.push(h);
+        const h = kosuyor || performance.now() - sonHareket < 300; har.push(h);
         const r = m(h);
         if (k % 5 === 0) orn.push(r.v);
         if (r.los >= 0 && !gordu) { gordu = true; const e = { ms: performance.now() - t0, gordu: true }; olay.push(e); adimCal(e); if (!o.av) { serit.classList.remove("durum"); serit.textContent = M("seniGordu"); } }
@@ -313,12 +316,45 @@
     });
   }
   function tekrarCal(olay) {
-    if (mesgul || !olay) return; mesgul = true; kilit(true);
+    if (mesgul || !olay) return; mesgul = true; kilit(true); ritimSifirla();
     adimKutu.hidden = false; adimKutu.classList.remove("gordu"); adimHiz.textContent = M("tekrarYazi");
     olay.forEach((e) => setTimeout(() => adimCal(e), e.ms));
     const son = olay.length ? olay[olay.length - 1].ms : 0;
     setTimeout(() => { adimKutu.hidden = true; mesgul = false; kilit(false); }, son + 700);
   }
+  /* Ritim tutma (gerçek oyuncuların BPM yöntemi): her ayak sesinde dokun, son dokunuşların aralığından hız hesaplanır.
+     bpm(v) = 60v / (1 − 0,075v)  →  v = b / (60 + 0,075b) */
+  const ritimBtn = $("#ritimBtn"); let ritim = [];
+  const bpmdenHiz = (b) => b / (60 + 0.075 * b);
+  function ritimSifirla() { ritim = []; ritimBtn.hidden = ayar.zorluk === "kolay"; ritimBtn.textContent = M("ritimDugme"); }
+  function ritimTahmin() {
+    if (ritim.length < 3) return null;
+    const ara = ritim.slice(-5).map((t, i, a) => (i ? t - a[i - 1] : 0)).slice(1).sort((a, b) => a - b), orta = ara[Math.floor(ara.length / 2)];
+    if (!(orta > 120 && orta < 3000)) return null;
+    const b = 60000 / orta; return { v: bpmdenHiz(b), b };
+  }
+  function ritimVur() {
+    if (adimKutu.hidden || ritimBtn.hidden) return;
+    ritim.push(performance.now()); if (ritim.length > 12) ritim.shift();
+    const t = ritimTahmin(); ritimBtn.textContent = t ? `🥁 ≈${f1(t.v)} m/s` : "🥁 " + "•".repeat(ritim.length);
+    ritimBtn.classList.remove("vur"); void ritimBtn.offsetWidth; ritimBtn.classList.add("vur");
+  }
+  const ritimMetin = () => { const t = ritimTahmin(); return t ? M("ritimSonuc", { v: f1(t.v), bpm: Math.round(t.b) }) : ""; };
+  ritimBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); ritimVur(); });
+  ritimBtn.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); ritimVur(); } });
+  addEventListener("keydown", (e) => {
+    if (e.code !== "Space" || adimKutu.hidden || ritimBtn.hidden || !saklanKutu.hidden || (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName))) return;
+    e.preventDefault(); if (!e.repeat) ritimVur();
+  });
+  // Referans ayak sesleri: hak yemez, sadece kulağı alıştırır.
+  function refCal(v) {
+    if (mesgul || bitti || avda || !basladi) return; mesgul = true; kilit(true); ritimSifirla();
+    adimKutu.hidden = false; adimKutu.classList.remove("gordu"); adimHiz.textContent = `${f1(v)} m/s · ${Math.round(bpm(v))} BPM`;
+    const ara = 60000 / bpm(v), n = 8;
+    for (let i = 0; i < n; i++) setTimeout(() => adimCal({ ses: 0.6, pan: 0, yanki: 0.3 }), 300 + i * ara);
+    setTimeout(() => { adimKutu.hidden = true; mesgul = false; kilit(false); }, 300 + n * ara + 500);
+  }
+  $("#refList").addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (b) refCal(+b.dataset.v); });
   function hizOzet(orn) {
     const a = orn[0], b = orn[orn.length - 1], en = Math.max(...orn), az = Math.min(...orn);
     if (en - az < 0.05) return M("hizSabit", { v: f1(a), bpm: Math.round(bpm(a)) });
@@ -358,10 +394,13 @@
     Ses.gerilim(Math.min(0.95, (100 - akil) / 120 + (avda ? 0.5 : 0)));
   }
   function kilit(v) { document.querySelectorAll("#sorList button, #yapList button, #tahminBtn, #tekrarBtn, #sorBtn, #mikBtn").forEach((b) => (b.disabled = v)); girdi.disabled = v; if (!v) $("#tekrarBtn").disabled = !sonKlip; }
+  // Sıra: önce tahtaya sorulanlar, sonra masadakiler. Yayın modunda numaralar bu sıradan gelir.
+  const SIRA = [...Object.keys(SORULAR).filter((k) => SORULAR[k].tur === "sor"), ...Object.keys(SORULAR).filter((k) => SORULAR[k].tur === "yap")];
+  let yayin = false;
   function cipCiz() {
-    const yap = (id) => { const q = SORULAR[id]; const ad = id === "sigorta" ? (D && !D.sigorta ? M("q_sigortaAc") : q.ad) : id === "radyo" ? (D && D.elektronik ? M("q_radyoKaldir") : q.ad) : q.ad; return `<button type="button" data-q="${id}"><span aria-hidden="true">${q.em}</span> ${esc(ad)}</button>`; };
-    $("#sorList").innerHTML = Object.keys(SORULAR).filter((k) => SORULAR[k].tur === "sor").map(yap).join("");
-    $("#yapList").innerHTML = Object.keys(SORULAR).filter((k) => SORULAR[k].tur === "yap").map(yap).join("");
+    const yap = (id) => { const q = SORULAR[id]; const ad = id === "sigorta" ? (D && !D.sigorta ? M("q_sigortaAc") : q.ad) : id === "radyo" ? (D && D.elektronik ? M("q_radyoKaldir") : q.ad) : q.ad; return `<button type="button" data-q="${id}">${yayin ? `<b class="no">${SIRA.indexOf(id) + 1}</b>` : ""}<span aria-hidden="true">${q.em}</span> ${esc(ad)}</button>`; };
+    $("#sorList").innerHTML = SIRA.filter((k) => SORULAR[k].tur === "sor").map(yap).join("");
+    $("#yapList").innerHTML = SIRA.filter((k) => SORULAR[k].tur === "yap").map(yap).join("");
   }
   const duyur = (m) => { $("#duyuru").textContent = m; };
 
@@ -388,11 +427,11 @@
       default: return imzaHesap(o.tip, g, o.S) === o.imza;
     }
   }
-  // Kolay: uymayan hayalet elenir. Mimic her şeyi taklit edebildiği için ancak cevaplar hiçbir hayalete uymadığında aday kalır.
+  // Kolay: uymayan hayalet elenir. Mimic her şeyi taklit edebildiği için sadece kamera küre göstermezse elenir.
   const uyumlu = (g) => gozlem.every((o) => uyar(g, o));
   function otoElendi(g) {
     if (ayar.zorluk !== "kolay") return false;
-    if (g === "mimic") return HY.some((h) => h.id !== "mimic" && uyumlu(h.id));
+    if (g === "mimic") return gozlem.some((o) => o.tip === "kamera" && o.imza === "yok");
     return !uyumlu(g);
   }
   /* Davranış işaretleri (Phasmo günlüğü gibi): ✓ yaptı = bu davranışı yapabilen hayaletler kalır; ✗ yapmadı = yapanlar elenir.
@@ -411,13 +450,13 @@
     ["tutsu180", ["spirit"]], ["tutsu60", ["demon"]], ["odaya", ["yurei"]], ["hirladi", ["gallu"]],
     ["tuz", ["wraith", "gallu"]], ["isik", ["mare"]], ["mum", ["onryo"]], ["buhar", ["hantu"]], ["radyo", ["raiju"]],
     ["esya", ["poltergeist"]], ["kapi", ["yurei"]], ["iki", ["twins"]], ["konus", ["yokai"]], ["kos", ["kormos"]],
-    ["dolapBitti", ["aswang"]], ["dolapDogrudan", ["deogen"]], ["sustu", ["shade"]],
+    ["orb", ["mimic"]], ["dolapBitti", ["aswang"]], ["dolapDogrudan", ["deogen"]], ["sustu", ["shade"]],
     ["erkenAv", ["demon", "yokai", "thaye", "raiju", "dayan", "obambo", "kormos", "mare", "onryo", "gallu"], true], ["avSessiz", ["myling"]],
   ];
   const davranis = {};
   function isaretElendi(g) {
     if (isaret[g] === "x") return true;
-    if (g === "mimic") return false;
+    if (g === "mimic") return davranis.orb === "hayir" && ayar.zorluk !== "kabus";
     return DAVRANIS.some(([id, set]) => (davranis[id] === "evet" && !set.includes(g)) || (davranis[id] === "hayir" && ayar.zorluk !== "kabus" && set.includes(g)));
   }
   const elendi = (g) => otoElendi(g) || isaretElendi(g);
@@ -487,7 +526,7 @@
     await bekle(900);
     const S = anlik(false), r = await oynat(g, S, tip);
     serit.textContent = "";
-    const metin = ayar.zorluk === "kolay" ? hizOzet(r.orn) : M("klipDinledin");
+    const metin = ayar.zorluk === "kolay" ? hizOzet(r.orn) : M("klipDinledin") + ritimMetin();
     return { metin, imza: "klip", olay: r.olay, obs: { S, orn: r.orn, har: r.har } };
   }
   async function normalSor(tip, g) {
@@ -510,7 +549,7 @@
       const e = String(esikHesap(g, S)); await yaz(e);
       return { metin: M("esikCevap", { e }), imza: e, obs: { S, imza: e } };
     }
-    let imza = imzaHesap(tip, g, S);
+    let imza = imzaHesap(tip, tip === "kamera" ? H.id : g, S); // küre taklit değil, Mimic'in kendisinden gelir
     if (ayar.zorluk === "kabus" && imza !== SIRADAN[tip] && rnd() < 0.35) imza = SIRADAN[tip];
     const metin = await sunum(tip, imza);
     return { metin, imza, obs: { S, imza } };
@@ -582,6 +621,10 @@
         oda.classList.remove("dolap");
         return imza === "bitti" ? M("dolapBitti") : imza === "dogrudan" ? M("dolapDogrudan") : M("dolapGecti");
       }
+      case "kamera":
+        yazi(M("kameraBasla")); oda.classList.add("kamera"); Ses.radyo(0.5, 0.03); await bekle(1600);
+        if (imza === "orb") { const k = $("#kure"); k.hidden = false; k.classList.remove("uc"); void k.offsetWidth; k.classList.add("uc"); await bekle(3200); k.hidden = true; oda.classList.remove("kamera"); return M("kameraOrb"); }
+        await bekle(1800); oda.classList.remove("kamera"); return M("kameraYok");
       case "bekle":
         yazi(M("bekleBasla")); await bekle(2600);
         if (imza === "sessiz") { await bekle(800); return M("bekleSessiz"); }
@@ -594,23 +637,57 @@
   async function avKontrol() {
     if (bitti) return;
     const g = etkin(), S = anlik(false), esik = esikHesap(g, S);
-    if (akil <= esik && soruNo - D.sonAv >= (g === "demon" ? 2 : 3) && rnd() < (akil <= 5 ? 0.8 : 0.42)) await av("akil");
+    if (akil <= esik && soruNo - D.sonAv >= (g === "demon" ? 2 : 3) && rnd() < (akil <= 5 ? 0.8 : 0.42)) await av("akil", S);
   }
-  async function av(neden) {
+  /* Avda saklanma: oyuncu ilk saniyelerde "dolaba saklan" ya da "kaç" der; seçmezse donup kalır.
+     Kurallar rehberle uyumlu: Deogen saklandığın yeri bilir, Aswang dolaptakini öldüremez, Kormos koşanı duyar,
+     yavaş hayaletten kaçılır, hızlısından kaçılmaz. Kaçarken kıpırdadığın için Dayan hızlanır (ayak sesine yansır). */
+  const saklanKutu = $("#saklan");
+  function saklanSor(ms) {
+    return new Promise((bitir) => {
+      let bitti_ = false, zam = 0; const sure = $("#saklanSure");
+      const kapat = (ne) => { if (bitti_) return; bitti_ = true; clearTimeout(zam); saklanKutu.hidden = true; saklanKutu.onclick = null; if (ne === "kac") kosuyor = true; bitir(ne); };
+      saklanKutu.hidden = false; sure.style.animation = "none"; void sure.offsetWidth; sure.style.animation = `saklanSure ${ms}ms linear forwards`;
+      saklanKutu.onclick = (e) => { const b = e.target.closest("[data-s]"); if (b) kapat(b.dataset.s); };
+      const ilk = saklanKutu.querySelector("[data-s]"); ilk && ilk.focus({ preventScroll: true });
+      zam = setTimeout(() => kapat("yok"), ms);
+      saklanSor.sec = kapat;
+    });
+  }
+  function yakalanma(g, ne, orn) {
+    const son = orn[orn.length - 1], kab = ayar.zorluk === "kabus" ? 0.08 : 0;
+    if (ne === "dolap") return g === "deogen" ? 0.9 : g === "aswang" ? 0 : 0.12 + kab;
+    if (ne === "kac") return Math.min(0.95, (son >= 2.5 ? 0.7 : son >= 1.9 ? 0.45 : son >= 1.5 ? 0.25 : 0.08) + (g === "kormos" ? 0.45 : 0) + kab);
+    return (g === "deogen" ? 0.9 : 0.55) + kab;
+  }
+  let olu = false;
+  async function av(neden, Sav) {
     avda = true; kilit(true);
-    const g = etkin(), akilAn = akil;
+    const g = etkin(), akilAn = akil, S = Sav || anlik(false);
     Ses.sessizlik(2.5); await bekle(600); mumSondur(0, true); await bekle(500); mumSondur(1, true);
     oda.classList.add("avda"); hudGuncelle(); titreme = 3;
     await yaz(neden === "alev" ? M("tahtaUcuncuAlev") : M("tahtaAv"), { hiz: 2, hizli: true, kal: true }); titreme = 0;
-    yazi(M("avBasladi")); await bekle(900);
-    const S = anlik(false), gorsel = siluetAv(g, SENARYO.av.sure * 1000), r = await oynat(g, S, "av", { av: true });
+    yazi(M("avBasladi")); kosuyor = false;
+    const secim = saklanSor(3200); await bekle(900);
+    const gorsel = siluetAv(g, SENARYO.av.sure * 1000), r = await oynat(g, S, "av", { av: true });
     await gorsel;
+    const ne = await secim; kosuyor = false;
     gozlem.push({ tip: "av", S, orn: r.orn, har: r.har, akil: akilAn, neden });
     D.sonAv = soruNo; if (D.gallu === "ofkeli") D.gallu = "yorgun";
     const ceza = ayar.zorluk === "kabus" ? 2 : 1; kalanSoru = Math.max(0, kalanSoru - ceza);
-    oda.classList.remove("avda"); mumYak(0); mumYak(1); avda = false;
-    yazi(M("avBitti"));
-    defterEkle("🩸", neden === "alev" ? M("avAlev") : M("avAkil", { akil: Math.round(akilAn) }), (ayar.zorluk === "kolay" ? hizOzet(r.orn) + " · " : "") + M("avCeza", { n: ceza }), r.olay);
+    const secimAd = M(ne === "dolap" ? "avSecimDolap" : ne === "kac" ? "avSecimKac" : "avSecimYok");
+    const yakalandi = rnd() < yakalanma(g, ne, r.orn);
+    let sonuc;
+    if (yakalandi) {
+      if ($("#aniKorku").checked) Ses.cigilik(true); sars(9); oda.classList.add("yakalandi"); setTimeout(() => oda.classList.remove("yakalandi"), 1800);
+      if (ayar.zorluk === "kabus") { olu = true; kalanSoru = 0; sonuc = M("avOldun", { secim: secimAd }); }
+      else { const ek = ayar.zorluk === "kolay" ? 1 : 2; kalanSoru = Math.max(0, kalanSoru - ek); akil = Math.max(0, akil - 25); sonuc = M("avYakalandi", { secim: secimAd, n: ek }); }
+    } else sonuc = M("avKurtuldun", { secim: secimAd });
+    if (ne === "dolap" && g === "deogen") sonuc = M("avDeogen") + " " + sonuc;
+    if (ne === "dolap" && g === "aswang") sonuc = M("avAswangDolap") + " " + sonuc;
+    oda.classList.remove("avda"); if (!olu) { mumYak(0); mumYak(1); } avda = false;
+    yazi(yakalandi ? sonuc : M("avBitti"));
+    defterEkle("🩸", neden === "alev" ? M("avAlev") : M("avAkil", { akil: Math.round(akilAn) }), (ayar.zorluk === "kolay" ? hizOzet(r.orn) + " · " : ritimMetin().trim() ? ritimMetin().trim() + " · " : "") + M("avCeza", { n: ceza }) + " · " + sonuc, r.olay);
     sonKlip = r.olay; hudGuncelle(); adayCiz();
   }
 
@@ -646,23 +723,38 @@
     }
     try { localStorage.setItem("ouija_avi", JSON.stringify(s)); } catch (e) {}
   }
+  // Koleksiyon: bulunan her hayalet bir kez sayılır (yerel, sadece bu tarayıcıda; sunucuya gitmez).
+  function koleksiyonEkle(id) {
+    const s = istatOku(); s.koleksiyon = s.koleksiyon && typeof s.koleksiyon === "object" ? s.koleksiyon : {};
+    const yeni = !s.koleksiyon[id]; s.koleksiyon[id] = Math.min(9999, (+s.koleksiyon[id] || 0) + 1);
+    try { localStorage.setItem("ouija_avi", JSON.stringify(s)); } catch (e) {}
+    return yeni;
+  }
+  const koleksiyonSay = () => { const k = istatOku().koleksiyon || {}; return HY.filter((h) => k[h.id]).length; };
+  function koleksiyonHtml(vurgu) {
+    const k = istatOku().koleksiyon || {}, sirali = [...HY].sort((a, b) => a.ad.localeCompare(b.ad, "en"));
+    return `<h3 class="d-baslik">${esc(M("koleksiyonBaslik", { n: koleksiyonSay() }))}</h3><div class="koleksiyon">${sirali.map((h) => `<span class="${k[h.id] ? "var" : ""}${h.id === vurgu ? " bu" : ""}">${k[h.id] ? esc(h.ad.replace("The ", "")) : "?"}</span>`).join("")}</div>`;
+  }
   function sonucAc(kazandi) {
     bitti = true; basladi = false; kilit(true); Ses.gerilim(0);
     $("#hud").hidden = true; $("#soru").hidden = true; $("#defter").hidden = true;
     const Mo = MODLAR[ayar.zorluk], kullan = kullanilan.length;
-    const puan = kazandi ? Math.round(((tahminNo === 1 ? 500 : 250) + kalanSoru * 100 + Math.round(akil)) * Mo.kat) : 0;
+    const puan = kazandi ? Math.round(((tahminNo === 1 ? 500 : 250) + kalanSoru * 100 + Math.round(akil)) * Mo.kat * (olu ? 0.5 : 1)) : 0;
+    const yeni = kazandi && koleksiyonEkle(H.id);
     istatKaydet(kazandi, puan);
     const no = gunNo(bugun()), baslik = ayar.mod === "gunun" ? M("paylasBaslikGunun", { no }) : M("paylasBaslik");
     const s = $("#sonuc"); s.hidden = false;
     $("#sonucBaslik").textContent = M(kazandi ? "sonucBuldun" : "sonucOlmadi");
     $("#sonucAlt").innerHTML = M("sonucHayalet", { ad: esc(H.ad), koken: esc(H.koken), isim: esc(D.isim), taklit: H.id === "mimic" ? M("sonucTaklit", { ad: esc(HID[D.taklit].ad) }) : "" });
     const k = $("#puanKutu");
-    k.innerHTML = `<p class="puan"><b>${puan}</b> ${esc(M("sonucPuan"))}</p><p class="d-not" style="margin-top:-6px">${esc(M("sonucDetay", { mod: Mo.ad, kullan, max: Mo.soru, akil: Math.round(akil) }))}${kazandi && tahminNo > 1 ? esc(M("sonucIkinci")) : ""}</p>
+    k.innerHTML = `<p class="puan"><b>${puan}</b> ${esc(M("sonucPuan"))}</p><p class="d-not" style="margin-top:-6px">${esc(M("sonucDetay", { mod: Mo.ad, kullan, max: Mo.soru, akil: Math.round(akil) }))}${kazandi && tahminNo > 1 ? esc(M("sonucIkinci")) : ""}${olu ? esc(M("sonucOlu")) : ""}</p>
+      ${yeni ? `<p class="yeni-kart">${esc(M("koleksiyonYeni", { ad: H.ad }))}</p>` : ""}
       <p class="hikaye">${esc(H.ozet)}</p>
       <h3 class="d-baslik">${esc(M("sonucGercek"))}</h3>
       <ul class="cevaplar">${(H.testler || []).slice(0, 2).map((t) => `<li><span>${esc(t)}</span></li>`).join("")}</ul>
       <div class="secenek"><button type="button" class="buyuk" id="paylasBtn">${esc(M("sonucPaylas"))}</button><button type="button" class="buyuk ikinci" id="yeniBtn">${esc(M("sonucYeni"))}</button></div>
-      <p class="d-not"><a href="/phasmophobia/hayalet/${esc(H.id)}.html">${esc(M("sonucRehber", { ad: H.ad }))}</a>${H.video ? ` · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(H.video)}" target="_blank" rel="noopener noreferrer">${esc(M("sonucVideo", { ad: H.ad }))}</a>` : ""} · <a href="/phasmophobia/">${esc(M("sonucTumRehber"))}</a> · <a href="index.html">${esc(M("sonucGeri"))}</a></p>`;
+      <p class="d-not"><a href="/phasmophobia/hayalet/${esc(H.id)}.html">${esc(M("sonucRehber", { ad: H.ad }))}</a>${H.video ? ` · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(H.video)}" target="_blank" rel="noopener noreferrer">${esc(M("sonucVideo", { ad: H.ad }))}</a>` : ""} · <a href="/phasmophobia/">${esc(M("sonucTumRehber"))}</a> · <a href="index.html">${esc(M("sonucGeri"))}</a></p>
+      ${koleksiyonHtml(H.id)}`;
     $("#yeniBtn").addEventListener("click", () => location.reload());
     $("#paylasBtn").addEventListener("click", async () => {
       const m = M("paylasMetin", { baslik, mod: Mo.ad, skor: kazandi ? kullan : "X", max: Mo.soru, emojiler: kullanilan.join(""), sonuc: kazandi ? "✅" : "❌", akil: Math.round(akil), puan });
@@ -676,6 +768,9 @@
   async function yaziSor(metin) {
     metin = String(metin || "").trim().slice(0, 80); if (!metin || mesgul || bitti || avda || !basladi) return;
     girdi.value = "";
+    // Yayın modu: sohbetten gelen numara doğrudan o soruyu sorar ("7" ya da "#7").
+    const no = yayin && /^#?\d{1,2}$/.test(metin) ? +metin.replace("#", "") : 0;
+    if (no >= 1 && no <= SIRA.length) { sor(SIRA[no - 1]); return; }
     const k = katla(metin);
     const bul = YAZI_SORU.find(([, re]) => re.test(k));
     if (bul && bul[0] === "elveda") { tahminAc(false); return; }
@@ -711,9 +806,24 @@
     const b = document.querySelector(`[data-zorluk="${MODLAR[z] ? z : "normal"}"]`); b && b.click();
     const s = istatOku(), g = s.gunun && s.gunun[bugun()];
     if (s.oyun) $("#istatYaz").textContent = M("istat", { oyun: s.oyun, kazanc: s.kazanc || 0, enIyi: s.enIyi || 0 }) + (s.seri ? M("istatSeri", { seri: s.seri }) : "") + (g ? M("istatBugun", { sonuc: g.kazandi ? M("istatBugunPuan", { puan: g.puan }) : M("istatBugunYok") }) : "");
+    const kn = koleksiyonSay(); if (kn) $("#istatYaz").textContent += " · " + M("koleksiyon", { n: kn });
+    let y = false; try { y = localStorage.getItem("ouija_avi_yayin") === "1"; } catch (e) {}
+    $("#yayinModu").checked = y;
   })();
+  $("#yayinModu").addEventListener("change", (e) => { try { localStorage.setItem("ouija_avi_yayin", e.target.checked ? "1" : "0"); } catch (x) {} });
+
+  // Ortam sesleri: soru arası sessizliklerde uzak gök gürültüsü ya da ahşap çatırtısı (hiçbir hayaletin işareti değil).
+  let ortamZaman = 0;
+  setInterval(() => {
+    if (!basladi || bitti || avda || mesgul) { ortamZaman = Math.max(ortamZaman, performance.now() + 6000); return; }
+    if (!ortamZaman) ortamZaman = performance.now() + 15000;
+    if (performance.now() < ortamZaman) return;
+    if (Math.random() < 0.45) Ses.gok(); else Ses.catirti(Math.random() * 1.6 - 0.8);
+    ortamZaman = performance.now() + 22000 + Math.random() * 28000 - (100 - akil) * 80;
+  }, 1000);
   document.querySelectorAll("[data-mod]").forEach((b) => b.addEventListener("click", async () => {
     ayar.mod = b.dataset.mod; turKur();
+    yayin = $("#yayinModu").checked; oda.classList.toggle("yayin", yayin);
     Ses.baslat(); Ses.ac(Ses.acikMi()); $("#sesBtn").setAttribute("aria-pressed", Ses.acikMi());
     $("#giris").classList.add("kapan"); await bekle(AZ ? 50 : 1300); $("#giris").hidden = true;
     $("#hud").hidden = false; $("#soru").hidden = false; cipCiz(); davranisCiz(); adayCiz(); hudGuncelle();
@@ -741,5 +851,5 @@
     });
   }
   // Test ve hata ayıklama için (konsoldan): sadece yerelde
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__ouijaAvi = { durum: () => ({ H, D, kalanSoru, gozlem: gozlem.length, mesgul, bitti }), kur: (id) => { H = HID[id]; D.kadin = KADIN_HEP.has(id) || D.kadin; D.isim = sec(D.kadin ? ISIM_K : ISIM_E, rnd); D.taklit = id === "mimic" ? taklitSec() : null; }, uyar, simule, imzaHesap, HY, sor, elendi, av, tahminAc, davranis, DAVRANIS };
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__ouijaAvi = { durum: () => ({ H, D, kalanSoru, gozlem: gozlem.length, mesgul, bitti }), kur: (id) => { H = HID[id]; D.kadin = KADIN_HEP.has(id) || D.kadin; D.isim = sec(D.kadin ? ISIM_K : ISIM_E, rnd); D.taklit = id === "mimic" ? taklitSec() : null; }, uyar, simule, imzaHesap, HY, sor, elendi, av, tahminAc, davranis, DAVRANIS, S: () => anlik(false), SORULAR, kalan: () => ({ soru: kalanSoru, tahmin: kalanTahmin, akil, bitti, avda, olu }), saklanSec: (ne) => saklanSor.sec && saklanSor.sec(ne), yakalanma, refCal, ritimVur, ritimTahmin, koleksiyonSay, SIRA, akilAyarla: (v) => { akil = v; } };
 })();

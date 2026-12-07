@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap">
-<link rel="stylesheet" href="css/ouija.css?v=3">
+<link rel="stylesheet" href="css/ouija.css?v=4">
 </head>
 <body>
 <main class="oda" id="oda">
@@ -62,13 +62,18 @@
         </svg>
       </div>
       <div class="buhar" id="buhar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="kure" id="kure" hidden aria-hidden="true"></div>
     </div>
     <div class="mum mum-sag" data-mum="1" aria-hidden="true"><span class="alev"></span><span class="duman"></span><span class="govde"></span></div>
     <div class="radyo" id="radyo" hidden aria-hidden="true"><i></i></div>
   </div>
 
   <p class="serit" id="serit" aria-live="polite" aria-atomic="true"></p>
-  <div class="adimlar" id="adimlar" hidden aria-hidden="true"><span class="adim-nokta" id="adimNokta">👣</span><span id="adimHiz"></span></div>
+  <div class="adimlar" id="adimlar" hidden><span class="adim-nokta" id="adimNokta" aria-hidden="true">👣</span><span id="adimHiz" aria-hidden="true"></span><button type="button" class="ritim" id="ritimBtn" hidden title="Her ayak sesinde dokun" data-mt="ritimBaslik" data-m="ritimDugme">🥁 Ritim tut</button></div>
+  <div class="saklan" id="saklan" hidden role="group" aria-label="Avda ne yapacaksın?" data-ma="saklanAria">
+    <div class="secenek"><button type="button" class="buyuk" data-s="dolap" data-m="saklanDolap">🗄️ Dolaba saklan</button><button type="button" class="buyuk ikinci" data-s="kac" data-m="saklanKac">🏃 Kaç</button></div>
+    <i class="saklan-sure"><em id="saklanSure"></em></i>
+  </div>
 
   <div class="hud" id="hud" hidden>
     <div class="olcer" title="Akıl sağlığın" data-mt="hudAkilBaslik"><span data-m="hudAkil">AKIL</span><b id="akilYaz">100</b><i><em id="akilBar"></em></i></div>
@@ -84,6 +89,9 @@
   <aside class="defter" id="defter" hidden aria-label="Av defteri" data-ma="defterBaslik">
     <h2 data-m="defterBaslik">Av defteri</h2>
     <ol id="defterListe"></ol>
+    <h3 class="d-baslik" data-m="refBaslik">Referans ayak sesleri</h3>
+    <p class="d-not" data-m="refNot"></p>
+    <div class="davranis" id="refList"><button type="button" data-v="1">👣 1,0</button><button type="button" data-v="1.7">👣 1,7</button><button type="button" data-v="2.5">👣 2,5</button><button type="button" data-v="3">👣 3,0</button></div>
     <h3 class="d-baslik" data-m="defterDavranis">Davranışlar</h3>
     <p class="d-not" id="davranisNot"></p>
     <div class="davranis" id="davranisList"></div>
@@ -120,6 +128,7 @@
         <button type="button" class="buyuk ikinci" data-mod="rastgele" data-m="modRastgele">Rastgele hayalet</button>
       </div>
       <label class="korku-sec"><input type="checkbox" id="aniKorku" checked> <span data-m="aniKorku">Ani korku efektleri (sarsıntı)</span></label>
+      <label class="korku-sec"><input type="checkbox" id="yayinModu"> <span data-m="yayinModu">Yayın modu</span></label>
       <p class="kulaklik" data-m="kulaklik">🎧 Kulaklıkla oyna: hızı ayak sesinden anlayacaksın. Ekranda hızlı yanıp sönme yoktur.</p>
       <p class="istat" id="istatYaz"></p>
       <a class="geri" href="/phasmophobia/" data-m="linkRehber">Phasmophobia rehberi</a> · <a class="geri" href="index.html" data-m="linkGeri">← Davolta'ya dön</a>
@@ -148,9 +157,9 @@
   <p class="ph-gizli" id="duyuru" aria-live="assertive"></p>
 </main>
 <script src="js/kufur.js"></script>
-<script src="phasmophobia/veri-hayalet.js?v=ph6"></script>
-<script src="js/ouija-metin.js?v=1"></script>
-<script src="js/ouija-ses.js?v=2"></script>
-<script src="js/ouija.js?v=3"></script>
+<script src="phasmophobia/veri-hayalet.js?v=ph7"></script>
+<script src="js/ouija-metin.js?v=2"></script>
+<script src="js/ouija-ses.js?v=3"></script>
+<script src="js/ouija.js?v=4"></script>
 </body>
 </html>

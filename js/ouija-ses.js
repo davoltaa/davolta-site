@@ -119,6 +119,14 @@
   S.uzakTik = (pan) => { if (!ctx) return; const t = ctx.currentTime, h = panli(pan, 0.9); patlama(t, 0.06, 0.12, 1600, 2, h); kalp(t, 0.12); };
   S.flas = () => { if (!ctx) return; const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(2400, t); o.frequency.exponentialRampToValueAtTime(5200, t + 0.5); g.gain.setValueAtTime(0.03, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55); o.connect(g); g.connect(kuru); o.start(t); o.stop(t + 0.6); patlama(t + 0.5, 0.05, 0.2, 2000, 1); };
 
+  // Ortam: uzak gök gürültüsü (alçak, yavaş açılan kahverengi gürültü) ve evin ahşabının çatırdaması.
+  S.gok = () => {
+    if (!ctx) return; const t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = gurultu(4.5, true);
+    const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(140, t); f.frequency.linearRampToValueAtTime(70, t + 4);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5, t + 0.25); g.gain.linearRampToValueAtTime(0.32, t + 1.2); g.gain.linearRampToValueAtTime(0.42, t + 1.6); g.gain.exponentialRampToValueAtTime(0.0001, t + 4.4);
+    s.connect(f); f.connect(g); g.connect(kuru); g.connect(yanki); s.start(t); s.stop(t + 4.5);
+  };
+  S.catirti = (pan) => { if (!ctx) return; const t = ctx.currentTime, h = panli(pan || 0, 0.7); [0, 0.11, 0.19].forEach((d, i) => patlama(t + d, 0.05, 0.09 - i * 0.02, 520 + i * 160, 3, h)); };
   S.gerilim = (v) => { gerilim = Math.max(0, Math.min(1, v)); };
   S.surtunme = (hiz) => { if (!ctx) return; surtG.gain.setTargetAtTime(Math.min(0.11, hiz * 0.06), ctx.currentTime, 0.04); surtF.frequency.setTargetAtTime(1100 + hiz * 700, ctx.currentTime, 0.05); };
   S.tik = () => {

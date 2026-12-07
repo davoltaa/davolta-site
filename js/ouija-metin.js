@@ -34,8 +34,8 @@ window.OUIJA_METIN = {
     defterBaslik: "Av defteri", defterHayaletler: "Hayaletler", defterDavranis: "Davranışlar",
     davranisNot: "Gördüğünü işaretle: bir kez dokun ✓ yaptı, iki kez ✗ yapmadı. Uymayan hayaletler soluklaşır.",
     davranisNotKabus: "Kâbus'ta tepkiler her seferinde gelmez: ✗ yapmadı işareti kimseyi elemez.",
-    adayKolay: "Cevaplara uyan aday: {n} / 30. Cevaplar hiçbir hayalete uymazsa Mimic'tir.",
-    adayNormal: "Kalan aday: {n} / 30. Hayalete dokun: ✕ değil · ✓ şüpheli. Mimic her şeyi taklit edebilir, elenmez.",
+    adayKolay: "Cevaplara uyan aday: {n} / 30. Mimic her şeyi taklit eder; kamera küre göstermezse elenir.",
+    adayNormal: "Kalan aday: {n} / 30. Hayalete dokun: ✕ değil · ✓ şüpheli. Mimic her şeyi taklit eder; onu kameradaki küre ele verir.",
     adayKabus: "Kalan aday: {n} / 30. Kâbus: emin olmadan eleme.",
     defterBasladi: "Seans başladı", defterBasladiCevap: "{n} soru hakkın var. Hayaleti bul.",
     defterDinle: "↻ dinle", tekrarYazi: "↻ tekrar",
@@ -46,7 +46,7 @@ window.OUIJA_METIN = {
     q_nerede: "Neredesin?", q_esik: "Ne zaman avlanırsın?", q_dinle: "Mikrofonla dinle", q_gorun: "Görün bana!",
     q_tutsu: "Tütsü yak", q_tuz: "Tuz dök", q_isik: "Işığı aç", q_mum: "Mum yak", q_sigorta: "Sigortayı kapat", q_sigortaAc: "Sigortayı aç",
     q_radyo: "Radyo bırak", q_radyoKaldir: "Radyoyu kaldır", q_esya: "Eşyaları kurcala", q_kapi: "Kapıyı arala", q_foto: "Fotoğraf çek",
-    q_konus: "Yüksek sesle konuş", q_kos: "Koridorda koş", q_dolap: "Dolaba saklan", q_bekle: "Odasında bekle",
+    q_konus: "Yüksek sesle konuş", q_kos: "Koridorda koş", q_dolap: "Dolaba saklan", q_bekle: "Odasında bekle", q_kamera: "Kamera kur",
 
     // Yazılı soru anahtar kelimeleri (Türkçe karakterler katlanmış: ç→c, ğ→g, ı→i, ö→o, ş→s, ü→u)
     re_elveda: "\\b(elveda|gule gule|hosca kal|hoscakal|goodbye|bye)\\b",
@@ -87,15 +87,29 @@ window.OUIJA_METIN = {
     dolapDogrudan: "Adımlar hiç tereddüt etmeden doğrudan dolaba geldi!", dolapGecti: "Adımlar dolabın önünden geçip gitti.",
     bekleBasla: "⏳ Hayaletin odasında bekliyorsun…", bekleSessiz: "Hiçbir şey olmadı. Sen odadayken tamamen sustu.", bekleOlay: "Bir şey vurdu. Sen odadayken de hareketli.",
 
+    kameraBasla: "📹 Gece görüşlü kamerayı tahtaya çevirdin…", kameraOrb: "Ekranda süzülen küçük bir ışık! Hayalet küresi.", kameraYok: "Kamerada bir şey yok.",
+
     // Av
-    avBasladi: "Av başladı! Saklan ve dinle…", avBitti: "Av bitti. Hayatta kaldın.", avAlev: "Av (üçüncü alev söndü)", avAkil: "Av (akıl %{akil})", avCeza: "−{n} soru hakkı",
+    avBasladi: "AV BAŞLADI! Hemen seç: saklan ya da kaç!", avBitti: "Av bitti. Hayatta kaldın.", avAlev: "Av (üçüncü alev söndü)", avAkil: "Av (akıl %{akil})", avCeza: "−{n} soru hakkı",
+    saklanAria: "Avda ne yapacaksın?", saklanDolap: "🗄️ Dolaba saklan", saklanKac: "🏃 Kaç", saklanDondun: "Donup kaldın…",
+    avSecimDolap: "dolaba saklandın", avSecimKac: "kaçtın", avSecimYok: "donup kaldın",
+    avKurtuldun: "Kurtuldun ({secim}).", avYakalandi: "YAKALANDIN! ({secim}) −{n} soru, akıl −%25", avOldun: "ÖLDÜN ({secim}). Artık soru soramazsın; defterine bakıp tahmin et.",
+    avDeogen: "Ağır nefes tam dolabın önünde… saklandığın yeri biliyordu.", avAswangDolap: "Adımlar dolabın önünde durdu ama içeri giremedi.",
+
+    // Ritim tutma ve referans ayak sesleri
+    ritimDugme: "🥁 Ritim tut", ritimBaslik: "Her ayak sesinde dokun (ya da boşluk tuşu): hızı ölçer", ritimSonuc: " Senin ritmin: ≈{v} m/s ({bpm} BPM).",
+    refBaslik: "Referans ayak sesleri (hak gitmez)", refNot: "Hayalet görmüyorken: 1,0 Revenant · 1,7 çoğu hayalet · 2,5 Jinn/Raiju · 3,0 Deogen uzakta.",
+
+    // Koleksiyon ve yayın modu
+    koleksiyon: "Koleksiyon: {n}/30 hayalet", koleksiyonYeni: "Yeni! {ad} koleksiyonuna eklendi.", koleksiyonBaslik: "Hayalet koleksiyonun ({n}/30)",
+    yayinModu: "Yayın modu: soruları numarala, yazıları büyüt (sohbet numara yazar, sen kutuya numarayı girersin)",
 
     // Tahmin ve sonuç
     tahminBaslik: "Hayalet hangisi?", tahminVazgec: "Vazgeç, sormaya devam",
     tahminZorunlu: "Soru hakkın bitti. {n} tahmin hakkın var.", tahminHak: "{n} tahmin hakkın var.", tahminYarim: " İkinci tahmin yarım puan.", tahminYanlis: "{ad} değil! ",
     sonucBuldun: "Buldun!", sonucOlmadi: "Bu sefer olmadı",
     sonucHayalet: "Hayalet: <b>{ad}</b> <i>({koken})</i>{taklit}. Adı <b>{isim}</b> idi.", sonucTaklit: " · en son <b>{ad}</b> taklidi yapıyordu",
-    sonucPuan: "puan", sonucDetay: "{mod} · {kullan}/{max} soru · akıl %{akil}", sonucIkinci: " · 2. tahminde",
+    sonucPuan: "puan", sonucDetay: "{mod} · {kullan}/{max} soru · akıl %{akil}", sonucIkinci: " · 2. tahminde", sonucOlu: " · öldün (puan yarım)",
     sonucGercek: "Gerçek Phasmo'da nasıl test edilir?", sonucPaylas: "Sonucu paylaş", sonucKopyalandi: "Kopyalandı", sonucYeni: "Yeni av",
     sonucRehber: "{ad} rehberi", sonucVideo: "▶ Davolta'nın {ad} videosu", sonucTumRehber: "Phasmophobia rehberi", sonucGeri: "Davolta'ya dön",
     paylasBaslikGunun: "Ouija Avı #{no}", paylasBaslik: "Ouija Avı",
@@ -115,6 +129,6 @@ window.OUIJA_METIN = {
     d_tutsu180: "Tütsüden sonra 180 sn sustu", d_tutsu60: "Tütsüden 60 sn sonra hareketlendi", d_odaya: "Tütsüyle odasına kapandı", d_hirladi: "Tuz/tütsüye hırladı",
     d_tuz: "Tuza basmadı", d_isik: "Işığı kapattı", d_mum: "Mumu söndürdü", d_buhar: "Ağzından buhar çıktı", d_radyo: "Radyo uzaktan cızırdadı",
     d_esya: "Birden çok eşya fırlattı", d_kapi: "Kapıyı çarptı", d_iki: "İki yerde ses yaptı", d_konus: "Konuşunca sinirlendi", d_kos: "Koşunca uzaktan geldi",
-    d_dolapBitti: "Dolapta av bitti", d_dolapDogrudan: "Doğrudan dolaba geldi", d_sustu: "Sen odadayken sustu", d_erkenAv: "Akıl %50 üstündeyken avlandı", d_avSessiz: "Avda ayak sesi çok kısıktı",
+    d_orb: "Kamerada hayalet küresi", d_dolapBitti: "Dolapta av bitti", d_dolapDogrudan: "Doğrudan dolaba geldi", d_sustu: "Sen odadayken sustu", d_erkenAv: "Akıl %50 üstündeyken avlandı", d_avSessiz: "Avda ayak sesi çok kısıktı",
   },
 };
