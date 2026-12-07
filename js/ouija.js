@@ -499,7 +499,7 @@
     if (c.olay) { sonKlip = c.olay; }
     durumGuncelle(tip, c.imza, g);
     hudGuncelle(); cipCiz(); adayCiz();
-    if (tip === "mum" && c.imza === "sondurdu" && D.alev % 3 === 0) { await bekle(500); await av("alev"); }
+    if (tip === "mum" && c.imza === "sondurdu" && D.alev % 3 === 0 && !avYok) { await bekle(500); await av("alev"); }
     else await avKontrol();
     if (!bitti && kalanSoru <= 0) { await bekle(700); mesgul = false; tahminAc(true); return; }
     mesgul = false; if (!bitti) kilit(false);
@@ -634,10 +634,12 @@
   }
 
   /* ---------- Av ---------- */
+  // Av her zaman sorunun cevabından SONRA gelir: cevap tahtada/defterde okunsun diye kısa bir ara verilir.
+  let avYok = false; // sadece yerel test kancası açar/kapatır
   async function avKontrol() {
-    if (bitti) return;
+    if (bitti || avYok) return;
     const g = etkin(), S = anlik(false), esik = esikHesap(g, S);
-    if (akil <= esik && soruNo - D.sonAv >= (g === "demon" ? 2 : 3) && rnd() < (akil <= 5 ? 0.8 : 0.42)) await av("akil", S);
+    if (akil <= esik && soruNo - D.sonAv >= (g === "demon" ? 2 : 3) && rnd() < (akil <= 5 ? 0.8 : 0.42)) { await bekle(900); await av("akil", S); }
   }
   /* Avda saklanma: oyuncu ilk saniyelerde "dolaba saklan" ya da "kaç" der; seçmezse donup kalır.
      Kurallar rehberle uyumlu: Deogen saklandığın yeri bilir, Aswang dolaptakini öldüremez, Kormos koşanı duyar,
@@ -852,5 +854,5 @@
     });
   }
   // Test ve hata ayıklama için (konsoldan): sadece yerelde
-  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__ouijaAvi = { durum: () => ({ H, D, kalanSoru, gozlem: gozlem.length, mesgul, bitti }), kur: (id) => { H = HID[id]; D.kadin = KADIN_HEP.has(id) || D.kadin; D.isim = sec(D.kadin ? ISIM_K : ISIM_E, rnd); D.taklit = id === "mimic" ? taklitSec() : null; }, uyar, simule, imzaHesap, HY, sor, elendi, av, tahminAc, davranis, DAVRANIS, S: () => anlik(false), SORULAR, kalan: () => ({ soru: kalanSoru, tahmin: kalanTahmin, akil, bitti, avda, olu }), saklanSec: (ne) => saklanSor.sec && saklanSor.sec(ne), yakalanma, refCal, ritimVur, ritimTahmin, koleksiyonSay, SIRA, akilAyarla: (v) => { akil = v; } };
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__ouijaAvi = { durum: () => ({ H, D, kalanSoru, gozlem: gozlem.length, mesgul, bitti }), kur: (id) => { H = HID[id]; D.kadin = KADIN_HEP.has(id) || D.kadin; D.isim = sec(D.kadin ? ISIM_K : ISIM_E, rnd); D.taklit = id === "mimic" ? taklitSec() : null; }, uyar, simule, imzaHesap, HY, sor, elendi, av, tahminAc, davranis, DAVRANIS, S: () => anlik(false), SORULAR, kalan: () => ({ soru: kalanSoru, tahmin: kalanTahmin, akil, bitti, avda, olu }), saklanSec: (ne) => saklanSor.sec && saklanSor.sec(ne), yakalanma, refCal, ritimVur, ritimTahmin, koleksiyonSay, SIRA, akilAyarla: (v) => { akil = v; }, avKapat: (v) => { avYok = !!v; } };
 })();
