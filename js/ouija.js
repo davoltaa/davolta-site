@@ -803,7 +803,7 @@
   }));
   (function () {
     let z = "normal"; try { z = localStorage.getItem("ouija_avi_zorluk") || "normal"; } catch (e) {}
-    const b = document.querySelector(`[data-zorluk="${MODLAR[z] ? z : "normal"}"]`); b && b.click();
+    const b = document.querySelector(`[data-zorluk="${Object.prototype.hasOwnProperty.call(MODLAR, z) ? z : "normal"}"]`); b && b.click();
     const s = istatOku(), g = s.gunun && s.gunun[bugun()];
     if (s.oyun) $("#istatYaz").textContent = M("istat", { oyun: s.oyun, kazanc: s.kazanc || 0, enIyi: s.enIyi || 0 }) + (s.seri ? M("istatSeri", { seri: s.seri }) : "") + (g ? M("istatBugun", { sonuc: g.kazandi ? M("istatBugunPuan", { puan: g.puan }) : M("istatBugunYok") }) : "");
     const kn = koleksiyonSay(); if (kn) $("#istatYaz").textContent += " · " + M("koleksiyon", { n: kn });
@@ -833,6 +833,7 @@
     await bekle(700); yazi(M("parmaklar")); await bekle(1600);
     await dusun(0); await yaz(M("tahtaBuradayim"), { hiz: 1.6 });
     defterEkle("🕯️", M("defterBasladi"), M("defterBasladiCevap", { n: MODLAR[ayar.zorluk].soru }));
+    if (!istatOku().oyun) yazi(M("ipucuIlk"));
     mesgul = false; kilit(false);
   }));
   $("#sesBtn").addEventListener("click", () => { const v = !Ses.acikMi(); Ses.ac(v); $("#sesBtn").setAttribute("aria-pressed", v); });

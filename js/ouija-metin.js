@@ -37,7 +37,7 @@ window.OUIJA_METIN = {
     adayKolay: "Cevaplara uyan aday: {n} / 30. Mimic her şeyi taklit eder; kamera küre göstermezse elenir.",
     adayNormal: "Kalan aday: {n} / 30. Hayalete dokun: ✕ değil · ✓ şüpheli. Mimic her şeyi taklit eder; onu kameradaki küre ele verir.",
     adayKabus: "Kalan aday: {n} / 30. Kâbus: emin olmadan eleme.",
-    defterBasladi: "Seans başladı", defterBasladiCevap: "{n} soru hakkın var. Hayaleti bul.",
+    ipucuIlk: "İpucu: önce \"Ne kadar hızlısın?\" diye sor ve ayak seslerini dinle. Sonra masadaki eşyaları dene; Defter'de ne gördüğünü işaretle.", defterBasladi: "Seans başladı", defterBasladiCevap: "{n} soru hakkın var. Hayaleti bul.",
     defterDinle: "↻ dinle", tekrarYazi: "↻ tekrar",
     yaziHakGitmedi: "{cevap} (hak gitmedi, akıl −%{akil})",
 
@@ -167,7 +167,7 @@ window.OUIJA_METIN = {
     adayKolay: "Ghosts that fit the answers: {n} / 30. The Mimic copies everything; it is ruled out if the camera shows no orb.",
     adayNormal: "Ghosts left: {n} / 30. Tap a ghost: ✕ not it · ✓ suspect. The Mimic copies everything; the orb on the camera gives it away.",
     adayKabus: "Ghosts left: {n} / 30. Nightmare: don't rule out unless you're sure.",
-    defterBasladi: "Séance started", defterBasladiCevap: "You have {n} questions. Find the ghost.",
+    ipucuIlk: "Tip: first ask \"How fast are you?\" and listen to the footsteps. Then try the items on the table; mark what you saw in the Journal.", defterBasladi: "Séance started", defterBasladiCevap: "You have {n} questions. Find the ghost.",
     defterDinle: "↻ listen", tekrarYazi: "↻ replay",
     yaziHakGitmedi: "{cevap} (no question used, sanity −{akil}%)",
 
