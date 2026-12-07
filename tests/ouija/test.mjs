@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 const DIR = (process.env.OUIJA_TEST_DIR || tmpdir() + "/ouija-test").replace(/\\/g, "/");
 const URL = process.env.OUIJA_URL || "http://localhost:8092/ouija.html";
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const PORT = 9337, K = 20;
+const PORT = +(process.env.OUIJA_PORT || 9337), K = 20;
 const MOD = process.argv[2] || "hepsi";
 mkdirSync(DIR + "/ekran", { recursive: true });
 const tarayici = spawn(CHROME, [
@@ -27,10 +27,10 @@ async function js(expr) {
   return r.result.value;
 }
 async function ekran(ad) { const r = await gonder("Page.captureScreenshot", { format: "png" }); writeFileSync(`${DIR}/ekran/${ad}.png`, Buffer.from(r.data, "base64")); }
-async function yukle(gorunum) {
+async function yukle(gorunum, adres = URL) {
   if (gorunum === "mobil") await gonder("Emulation.setDeviceMetricsOverride", { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
   else await gonder("Emulation.setDeviceMetricsOverride", { width: 1366, height: 900, deviceScaleFactor: 1, mobile: false });
-  await gonder("Page.navigate", { url: URL }); await uyu(1500);
+  await gonder("Page.navigate", { url: adres }); await uyu(1500);
   await js(`new Promise(r => { const t = () => document.readyState === "complete" && window.__ouijaAvi ? r(1) : setTimeout(t, 50); t(); })`);
 }
 const HIZLI = `(() => { const K = ${K}; const pn = performance.now.bind(performance); performance.now = () => pn() * K;
@@ -183,6 +183,41 @@ try {
     await ekran("9-koleksiyon");
   }
 
+  // 8) İngilizce sayfa: dil, metinler, İngilizce hayalet verisi, dil yönlendirmesi
+  if (MOD === "hepsi" || MOD === "en") {
+    const EN = URL.replace(/ouija.html$/, "en/ouija.html");
+    await gonder("Page.addScriptToEvaluateOnNewDocument", { source: HIZLI });
+    await yukle("masa", EN);
+    const e = await js(`(() => { const tr = /[çğışöüÇĞİŞÖÜ]/; const metin = [...document.querySelectorAll("[data-m],[data-mh]")].filter(x => !x.closest(".dil-sec")).map(x => x.textContent).filter(t => tr.test(t));
+      return { lang: document.documentElement.lang, tr: metin, koken: PH.hayaletler[0].koken, baslik: document.title, ph: document.querySelector("#soruGir").placeholder }; })()`);
+    not(`EN sayfa: lang=${e.lang} · başlık "${e.baslik}" · Spirit kökeni "${e.koken}" · Türkçe kalan metin: ${e.tr.length ? e.tr.join(" | ") : "yok"}`);
+    if (e.lang !== "en" || e.tr.length || /[çğışöü]/i.test(e.koken)) hata("İngilizce sayfada Türkçe kaldı ya da veri Türkçe");
+    await ekran("en-1-giris");
+    await basla("rastgele", "normal");
+    for (const t of ["isim", "nerede", "tutsu", "hiz"]) await js(`__ouijaAvi.sor("${t}").then(() => 1)`);
+    const d = await js(`[...document.querySelectorAll("#defterListe li")].map(li => li.innerText.replace(/\\n/g, " ")).join(" / ")`);
+    not("EN defter: " + d);
+    if (/[çğışöüÇĞİŞÖÜ]/.test(d)) hata("İngilizce defterde Türkçe metin var");
+    await js(`document.querySelector("#soruGir").value = "how old are you"; document.querySelector("#sorBtn").click(); 1`);
+    await js(`new Promise(r => { const t = () => !__ouijaAvi.durum().mesgul ? r(1) : setTimeout(t, 30); setTimeout(t, 60); })`);
+    const y = await js(`[...document.querySelectorAll("#defterListe li")].pop().innerText`);
+    not("EN yazılı soru (how old are you): " + y.replace(/\n/g, " "));
+    if (!/How old/.test(y)) hata("İngilizce yazılı soru tanınmadı");
+    await ekran("en-2-oyun");
+    await yukle("mobil", EN); await basla("rastgele", "normal"); await ekran("en-3-mobil");
+    const m = await js(`document.documentElement.scrollWidth - innerWidth`); if (m > 0) hata("EN mobilde yatay taşma " + m);
+    // Dil yönlendirmesi: kayıtlı tercih "tr" ise İngilizce sayfa Türkçeye gider; ?lang=en tercihi kaydedip geri döner
+    await js(`localStorage.setItem("lang", "tr"); 1`); await gonder("Page.navigate", { url: EN }); await uyu(1500);
+    const y1 = await js(`location.pathname + " " + document.documentElement.lang`);
+    await gonder("Page.navigate", { url: EN + "?lang=en" }); await uyu(1500);
+    const y2 = await js(`location.pathname + " " + document.documentElement.lang + " " + localStorage.getItem("lang")`);
+    await gonder("Page.navigate", { url: URL }); await uyu(1500);
+    const y3 = await js(`location.pathname + " " + document.documentElement.lang`);
+    await js(`localStorage.removeItem("lang"); 1`);
+    not(`Dil yönlendirme: lang=tr iken /en/ouija → ${y1} · ?lang=en → ${y2} · sonra /ouija.html → ${y3}`);
+    if (!/^\/ouija(\.html)? tr$/.test(y1) || !/^\/en\/ouija(\.html)? en en$/.test(y2) || !/^\/en\/ouija(\.html)? en$/.test(y3)) hata("Dil yönlendirmesi yanlış");
+  }
+
   // 7) Görsel: av sırasında saklan paneli, kamera küresi, ritim düğmesi (normal hız, masaüstü ve mobil)
   if (MOD === "gorsel") {
     for (const g of ["masa", "mobil"]) {
@@ -258,16 +293,17 @@ try {
   // Paylaşım görseli (og/ouija.jpg): yeni tahtanın ekran görüntüsü + başlık (sadece bu testte eklenir, siteye yazılmaz)
   if (MOD === "og") {
     await gonder("Emulation.setDeviceMetricsOverride", { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false });
-    await gonder("Page.navigate", { url: URL }); await uyu(2500);
+    const OGEN = process.env.OG_DIL === "en";
+    await gonder("Page.navigate", { url: OGEN ? URL.replace(/ouija.html$/, "en/ouija.html") : URL }); await uyu(2500);
     await js(`document.fonts.ready.then(() => { document.querySelector("#giris").hidden = true;
-      const s = document.querySelector(".sahne"); s.style.top = "52%"; s.style.width = "780px";
+      const s = document.querySelector(".sahne"); s.style.top = "52%"; s.style.width = "780px"; setTimeout(() => dispatchEvent(new Event("resize")), 300);
       const ek = (t, css) => { const p = document.createElement("p"); p.textContent = t; p.style.cssText = "position:absolute;left:0;right:0;text-align:center;z-index:20;margin:0;color:#efdcb0;text-shadow:0 2px 18px #000;" + css; document.querySelector("#oda").appendChild(p); };
-      ek("OUIJA · HAYALET AVI", "top:22px;font:700 50px 'Cinzel Decorative',serif;letter-spacing:.04em");
-      ek("10 soruda Phasmophobia hayaletini bul", "bottom:22px;font:italic 500 32px 'Cormorant Garamond',serif;color:#e8cfa0");
+      ek(${JSON.stringify(OGEN ? "OUIJA · GHOST HUNT" : "OUIJA · HAYALET AVI")}, "top:22px;font:700 50px 'Cinzel Decorative',serif;letter-spacing:.04em");
+      ek(${JSON.stringify(OGEN ? "Find the Phasmophobia ghost in 10 questions" : "10 soruda Phasmophobia hayaletini bul")}, "bottom:22px;font:italic 500 32px 'Cormorant Garamond',serif;color:#e8cfa0");
       return 1; })`);
     await uyu(1200);
     const r = await gonder("Page.captureScreenshot", { format: "jpeg", quality: 88 });
-    writeFileSync(`${DIR}/ekran/og-ouija.jpg`, Buffer.from(r.data, "base64"));
+    writeFileSync(`${DIR}/ekran/og-ouija${OGEN ? "-en" : ""}.jpg`, Buffer.from(r.data, "base64"));
     not("OG görseli üretildi");
   }
 

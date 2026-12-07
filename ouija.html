@@ -8,6 +8,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://davoltamedia.com/ouija">
+<link rel="alternate" hreflang="tr" href="https://davoltamedia.com/ouija">
+<link rel="alternate" hreflang="en" href="https://davoltamedia.com/en/ouija">
+<link rel="alternate" hreflang="x-default" href="https://davoltamedia.com/en/ouija">
+<script src="js/ouija-dil.js"></script>
 <link rel="icon" href="favicon.png">
 <meta name="theme-color" content="#050302">
 <meta property="og:type" content="website">
@@ -128,9 +132,10 @@
         <button type="button" class="buyuk ikinci" data-mod="rastgele" data-m="modRastgele">Rastgele hayalet</button>
       </div>
       <label class="korku-sec"><input type="checkbox" id="aniKorku" checked> <span data-m="aniKorku">Ani korku efektleri (sarsıntı)</span></label>
-      <label class="korku-sec"><input type="checkbox" id="yayinModu"> <span data-m="yayinModu">Yayın modu</span></label>
+      <label class="korku-sec" title="Sohbet soru numarasını yazar, sen kutuya numarayı girersin" data-mt="yayinModuBaslik"><input type="checkbox" id="yayinModu"> <span data-m="yayinModu">Yayın modu (numaralı sorular, büyük yazı)</span></label>
       <p class="kulaklik" data-m="kulaklik">🎧 Kulaklıkla oyna: hızı ayak sesinden anlayacaksın. Ekranda hızlı yanıp sönme yoktur.</p>
       <p class="istat" id="istatYaz"></p>
+      <p class="dil-sec"><a href="/ouija?lang=tr" hreflang="tr" lang="tr" aria-current="page">Türkçe</a> · <a href="/en/ouija?lang=en" hreflang="en" lang="en">English</a></p>
       <a class="geri" href="/phasmophobia/" data-m="linkRehber">Phasmophobia rehberi</a> · <a class="geri" href="index.html" data-m="linkGeri">← Davolta'ya dön</a>
     </div>
   </section>

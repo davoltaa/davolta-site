@@ -490,7 +490,7 @@
     mesgul = true; kilit(true);
     kalanSoru--; kullanilan.push(q.em);
     D.twins = rnd() < 0.5 ? 1.5 : 1.9;
-    akil = Math.max(0, akil - (q.tur === "sor" ? 6 : 4)); hudGuncelle();
+    akil = Math.max(0, akil - (q.tur === "sor" ? 7 : 5)); hudGuncelle();
     const g = etkin();
     const c = KLIP.has(tip) ? await klipSor(tip, g) : await normalSor(tip, g);
     if (!["isim", "yas", "nerede", "esik"].includes(tip)) yazi(`${q.em} ${c.metin}`);
@@ -753,11 +753,11 @@
       <h3 class="d-baslik">${esc(M("sonucGercek"))}</h3>
       <ul class="cevaplar">${(H.testler || []).slice(0, 2).map((t) => `<li><span>${esc(t)}</span></li>`).join("")}</ul>
       <div class="secenek"><button type="button" class="buyuk" id="paylasBtn">${esc(M("sonucPaylas"))}</button><button type="button" class="buyuk ikinci" id="yeniBtn">${esc(M("sonucYeni"))}</button></div>
-      <p class="d-not"><a href="/phasmophobia/hayalet/${esc(H.id)}.html">${esc(M("sonucRehber", { ad: H.ad }))}</a>${H.video ? ` · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(H.video)}" target="_blank" rel="noopener noreferrer">${esc(M("sonucVideo", { ad: H.ad }))}</a>` : ""} · <a href="/phasmophobia/">${esc(M("sonucTumRehber"))}</a> · <a href="index.html">${esc(M("sonucGeri"))}</a></p>
+      <p class="d-not"><a href="${esc(M("yolHayalet", { id: H.id }))}">${esc(M("sonucRehber", { ad: H.ad }))}</a>${H.video ? ` · <a href="https://www.youtube.com/watch?v=${encodeURIComponent(H.video)}" target="_blank" rel="noopener noreferrer">${esc(M("sonucVideo", { ad: H.ad }))}</a>` : ""} · <a href="${esc(M("yolRehber"))}">${esc(M("sonucTumRehber"))}</a> · <a href="${esc(M("yolSite"))}">${esc(M("sonucGeri"))}</a></p>
       ${koleksiyonHtml(H.id)}`;
     $("#yeniBtn").addEventListener("click", () => location.reload());
     $("#paylasBtn").addEventListener("click", async () => {
-      const m = M("paylasMetin", { baslik, mod: Mo.ad, skor: kazandi ? kullan : "X", max: Mo.soru, emojiler: kullanilan.join(""), sonuc: kazandi ? "✅" : "❌", akil: Math.round(akil), puan });
+      const m = M("paylasMetin", { baslik, mod: Mo.ad, skor: kazandi ? kullan : "X", max: Mo.soru, emojiler: kullanilan.join(""), sonuc: (olu ? "💀" : "") + (kazandi ? "✅" : "❌"), akil: Math.round(akil), puan });
       try { if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ text: m }); else { await navigator.clipboard.writeText(m); $("#paylasBtn").textContent = M("sonucKopyalandi"); } } catch (x) {}
     });
   }
