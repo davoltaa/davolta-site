@@ -9,7 +9,7 @@ const EN={
  y3:"Earn DavCoin",y3p:"Collect DavCoin as you watch the stream and chat.",y4:"Suggest & vote games",y4p:"Pick the next game on stream.",
  y5:"Clip of the month",y5p:"We pick the best moment together by vote.",y6:"Collect badges",y6p:"Unlock badges with follow time, watch hours and chat.",
  y7:"Climb the podium",y7p:"The month's most active viewers take the podium and a crown.",
- oy_kamp:"Join the campfire with your character",oy_bayrak:"196 countries, 2 modes",oy_bilek:"Online 1v1 or against the bot",y10:"Send feedback",y10p:"For suggestions, opinions and bugs.",
+ oy_kamp:"Join the campfire with your character",oy_bayrak:"196 countries, 2 modes",oy_bilek:"Online 1v1 or against the bot",nav_ouija:"Ouija",oy_ouija:"Ask the spirit, find out who it is",y10:"Send feedback",y10p:"For suggestions, opinions and bugs.",
  g1:"Stream",g1s:"Live stream and camp",g2:"Community",g2s:"Rankings, votes and games",g3:"Content",g3s:"Videos, past streams and clips",g4:"Collab",g4s:"For brands and game studios",
  hos_t:"Welcome to the camp!",hos_p:"Connect with Kick, create your character, take your spot in the camp and level up your character.",hos_b:"Create my character",hos_k:"Later",
  cta_watch:"Watch the stream",cta_join:"Create your character",tag:"followers, 4 platforms",
