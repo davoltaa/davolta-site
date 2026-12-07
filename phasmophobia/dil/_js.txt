@@ -18,7 +18,6 @@
 + · %0'a
 + (dk:sn)
 + tr-TR
-+ · Puan
 + videosu
 + = av
 + saat (pazartesi).

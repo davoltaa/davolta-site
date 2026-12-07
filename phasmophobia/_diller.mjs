@@ -35,7 +35,7 @@ const SLUG = {
   "lanetli-esyalar": "cursed-possessions", haritalar: "maps", zorluk: "difficulty", mekanikler: "mechanics",
   challenge: "challenges", araclar: "tools", oyun: "ghost-of-the-day", videolar: "videos",
 };
-const CEVRILEN_JS = ["veri-hayalet", "veri-diger", "ph", "bulucu", "araclar", "oyun", "sayfalar", "challenge-olustur"];
+const CEVRILEN_JS = ["veri-hayalet", "veri-diger", "veri-quiz", "ph", "bulucu", "araclar", "oyun", "sayfalar", "challenge-olustur"];
 
 export function yol(kod, ad, temiz = false) {
   if (kod === "tr") return ad === "index" ? "/phasmophobia/" : `/phasmophobia/${ad}${temiz ? "" : ".html"}`;
@@ -47,6 +47,8 @@ export function yol(kod, ad, temiz = false) {
 /* Metindeki /phasmophobia/... sayfa adreslerini o dilin adresine çevirir (görseller, css, betikler dokunulmaz). */
 export function urlCevir(s, kod) {
   if (kod === "tr") return s;
+  // Betiklerde kimliği ${…} ile eklenen hayalet bağlantıları da o dilin ghost/ adresine gider
+  s = s.split("/phasmophobia/hayalet/${").join("/" + kod + "/phasmophobia/ghost/${");
   return s.replace(/(https:\/\/davoltamedia\.com)?\/phasmophobia\/(?:hayalet\/([a-z0-9-]+)|([a-z-]+))?(\.html)?(?=[#"'`?)\s<]|$)/g, (m, site, id, slug, html) => {
     let ad;
     if (id) ad = "hayalet/" + id; else if (slug === undefined) ad = "index"; else if (slug in SLUG) ad = slug; else return m;
@@ -194,10 +196,10 @@ export async function hepsiniYaz({ KOK, SITE, SURUM, SAYFALAR, PH, ctx }) {
     // İstemci verisi ve betikleri
     const { c } = ceviriler[d.kod];
     const vf = (v) => { const r = c.f(kac(v)); return r == null ? v : kacAc(r.replace(/<\/?\d+\/?>/g, "")); };
-    for (const f of ["veri-hayalet", "veri-diger"]) {
+    for (const f of ["veri-hayalet", "veri-diger", "veri-quiz"]) {
       const kaynak = fs.readFileSync(path.join(KOK, f + ".js"), "utf8");
       const b = {}; vm.createContext(b);
-      if (f === "veri-diger") vm.runInContext(fs.readFileSync(path.join(KOK, "veri-hayalet.js"), "utf8"), b);
+      if (f !== "veri-hayalet") vm.runInContext(fs.readFileSync(path.join(KOK, "veri-hayalet.js"), "utf8"), b);
       const once = new Set(Object.keys(b.PH || {}));
       vm.runInContext(kaynak, b);
       const T = {};

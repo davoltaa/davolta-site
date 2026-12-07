@@ -1,0 +1,156 @@
+# Hızlı test (veri-quiz.js) ve arayüzü
+1erfird	Empezar de nuevo
+0qjwh1y	Respuesta:
+1pb82mc	Mejor racha
+02yfcfd	Puntos
+0p2a914	Tu puntuación:
+1ydv778	Racha
+11v5qj3	Ver resultado
+0se8naf	¡Has respondido todas las preguntas!
+0kgtqr1	Incorrecto.
+1av2f8t	74 preguntas sobre el comportamiento único de cada fantasma: velocidad, umbral de cacería, incienso, sal, luces y más. Tras cada respuesta verás una breve explicación y el enlace a la página del fantasma. Sigue tu puntuación y tu racha.
+0f4nkb4	¿Qué fantasma no puede cazar durante 180 segundos tras encender incienso?
+1jir7i8	El incienso suele proteger 90 s; contra este fantasma dura el doble.
+16lnbso	Una cacería empezó 100 segundos después del incienso. ¿Cuál de estos no puede ser el fantasma?
+1a6gbqt	Este fantasma no puede cazar durante 180 s tras el incienso.
+1mp689g	¿Qué fantasma nunca pisa la sal y no deja huellas en ella?
+0xihdtg	Como nunca toca la sal, la sal de nivel 3 tampoco lo ralentiza en cacerías.
+008r9lg	¿Qué fantasma puede teletransportarse a 3 m de un jugador vivo al azar?
+0p5jn8w	Deja EMF donde se teletransporta; nunca lo hace durante una cacería.
+0q5jl2n	¿Qué fantasma desaparece si le haces una foto mientras es visible?
+0eyk7qi	Hazle una foto mientras es visible y desaparecerá al instante.
+0e0kn3i	¿Qué fantasma es el más difícil de ver en cacería, con más de 1 segundo entre parpadeos?
+05f0wfi	En cacería es visible un 12 % del tiempo aprox.; un fantasma normal, un 31 %.
+0imlntg	¿Qué fantasma te baja la cordura rápido cuando lo miras?
+0urxunh	Cada jugador que oye su latido suma un 0,5 % extra de pérdida por segundo al equipo.
+017mloz	¿Qué fantasma lanza a la vez todos los objetos a su alrededor y baja la cordura de la sala?
+0yqvnah	Cada objeto que lanza quita un 2 % de cordura a todos los de la sala.
+1any9d3	¿Qué fantasma lanza un objeto cada medio segundo durante una cacería?
+0mrg6ni	Un fantasma normal lanza 1 objeto por segundo aprox. en cacería; este lanza 2.
+0kh6p3r	¿Qué fantasma caza según la cordura de un solo objetivo y no la media del equipo?
+12vslju	Puede cazar cuando su objetivo baja al 50 %; pasa de largo junto a los demás.
+0ss9qbx	¿Qué fantasma emite gritos únicos en el micrófono parabólico?
+1ha2nm8	Cerca de un tercio de sus sonidos paranormales son este grito.
+0b94hbc	¿Qué fantasma quita un 15 % de cordura al jugador que toca durante un evento de canto?
+04f69dt	Un tercio de sus eventos son de canto; un evento normal quita un 10 %.
+1qgv2hk	¿Qué fantasma corre a 2,5 m/s hacia un objetivo lejano con la luz encendida y frena a 3 m?
+0c7ha2w	Si apagas la caja de fusibles, pierde esta velocidad y su poder.
+0jm9isg	¿Qué fantasma puede encender la caja de fusibles pero nunca la apaga?
+1hg9f4u	Su poder depende de la electricidad, así que nunca corta la luz él mismo.
+0rnlf0f	¿Qué fantasma usa su poder para quitar exactamente un 25 % de cordura a un jugador cercano?
+0r8xdjc	El poder necesita la electricidad encendida; deja EMF en la caja de fusibles.
+02xjzdl	¿Qué fantasma caza al 60 % si su sala está a oscuras pero al 40 % con la luz encendida?
+1dtgg1h	Le encanta la oscuridad; en una sala iluminada caza tarde.
+0jbujjf	¿Qué fantasma nunca enciende luces y puede apagar al instante la que tú enciendes?
+1blca62	Si está cerca (4 m) puede apagar tu luz enseguida.
+18g6tcc	¿Qué fantasma suele reventar la bombilla en un evento de luz?
+02ush1y	Revienta la bombilla en unos 5/9 de sus eventos de luz.
+0evp4cx	¿Qué fantasma camina a 1 m/s sin objetivo en cacería pero salta a 3 m/s en cuanto te ve?
+1iv09cf	Acelera al instante, no poco a poco. Esconderse es la mejor defensa.
+1e6iht5	¿Qué fantasma vuelve a 1 m/s unos 2,7 segundos después de perderte de vista?
+139c73u	¿Qué fantasma no empieza una cacería si hay un jugador en su sala y caza al 35 %?
+119dj5e	El fantasma más tímido del juego; si cazó por encima del 35 %, no es este.
+0wtsrdq	¿Qué fantasma no toca puertas, luces, objetos ni escritura mientras alguien está en su sala?
+1v786g5	También escribe solo cuando la sala está vacía.
+10bgir0	¿Qué fantasma nunca hace el evento de canto?
+05p6y45	¿A qué fantasma lo protege el incienso solo 60 segundos fuera de cacería?
+0i8zagx	Si cazó 60–90 s después del incienso, lo más probable es que sea este fantasma.
+14hee3q	¿Qué fantasma espera solo 20 segundos entre cacerías (normalmente 25)?
+0um2fps	Su poder también puede iniciar una cacería sin importar la cordura.
+0vtdt7t	¿Qué fantasma tiene 1,5 veces el alcance del crucifijo (4,5 / 6 / 7,5 m)?
+06dodfz	Un crucifijo que se quema desde más lejos de lo normal es una señal clara.
+087zflx	¿Qué fantasma da un portazo en su sala y baja un 15 % la cordura de todos a 7,5 m?
+0l526tt	El poder solo funciona con la puerta abierta; con la puerta cerrada no pasa nada.
+1k1ttee	¿Qué fantasma se queda en su sala 90 segundos tras encender incienso?
+0m9sd8a	Durante ese tiempo no deambula ni aparece en el D.O.T.S.
+07ewol2	¿Qué fantasma quita un 20 % de cordura al jugador que toca durante un evento?
+0vjhu6r	El toque de un evento normal quita un 10 %.
+0l4yygo	¿Qué fantasma es visible un 64 % del tiempo en cacería (normalmente 31 %)?
+1s778ml	Casi siempre visible en cacería; tampoco hace nunca el evento de niebla.
+0x0ffpa	¿Qué fantasma puede cazar al 80 % cuando se habla en su sala?
+0s4ihmd	Si guardas silencio, vuelve al umbral normal del 50 %.
+1r23pb8	¿Qué fantasma solo oye voces y aparatos electrónicos a 2,5 m durante una cacería?
+0rvgyy1	Le cuesta encontrarte aunque hables justo a su lado.
+1jxfmn7	¿Qué fantasma acelera en salas frías y se ralentiza en salas cálidas?
+1akxl48	1,4 m/s por encima de 15 °C, 2,7 m/s por debajo de 0 °C; no acelera al verte.
+0odbvtr	¿Qué fantasma echa vaho por la boca en cacería con la luz apagada?
+0dp65ym	El aliento frío solo se ve con la caja de fusibles apagada.
+0hwmjnz	¿Qué fantasma usa la caja de fusibles más a menudo y solo la apaga?
+0axmt94	Cortar la luz y enfriar la casa lo hace más rápido.
+17oihxg	¿Qué fantasma solo aparece en el D.O.T.S. a través de una cámara y con la sala vacía?
+1jr7r50	Si el D.O.T.S. apareció con alguien en la sala, no es este fantasma.
+01zwe7k	¿Qué fantasma nunca cambia de sala favorita?
+08qfg16	Ni siquiera el deseo de cordura de la Pata de mono cambia su sala.
+1bs7lki	¿De qué fantasma solo se oyen los pasos a 12 m en cacería (normalmente 20 m)?
+1kodddu	Los aparatos chisporrotean, pero oyes los pasos tarde.
+0dd7odc	¿Qué fantasma hace sonidos paranormales en el micrófono parabólico más a menudo (cada 64–127 s)?
+0iwafgz	Normalmente estos sonidos llegan cada 80–127 s.
+05f7t5f	¿Qué fantasma caza sin importar la cordura cada tres llamas que apaga?
+0b656nz	Apaga llamas a 5 m y nunca enciende fuego.
+1pbw5ey	¿Qué fantasma cancela su cacería si hay una llama encendida a 4 m?
+10cx6tt	¿Qué fantasma caza al 40 % con una llama encendida cerca y al 60 % sin ella?
+0d6r3cy	Le teme al fuego; encender una vela lo retrasa.
+03o3074	¿Qué fantasma puede hacer una segunda interacción en otro sitio con 1–2 segundos de retraso?
+0xzha0u	Unos 3/10 de sus interacciones llegan desde lejos.
+0ymx5v5	¿Qué fantasma empieza cada cacería a 1,5 o a 1,9 m/s?
+1dot4os	Que la velocidad cambie de una cacería a otra es una señal clara.
+1fkfupw	¿Qué fantasma corre a 2,5 m/s constantes cerca de un aparato electrónico encendido?
+08nizz9	El alcance depende del mapa: 6 / 8 / 10 m.
+0dgxn6s	¿Qué fantasma altera los aparatos electrónicos a 15 m en cacería (normalmente 10 m)?
+1eikkx9	Su latido también se oye a 15 m.
+1ev6boz	¿Qué fantasma caza al 65 % si hay un aparato electrónico encendido cerca?
+1emcs6n	Con los aparatos lejos caza al 50 %, como un fantasma normal.
+0h0jk55	¿Qué fantasma a veces deja una huella de mano de seis dedos?
+00rdtk5	Cerca de 1/6 de sus huellas son raras: seis dedos, o 2 o 5 yemas.
+14dnh51	¿Qué fantasma se convierte en otro modelo de fantasma en algunos parpadeos de la cacería?
+0f74s96	Si su aspecto cambió un instante, es una señal segura.
+1k53wj5	¿Qué fantasma copia el comportamiento de otro fantasma cada 30–120 segundos?
+0zba613	Usa el tiempo de incienso, el alcance del crucifijo y el umbral de cacería del fantasma que copia.
+192nk61	¿Qué fantasma siempre muestra orbes espectrales, incluso en Pesadilla con menos pruebas?
+1ihc8r8	Los orbes no son su prueba real, pero siempre aparecen y lo delatan.
+0ypbav4	¿Qué fantasma maldice al jugador que recibe respuesta de la Spirit Box y le baja la cordura el doble de rápido?
+1jtv3kf	El jugador maldito pierde cordura incluso en salas iluminadas; la medicación de cordura quita la maldición.
+0caibok	¿A qué fantasma detiene el incienso 7 segundos en cacería (normalmente 5)?
+08xjz9e	Es débil al incienso; en cacería se queda ciego más tiempo.
+17kupsk	¿Qué fantasma se vuelve más rápido a medida que baja la cordura del equipo (de 1,5 a 2,25 m/s)?
+0boln9v	Por debajo del 5 % de cordura alcanza su forma más rápida.
+0wff59a	¿Qué fantasma siempre sabe dónde estás en cacería pero frena a 0,4 m/s al acercarse?
+16j9dty	Esconderse no sirve; puedes escapar dando vueltas a su alrededor.
+0tgljv2	¿Qué fantasma puede responder a la Spirit Box a menos de 1 m con una respiración pesada y ronca?
+0b9fm4s	Responde así una de cada tres veces a las preguntas hechas de cerca.
+0x2t3r3	¿Qué fantasma envejece mientras pasas tiempo cerca, volviéndose más lento y cazando menos?
+1ue6s62	Envejece cada 60–120 s si hay un jugador a 3 m, hasta 10 veces.
+1adcvpi	¿Qué fantasma le dice a la Ouija una edad mayor según avanza la partida?
+0kkgicx	Pregúntale la edad dos veces: si subió, es una señal segura.
+1r2gfba	¿Qué fantasma empieza con un umbral de cacería del 74 % y lo baja un 6 % cada vez que envejece?
+0dp9m4i	Su velocidad también baja 0,175 m/s con cada edad.
+0vvdf5g	¿Qué fantasma se enfurece y acelera cuando se usa sal, incienso o un crucifijo?
+034jw2o	Furioso, caza al 60 % y se mueve a 1,955 m/s.
+102l215	¿Qué fantasma reduce el alcance del crucifijo a 1 / 2 / 3 m cuando está furioso?
+18w75ka	Debilitado, el alcance crece al revés: 4 / 5 / 6 m.
+1bwdfrl	¿Qué fantasma se cansa tras una cacería furiosa, moviéndose más lento y cazando más tarde?
+0ofxa62	Debilitado, caza al 40 % y se mueve a 1,36 m/s.
+1gsftrq	¿Qué fantasma acelera si el jugador cercano se mueve y frena a 1,2 m/s si te quedas quieto?
+136z8g1	Incluso caminar contra una pared cuenta como moverse.
+0rejfp0	El fantasma resultó ser hombre. ¿Cuál de estos no puede ser?
+1ynlykq	Este fantasma siempre es mujer.
+0w7klom	¿Qué fantasma caza al 65 % si el jugador más cercano a 10 m se mueve, o al 45 % si está quieto?
+0gsvooj	También cuenta a los jugadores tras una pared o en otro piso.
+0b1a967	¿Qué fantasma alterna entre un estado tranquilo y uno agresivo cada 2 minutos?
+1pct841	Está tranquilo los primeros 60 s tras abrirse la puerta.
+1j0tbj7	¿Qué fantasma solo caza al 10 % en su estado tranquilo?
+05mim5c	En su estado agresivo caza al 65 %.
+1be19kx	¿Qué fantasma no puede matar a un jugador escondido en un armario y termina la cacería al encontrarlo?
+0j05b18	Pero recuerda a ese jugador y va directo a por él en la siguiente cacería.
+0irlrsa	¿Qué fantasma empieza lento a 1,53 m/s pero es el que más acelera al verte?
+12c6rig	Llega a 2,52 m/s en unos 8,7 s y tarda unos 65 s en frenar.
+1ut4lpi	¿Qué fantasma oye correr a 30 m en cacería y persigue primero al que corre?
+1hj9jqa	Caminar se oye a 15 m y agacharse a 10 m (mismo piso).
+0rv6bx1	¿Qué fantasma solo ve a 5 m pero mata por contacto a cualquiera a 0,5 m?
+0axpc7k	Le cuesta llegar a quien se queda en silencio.
+1ddu8h4	¿Qué fantasma caza al 70 % si alguien corre en su sala?
+13ysb97	Solo hace eventos de canto, de luz y de aparición.
+0rsnx9i	¿Qué fantasma corre a 3 m/s en su primera cacería y frena 0,1 m/s por cada objeto distinto que usa el equipo?
+1cs6uwl	Mínimo 0,4 m/s; tras una cacería su velocidad vuelve a 3.
+1vh7uts	¿Qué fantasma tiene una velocidad que depende de cuántas cosas como interruptores, grifos o la caja de fusibles usa el equipo?
+1ug85t6	Las puertas, el equipo y los objetos malditos no cuentan.

@@ -8,11 +8,11 @@ import vm from "node:vm";
 const KOK = path.dirname(fileURLToPath(import.meta.url));
 const ctx = { console };
 vm.createContext(ctx);
-for (const f of ["veri-hayalet.js", "veri-diger.js", "ikon.js"]) vm.runInContext(fs.readFileSync(path.join(KOK, f), "utf8"), ctx);
+for (const f of ["veri-hayalet.js", "veri-diger.js", "veri-quiz.js", "ikon.js"]) vm.runInContext(fs.readFileSync(path.join(KOK, f), "utf8"), ctx);
 const PH = ctx.PH;
 const SITE = "https://davoltamedia.com";
 const GUNCEL = "6 Aralık 2026";
-const SURUM = "ph6";
+const SURUM = "ph7";
 const GORSEL_NOT = '<p class="not gorsel-not">Görseller oyundan alınmış ekran görüntüleridir (© Kinetic Games). Kaynak: Phasmophobia Fandom ve Fextralife wikileri.</p>';
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const K = Object.fromEntries(PH.kanitlar.map((k) => [k.id, k]));
@@ -607,8 +607,9 @@ ${[["foto", "Fotoğraf makinesi"], ["video", "Video kamera"], ["ses", "Ses kayde
   </aside>
 </div>
 <h2 class="ph-h2" id="quiz">Hızlı test: Bu hangi hayalet?</h2>
+<p>Her hayaletin kendine özgü davranışları üzerine ${PH.quiz.length} soru: hız, av eşiği, tütsü, tuz, ışık ve daha fazlası. Cevaptan sonra kısa açıklama ve hayaletin sayfası gelir. Puanını ve serini takip et.</p>
 <div class="kutu" id="quizKutu"></div>`;
-  yaz("oyun", sayfa({ ad: "oyun", baslik: "Günün Hayaleti: Phasmophobia tahmin oyunu", aciklama: "Her gün yeni gizli bir Phasmophobia hayaleti: kanıt ve davranış ipuçlarıyla 6 hakta bul, sonucu paylaş. Ayrıca hızlı hayalet testi.", icerik, js: ["oyun.js"], kirinti: [...KOKK, ["Günün Hayaleti", `${SITE}/phasmophobia/oyun`]] }));
+  yaz("oyun", sayfa({ ad: "oyun", baslik: "Günün Hayaleti: Phasmophobia tahmin oyunu", aciklama: "Her gün yeni gizli bir Phasmophobia hayaleti: kanıt ve davranış ipuçlarıyla 6 hakta bul, sonucu paylaş. Ayrıca hızlı hayalet testi.", icerik, js: ["veri-quiz.js", "oyun.js"], kirinti: [...KOKK, ["Günün Hayaleti", `${SITE}/phasmophobia/oyun`]] }));
 }
 
 /* ===================== Videolar ===================== */

@@ -1,0 +1,156 @@
+# Hızlı test (veri-quiz.js) ve arayüzü
+1erfird	Recomeçar
+0qjwh1y	Resposta:
+1pb82mc	Melhor sequência
+02yfcfd	Pontos
+0p2a914	Sua pontuação:
+1ydv778	Sequência
+11v5qj3	Ver resultado
+0se8naf	Você respondeu todas as perguntas!
+0kgtqr1	Errado.
+1av2f8t	74 perguntas sobre o comportamento único de cada fantasma: velocidade, limite de caçada, incenso, sal, luzes e mais. Depois de cada resposta você vê uma explicação curta e o link para a página do fantasma. Acompanhe sua pontuação e sua sequência.
+0f4nkb4	Qual fantasma não pode caçar por 180 segundos depois de acender incenso?
+1jir7i8	O incenso normalmente protege por 90 s; contra este fantasma dura o dobro.
+16lnbso	Uma caçada começou 100 segundos depois do incenso. Qual destes não pode ser o fantasma?
+1a6gbqt	Este fantasma não pode caçar por 180 s depois do incenso.
+1mp689g	Qual fantasma nunca pisa no sal e não deixa pegadas nele?
+0xihdtg	Como nunca toca no sal, o sal de nível 3 também não o deixa mais lento nas caçadas.
+008r9lg	Qual fantasma pode se teletransportar para 3 m de um jogador vivo aleatório?
+0p5jn8w	Deixa EMF onde se teletransporta; nunca faz isso durante uma caçada.
+0q5jl2n	Qual fantasma some quando você tira uma foto dele enquanto está visível?
+0eyk7qi	Tire uma foto enquanto ele está visível e ele some na hora.
+0e0kn3i	Qual fantasma é o mais difícil de ver na caçada, com mais de 1 segundo entre as piscadas?
+05f0wfi	Na caçada fica visível cerca de 12% do tempo; um fantasma normal, cerca de 31%.
+0imlntg	Qual fantasma derruba sua sanidade rápido quando você olha para ele?
+0urxunh	Cada jogador que ouve o batimento dele soma 0,5% de perda extra por segundo para o time.
+017mloz	Qual fantasma arremessa todos os itens ao redor de uma vez e derruba a sanidade da sala?
+0yqvnah	Cada item que ele arremessa tira 2% de sanidade de todos na sala.
+1any9d3	Qual fantasma arremessa um item a cada meio segundo durante uma caçada?
+0mrg6ni	Um fantasma normal arremessa cerca de 1 item por segundo na caçada; este arremessa 2.
+0kh6p3r	Qual fantasma caça pela sanidade de um único alvo, e não pela média do time?
+12vslju	Pode caçar quando o alvo chega a 50%; passa reto pelos outros jogadores.
+0ss9qbx	Qual fantasma solta gritos únicos no microfone parabólico?
+1ha2nm8	Cerca de um terço dos seus sons paranormais são esse grito.
+0b94hbc	Qual fantasma tira 15% de sanidade do jogador que toca durante um evento de canto?
+04f69dt	Um terço dos seus eventos é canto; um evento normal tira 10%.
+1qgv2hk	Qual fantasma corre a 2,5 m/s até um alvo distante com a energia ligada e desacelera a 3 m?
+0c7ha2w	Desligue o disjuntor e ele perde essa velocidade e o poder.
+0jm9isg	Qual fantasma pode ligar o disjuntor, mas nunca o desliga?
+1hg9f4u	O poder dele depende da eletricidade, então ele nunca corta a energia.
+0rnlf0f	Qual fantasma usa o poder para tirar exatamente 25% de sanidade de um jogador próximo?
+0r8xdjc	O poder precisa da energia ligada; deixa EMF na caixa de disjuntores.
+02xjzdl	Qual fantasma caça a 60% quando a sala está escura, mas a 40% com a luz acesa?
+1dtgg1h	Adora o escuro; em sala iluminada caça mais tarde.
+0jbujjf	Qual fantasma nunca acende luzes e pode apagar na hora a luz que você acende?
+1blca62	Se estiver perto (4 m), pode apagar sua luz na hora.
+18g6tcc	Qual fantasma costuma estourar a lâmpada em um evento de luz?
+02ush1y	Estoura a lâmpada em cerca de 5/9 dos seus eventos de luz.
+0evp4cx	Qual fantasma anda a 1 m/s sem alvo na caçada, mas salta para 3 m/s assim que te vê?
+1iv09cf	Acelera na hora, não aos poucos. Se esconder é a melhor defesa.
+1e6iht5	Qual fantasma volta a 1 m/s cerca de 2,7 segundos depois de te perder de vista?
+139c73u	Qual fantasma não começa uma caçada com um jogador na sala dele e caça a 35%?
+119dj5e	O fantasma mais tímido do jogo; se caçou acima de 35%, não é ele.
+0wtsrdq	Qual fantasma não mexe em portas, luzes, itens nem na escrita enquanto alguém está na sala dele?
+1v786g5	Ele também só escreve com a sala vazia.
+10bgir0	Qual fantasma nunca faz o evento de canto?
+05p6y45	Qual fantasma fica protegido pelo incenso só 60 segundos fora da caçada?
+0i8zagx	Se caçou 60–90 s depois do incenso, provavelmente é este fantasma.
+14hee3q	Qual fantasma espera só 20 segundos entre caçadas (normalmente 25)?
+0um2fps	O poder dele também pode iniciar uma caçada independentemente da sanidade.
+0vtdt7t	Qual fantasma tem 1,5 vez o alcance do crucifixo (4,5 / 6 / 7,5 m)?
+06dodfz	Crucifixo queimando de mais longe que o normal é um sinal forte.
+087zflx	Qual fantasma bate a porta da sala e tira 15% de sanidade de todos a 7,5 m?
+0l526tt	O poder só funciona com a porta aberta; com a porta fechada nada acontece.
+1k1ttee	Qual fantasma fica na sala dele por 90 segundos depois de acender incenso?
+0m9sd8a	Nesse tempo ele não passeia e não aparece no D.O.T.S.
+07ewol2	Qual fantasma tira 20% de sanidade do jogador que toca durante um evento?
+0vjhu6r	O toque de um evento normal tira 10%.
+0l4yygo	Qual fantasma fica visível cerca de 64% do tempo na caçada (normalmente 31%)?
+1s778ml	Quase sempre visível na caçada; também nunca faz o evento de névoa.
+0x0ffpa	Qual fantasma pode caçar a 80% quando alguém fala na sala dele?
+0s4ihmd	Se você ficar quieto, ele volta ao limite normal de 50%.
+1r23pb8	Qual fantasma só ouve vozes e eletrônicos a 2,5 m durante uma caçada?
+0rvgyy1	Tem dificuldade de te achar mesmo se você falar bem ao lado dele.
+1jxfmn7	Qual fantasma acelera em salas frias e desacelera em salas quentes?
+1akxl48	1,4 m/s acima de 15 °C, 2,7 m/s abaixo de 0 °C; não acelera ao te ver.
+0odbvtr	Qual fantasma solta vapor pela boca na caçada com a energia desligada?
+0dp65ym	O hálito frio só aparece com o disjuntor desligado.
+0hwmjnz	Qual fantasma usa o disjuntor com mais frequência e só o desliga?
+0axmt94	Cortar a energia e esfriar a casa o deixa mais rápido.
+17oihxg	Qual fantasma só aparece no D.O.T.S. pela câmera e com a sala vazia?
+1jr7r50	Se o D.O.T.S. apareceu com alguém na sala, não é este fantasma.
+01zwe7k	Qual fantasma nunca muda de sala favorita?
+08qfg16	Nem o desejo de sanidade da Pata de Macaco muda a sala dele.
+1bs7lki	De qual fantasma só se ouvem os passos a 12 m na caçada (normalmente 20 m)?
+1kodddu	Os eletrônicos chiam, mas você ouve os passos tarde.
+0dd7odc	Qual fantasma faz sons paranormais no microfone parabólico com mais frequência (a cada 64–127 s)?
+0iwafgz	Normalmente esses sons vêm a cada 80–127 s.
+05f7t5f	Qual fantasma caça independentemente da sanidade a cada três chamas que apaga?
+0b656nz	Apaga chamas a até 5 m e nunca acende fogo.
+1pbw5ey	Qual fantasma tem a caçada cancelada se houver uma chama acesa a até 4 m?
+10cx6tt	Qual fantasma caça a 40% com uma chama acesa por perto e a 60% sem ela?
+0d6r3cy	Tem medo de fogo; acender uma vela o atrasa.
+03o3074	Qual fantasma pode fazer uma segunda interação em outro lugar com 1–2 segundos de atraso?
+0xzha0u	Cerca de 3/10 das interações dele vêm de longe.
+0ymx5v5	Qual fantasma começa cada caçada a 1,5 ou a 1,9 m/s?
+1dot4os	A velocidade mudar de uma caçada para outra é um sinal forte.
+1fkfupw	Qual fantasma corre a 2,5 m/s constantes perto de um eletrônico ligado?
+08nizz9	O alcance depende do mapa: 6 / 8 / 10 m.
+0dgxn6s	Qual fantasma interfere nos eletrônicos a 15 m na caçada (normalmente 10 m)?
+1eikkx9	O batimento dele também é ouvido a 15 m.
+1ev6boz	Qual fantasma caça a 65% se houver um eletrônico ligado por perto?
+1emcs6n	Com os eletrônicos longe ele caça a 50%, como um fantasma normal.
+0h0jk55	Qual fantasma às vezes deixa uma marca de mão com seis dedos?
+00rdtk5	Cerca de 1/6 das marcas são estranhas: seis dedos, ou 2 ou 5 pontas de dedo.
+14dnh51	Qual fantasma vira outro modelo de fantasma em algumas piscadas da caçada?
+0f74s96	Se a aparência mudou por um instante, é sinal certo.
+1k53wj5	Qual fantasma copia o comportamento de outro fantasma a cada 30–120 segundos?
+0zba613	Usa o tempo de incenso, o alcance do crucifixo e o limite de caçada do fantasma que copia.
+192nk61	Qual fantasma sempre mostra orbes fantasma, mesmo no Pesadelo com menos evidências?
+1ihc8r8	Os orbes não são a evidência real dele, mas sempre aparecem e o entregam.
+0ypbav4	Qual fantasma amaldiçoa o jogador que recebe resposta da Spirit Box, derrubando a sanidade dele duas vezes mais rápido?
+1jtv3kf	O jogador amaldiçoado perde sanidade até em salas iluminadas; o remédio de sanidade tira a maldição.
+0caibok	Qual fantasma fica parado 7 segundos pelo incenso na caçada (normalmente 5)?
+08xjz9e	É fraco contra incenso; fica cego por mais tempo na caçada.
+17kupsk	Qual fantasma fica mais rápido conforme a sanidade do time cai (de 1,5 a 2,25 m/s)?
+0boln9v	Abaixo de 5% de sanidade ele chega à forma mais rápida.
+0wff59a	Qual fantasma sempre sabe onde você está na caçada, mas desacelera para 0,4 m/s ao chegar perto?
+16j9dty	Se esconder não adianta; dá para fugir dando voltas ao redor dele.
+0tgljv2	Qual fantasma pode responder à Spirit Box a menos de 1 m com uma respiração pesada e rouca?
+0b9fm4s	Responde assim uma em cada três vezes às perguntas feitas de perto.
+0x2t3r3	Qual fantasma envelhece enquanto você passa tempo perto dele, ficando mais lento e caçando menos?
+1ue6s62	Envelhece a cada 60–120 s com um jogador a até 3 m, até 10 vezes.
+1adcvpi	Qual fantasma diz ao Tabuleiro Ouija uma idade maior conforme a partida avança?
+0kkgicx	Pergunte a idade duas vezes: se aumentou, é sinal certo.
+1r2gfba	Qual fantasma começa com limite de caçada de 74% e cai 6% cada vez que envelhece?
+0dp9m4i	A velocidade dele também cai 0,175 m/s a cada idade.
+0vvdf5g	Qual fantasma fica furioso e mais rápido quando usam sal, incenso ou crucifixo?
+034jw2o	Furioso, caça a 60% e se move a 1,955 m/s.
+102l215	Qual fantasma tem o alcance do crucifixo reduzido para 1 / 2 / 3 m quando está furioso?
+18w75ka	Enfraquecido, o alcance aumenta: 4 / 5 / 6 m.
+1bwdfrl	Qual fantasma se cansa depois de uma caçada furiosa, ficando mais lento e caçando mais tarde?
+0ofxa62	Enfraquecido, caça a 40% e se move a 1,36 m/s.
+1gsftrq	Qual fantasma acelera se o jogador próximo se mexe e desacelera para 1,2 m/s se você congela?
+136z8g1	Até andar contra a parede conta como movimento.
+0rejfp0	O fantasma é homem. Qual destes ele não pode ser?
+1ynlykq	Este fantasma é sempre mulher.
+0w7klom	Qual fantasma caça a 65% se o jogador mais próximo a até 10 m está se mexendo, ou a 45% se está parado?
+0gsvooj	Também conta jogadores atrás de paredes ou em outro andar.
+0b1a967	Qual fantasma alterna entre um estado calmo e um agressivo a cada 2 minutos?
+1pct841	Fica calmo nos primeiros 60 s depois que a porta é aberta.
+1j0tbj7	Qual fantasma só caça a 10% no estado calmo?
+05mim5c	No estado agressivo ele caça a 65%.
+1be19kx	Qual fantasma não consegue matar um jogador escondido no armário e encerra a caçada ao achá-lo?
+0j05b18	Mas ele lembra desse jogador e vai direto nele na próxima caçada.
+0irlrsa	Qual fantasma começa lento, a 1,53 m/s, mas é o que mais acelera ao te ver?
+12c6rig	Chega a 2,52 m/s em cerca de 8,7 s e leva cerca de 65 s para desacelerar.
+1ut4lpi	Qual fantasma ouve corrida a 30 m na caçada e persegue primeiro quem corre?
+1hj9jqa	Andar é ouvido a 15 m e agachar a 10 m (mesmo andar).
+0rv6bx1	Qual fantasma só enxerga a 5 m, mas mata pelo toque qualquer um a 0,5 m?
+0axpc7k	Tem dificuldade de alcançar quem fica em silêncio.
+1ddu8h4	Qual fantasma caça a 70% se alguém corre na sala dele?
+13ysb97	Só faz eventos de canto, de luz e de aparição.
+0rsnx9i	Qual fantasma corre a 3 m/s na primeira caçada e desacelera 0,1 m/s para cada item diferente que o time usa?
+1cs6uwl	No mínimo 0,4 m/s; depois da caçada a velocidade volta a 3.
+1vh7uts	Qual fantasma tem a velocidade ligada a quantas coisas o time usa, como interruptores, torneiras e o disjuntor?
+1ug85t6	Portas, equipamentos e itens amaldiçoados não contam.

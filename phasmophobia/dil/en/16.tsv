@@ -1,0 +1,156 @@
+# Hızlı test (veri-quiz.js) ve arayüzü
+1erfird	Start over
+0qjwh1y	Answer:
+1pb82mc	Best streak
+02yfcfd	Score
+0p2a914	Your score:
+1ydv778	Streak
+11v5qj3	See result
+0se8naf	You've answered every question!
+0kgtqr1	Wrong.
+1av2f8t	74 questions about each ghost's unique behaviour: speed, hunt threshold, incense, salt, lights and more. After each answer you get a short explanation and a link to the ghost's page. Track your score and streak.
+0f4nkb4	Which ghost can't hunt for 180 seconds after incense is lit?
+1jir7i8	Incense normally protects for 90 s; against this ghost it lasts twice as long.
+16lnbso	A hunt started 100 seconds after incense. Which of these can't be the ghost?
+1a6gbqt	This ghost can't hunt for 180 s after incense.
+1mp689g	Which ghost never steps in salt and leaves no footprints in it?
+0xihdtg	Since it never touches salt, tier 3 salt doesn't slow it in hunts either.
+008r9lg	Which ghost can teleport within 3 m of a random living player?
+0p5jn8w	It leaves EMF where it teleports; it never teleports during a hunt.
+0q5jl2n	Which ghost disappears when you take its photo while it's visible?
+0eyk7qi	Take its photo while it's visible and it vanishes instantly.
+0e0kn3i	Which ghost is the hardest to see in a hunt, with over 1 second between flickers?
+05f0wfi	It's visible about 12% of the time in a hunt; a normal ghost about 31%.
+0imlntg	Which ghost drains your sanity fast when you look at it?
+0urxunh	Every player who hears its heartbeat adds 0.5% extra drain per second to the team.
+017mloz	Which ghost throws every item around it at once and drains the room's sanity?
+0yqvnah	Each item it throws costs everyone in the room 2% sanity.
+1any9d3	Which ghost throws an item every half second during a hunt?
+0mrg6ni	A normal ghost throws about 1 item per second in a hunt; this one throws 2.
+0kh6p3r	Which ghost hunts based on one target's sanity instead of the team average?
+12vslju	It can hunt once its target drops to 50%; it walks past other players.
+0ss9qbx	Which ghost lets out unique screams on the Parabolic Microphone?
+1ha2nm8	About a third of its paranormal sounds are this scream.
+0b94hbc	Which ghost takes 15% sanity from a player it touches during a singing event?
+04f69dt	A third of its events are singing; a normal event takes 10%.
+1qgv2hk	Which ghost runs at 2.5 m/s toward a distant target while the power is on, then slows within 3 m?
+0c7ha2w	Turn the breaker off and it loses both this speed and its power.
+0jm9isg	Which ghost can turn the breaker on but never turns it off?
+1hg9f4u	Its power depends on electricity, so it never cuts the breaker itself.
+0rnlf0f	Which ghost uses its power to take exactly 25% sanity from a nearby player?
+0r8xdjc	The power needs the electricity on; it leaves EMF on the breaker.
+02xjzdl	Which ghost hunts at 60% when its room is dark but at 40% when the light is on?
+1dtgg1h	It loves the dark; in a lit room it hunts late.
+0jbujjf	Which ghost never turns lights on and can instantly switch off a light you turn on?
+1blca62	If it's close (4 m) it can switch your light off right away.
+18g6tcc	Which ghost usually makes the bulb burst during a light event?
+02ush1y	It bursts the bulb in about 5/9 of its light events.
+0evp4cx	Which ghost walks at 1 m/s with no target in a hunt but jumps to 3 m/s the instant it sees you?
+1iv09cf	It speeds up instantly, not gradually. Hiding is the best defence.
+1e6iht5	Which ghost drops back to 1 m/s about 2.7 seconds after losing sight of you?
+139c73u	Which ghost won't start a hunt while a player is in its room and hunts at 35%?
+119dj5e	The shyest ghost in the game; if it hunted above 35%, it isn't this one.
+0wtsrdq	Which ghost won't touch doors, lights, items or writing while someone is in its room?
+1v786g5	It also only writes when the room is empty.
+10bgir0	Which ghost never does the singing event?
+05p6y45	Which ghost is protected by incense for only 60 seconds outside a hunt?
+0i8zagx	If it hunted 60–90 s after incense, it's most likely this ghost.
+14hee3q	Which ghost waits only 20 seconds between hunts (normally 25)?
+0um2fps	Its power can also start a hunt regardless of sanity.
+0vtdt7t	Which ghost has 1.5× crucifix range (4.5 / 6 / 7.5 m)?
+06dodfz	A crucifix burning from farther than usual is a strong sign.
+087zflx	Which ghost slams its room's door and drops sanity by 15% for everyone within 7.5 m?
+0l526tt	The power only works on an open door; a closed door does nothing.
+1k1ttee	Which ghost stays in its room for 90 seconds after incense is lit?
+0m9sd8a	During that time it doesn't wander and shows no D.O.T.S.
+07ewol2	Which ghost takes 20% sanity from a player it touches during an event?
+0vjhu6r	A normal event touch takes 10%.
+0l4yygo	Which ghost is visible about 64% of the time in a hunt (normally 31%)?
+1s778ml	Almost always visible in a hunt; it never does the mist event either.
+0x0ffpa	Which ghost can hunt at 80% when people talk in its room?
+0s4ihmd	If you stay quiet, it goes back to the normal 50% threshold.
+1r23pb8	Which ghost only hears voices and electronics from 2.5 m during a hunt?
+0rvgyy1	It struggles to find you even if you talk right next to it.
+1jxfmn7	Which ghost speeds up in cold rooms and slows down in warm ones?
+1akxl48	1.4 m/s above 15°C, 2.7 m/s below 0°C; no line-of-sight speed-up.
+0odbvtr	Which ghost breathes out vapour in hunts while the power is off?
+0dp65ym	The cold breath only shows while the breaker is off.
+0hwmjnz	Which ghost uses the breaker more often and only ever turns it off?
+0axmt94	Cutting the power and cooling the house makes it faster.
+17oihxg	Which ghost only appears on D.O.T.S. through a camera and with the room empty?
+1jr7r50	If D.O.T.S. showed up with someone in the room, it isn't this ghost.
+01zwe7k	Which ghost never changes its favourite room?
+08qfg16	Not even the Monkey Paw's sanity wish moves its room.
+1bs7lki	Which ghost's footsteps can only be heard from 12 m in a hunt (normally 20 m)?
+1kodddu	Electronics crackle, but you hear the footsteps late.
+0dd7odc	Which ghost makes paranormal sounds on the Parabolic Microphone more often than usual (every 64–127 s)?
+0iwafgz	These sounds normally come every 80–127 s.
+05f7t5f	Which ghost hunts regardless of sanity every third flame it blows out?
+0b656nz	It blows out flames within 5 m and never lights a fire itself.
+1pbw5ey	Which ghost has its hunt cancelled if a flame is burning within 4 m?
+10cx6tt	Which ghost hunts at 40% with a flame burning nearby, otherwise at 60%?
+0d6r3cy	It fears fire; lighting a candle delays it.
+03o3074	Which ghost can make a second interaction somewhere else with a 1–2 second delay?
+0xzha0u	About 3/10 of its interactions come from afar.
+0ymx5v5	Which ghost starts every hunt at either 1.5 or 1.9 m/s?
+1dot4os	Speed changing from hunt to hunt is a strong sign.
+1fkfupw	Which ghost runs at a constant 2.5 m/s near an active electronic device?
+08nizz9	Range depends on the map: 6 / 8 / 10 m.
+0dgxn6s	Which ghost disrupts electronics from 15 m in a hunt (normally 10 m)?
+1eikkx9	Its heartbeat can also be heard from 15 m.
+1ev6boz	Which ghost hunts at 65% if a working electronic device is nearby?
+1emcs6n	With electronics far away it hunts at 50% like a normal ghost.
+0h0jk55	Which ghost sometimes leaves a six-fingered handprint?
+00rdtk5	About 1/6 of its prints are odd: six fingers, or 2 or 5 fingertips.
+14dnh51	Which ghost turns into another ghost model on some flickers during a hunt?
+0f74s96	If its look changed for a moment, that's a sure sign.
+1k53wj5	Which ghost copies another ghost's behaviour every 30–120 seconds?
+0zba613	It uses the incense time, crucifix range and hunt threshold of the ghost it copies.
+192nk61	Which ghost always shows ghost orbs, even on Nightmare with reduced evidence?
+1ihc8r8	The orbs aren't its real evidence, but they always show and give it away.
+0ypbav4	Which ghost curses a player who gets a Spirit Box answer, draining their sanity twice as fast?
+1jtv3kf	A cursed player loses sanity even in lit rooms; sanity medication lifts the curse.
+0caibok	Which ghost is stopped for 7 seconds by incense in a hunt (normally 5)?
+08xjz9e	It's weak to incense; it stays blinded longer in a hunt.
+17kupsk	Which ghost gets faster as the team's sanity drops (1.5 to 2.25 m/s)?
+0boln9v	Below 5% sanity it reaches its fastest form.
+0wff59a	Which ghost always knows where you are in a hunt but slows to 0.4 m/s when it gets close?
+16j9dty	Hiding doesn't work; you can escape by looping around it.
+0tgljv2	Which ghost can answer the Spirit Box from within 1 m with a heavy, raspy breath?
+0b9fm4s	It answers questions asked up close this way one time in three.
+0x2t3r3	Which ghost ages as you spend time near it, getting slower and hunting less?
+1ue6s62	It ages every 60–120 s while a player is within 3 m, up to 10 times.
+1adcvpi	Which ghost tells the Ouija Board a higher age as the game goes on?
+0kkgicx	Ask its age twice: if it went up, that's a sure sign.
+1r2gfba	Which ghost's hunt threshold starts at 74% and drops 6% each time it ages?
+0dp9m4i	Its speed also drops by 0.175 m/s with each age.
+0vvdf5g	Which ghost gets enraged and faster when salt, incense or a crucifix is used?
+034jw2o	When enraged it hunts at 60% and moves at 1.955 m/s.
+102l215	Which ghost's crucifix range drops to 1 / 2 / 3 m while enraged?
+18w75ka	When weakened the range grows instead: 4 / 5 / 6 m.
+1bwdfrl	Which ghost gets tired after an enraged hunt, moving slower and hunting later?
+0ofxa62	When weakened it hunts at 40% and moves at 1.36 m/s.
+1gsftrq	Which ghost speeds up when the nearby player moves and slows to 1.2 m/s if you freeze?
+136z8g1	Even walking into a wall counts as moving.
+0rejfp0	The ghost turned out to be male. Which of these can't it be?
+1ynlykq	This ghost is always female.
+0w7klom	Which ghost hunts at 65% if the nearest player within 10 m is moving, or 45% if they're still?
+0gsvooj	It also counts players behind walls or on another floor.
+0b1a967	Which ghost switches between a calm and an aggressive state every 2 minutes?
+1pct841	It's calm for the first 60 s after the door opens.
+1j0tbj7	Which ghost only hunts at 10% while in its calm state?
+05mim5c	In its aggressive state it hunts at 65%.
+1be19kx	Which ghost can't kill a player hiding in a locker, ending the hunt when it finds them?
+0j05b18	But it remembers that player and goes straight for them in the next hunt.
+0irlrsa	Which ghost starts slow at 1.53 m/s but has the fastest speed-up once it sees you?
+12c6rig	It reaches 2.52 m/s in about 8.7 s, and takes about 65 s to slow down.
+1ut4lpi	Which ghost hears running from 30 m in a hunt and targets the runner first?
+1hj9jqa	Walking is heard from 15 m, crouching from 10 m (same floor).
+0rv6bx1	Which ghost can only see 5 m but kills anyone within 0.5 m by touch?
+0axpc7k	It struggles to reach players who stay quiet.
+1ddu8h4	Which ghost hunts at 70% if someone runs in its room?
+13ysb97	It only does singing, light and appearance events.
+0rsnx9i	Which ghost runs at 3 m/s in its first hunt and slows by 0.1 m/s for each different item the team uses?
+1cs6uwl	Lowest is 0.4 m/s; its speed resets to 3 after a hunt.
+1vh7uts	Which ghost's speed depends on how many things like light switches, taps and the breaker the team uses?
+1ug85t6	Doors, equipment and cursed possessions don't count.

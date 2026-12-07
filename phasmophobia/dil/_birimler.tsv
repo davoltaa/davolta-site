@@ -320,7 +320,7 @@
 0fb3w7l	s	4	Avda çok yavaş yürüyüp seni görünce birden fırlıyorsa Revenant.
 1468sj1	s	2	Hızlanma yavaş yavaş değil, anında olur.
 1poffc4	s	2	Gözden kaybedince hızla yavaşlar (~2,7 sn'de 1 m/s).
-1alzw1d	s	2	Son gördüğü yerin 4 m çevresini arar.
+1alzw1d	s	3	Son gördüğü yerin 4 m çevresini arar.
 032eou5	s	2	Seviye 3 tuz onu 2 sn yarı hıza düşürür.
 1dqifze	s	62	Aswang
 17tub6q	s	10	görünce hızlanmaz
@@ -332,7 +332,7 @@
 18mdvi4	s	4	Odaya girince aktivite tamamen kesiliyorsa Shade.
 1i0sg11	s	3	%35'in üstünde av geldiyse Shade DEĞİL.
 122dtt2	s	2	Odasında oyuncu varken kapı, ışık, eşya, olay, sigorta, yazı yapmaz.
-0ihvqq4	s	2	Olaylarının çoğunda görünmez; görünürse genelde gölge hâlinde.
+0ihvqq4	s	3	Olaylarının çoğunda görünmez; görünürse genelde gölge hâlinde.
 1cnu3rs	s	2	Şarkı söyleme olayı yapmaz. Yazıyı sadece oda boşken yazar.
 09cgn5b	s	6	En agresif hayalet: erken ve sık avlanır.
 12j341h	s	9	%70 (gücüyle her seviyede)
@@ -416,7 +416,7 @@
 09h1rcp	s	4	Düşük akılda av yerine mum/ateş sönüyorsa Onryo.
 0j0hdfy	s	3	Üçüncü alev söndükten hemen sonra av → Onryo.
 0bf0enw	s	2	5 m içindeki alevleri söndürür; ölen oyuncu sayısı arttıkça daha sık söndürür.
-1snaci3	s	2	Alev kontrolü haçtan önce yapılır.
+1snaci3	s	3	Alev kontrolü haçtan önce yapılır.
 0bf9qw2	s	2	Asla ateş yakmaz.
 195us6l	s	6	İki hayalet gibi: aynı anda iki farklı yerde etkileşim.
 1984z9e	s	3	İkizler
@@ -1578,6 +1578,7 @@
 1z082ey	s	1	Her yanlış tahminde yeni bir davranış ipucu açılır.
 0mfd5xq	s	1	Yeni hayalet her gün gece yarısı (TR saati).
 0obf1vc	s	1	Hızlı test: Bu hangi hayalet?
+1av2f8t	s	1	Her hayaletin kendine özgü davranışları üzerine 74 soru: hız, av eşiği, tütsü, tuz, ışık ve daha fazlası. Cevaptan sonra kısa açıklama ve hayaletin sayfası gelir. Puanını ve serini takip et.
 1h4riqs	s	3	Davolta Phasmophobia videoları: hayalet rehberleri
 1c10spm	s	3	Davolta'nın Phasmophobia hayalet rehberi videoları: Spirit, Wraith, Jinn, Demon, Deogen ve 29 hayaletin hepsi. Sıfır kanıt videoları.
 0ol07xv	s	1	Davolta <1>Phasmophobia videoları</1>
@@ -1685,6 +1686,151 @@
 1pjk1np	v	1	Ajan
 02jz55c	v	1	Operatör
 1t1yyb1	v	1	Komiser
+0f4nkb4	v	1	Tütsü yakıldıktan sonra 180 saniye boyunca avlanamayan hayalet hangisi?
+1jir7i8	v	1	Tütsü normalde 90 sn korur; bu hayalette süre iki katı.
+16lnbso	v	1	Tütsüden 100 saniye sonra av başladı. Hangisi bu hayalet olamaz?
+1a6gbqt	v	1	Bu hayalet tütsüden sonra 180 sn boyunca avlanamaz.
+1mp689g	v	1	Yere dökülen tuza asla basmayan, tuzda hiç ayak izi bırakmayan hayalet hangisi?
+0xihdtg	v	1	Tuza basmadığı için seviye 3 tuz da onu avda yavaşlatmaz.
+008r9lg	v	1	Rastgele yaşayan bir oyuncunun 3 m yakınına ışınlanabilen hayalet hangisi?
+0p5jn8w	v	1	Işınlandığı yerde EMF bırakır; avda ışınlanmaz.
+0q5jl2n	v	1	Görünürken fotoğrafı çekilince kaybolan hayalet hangisi?
+0eyk7qi	v	1	Görünürken fotoğrafını çekersen anında kaybolur.
+0e0kn3i	v	1	Avda en seyrek görünen, yanıp sönme arası 1 saniyeden uzun olan hayalet hangisi?
+05f0wfi	v	1	Avda görünme oranı yaklaşık %12; normal hayalette %31.
+0imlntg	v	1	Ona bakmak akıl sağlığını hızla düşüren hayalet hangisi?
+0urxunh	v	1	Kalp atışını duyan her oyuncu takıma saniyede %0,5 ek kayıp yazar.
+017mloz	v	1	Etraftaki tüm eşyaları tek seferde fırlatıp odadakilerin aklını düşüren hayalet hangisi?
+0yqvnah	v	1	Fırlattığı her eşya odadaki herkese %2 akıl sağlığı kaybettirir.
+1any9d3	v	1	Avda yarım saniyede bir eşya fırlatan hayalet hangisi?
+0mrg6ni	v	1	Normal hayalet avda saniyede yaklaşık 1 eşya atar; bu 2 atar.
+0kh6p3r	v	1	Takımın ortalamasına değil, tek bir hedefin akıl sağlığına bakarak avlanan hayalet hangisi?
+12vslju	v	1	Hedefinin aklı %50'ye inince avlanabilir; diğer oyunculardan geçip gider.
+0ss9qbx	v	1	Parabolik mikrofonda kendine özgü çığlıklar atan hayalet hangisi?
+1ha2nm8	v	1	Paranormal seslerinin yaklaşık üçte biri bu çığlıktır.
+0b94hbc	v	1	Şarkı söyleme olayında dokunduğu oyuncudan %15 akıl sağlığı alan hayalet hangisi?
+04f69dt	v	1	Olaylarının üçte biri şarkıdır; normal olay %10 alır.
+1qgv2hk	v	1	Elektrik açıkken uzaktaki hedefe 2,5 m/s ile koşan, 3 m'ye girince yavaşlayan hayalet hangisi?
+0c7ha2w	v	1	Sigortayı kapatırsan bu hızı da gücü de gider.
+0jm9isg	v	1	Sigortayı açabilen ama asla kapatmayan hayalet hangisi?
+1hg9f4u	v	1	Gücü elektriğe bağlı olduğu için sigortayı kendisi kapatmaz.
+0rnlf0f	v	1	Gücüyle yakınındaki bir oyuncudan tam %25 akıl sağlığı alan hayalet hangisi?
+0r8xdjc	v	1	Güç için elektrik açık olmalı; sigortada EMF bırakır.
+02xjzdl	v	1	Odası karanlıkken %60'ta, ışık açıkken %40'ta avlanan hayalet hangisi?
+1dtgg1h	v	1	Karanlığı sever; ışıklı odada geç avlanır.
+0jbujjf	v	1	Işığı asla açmayan, senin açtığın ışığı hemen kapatabilen hayalet hangisi?
+1blca62	v	1	Yakındaysa (4 m) açtığın ışığı hemen söndürebilir.
+18g6tcc	v	1	Işık olayında ampulleri çoğu kez patlatan hayalet hangisi?
+02ush1y	v	1	Işık olaylarının yaklaşık 5/9'unda ampulü patlatır.
+0evp4cx	v	1	Avda hedefsizken 1 m/s yürüyüp seni görünce anında 3 m/s'ye fırlayan hayalet hangisi?
+1iv09cf	v	1	Hızlanması yavaş yavaş değil, anında olur. Saklanmak en iyi savunma.
+1e6iht5	v	1	Seni gözden kaybedince yaklaşık 2,7 saniyede 1 m/s'ye yavaşlayan hayalet hangisi?
+139c73u	v	1	Odasında oyuncu varken av başlatmayan, %35'te avlanan hayalet hangisi?
+119dj5e	v	1	Oyunun en utangaç hayaleti; %35'in üstünde av geldiyse o değildir.
+0wtsrdq	v	1	Odasında biri varken kapı, ışık, eşya ve yazı etkileşimi yapmayan hayalet hangisi?
+1v786g5	v	1	Yazıyı da sadece oda boşken yazar.
+10bgir0	v	1	Şarkı söyleme olayını hiç yapmayan hayalet hangisi?
+05p6y45	v	1	Tütsünün av dışında sadece 60 saniye koruduğu hayalet hangisi?
+0i8zagx	v	1	Tütsüden 60–90 sn sonra av geldiyse büyük ihtimalle bu hayalettir.
+14hee3q	v	1	İki av arasında sadece 20 saniye bekleyen (normalde 25) hayalet hangisi?
+0um2fps	v	1	Gücüyle akıl sağlığına bakmadan da av başlatabilir.
+0vtdt7t	v	1	Haç menzili 1,5 katı (4,5 / 6 / 7,5 m) olan hayalet hangisi?
+06dodfz	v	1	Haç normalden uzakta yandıysa güçlü işaret.
+087zflx	v	1	Odasının kapısını çarpıp 7,5 m içindekilerin aklını %15 düşüren hayalet hangisi?
+0l526tt	v	1	Güç sadece açık kapıda çalışır; kapı kapalıysa bir şey olmaz.
+1k1ttee	v	1	Tütsü yakılınca 90 saniye boyunca odasından çıkmayan hayalet hangisi?
+0m9sd8a	v	1	Bu sürede gezinmez ve D.O.T.S. göstermez.
+07ewol2	v	1	Olay sırasında dokunduğu oyuncudan %20 akıl sağlığı alan hayalet hangisi?
+0vjhu6r	v	1	Normal olay dokunuşu %10 alır.
+0l4yygo	v	1	Avda yaklaşık %64 oranında görünen (normal %31) hayalet hangisi?
+1s778ml	v	1	Avda neredeyse sürekli görünür; sis olayı da yapmaz.
+0x0ffpa	v	1	Odasında konuşulunca %80'de avlanabilen hayalet hangisi?
+0s4ihmd	v	1	Sessiz kalırsan normal %50 eşiğine döner.
+1r23pb8	v	1	Avda sesleri ve elektroniği sadece 2,5 m'den duyan hayalet hangisi?
+0rvgyy1	v	1	Avda yanında konuşsan bile seni zor bulur.
+1jxfmn7	v	1	Soğuk odalarda hızlanıp sıcak odalarda yavaşlayan hayalet hangisi?
+1akxl48	v	1	15°C üstünde 1,4 m/s, 0°C altında 2,7 m/s; görünce hızlanmaz.
+0odbvtr	v	1	Elektrik kapalıyken avda ağzından buhar çıkan hayalet hangisi?
+0dp65ym	v	1	Soğuk nefesi sadece sigorta kapalıyken görülür.
+0hwmjnz	v	1	Sigortayı daha sık kullanan ve onu sadece kapatan hayalet hangisi?
+0axmt94	v	1	Elektriği kapatıp evi soğutmak onu hızlandırır.
+17oihxg	v	1	D.O.T.S.'ta sadece kamerayla ve oda boşken görünen hayalet hangisi?
+1jr7r50	v	1	Odada biri varken D.O.T.S. görüldüyse bu hayalet değildir.
+01zwe7k	v	1	Favori odası hiç değişmeyen hayalet hangisi?
+08qfg16	v	1	Maymun Pençesi'nin akıl dileği bile odasını değiştirmez.
+1bs7lki	v	1	Avda ayak sesleri sadece 12 m'den duyulan (normal 20 m) hayalet hangisi?
+1kodddu	v	1	Elektronikler cızırdar ama ayak sesi geç duyulur.
+0dd7odc	v	1	Parabolik mikrofonda paranormal sesleri normalden sık (64–127 sn arayla) veren hayalet hangisi?
+0iwafgz	v	1	Normalde bu sesler 80–127 sn arayla gelir.
+05f7t5f	v	1	Her üçüncü söndürdüğü alevde akıl sağlığına bakmadan avlanan hayalet hangisi?
+0b656nz	v	1	Alevleri 5 m içinden söndürür; kendisi asla ateş yakmaz.
+1pbw5ey	v	1	4 m içinde yanan bir alev varken başlattığı av iptal olan hayalet hangisi?
+10cx6tt	v	1	Yakınında yanan alev varsa %40'ta, yoksa %60'ta avlanan hayalet hangisi?
+0d6r3cy	v	1	Ateşten korkar; mum yakmak onu geciktirir.
+03o3074	v	1	Uzakta ikinci bir etkileşimi 1–2 saniye gecikmeyle yapabilen hayalet hangisi?
+0xzha0u	v	1	Etkileşimlerinin yaklaşık 3/10'u uzaktan gelir.
+0ymx5v5	v	1	Her avda ya 1,5 ya da 1,9 m/s ile başlayan hayalet hangisi?
+1dot4os	v	1	Avdan ava hızı değişiyorsa güçlü işaret.
+1fkfupw	v	1	Açık bir elektronik cihazın yakınındayken sabit 2,5 m/s koşan hayalet hangisi?
+08nizz9	v	1	Menzil haritaya göre 6 / 8 / 10 m.
+0dgxn6s	v	1	Avda elektronikleri 15 m'den bozan (normal 10 m) hayalet hangisi?
+1eikkx9	v	1	Kalp atışı da 15 m'den duyulur.
+1ev6boz	v	1	Yakında çalışan elektronik varsa %65'te avlanan hayalet hangisi?
+1emcs6n	v	1	Elektronik uzaktaysa normal hayalet gibi %50'de avlanır.
+0h0jk55	v	1	Bazen 6 parmaklı el izi bırakan hayalet hangisi?
+00rdtk5	v	1	İzlerin yaklaşık 1/6'sı garip: 6 parmak, 2 ya da 5 parmak ucu.
+14dnh51	v	1	Avda bazı yanıp sönmelerde başka bir hayalet modeline dönüşen hayalet hangisi?
+0f74s96	v	1	Görünüşü bir anlığına değiştiyse kesin işarettir.
+1k53wj5	v	1	30–120 saniyede bir başka hayaletin davranışını kopyalayan hayalet hangisi?
+0zba613	v	1	Kopyaladığı hayaletin tütsü süresini, haç menzilini ve av eşiğini kullanır.
+192nk61	v	1	Kâbus'ta kanıt sayısı azaltılsa bile hayalet küresi hep çıkan hayalet hangisi?
+1ihc8r8	v	1	Küre onun asıl kanıtı değildir ama hep görünür ve ele verir.
+0ypbav4	v	1	Spirit Box'tan cevap alan oyuncuyu lanetleyip aklını 2 kat hızlı düşüren hayalet hangisi?
+1jtv3kf	v	1	Lanetli oyuncu ışıklı odada da akıl kaybeder; ilaç laneti kaldırır.
+0caibok	v	1	Avda tütsünün 7 saniye durdurduğu (normal 5) hayalet hangisi?
+08xjz9e	v	1	Tütsüye karşı zayıftır; avda kör kalma süresi uzar.
+17kupsk	v	1	Takımın aklı düştükçe hızlanan (1,5'ten 2,25 m/s'ye) hayalet hangisi?
+0boln9v	v	1	Akıl %5'in altına inince en hızlı hâline gelir.
+0wff59a	v	1	Avda nerede olduğunu her zaman bilen ama yanına gelince 0,4 m/s'ye yavaşlayan hayalet hangisi?
+16j9dty	v	1	Saklanmak işe yaramaz; etrafında dönerek kaçabilirsin.
+0tgljv2	v	1	Spirit Box'a 1 m içinden ağır, hırıltılı bir nefesle cevap verebilen hayalet hangisi?
+0b9fm4s	v	1	Yakından sorulan sorulara üçte bir ihtimalle böyle cevap verir.
+0x2t3r3	v	1	Yanında vakit geçirdikçe yaşlanıp yavaşlayan ve seyrek avlanan hayalet hangisi?
+1ue6s62	v	1	3 m yakınında oyuncu varken 60–120 sn'de bir yaşlanır, en fazla 10 kez.
+1adcvpi	v	1	Ouija'ya söylediği yaşı oyun ilerledikçe artan hayalet hangisi?
+0kkgicx	v	1	Yaşını iki kez sor: arada artmışsa kesin işarettir.
+1r2gfba	v	1	Av eşiği %74'ten başlayıp her yaşlandığında %6 düşen hayalet hangisi?
+0dp9m4i	v	1	Hızı da her yaşta 0,175 m/s azalır.
+0vvdf5g	v	1	Tuz, tütsü ya da haç kullanılınca öfkelenip hızlanan hayalet hangisi?
+034jw2o	v	1	Öfkeliyken 1,955 m/s ile %60'ta avlanır.
+102l215	v	1	Öfkeliyken haç menzili 1 / 2 / 3 m'ye düşen hayalet hangisi?
+18w75ka	v	1	Yorgunken menzil tam tersine uzar: 4 / 5 / 6 m.
+1bwdfrl	v	1	Öfkeli av bitince yorulup yavaşlayan ve geç avlanan hayalet hangisi?
+0ofxa62	v	1	Yorgunken 1,36 m/s ile %40'ta avlanır.
+1gsftrq	v	1	Yakınındaki oyuncu hareket ederse hızlanan, donup kalırsan 1,2 m/s'ye yavaşlayan hayalet hangisi?
+136z8g1	v	1	Duvara yürümek bile hareket sayılır.
+0rejfp0	v	1	Hayalet erkek çıktı. Hangisi bu hayalet olamaz?
+1ynlykq	v	1	Bu hayalet her zaman kadındır.
+0w7klom	v	1	10 m içindeki en yakın oyuncu hareket ediyorsa %65'te, duruyorsa %45'te avlanan hayalet hangisi?
+0gsvooj	v	1	Duvar ya da kat arkasındaki oyuncuyu da hesaba katar.
+0b1a967	v	1	Sakin ve saldırgan hâl arasında 2 dakikada bir gidip gelen hayalet hangisi?
+1pct841	v	1	Kapı açıldıktan sonra ilk 60 sn sakindir.
+1j0tbj7	v	1	Sakin hâldeyken sadece %10'da avlanan hayalet hangisi?
+05mim5c	v	1	Saldırgan hâlde %65'te avlanır.
+1be19kx	v	1	Dolapta saklanan oyuncuyu öldüremeyen, onu bulunca avı biten hayalet hangisi?
+0j05b18	v	1	Ama o oyuncuyu hatırlar ve sonraki avda doğrudan ona gider.
+0irlrsa	v	1	1,53 m/s ile yavaş başlayıp seni görünce en hızlı hızlanan hayalet hangisi?
+12c6rig	v	1	Yaklaşık 8,7 sn'de 2,52 m/s'ye çıkar, yavaşlaması ~65 sn sürer.
+1ut4lpi	v	1	Avda koşma sesini 30 m'den duyup önce koşan oyuncuyu hedefleyen hayalet hangisi?
+1hj9jqa	v	1	Yürüme 15 m, çömelme 10 m'den duyulur (aynı kat).
+0rv6bx1	v	1	Görüş mesafesi sadece 5 m olan, 0,5 m içindeki herkesi dokunarak öldüren hayalet hangisi?
+0axpc7k	v	1	Sessiz durana zor ulaşır.
+1ddu8h4	v	1	Odasında koşan biri varsa %70'te avlanan hayalet hangisi?
+13ysb97	v	1	Sadece şarkı, ışık ve görünme olaylarını yapar.
+0rsnx9i	v	1	İlk avda 3 m/s koşan, takım her farklı eşyayı kullandıkça 0,1 m/s yavaşlayan hayalet hangisi?
+1cs6uwl	v	1	En düşük 0,4 m/s; av bitince hızı 3'e döner.
+1vh7uts	v	1	Hızı, takımın kullandığı ışık anahtarı, musluk ve sigorta gibi eşya sayısına bağlı olan hayalet hangisi?
+1ug85t6	v	1	Kapı, ekipman ve lanetli eşyalar sayılmaz.
 0y8l4mw	j	1	Hayalet ·
 1gq8d8a	j	1	seviye
 1i9jgd3	j	1	Challenge ·
@@ -1793,13 +1939,17 @@
 1u6ch30	j	1	kazanma
 0ytiql0	j	1	seri
 0mpb9gk	j	1	en iyi seri
-1m01o0o	j	1	Kanıtları:
-14epwit	j	1	Davranış:
-004mflu	j	1	Özellik:
-0y68udu	j	1	· Puan
+02yfcfd	j	1	Puan
+1ydv778	j	1	Seri
+1pb82mc	j	1	En iyi seri
+0se8naf	j	1	Tüm soruları bitirdin!
+0p2a914	j	1	Puanın:
+1erfird	j	1	Baştan başla
 14ye6qn	j	1	Doğru!
-1kysug8	j	1	Yanlış, cevap
+0kgtqr1	j	1	Yanlış.
+0qjwh1y	j	1	Cevap:
 1vtixbd	j	1	Sonraki soru
+11v5qj3	j	1	Sonucu gör
 137wmei	j	2	Harita:
 0zy583n	j	1	Hafta:
 0erq4ts	j	1	Yeni challenge'a yaklaşık

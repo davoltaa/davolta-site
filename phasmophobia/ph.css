@@ -286,6 +286,13 @@ details.ak > div { padding: 0 16px 14px; color: #c9d2e0; }
 .quiz-secenek button { padding: 12px; border-radius: 8px; border: 1px solid var(--cizgi2); background: var(--zemin2); cursor: pointer; font-weight: 600; }
 .quiz-secenek button.dogru { border-color: var(--yesil); background: #13210f; color: var(--yesil); }
 .quiz-secenek button.yanlis { border-color: var(--kirmizi); background: #1c0f10; color: var(--kirmizi); }
+.quiz-durum { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--soluk); }
+.quiz-durum b { color: var(--yazi); }
+.quiz-soru { font-size: 17px; font-weight: 600; line-height: 1.45; margin: 12px 0 0; }
+.quiz-sonuc:not(:empty) { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: var(--zemin2); border: 1px solid var(--cizgi); }
+.quiz-sonuc p { margin: 0 0 6px; }
+.quiz-sonuc .q-dogru { color: var(--yesil); }
+.quiz-sonuc .q-yanlis { color: var(--kirmizi); }
 
 /* Hesaplayıcılar */
 .form-satir { display: grid; grid-template-columns: 170px 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
