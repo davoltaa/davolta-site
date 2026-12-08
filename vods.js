@@ -1,5 +1,16 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "9b801dc0-fc1c-45eb-9da9-dafc65170fbc",
+  "title": "İnanılmaz EYLENCELİ wardogs yayını !site !dc !bilmemne",
+  "game": "Just Chatting",
+  "start": "2026-12-08",
+  "baslangic": "2026-12-08T22:23:24+03:00",
+  "bitis": "2026-12-09T00:14:50+03:00",
+  "dur": 6686,
+  "views": 52,
+  "img": null
+ },
+ {
   "uuid": "15262566-6108-40bc-b8a4-704e2e7a677e",
   "title": "!dc  !site",
   "game": "Wardogs",
@@ -31,17 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 14500,
   "views": 60,
   "img": null
- },
- {
-  "uuid": "4dd27aec-a29c-4bf1-8904-2b4ef562cbf7",
-  "title": "Sitede çok güzel yenilikler var !dc !site",
-  "game": "Just Chatting",
-  "start": "2026-12-06",
-  "baslangic": "2026-12-06T21:55:59+03:00",
-  "bitis": "2026-12-07T05:11:16+03:00",
-  "dur": 26117,
-  "views": 72,
-  "img": null
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-08T06:14:54+03:00","denendi":"2026-12-08T06:14:54+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-09T00:16:38+03:00","denendi":"2026-12-09T00:16:38+03:00"};
