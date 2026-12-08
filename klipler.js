@@ -1,5 +1,27 @@
 window.DAVOLTA_CLIPS=[
  {
+  "id": "clip_01M99EFPN0SJB4N0YN29K4JKMH",
+  "title": "kurku uyunu",
+  "thumb": "https://clips.kick.com/clips/37/clip_01M99EFPN0SJB4N0YN29K4JKMH/thumbnail.webp",
+  "dur": 18,
+  "views": 0,
+  "game": "Wardogs",
+  "by": "Davoltaa",
+  "at": "2026-12-08",
+  "zaman": "2026-12-08T02:48:02+03:00"
+ },
+ {
+  "id": "clip_01M999WWW9H5A2R023BRNGP7A5",
+  "title": "2 shots 2 hs wtf",
+  "thumb": "https://clips.kick.com/clips/10/clip_01M999WWW9H5A2R023BRNGP7A5/thumbnail.webp",
+  "dur": 28,
+  "views": 0,
+  "game": "Wardogs",
+  "by": "Davoltaa",
+  "at": "2026-12-08",
+  "zaman": "2026-12-08T01:27:41+03:00"
+ },
+ {
   "id": "clip_01M96ZPHZE5ZP793RTYPV9JM31",
   "title": "kurwa roketaaaa",
   "thumb": "https://clips.kick.com/clips/58/clip_01M96ZPHZE5ZP793RTYPV9JM31/thumbnail.webp",
@@ -37,7 +59,7 @@ window.DAVOLTA_CLIPS=[
   "title": "bilek güreşi 2-0 dan 2-3 ",
   "thumb": "https://clips.kick.com/clips/7c/clip_01M91H546FJ2D7Y0M5PCR70RKH/thumbnail.webp",
   "dur": 180,
-  "views": 3,
+  "views": 8,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-12-05",
@@ -64,28 +86,6 @@ window.DAVOLTA_CLIPS=[
   "by": "Davoltaa",
   "at": "2026-11-29",
   "zaman": "2026-11-29T05:48:45+03:00"
- },
- {
-  "id": "clip_01M8CG4XSZA8DA0V5CQXGNKRXJ",
-  "title": "Maniac",
-  "thumb": "https://clips.kick.com/clips/53/clip_01M8CG4XSZA8DA0V5CQXGNKRXJ/thumbnail.webp",
-  "dur": 39,
-  "views": 8,
-  "game": "Just Chatting",
-  "by": "Davoltaa",
-  "at": "2026-11-26",
-  "zaman": "2026-11-26T20:58:58+03:00"
- },
- {
-  "id": "clip_01M7P6F68NMPTZE0XWMARFQMBP",
-  "title": "Mahşer yerinden nasıl kurtulduk ak ",
-  "thumb": "https://clips.kick.com/clips/17/clip_01M7P6F68NMPTZE0XWMARFQMBP/thumbnail.webp",
-  "dur": 42,
-  "views": 14,
-  "game": "Just Chatting",
-  "by": "Davoltaa",
-  "at": "2026-11-18",
-  "zaman": "2026-11-18T05:07:16+03:00"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-07T05:13:35+03:00","denendi":"2026-12-07T05:13:35+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-08T06:14:55+03:00","denendi":"2026-12-08T06:14:55+03:00"};
