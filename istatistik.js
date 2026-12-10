@@ -3,12 +3,12 @@ window.DAVOLTA_ISTAT={
   "kick": {
    "n": 529,
    "kaynak": "oto",
-   "tarih": "2026-12-09"
+   "tarih": "2026-12-10"
   },
   "youtube": {
    "n": 1540,
    "kaynak": "oto",
-   "tarih": "2026-12-09"
+   "tarih": "2026-12-10"
   },
   "instagram": {
    "n": 1375,
@@ -25,7 +25,7 @@ window.DAVOLTA_ISTAT={
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 88,
-  "toplam_izlenme": 286731,
+  "toplam_izlenme": 51932,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -75,61 +75,54 @@ window.DAVOLTA_ISTAT={
   "en_cok_izlenen_short": [
    {
     "t": "short",
-    "id": "fjsgs1Hrkkg",
-    "title": "Tarayıcıda NFS 2 online",
-    "url": "https://www.youtube.com/shorts/fjsgs1Hrkkg",
-    "img": "https://i.ytimg.com/vi/fjsgs1Hrkkg/mqdefault.jpg",
-    "views": 53000,
+    "id": "cwWOqq_ZbQM",
+    "title": "How did we make it out of here alive  #wardogs",
+    "url": "https://www.youtube.com/shorts/cwWOqq_ZbQM",
+    "img": "https://i.ytimg.com/vi/cwWOqq_ZbQM/mqdefault.jpg",
+    "views": 0,
     "dur": 0,
-    "date": "",
-    "game": "Need for Speed"
+    "date": "2026-11-30",
+    "ts": "2026-11-30T18:25:31+03:00",
+    "game": "Wardogs"
    },
    {
     "t": "short",
-    "id": "94IbePVV9hw",
-    "title": "Davolta inanmaya başlıyor #cs2",
-    "url": "https://www.youtube.com/shorts/94IbePVV9hw",
-    "img": "https://i.ytimg.com/vi/94IbePVV9hw/mqdefault.jpg",
-    "views": 23000,
+    "id": "pGgnaER6fW4",
+    "title": "İlkinden sonrasının bir önemi yok son",
+    "url": "https://www.youtube.com/shorts/pGgnaER6fW4",
+    "img": "https://i.ytimg.com/vi/pGgnaER6fW4/mqdefault.jpg",
+    "views": 0,
     "dur": 0,
-    "date": "",
-    "game": "Counter-Strike 2"
+    "date": "2026-11-29",
+    "ts": "2026-11-29T20:31:45+03:00",
+    "game": ""
    },
    {
     "t": "short",
-    "id": "gYNHZFKFOcA",
-    "title": "Kulaklık inceleme videosu teaser",
-    "url": "https://www.youtube.com/shorts/gYNHZFKFOcA",
-    "img": "https://i.ytimg.com/vi/gYNHZFKFOcA/mqdefault.jpg",
-    "views": 12000,
+    "id": "l9MmrexqswM",
+    "title": "Memur bey ödeyebilirim",
+    "url": "https://www.youtube.com/shorts/l9MmrexqswM",
+    "img": "https://i.ytimg.com/vi/l9MmrexqswM/mqdefault.jpg",
+    "views": 0,
     "dur": 0,
-    "date": "",
-    "game": "İnceleme"
+    "date": "2026-11-19",
+    "ts": "2026-11-19T04:54:56+03:00",
+    "game": ""
    },
    {
     "t": "short",
-    "id": "IsQXM6MDM40",
-    "title": "20 yıllık tecrübeyle yapılmış bir vuruş #cs2",
-    "url": "https://www.youtube.com/shorts/IsQXM6MDM40",
-    "img": "https://i.ytimg.com/vi/IsQXM6MDM40/mqdefault.jpg",
-    "views": 9800,
+    "id": "eoSImrLYVmw",
+    "title": "La ibo",
+    "url": "https://www.youtube.com/shorts/eoSImrLYVmw",
+    "img": "https://i.ytimg.com/vi/eoSImrLYVmw/mqdefault.jpg",
+    "views": 0,
     "dur": 0,
-    "date": "",
-    "game": "Counter-Strike 2"
+    "date": "2026-11-17",
+    "ts": "2026-11-17T19:52:23+03:00",
+    "game": ""
    }
   ],
   "en_cok_izlenen_tum": [
-   {
-    "t": "short",
-    "id": "fjsgs1Hrkkg",
-    "title": "Tarayıcıda NFS 2 online",
-    "url": "https://www.youtube.com/shorts/fjsgs1Hrkkg",
-    "img": "https://i.ytimg.com/vi/fjsgs1Hrkkg/mqdefault.jpg",
-    "views": 53000,
-    "dur": 0,
-    "date": "",
-    "game": "Need for Speed"
-   },
    {
     "t": "video",
     "id": "5Yxhaj7ohJU",
@@ -142,26 +135,37 @@ window.DAVOLTA_ISTAT={
     "game": "Karahan Online"
    },
    {
-    "t": "short",
-    "id": "94IbePVV9hw",
-    "title": "Davolta inanmaya başlıyor #cs2",
-    "url": "https://www.youtube.com/shorts/94IbePVV9hw",
-    "img": "https://i.ytimg.com/vi/94IbePVV9hw/mqdefault.jpg",
-    "views": 23000,
-    "dur": 0,
+    "t": "video",
+    "id": "3rY5FzqO6gg",
+    "title": "Karahan Online-Başlangıç paketi nasıl alınır",
+    "url": "https://www.youtube.com/watch?v=3rY5FzqO6gg",
+    "img": "https://i.ytimg.com/vi/3rY5FzqO6gg/mqdefault.jpg",
+    "views": 4500,
+    "dur": 144,
     "date": "",
-    "game": "Counter-Strike 2"
+    "game": "Karahan Online"
    },
    {
-    "t": "short",
-    "id": "gYNHZFKFOcA",
-    "title": "Kulaklık inceleme videosu teaser",
-    "url": "https://www.youtube.com/shorts/gYNHZFKFOcA",
-    "img": "https://i.ytimg.com/vi/gYNHZFKFOcA/mqdefault.jpg",
-    "views": 12000,
-    "dur": 0,
+    "t": "video",
+    "id": "HwyoyySY8xw",
+    "title": "Havit gk65 Mikrofon aldım denedim (kendi paramla)",
+    "url": "https://www.youtube.com/watch?v=HwyoyySY8xw",
+    "img": "https://i.ytimg.com/vi/HwyoyySY8xw/mqdefault.jpg",
+    "views": 3400,
+    "dur": 217,
     "date": "",
     "game": "İnceleme"
+   },
+   {
+    "t": "video",
+    "id": "p3G3zUkNoDI",
+    "title": "Karahan online-BAŞLANGIÇ REHBERİ(KAVİMLER,NPC LER VE SİLAHLARIN ÖZELLİKLERİ)",
+    "url": "https://www.youtube.com/watch?v=p3G3zUkNoDI",
+    "img": "https://i.ytimg.com/vi/p3G3zUkNoDI/mqdefault.jpg",
+    "views": 3300,
+    "dur": 1943,
+    "date": "",
+    "game": "Karahan Online"
    }
   ],
   "son_videolar": [
@@ -209,4 +213,4 @@ window.DAVOLTA_ISTAT={
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-09T07:12:13+03:00","denendi":"2026-12-09T07:12:13+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-10T07:35:16+03:00","denendi":"2026-12-10T07:35:16+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
