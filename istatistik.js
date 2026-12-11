@@ -1,14 +1,14 @@
 window.DAVOLTA_ISTAT={
  "takipci": {
   "kick": {
-   "n": 529,
+   "n": 531,
    "kaynak": "oto",
-   "tarih": "2026-12-10"
+   "tarih": "2026-12-11"
   },
   "youtube": {
    "n": 1540,
    "kaynak": "oto",
-   "tarih": "2026-12-10"
+   "tarih": "2026-12-11"
   },
   "instagram": {
    "n": 1375,
@@ -21,11 +21,11 @@ window.DAVOLTA_ISTAT={
    "tarih": "2026-11-30"
   }
  },
- "toplam_takipci": 3703,
+ "toplam_takipci": 3705,
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 88,
-  "toplam_izlenme": 51932,
+  "toplam_izlenme": 51933,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -175,7 +175,7 @@ window.DAVOLTA_ISTAT={
     "title": "Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme",
     "url": "https://www.youtube.com/watch?v=Fvrknf_1sls",
     "img": "https://i.ytimg.com/vi/Fvrknf_1sls/mqdefault.jpg",
-    "views": 182,
+    "views": 183,
     "dur": 418,
     "date": "2026-11-27",
     "ts": "2026-11-27T19:55:24+03:00",
@@ -208,9 +208,9 @@ window.DAVOLTA_ISTAT={
   ]
  },
  "kick": {
-  "yayin_sayisi": 18,
+  "yayin_sayisi": 23,
   "klip_sayisi": 126,
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-10T07:35:16+03:00","denendi":"2026-12-10T07:35:16+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-11T07:28:08+03:00","denendi":"2026-12-11T07:28:08+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
