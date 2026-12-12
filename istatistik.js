@@ -1,14 +1,14 @@
 window.DAVOLTA_ISTAT={
  "takipci": {
   "kick": {
-   "n": 531,
+   "n": 532,
    "kaynak": "oto",
-   "tarih": "2026-12-11"
+   "tarih": "2026-12-12"
   },
   "youtube": {
    "n": 1540,
    "kaynak": "oto",
-   "tarih": "2026-12-11"
+   "tarih": "2026-12-12"
   },
   "instagram": {
    "n": 1375,
@@ -21,11 +21,11 @@ window.DAVOLTA_ISTAT={
    "tarih": "2026-11-30"
   }
  },
- "toplam_takipci": 3705,
+ "toplam_takipci": 3706,
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 88,
-  "toplam_izlenme": 51933,
+  "toplam_izlenme": 51936,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -175,7 +175,7 @@ window.DAVOLTA_ISTAT={
     "title": "Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme",
     "url": "https://www.youtube.com/watch?v=Fvrknf_1sls",
     "img": "https://i.ytimg.com/vi/Fvrknf_1sls/mqdefault.jpg",
-    "views": 183,
+    "views": 184,
     "dur": 418,
     "date": "2026-11-27",
     "ts": "2026-11-27T19:55:24+03:00",
@@ -199,7 +199,7 @@ window.DAVOLTA_ISTAT={
     "title": "Bu Dedeye Bulaşmayın! | Scary Game 2",
     "url": "https://www.youtube.com/watch?v=M5R8bby6OHw",
     "img": "https://i.ytimg.com/vi/M5R8bby6OHw/mqdefault.jpg",
-    "views": 57,
+    "views": 58,
     "dur": 2361,
     "date": "2026-11-16",
     "ts": "2026-11-16T20:48:00+03:00",
@@ -208,9 +208,9 @@ window.DAVOLTA_ISTAT={
   ]
  },
  "kick": {
-  "yayin_sayisi": 23,
+  "yayin_sayisi": 24,
   "klip_sayisi": 126,
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-11T07:28:08+03:00","denendi":"2026-12-11T07:28:08+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-12T07:24:32+03:00","denendi":"2026-12-12T07:24:32+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
