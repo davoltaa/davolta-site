@@ -88,4 +88,4 @@ window.DAVOLTA_CLIPS=[
   "zaman": "2026-12-02T02:16:45+03:00"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-13T19:46:40+03:00","denendi":"2026-12-13T19:46:40+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-13T19:53:42+03:00","denendi":"2026-12-13T19:53:42+03:00"};

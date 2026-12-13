@@ -1,5 +1,16 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "01a2704c-8240-7924-9ac3-a13c5f130b9b",
+  "title": "!",
+  "game": "Just Chatting",
+  "start": "2026-12-13",
+  "baslangic": "2026-12-13T19:46:32+03:00",
+  "bitis": "2026-12-13T19:51:46+03:00",
+  "dur": 314,
+  "views": 12,
+  "img": null
+ },
+ {
   "uuid": "01a27047-59f0-7932-9878-ca635b1a0d2d",
   "title": "Oyunsuzum !site !dc !bilmemne",
   "game": "Find The Needle",
@@ -31,17 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 1014,
   "views": 12,
   "img": null
- },
- {
-  "uuid": "01a26b31-6cf8-71be-9089-21221fd21aa0",
-  "title": "3. gün !site !dc !bilmemne",
-  "game": "Just Chatting",
-  "start": "2026-12-12",
-  "baslangic": "2026-12-12T19:58:51+03:00",
-  "bitis": "2026-12-12T23:46:18+03:00",
-  "dur": 13647,
-  "views": 64,
-  "img": null
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-13T19:46:39+03:00","denendi":"2026-12-13T19:46:39+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-13T19:53:38+03:00","denendi":"2026-12-13T19:53:38+03:00"};
