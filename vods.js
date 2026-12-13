@@ -1,5 +1,16 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "01a27047-59f0-7932-9878-ca635b1a0d2d",
+  "title": "Oyunsuzum !site !dc !bilmemne",
+  "game": "Find The Needle",
+  "start": "2026-12-13",
+  "baslangic": "2026-12-13T19:40:54+03:00",
+  "bitis": "2026-12-13T19:46:23+03:00",
+  "dur": 329,
+  "views": 8,
+  "img": null
+ },
+ {
   "uuid": "01a2703b-d0d0-76af-a173-3f743fab3797",
   "title": "Oyunsuzum !site !dc !bilmemne",
   "game": "Find The Needle",
@@ -31,17 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 13647,
   "views": 64,
   "img": null
- },
- {
-  "uuid": "01a2667a-0350-7811-ba40-80c21db9f81f",
-  "title": "KCD II IKİNCİ GUN !site !dc !bilmemne",
-  "game": "Kingdom Come: Deliverance II",
-  "start": "2026-12-11",
-  "baslangic": "2026-12-11T22:00:02+03:00",
-  "bitis": "2026-12-11T23:49:17+03:00",
-  "dur": 6555,
-  "views": 32,
-  "img": null
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-13T19:40:52+03:00","denendi":"2026-12-13T19:40:52+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-13T19:46:39+03:00","denendi":"2026-12-13T19:46:39+03:00"};
