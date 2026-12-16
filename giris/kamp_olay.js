@@ -1,6 +1,8 @@
 // Kamp olayları + takipçi sırası. Kaynak: Kick'in İMZALI webhook'u (sahte olay gönderilemez).
 //   POST /kick/webhook   Kick → (imza RSA-SHA256 + tazelik + tekrar engeli) → olay/sıra yaz → kick-oyun tüneline aktar
 //   POST /kick/tunel {url}   (kick-oyun, RELAY_SECRET ile) → bu yayının tünel adresini kaydet (sadece *.trycloudflare.com)
+//   GET  /kick/kuyruk?son=<id>   (kick-oyun, RELAY_SECRET ile) → tünelsiz yol: bilgisayar 2 sn'de bir kendisi çeker.
+//     son yoksa olay vermez, sadece en son numarayı söyler (açılışta eski olaylar oynamasın). Son 10 dk, en çok 500 satır.
 //   POST /kamp/deneme {tur, ad, ...}   (yönetici) → deneme olayı (çizimleri test etmek için)
 // /aktifler yanıtına eklenen alanlar (aktif.js): sira [{ad, uid, t}] — yayın açıkken yayın başından (−10 dk) beri yazan/takip eden herkes,
 //   kapalıyken son 3 saat; en çok 100 (en son yazanlar). Hareketsizlikle kimse düşmez. t = son mesaj/takip zamanı. Süresiz ban → sıradan silinir, bir daha eklenmez (kamp_ban)., olaylar [{id, t, oyna, tur, ad, ...}] (son 3 dk)
@@ -12,6 +14,7 @@ import { arenaChat, yayinKisi, yayinKayit } from "./arena.js";
 import { botMesaj, botOlay } from "./bot.js";
 import { odulIsle } from "./odul.js";
 import { aboneKaydet, bitisHesapla } from "./discord.js";
+export const KUYRUK = { omur: 600000, satir: 500, sayfa: 50, temizlik: 20 };
 const YAYINCI = "davoltaa";   // yayıncının !dans'ı kamptaki herkesi dans ettirir
 const BOTLAR = new Set(["botrix", "kickbot", "fossabot", "nightbot", "streamelements", "sery_bot"]);
 const KOMUT = { "!çay": "cay", "!cay": "cay", "!dans": "dans", "!balık": "balik", "!balik": "balik", "!selam": "selam" };
@@ -128,6 +131,15 @@ export async function olayIsle(env, tip, d, mid) {
   }
 }
 
+// Kick'in imzalı olayını olduğu gibi (başlıklar + ham gövde) kısa ömürlü kuyruğa yazar. Temizlik 20 olayda bir (D1 okuma sınırı için).
+async function kuyrugaYaz(env, h, govde) {
+  const bas = {}; for (const k of ["Message-Id", "Message-Timestamp", "Signature", "Type", "Version"]) { const v = h.get("Kick-Event-" + k); if (v) bas["Kick-Event-" + k] = v; }
+  const now = Date.now();
+  const r = await env.DB.prepare("INSERT INTO kick_kuyruk(t, bas, govde) VALUES (?,?,?)").bind(now, JSON.stringify(bas), govde).run();
+  const id = Number((r.meta || {}).last_row_id || 0);
+  if (id && id % KUYRUK.temizlik === 0) await env.DB.prepare("DELETE FROM kick_kuyruk WHERE id <= ? OR t < ?").bind(id - KUYRUK.satir, now - KUYRUK.omur).run();
+}
+
 const esit = (a, b) => { a = String(a); b = String(b); if (!a || a.length !== b.length) return false; let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0; };
 
 export async function kampOlay(req, env, url, H, ctx) {
@@ -140,6 +152,8 @@ export async function kampOlay(req, env, url, H, ctx) {
     const yeni = await env.DB.prepare("INSERT OR IGNORE INTO kick_mid(mid, t) VALUES (?,?)").bind(mid.slice(0, 100), Date.now()).run();
     if (!yeni.meta || !yeni.meta.changes) return new Response("ok");   // tekrar: işleme de, aktarma da
     const is = (async () => {
+      // Önce kuyruk: oyun/uyarı gecikmesin. Hata (ör. tablo yok) diğer işleri durdurmaz. kick-oyun'dan geleni geri koyma.
+      if (!h.get("X-Davolta-Aktarma")) try { await kuyrugaYaz(env, h, govde); } catch (e) { console.log("kuyruk:", e && e.message); }
       try { await olayIsle(env, h.get("Kick-Event-Type") || "", JSON.parse(govde || "{}"), mid); } catch (e) { console.log("olay:", e && e.message); }
       await env.DB.prepare("DELETE FROM kick_mid WHERE t < ?").bind(Date.now() - 86400e3).run();
       // kick-oyun'a aktar (Kick webhook adresi Worker'a sabitlendiyse yerel panel yine her şeyi alsın). Ondan geleni geri yollama.
@@ -160,6 +174,15 @@ export async function kampOlay(req, env, url, H, ctx) {
     if (!env.RELAY_SECRET || !esit(tok, env.RELAY_SECRET)) return json({ ok: false }, {}, 403);
     let s = {}; try { s = JSON.parse((await env.RENK.get("son_olay")) || "{}"); } catch {}
     return json({ ok: true, ...s });
+  }
+  if (url.pathname === "/kick/kuyruk" && req.method === "GET") {
+    const tok = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+    if (!env.RELAY_SECRET || !esit(tok, env.RELAY_SECRET)) return json({ ok: false }, {}, 403);
+    const p = url.searchParams.get("son");
+    if (p === null) return json({ ok: true, son: Number((await env.DB.prepare("SELECT MAX(id) n FROM kick_kuyruk").first("n")) || 0), olaylar: [] });
+    if (!/^\d{1,15}$/.test(p)) return json({ ok: false, err: "son" }, {}, 400);
+    const satir = (await env.DB.prepare("SELECT id, bas, govde FROM kick_kuyruk WHERE id > ? AND t > ? ORDER BY id LIMIT ?").bind(+p, Date.now() - KUYRUK.omur, KUYRUK.sayfa).all()).results || [];
+    return json({ ok: true, son: satir.length ? satir[satir.length - 1].id : +p, devam: satir.length === KUYRUK.sayfa, olaylar: satir.map((r) => ({ id: r.id, bas: JSON.parse(r.bas), govde: r.govde })) });
   }
   if (url.pathname === "/kick/tunel" && req.method === "POST") {
     const tok = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");

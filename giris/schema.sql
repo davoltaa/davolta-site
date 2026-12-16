@@ -90,6 +90,8 @@ CREATE TABLE IF NOT EXISTS sira (uid TEXT PRIMARY KEY, ad TEXT NOT NULL, ad_lc T
 CREATE TABLE IF NOT EXISTS kamp_ban (uid TEXT PRIMARY KEY, ad_lc TEXT NOT NULL, t INTEGER NOT NULL);
 -- Kick webhook tekrar engeli (1 gün) ve chat komutu bekleme süresi
 CREATE TABLE IF NOT EXISTS kick_mid (mid TEXT PRIMARY KEY, t INTEGER NOT NULL);
+-- kick-oyun'un tünelsiz çektiği ham Kick olayları (10 dk / 500 satır). AUTOINCREMENT şart: numara geri sarmasın
+CREATE TABLE IF NOT EXISTS kick_kuyruk (id INTEGER PRIMARY KEY AUTOINCREMENT, t INTEGER NOT NULL, bas TEXT NOT NULL, govde TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS komut_son (uid TEXT PRIMARY KEY, t INTEGER NOT NULL);
 
 -- Yayın kaydı (kapanış jeneriği): cron açar/kapatır; kişi başı mesaj ve aktif dakika; takip/abone/hediye/düello/çekiliş kayıtları

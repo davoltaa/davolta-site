@@ -7,14 +7,14 @@ import crypto from "crypto";
 import { fileURLToPath, pathToFileURL } from "url";
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const al = (f) => import(pathToFileURL(path.join(KOK, f)).href);
-const { kampOlay, OLAY } = await al("kamp_olay.js");
+const { kampOlay, OLAY, KUYRUK } = await al("kamp_olay.js");
 const { aktif } = await al("aktif.js");
 let hata = 0;
 const ok = (k, ad, ek = "") => { console.log((k ? "  ✓ " : "  ✗ ") + ad + (ek ? "  (" + ek + ")" : "")); if (!k) hata++; };
 const db = new DatabaseSync(":memory:");
 db.exec(fs.readFileSync(path.join(KOK, "schema.sql"), "utf8"));
 const DB = { prepare(sql) { const st = db.prepare(sql); let a = [];
-  const o = { bind(...x) { a = x; return o; }, run: async () => { const r = st.run(...a); return { meta: { changes: r.changes } }; },
+  const o = { bind(...x) { a = x; return o; }, run: async () => { const r = st.run(...a); return { meta: { changes: r.changes, last_row_id: Number(r.lastInsertRowid) } }; },
     all: async () => ({ results: st.all(...a) }), first: async (c) => { const r = st.get(...a); return r ? (c ? r[c] : r) : null; } }; return o; } };
 const kv = new Map(); const RENK = { get: async (k) => kv.get(k) ?? null, put: async (k, v) => kv.set(k, v) };
 const env = { DB, RENK, RELAY_SECRET: "gizli-anahtar-123" };
@@ -125,6 +125,26 @@ aktarilan.length = 0; await webhook("chat.message.sent", sohbet(1, "Biri", "merh
 ok(aktarilan.length === 1 && aktarilan[0].u === "https://abc-def.trycloudflare.com/kick/webhook" && aktarilan[0].h["Kick-Event-Signature"] && aktarilan[0].h["X-Davolta-Aktarma"] === "1", "Kick'ten gelen tünele aynen aktarıldı (imza başlığıyla)");
 aktarilan.length = 0; await webhook("chat.message.sent", sohbet(1, "Biri", "geri"), { ek: { "X-Davolta-Aktarma": "1" } });
 ok(aktarilan.length === 0, "kick-oyun'dan gelen geri aktarılmadı (döngü yok)");
+
+console.log("\n5b) Kuyruk (tünelsiz yol)");
+const kuyruk = async (son, tok = "Bearer gizli-anahtar-123", e = env) => { const u = "https://w/kick/kuyruk" + (son === undefined ? "" : "?son=" + son); const r = await kampOlay(new Request(u, { headers: tok ? { Authorization: tok } : {} }), e, new URL(u), {}, null); return { s: r.status, ...(await r.json()) }; };
+ok((await kuyruk(0, "")).s === 403 && (await kuyruk(0, "Bearer yanlis")).s === 403 && (await kuyruk(0, "Bearer ", { DB, RENK })).s === 403, "anahtarsız, yanlış anahtarlı ve secret tanımsızken 403");
+ok((await kuyruk("1;DROP")).s === 400, "bozuk numara 400");
+let q0 = await kuyruk(); ok(q0.olaylar.length === 0 && q0.son > 0, "numarasız ilk istek eski olay vermez, son numarayı söyler");
+await webhook("chat.message.sent", sohbet(1, "Biri", "şğı 🎉"), { mid: "kuyruk-1" });
+let q1 = await kuyruk(q0.son); const qo = q1.olaylar[0];
+ok(q1.olaylar.length === 1 && qo.bas["Kick-Event-Type"] === "chat.message.sent" && q1.son === qo.id, "yeni olay kuyrukta");
+ok(crypto.verify("sha256", Buffer.from(qo.bas["Kick-Event-Message-Id"] + "." + qo.bas["Kick-Event-Message-Timestamp"] + "." + qo.govde), publicKey, Buffer.from(qo.bas["Kick-Event-Signature"], "base64")), "kuyruktan çıkan olayın Kick imzası hâlâ geçerli");
+await webhook("chat.message.sent", sohbet(1, "Biri", "şğı 🎉"), { mid: "kuyruk-1" }); await webhook("chat.message.sent", sohbet(1, "Biri", "x"), { anahtar: sahte }); await webhook("chat.message.sent", sohbet(1, "Biri", "x"), { ek: { "X-Davolta-Aktarma": "1" } });
+ok((await kuyruk(q1.son)).olaylar.length === 0, "tekrar, sahte imza ve kick-oyun'dan gelen kuyruğa girmedi");
+db.prepare("UPDATE kick_kuyruk SET t = ? WHERE id = ?").run(Date.now() - KUYRUK.omur - 1000, qo.id);
+ok((await kuyruk(q0.son)).olaylar.length === 0, "10 dakikadan eski olay verilmez");
+for (let i = 0; i < KUYRUK.satir + 60; i++) await webhook("kicks.gifted", { sender: { username: "K" } });
+ok(db.prepare("SELECT COUNT(*) n FROM kick_kuyruk").get().n < KUYRUK.satir + KUYRUK.temizlik, "satır sınırı tutuyor", db.prepare("SELECT COUNT(*) n FROM kick_kuyruk").get().n + " satır");
+q1 = await kuyruk(q0.son); ok(q1.olaylar.length === KUYRUK.sayfa && q1.devam === true, "birikmiş olaylar 50'şer sayfa gelir");
+{ const eski = DB.prepare; DB.prepare = (s) => { if (s.includes("kick_kuyruk")) throw new Error("no such table"); return eski(s); };
+  aktarilan.length = 0; const st = await webhook("chat.message.sent", sohbet(1, "Biri", "tablosuz")); DB.prepare = eski;
+  ok(st === 200 && aktarilan.length === 1, "kuyruk tablosu yokken bile tünel yolu çalışır"); }
 
 console.log("\n6) Yönetici deneme olayı");
 const dene = async (kim, b) => (await kampOlay(new Request("https://w/kamp/deneme", { method: "POST", headers: { Origin: "https://davoltamedia.com", Authorization: "Bearer " + kim }, body: JSON.stringify(b) }), env, new URL("https://w/kamp/deneme"), H, null)).json();
