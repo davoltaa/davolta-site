@@ -1,9 +1,9 @@
 window.DAVOLTA_ISTAT={
  "takipci": {
   "kick": {
-   "n": 534,
+   "n": 535,
    "kaynak": "oto",
-   "tarih": "2026-12-15"
+   "tarih": "2026-12-17"
   },
   "youtube": {
    "n": 1540,
@@ -21,11 +21,11 @@ window.DAVOLTA_ISTAT={
    "tarih": "2026-11-30"
   }
  },
- "toplam_takipci": 3708,
+ "toplam_takipci": 3709,
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 88,
-  "toplam_izlenme": 52056,
+  "toplam_izlenme": 52062,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -175,7 +175,7 @@ window.DAVOLTA_ISTAT={
     "title": "Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme",
     "url": "https://www.youtube.com/watch?v=Fvrknf_1sls",
     "img": "https://i.ytimg.com/vi/Fvrknf_1sls/mqdefault.jpg",
-    "views": 190,
+    "views": 192,
     "dur": 418,
     "date": "2026-11-27",
     "ts": "2026-11-27T19:55:24+03:00",
@@ -187,7 +187,7 @@ window.DAVOLTA_ISTAT={
     "title": "GTA6 TÜRKÇE ALTYAZILI Bölüm #1 Sktredin kimse izlemedi",
     "url": "https://www.youtube.com/watch?v=m4BNMGFhgVM",
     "img": "https://i.ytimg.com/vi/m4BNMGFhgVM/mqdefault.jpg",
-    "views": 40,
+    "views": 41,
     "dur": 2680,
     "date": "2026-11-19",
     "ts": "2026-11-19T08:39:54+03:00",
@@ -208,9 +208,9 @@ window.DAVOLTA_ISTAT={
   ]
  },
  "kick": {
-  "yayin_sayisi": 34,
+  "yayin_sayisi": 35,
   "klip_sayisi": 126,
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"eski","guncellendi":"2026-12-16T06:29:43+03:00","denendi":"2026-12-16T06:29:43+03:00","kaynaklar":{"data":"eski","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-17T06:28:46+03:00","denendi":"2026-12-17T06:28:46+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
