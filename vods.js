@@ -1,5 +1,38 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "01a27fd3-4d20-7018-a336-db2fdc11d616",
+  "title": "!site !dc !bilmemne",
+  "game": "Just Chatting",
+  "start": "2026-12-16",
+  "baslangic": "2026-12-16T20:08:04+03:00",
+  "bitis": "2026-12-17T02:33:07+03:00",
+  "dur": 23103,
+  "views": 72,
+  "img": null
+ },
+ {
+  "uuid": "01a27ac7-c450-7e91-ab74-83f999f22976",
+  "title": "Just chatting !site !dc",
+  "game": "Just Chatting",
+  "start": "2026-12-15",
+  "baslangic": "2026-12-15T20:37:22+03:00",
+  "bitis": "2026-12-16T01:14:51+03:00",
+  "dur": 16649,
+  "views": 72,
+  "img": null
+ },
+ {
+  "uuid": "01a27a93-a878-7bac-ab48-bfc69bd4f70e",
+  "title": "Just chatting !site !dc",
+  "game": "Just Chatting",
+  "start": "2026-12-15",
+  "baslangic": "2026-12-15T19:40:27+03:00",
+  "bitis": "2026-12-15T20:28:55+03:00",
+  "dur": 2908,
+  "views": 28,
+  "img": null
+ },
+ {
   "uuid": "01a275e0-cec8-77d4-9d0f-e08d4f45830f",
   "title": "Hooop Burdayım! !site !dc !bilmemne",
   "game": "Just Chatting",
@@ -9,39 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 13002,
   "views": 64,
   "img": null
- },
- {
-  "uuid": "01a274b5-f6e0-7d90-b9e5-c5bf57e37575",
-  "title": "dolap takıyorum",
-  "game": "IRL",
-  "start": "2026-12-14",
-  "baslangic": "2026-12-14T16:20:12+03:00",
-  "bitis": "2026-12-14T17:04:17+03:00",
-  "dur": 2645,
-  "views": 20,
-  "img": null
- },
- {
-  "uuid": "01a27067-0b38-7e91-8c50-9218808b7626",
-  "title": "POE 2 DENİYORUM !site !dc !bilmemne",
-  "game": "Path of Exile 2",
-  "start": "2026-12-13",
-  "baslangic": "2026-12-13T20:15:31+03:00",
-  "bitis": "2026-12-14T02:41:31+03:00",
-  "dur": 23160,
-  "views": 56,
-  "img": null
- },
- {
-  "uuid": "01a2704c-8240-7924-9ac3-a13c5f130b9b",
-  "title": "!",
-  "game": "Just Chatting",
-  "start": "2026-12-13",
-  "baslangic": "2026-12-13T19:46:32+03:00",
-  "bitis": "2026-12-13T19:51:46+03:00",
-  "dur": 314,
-  "views": 12,
-  "img": null
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-15T01:25:14+03:00","denendi":"2026-12-15T01:25:14+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-17T12:16:08+03:00","denendi":"2026-12-17T12:16:08+03:00"};

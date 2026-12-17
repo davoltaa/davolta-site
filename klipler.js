@@ -26,7 +26,7 @@ window.DAVOLTA_CLIPS=[
   "title": "2 shots 2 hs wtf",
   "thumb": "https://clips.kick.com/clips/10/clip_01M999WWW9H5A2R023BRNGP7A5/thumbnail.webp",
   "dur": 28,
-  "views": 1,
+  "views": 2,
   "game": "Wardogs",
   "by": "Davoltaa",
   "at": "2026-12-08",
@@ -48,7 +48,7 @@ window.DAVOLTA_CLIPS=[
   "title": "suprise mf",
   "thumb": "https://clips.kick.com/clips/a2/clip_01M96YKK2DSTBKQNG5FAWPJQ5K/thumbnail.webp",
   "dur": 20,
-  "views": 1,
+  "views": 2,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-12-07",
@@ -70,7 +70,7 @@ window.DAVOLTA_CLIPS=[
   "title": "bilek güreşi 2-0 dan 2-3 ",
   "thumb": "https://clips.kick.com/clips/7c/clip_01M91H546FJ2D7Y0M5PCR70RKH/thumbnail.webp",
   "dur": 180,
-  "views": 20,
+  "views": 23,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-12-05",
@@ -88,4 +88,4 @@ window.DAVOLTA_CLIPS=[
   "zaman": "2026-12-02T02:16:45+03:00"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-15T01:25:15+03:00","denendi":"2026-12-15T01:25:15+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-17T12:16:09+03:00","denendi":"2026-12-17T12:16:09+03:00"};
