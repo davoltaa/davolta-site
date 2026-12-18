@@ -1,5 +1,27 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "01a2864c-19c0-780b-9419-1bcf80c51e23",
+  "title": "Valheim Gün 1  !site !dc !bilmemne",
+  "game": "Valheim",
+  "start": "2026-12-18",
+  "baslangic": "2026-12-18T02:17:44+03:00",
+  "bitis": "2026-12-18T03:58:13+03:00",
+  "dur": 6029,
+  "views": 56,
+  "img": null
+ },
+ {
+  "uuid": "01a2852c-1360-75fd-b35a-fa2e9c41aac8",
+  "title": "Valheim Gün 1  !site !dc !bilmemne",
+  "game": "Valheim",
+  "start": "2026-12-17",
+  "baslangic": "2026-12-17T21:03:08+03:00",
+  "bitis": "2026-12-18T02:17:32+03:00",
+  "dur": 18864,
+  "views": 56,
+  "img": null
+ },
+ {
   "uuid": "01a27fd3-4d20-7018-a336-db2fdc11d616",
   "title": "!site !dc !bilmemne",
   "game": "Just Chatting",
@@ -20,28 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 16649,
   "views": 72,
   "img": null
- },
- {
-  "uuid": "01a27a93-a878-7bac-ab48-bfc69bd4f70e",
-  "title": "Just chatting !site !dc",
-  "game": "Just Chatting",
-  "start": "2026-12-15",
-  "baslangic": "2026-12-15T19:40:27+03:00",
-  "bitis": "2026-12-15T20:28:55+03:00",
-  "dur": 2908,
-  "views": 28,
-  "img": null
- },
- {
-  "uuid": "01a275e0-cec8-77d4-9d0f-e08d4f45830f",
-  "title": "Hooop Burdayım! !site !dc !bilmemne",
-  "game": "Just Chatting",
-  "start": "2026-12-14",
-  "baslangic": "2026-12-14T21:46:37+03:00",
-  "bitis": "2026-12-15T01:23:19+03:00",
-  "dur": 13002,
-  "views": 64,
-  "img": null
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-17T12:16:08+03:00","denendi":"2026-12-17T12:16:08+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-18T19:22:01+03:00","denendi":"2026-12-18T19:22:01+03:00"};
