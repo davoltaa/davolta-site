@@ -1,9 +1,9 @@
 window.DAVOLTA_ISTAT={
  "takipci": {
   "kick": {
-   "n": 535,
+   "n": 537,
    "kaynak": "oto",
-   "tarih": "2026-12-18"
+   "tarih": "2026-12-19"
   },
   "youtube": {
    "n": 1540,
@@ -21,11 +21,11 @@ window.DAVOLTA_ISTAT={
    "tarih": "2026-11-30"
   }
  },
- "toplam_takipci": 3709,
+ "toplam_takipci": 3711,
  "youtube": {
   "video_sayisi": 29,
-  "short_sayisi": 88,
-  "toplam_izlenme": 52062,
+  "short_sayisi": 89,
+  "toplam_izlenme": 52065,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -75,6 +75,18 @@ window.DAVOLTA_ISTAT={
   "en_cok_izlenen_short": [
    {
     "t": "short",
+    "id": "zeNSynkVllU",
+    "title": "Dolabı Açtım, Toplar Bitmiyor 😭 Playrooms #shorts",
+    "url": "https://www.youtube.com/shorts/zeNSynkVllU",
+    "img": "https://i.ytimg.com/vi/zeNSynkVllU/mqdefault.jpg",
+    "views": 0,
+    "dur": 0,
+    "date": "2026-12-18",
+    "ts": "2026-12-18T15:13:27+03:00",
+    "game": "Playrooms"
+   },
+   {
+    "t": "short",
     "id": "cwWOqq_ZbQM",
     "title": "How did we make it out of here alive  #wardogs",
     "url": "https://www.youtube.com/shorts/cwWOqq_ZbQM",
@@ -107,18 +119,6 @@ window.DAVOLTA_ISTAT={
     "dur": 0,
     "date": "2026-11-19",
     "ts": "2026-11-19T04:54:56+03:00",
-    "game": ""
-   },
-   {
-    "t": "short",
-    "id": "eoSImrLYVmw",
-    "title": "La ibo",
-    "url": "https://www.youtube.com/shorts/eoSImrLYVmw",
-    "img": "https://i.ytimg.com/vi/eoSImrLYVmw/mqdefault.jpg",
-    "views": 0,
-    "dur": 0,
-    "date": "2026-11-17",
-    "ts": "2026-11-17T19:52:23+03:00",
     "game": ""
    }
   ],
@@ -175,7 +175,7 @@ window.DAVOLTA_ISTAT={
     "title": "Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme",
     "url": "https://www.youtube.com/watch?v=Fvrknf_1sls",
     "img": "https://i.ytimg.com/vi/Fvrknf_1sls/mqdefault.jpg",
-    "views": 191,
+    "views": 194,
     "dur": 418,
     "date": "2026-11-27",
     "ts": "2026-11-27T19:55:24+03:00",
@@ -208,9 +208,9 @@ window.DAVOLTA_ISTAT={
   ]
  },
  "kick": {
-  "yayin_sayisi": 37,
+  "yayin_sayisi": 38,
   "klip_sayisi": 126,
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-18T06:32:38+03:00","denendi":"2026-12-18T06:32:38+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-19T06:27:47+03:00","denendi":"2026-12-19T06:27:47+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
