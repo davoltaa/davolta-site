@@ -1,9 +1,9 @@
 window.DAVOLTA_ISTAT={
  "takipci": {
   "kick": {
-   "n": 537,
+   "n": 539,
    "kaynak": "oto",
-   "tarih": "2026-12-19"
+   "tarih": "2026-12-20"
   },
   "youtube": {
    "n": 1540,
@@ -21,11 +21,11 @@ window.DAVOLTA_ISTAT={
    "tarih": "2026-11-30"
   }
  },
- "toplam_takipci": 3711,
+ "toplam_takipci": 3713,
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 89,
-  "toplam_izlenme": 52065,
+  "toplam_izlenme": 52066,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -208,9 +208,9 @@ window.DAVOLTA_ISTAT={
   ]
  },
  "kick": {
-  "yayin_sayisi": 38,
+  "yayin_sayisi": 39,
   "klip_sayisi": 126,
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-19T06:27:47+03:00","denendi":"2026-12-19T06:27:47+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-20T06:27:01+03:00","denendi":"2026-12-20T06:27:01+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
