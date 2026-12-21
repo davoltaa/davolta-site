@@ -1,5 +1,16 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "01a28f3c-e758-7166-ad76-e9b42f184177",
+  "title": "Valheim devam !site !dc",
+  "game": "Valheim",
+  "start": "2026-12-19",
+  "baslangic": "2026-12-19T19:57:43+03:00",
+  "bitis": "2026-12-20T05:13:14+03:00",
+  "dur": 33331,
+  "views": 52,
+  "img": null
+ },
+ {
   "uuid": "01a28a2a-a7c8-7bd1-9904-c31d2fabff76",
   "title": "Valheim Gün 2 !site !dc !sosyal",
   "game": "Valheim",
@@ -31,17 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 18864,
   "views": 56,
   "img": null
- },
- {
-  "uuid": "01a27fd3-4d20-7018-a336-db2fdc11d616",
-  "title": "!site !dc !bilmemne",
-  "game": "Just Chatting",
-  "start": "2026-12-16",
-  "baslangic": "2026-12-16T20:08:04+03:00",
-  "bitis": "2026-12-17T02:33:07+03:00",
-  "dur": 23103,
-  "views": 72,
-  "img": null
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-19T19:53:12+03:00","denendi":"2026-12-19T19:53:12+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-21T21:27:39+03:00","denendi":"2026-12-21T21:27:39+03:00"};
