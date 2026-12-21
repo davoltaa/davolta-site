@@ -1,6 +1,6 @@
 window.DAVOLTA_ROZET={
- "updated": "2026-12-20",
- "snapshots": 21,
+ "updated": "2026-12-21",
+ "snapshots": 22,
  "defs": {
   "ay1": {
    "i": "🥇",
@@ -521,6 +521,9 @@ window.DAVOLTA_ROZET={
     "id": "saat50"
    },
    {
+    "id": "takip3"
+   },
+   {
     "id": "mesaj100"
    },
    {
@@ -735,6 +738,9 @@ window.DAVOLTA_ROZET={
   ],
   "foklugitarist": [
    {
+    "id": "takip6"
+   },
+   {
     "id": "takip3"
    },
    {
@@ -901,7 +907,7 @@ window.DAVOLTA_ROZET={
   "yaman22ghhf": {
    "saat": 70,
    "seviye": 15,
-   "takip_ay": 2,
+   "takip_ay": 3,
    "takip_tarih": "2026-09-21",
    "mesaj": 411
   },
@@ -962,7 +968,7 @@ window.DAVOLTA_ROZET={
   "foklugitarist": {
    "saat": 31,
    "seviye": 9,
-   "takip_ay": 5,
+   "takip_ay": 6,
    "takip_tarih": "2026-06-21"
   },
   "qatarin": {
@@ -1092,4 +1098,4 @@ window.DAVOLTA_ROZET={
  "ay_sira": {},
  "mesaj_baslangic": "2026-12"
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["rozetler"]={"durum":"ok","guncellendi":"2026-12-20T06:26:54+03:00","denendi":"2026-12-20T06:26:54+03:00","kaynaklar":{"data":"ok","klip":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["rozetler"]={"durum":"ok","guncellendi":"2026-12-21T06:42:33+03:00","denendi":"2026-12-21T06:42:33+03:00","kaynaklar":{"data":"ok","klip":"ok"}};

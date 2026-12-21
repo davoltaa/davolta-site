@@ -1,9 +1,9 @@
 window.DAVOLTA_ISTAT={
  "takipci": {
   "kick": {
-   "n": 539,
+   "n": 538,
    "kaynak": "oto",
-   "tarih": "2026-12-20"
+   "tarih": "2026-12-21"
   },
   "youtube": {
    "n": 1540,
@@ -21,11 +21,11 @@ window.DAVOLTA_ISTAT={
    "tarih": "2026-11-30"
   }
  },
- "toplam_takipci": 3713,
+ "toplam_takipci": 3712,
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 89,
-  "toplam_izlenme": 52066,
+  "toplam_izlenme": 52069,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -81,8 +81,7 @@ window.DAVOLTA_ISTAT={
     "img": "https://i.ytimg.com/vi/zeNSynkVllU/mqdefault.jpg",
     "views": 0,
     "dur": 0,
-    "date": "2026-12-18",
-    "ts": "2026-12-18T15:13:27+03:00",
+    "date": "",
     "game": "Playrooms"
    },
    {
@@ -93,8 +92,7 @@ window.DAVOLTA_ISTAT={
     "img": "https://i.ytimg.com/vi/cwWOqq_ZbQM/mqdefault.jpg",
     "views": 0,
     "dur": 0,
-    "date": "2026-11-30",
-    "ts": "2026-11-30T18:25:31+03:00",
+    "date": "",
     "game": "Wardogs"
    },
    {
@@ -105,8 +103,7 @@ window.DAVOLTA_ISTAT={
     "img": "https://i.ytimg.com/vi/pGgnaER6fW4/mqdefault.jpg",
     "views": 0,
     "dur": 0,
-    "date": "2026-11-29",
-    "ts": "2026-11-29T20:31:45+03:00",
+    "date": "",
     "game": ""
    },
    {
@@ -117,8 +114,7 @@ window.DAVOLTA_ISTAT={
     "img": "https://i.ytimg.com/vi/l9MmrexqswM/mqdefault.jpg",
     "views": 0,
     "dur": 0,
-    "date": "2026-11-19",
-    "ts": "2026-11-19T04:54:56+03:00",
+    "date": "",
     "game": ""
    }
   ],
@@ -168,44 +164,7 @@ window.DAVOLTA_ISTAT={
     "game": "Karahan Online"
    }
   ],
-  "son_videolar": [
-   {
-    "t": "video",
-    "id": "Fvrknf_1sls",
-    "title": "Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme",
-    "url": "https://www.youtube.com/watch?v=Fvrknf_1sls",
-    "img": "https://i.ytimg.com/vi/Fvrknf_1sls/mqdefault.jpg",
-    "views": 194,
-    "dur": 418,
-    "date": "2026-11-27",
-    "ts": "2026-11-27T19:55:24+03:00",
-    "game": "Dead as Disco"
-   },
-   {
-    "t": "video",
-    "id": "m4BNMGFhgVM",
-    "title": "GTA6 TÜRKÇE ALTYAZILI Bölüm #1 Sktredin kimse izlemedi",
-    "url": "https://www.youtube.com/watch?v=m4BNMGFhgVM",
-    "img": "https://i.ytimg.com/vi/m4BNMGFhgVM/mqdefault.jpg",
-    "views": 41,
-    "dur": 2680,
-    "date": "2026-11-19",
-    "ts": "2026-11-19T08:39:54+03:00",
-    "game": "Grand Theft Auto VI"
-   },
-   {
-    "t": "video",
-    "id": "M5R8bby6OHw",
-    "title": "Bu Dedeye Bulaşmayın! | Scary Game 2",
-    "url": "https://www.youtube.com/watch?v=M5R8bby6OHw",
-    "img": "https://i.ytimg.com/vi/M5R8bby6OHw/mqdefault.jpg",
-    "views": 59,
-    "dur": 2361,
-    "date": "2026-11-16",
-    "ts": "2026-11-16T20:48:00+03:00",
-    "game": "Scary Game 2"
-   }
-  ]
+  "son_videolar": []
  },
  "kick": {
   "yayin_sayisi": 39,
@@ -213,4 +172,4 @@ window.DAVOLTA_ISTAT={
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-20T06:27:01+03:00","denendi":"2026-12-20T06:27:01+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-21T06:42:42+03:00","denendi":"2026-12-21T06:42:42+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
