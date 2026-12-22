@@ -25,7 +25,7 @@ window.DAVOLTA_ISTAT={
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 89,
-  "toplam_izlenme": 52069,
+  "toplam_izlenme": 52078,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -172,4 +172,4 @@ window.DAVOLTA_ISTAT={
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-21T06:42:42+03:00","denendi":"2026-12-21T06:42:42+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"eski","guncellendi":"2026-12-22T06:38:04+03:00","denendi":"2026-12-22T06:38:04+03:00","kaynaklar":{"data":"eski","videolar":"ok","elle_takipci":"ok"}};
