@@ -2,76 +2,21 @@ window.DAVOLTA={
  "periods": {
   "day": {
    "ok": true,
-   "since": "2026-12-21",
-   "top": [
-    {
-     "name": "RematchTR1",
-     "level": 19,
-     "since": "2026-05-23",
-     "hours": 0.8,
-     "xp": 130,
-     "gifts": 0,
-     "score": 1.5
-    },
-    {
-     "name": "KIHUSHNA",
-     "level": 13,
-     "since": "2026-04-15",
-     "hours": 0.6,
-     "xp": 160,
-     "gifts": 0,
-     "score": 1.4
-    },
-    {
-     "name": "ZeynePUlaan",
-     "level": 17,
-     "since": "2026-01-30",
-     "hours": 0.4,
-     "xp": 140,
-     "gifts": 0,
-     "score": 1.1
-    },
-    {
-     "name": "Nerisssaa",
-     "level": 28,
-     "since": "2026-05-24",
-     "hours": 0.4,
-     "xp": 30,
-     "gifts": 0,
-     "score": 0.6
-    }
-   ]
+   "since": "2026-12-22",
+   "top": []
   },
   "week": {
    "ok": true,
-   "since": "2026-12-15",
+   "since": "2026-12-16",
    "top": [
     {
      "name": "PeaceKeeperY",
      "level": 19,
      "since": "2026-06-03",
-     "hours": 7.2,
-     "xp": 780,
+     "hours": 5.1,
+     "xp": 540,
      "gifts": 0,
-     "score": 11.1
-    },
-    {
-     "name": "RematchTR1",
-     "level": 19,
-     "since": "2026-05-23",
-     "hours": 4.8,
-     "xp": 1080,
-     "gifts": 0,
-     "score": 10.2
-    },
-    {
-     "name": "Nerisssaa",
-     "level": 28,
-     "since": "2026-05-24",
-     "hours": 5.5,
-     "xp": 760,
-     "gifts": 0,
-     "score": 9.3
+     "score": 7.8
     },
     {
      "name": "chrisjericho46",
@@ -83,49 +28,58 @@ window.DAVOLTA={
      "score": 6.2
     },
     {
+     "name": "Nerisssaa",
+     "level": 28,
+     "since": "2026-05-24",
+     "hours": 4.2,
+     "xp": 310,
+     "gifts": 0,
+     "score": 5.7
+    },
+    {
+     "name": "RematchTR1",
+     "level": 19,
+     "since": "2026-05-23",
+     "hours": 2.5,
+     "xp": 380,
+     "gifts": 0,
+     "score": 4.4
+    },
+    {
      "name": "Yaman22ghhf",
      "level": 15,
      "since": "2026-09-21",
-     "hours": 2.2,
-     "xp": 480,
+     "hours": 1.9,
+     "xp": 440,
      "gifts": 0,
-     "score": 4.7
+     "score": 4.1
     },
     {
      "name": "KIHUSHNA",
      "level": 13,
      "since": "2026-04-15",
-     "hours": 1.9,
-     "xp": 370,
+     "hours": 1.4,
+     "xp": 280,
      "gifts": 0,
-     "score": 3.8
+     "score": 2.8
     },
     {
      "name": "ZeynePUlaan",
      "level": 17,
      "since": "2026-01-30",
-     "hours": 1.5,
-     "xp": 300,
+     "hours": 1.2,
+     "xp": 250,
      "gifts": 0,
-     "score": 3.0
+     "score": 2.4
     },
     {
      "name": "rainover",
      "level": 10,
      "since": "2026-03-24",
-     "hours": 0.4,
-     "xp": 90,
+     "hours": 0.2,
+     "xp": 40,
      "gifts": 0,
-     "score": 0.9
-    },
-    {
-     "name": "SoniK0002",
-     "level": 21,
-     "since": "2026-05-23",
-     "hours": 0.4,
-     "xp": 70,
-     "gifts": 0,
-     "score": 0.8
+     "score": 0.4
     },
     {
      "name": "moy19",
@@ -144,15 +98,6 @@ window.DAVOLTA={
      "xp": 30,
      "gifts": 0,
      "score": 0.3
-    },
-    {
-     "name": "ozanyetkin00",
-     "level": 10,
-     "since": "2026-03-31",
-     "hours": 0.0,
-     "xp": 10,
-     "gifts": 0,
-     "score": 0.1
     }
    ]
   },
@@ -289,8 +234,8 @@ window.DAVOLTA={
    ]
   }
  },
- "updated": "2026-12-22",
- "kick_followers": 538,
+ "updated": "2026-12-23",
+ "kick_followers": 537,
  "loyal": [
   {
    "name": "Nerisssaa",
@@ -497,4 +442,4 @@ window.DAVOLTA={
   }
  ]
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["data"]={"durum":"eski","guncellendi":"2026-12-22T06:37:54+03:00","denendi":"2026-12-22T06:37:55+03:00","kaynaklar":{"botrix":"ok","kick_hediye":"ok","kick_takipci":"eski"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["data"]={"durum":"ok","guncellendi":"2026-12-23T06:37:43+03:00","denendi":"2026-12-23T06:37:43+03:00","kaynaklar":{"botrix":"ok","kick_hediye":"ok","kick_takipci":"ok"}};
