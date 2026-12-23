@@ -1,5 +1,16 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "01a299e1-6be8-762d-810e-742f816a890f",
+  "title": "Valheim Devam !site !dc",
+  "game": "Valheim",
+  "start": "2026-12-21",
+  "baslangic": "2026-12-21T21:33:37+03:00",
+  "bitis": "2026-12-22T07:00:38+03:00",
+  "dur": 34021,
+  "views": 36,
+  "img": null
+ },
+ {
   "uuid": "01a28f3c-e758-7166-ad76-e9b42f184177",
   "title": "Valheim devam !site !dc",
   "game": "Valheim",
@@ -31,17 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 6029,
   "views": 56,
   "img": null
- },
- {
-  "uuid": "01a2852c-1360-75fd-b35a-fa2e9c41aac8",
-  "title": "Valheim Gün 1  !site !dc !bilmemne",
-  "game": "Valheim",
-  "start": "2026-12-17",
-  "baslangic": "2026-12-17T21:03:08+03:00",
-  "bitis": "2026-12-18T02:17:32+03:00",
-  "dur": 18864,
-  "views": 56,
-  "img": null
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-21T21:27:39+03:00","denendi":"2026-12-21T21:27:39+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-23T22:32:43+03:00","denendi":"2026-12-23T22:32:43+03:00"};
