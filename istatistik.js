@@ -1,9 +1,9 @@
 window.DAVOLTA_ISTAT={
  "takipci": {
   "kick": {
-   "n": 537,
+   "n": 538,
    "kaynak": "oto",
-   "tarih": "2026-12-23"
+   "tarih": "2026-12-24"
   },
   "youtube": {
    "n": 1540,
@@ -21,11 +21,11 @@ window.DAVOLTA_ISTAT={
    "tarih": "2026-11-30"
   }
  },
- "toplam_takipci": 3711,
+ "toplam_takipci": 3712,
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 89,
-  "toplam_izlenme": 52083,
+  "toplam_izlenme": 52190,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -55,7 +55,7 @@ window.DAVOLTA_ISTAT={
     "title": "Havit gk65 Mikrofon aldım denedim (kendi paramla)",
     "url": "https://www.youtube.com/watch?v=HwyoyySY8xw",
     "img": "https://i.ytimg.com/vi/HwyoyySY8xw/mqdefault.jpg",
-    "views": 3500,
+    "views": 3600,
     "dur": 217,
     "date": "",
     "game": "İnceleme"
@@ -151,7 +151,7 @@ window.DAVOLTA_ISTAT={
     "title": "Havit gk65 Mikrofon aldım denedim (kendi paramla)",
     "url": "https://www.youtube.com/watch?v=HwyoyySY8xw",
     "img": "https://i.ytimg.com/vi/HwyoyySY8xw/mqdefault.jpg",
-    "views": 3500,
+    "views": 3600,
     "dur": 217,
     "date": "",
     "game": "İnceleme"
@@ -175,7 +175,7 @@ window.DAVOLTA_ISTAT={
     "title": "Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme",
     "url": "https://www.youtube.com/watch?v=Fvrknf_1sls",
     "img": "https://i.ytimg.com/vi/Fvrknf_1sls/mqdefault.jpg",
-    "views": 201,
+    "views": 203,
     "dur": 418,
     "date": "2026-11-27",
     "ts": "2026-11-27T19:55:24+03:00",
@@ -208,9 +208,9 @@ window.DAVOLTA_ISTAT={
   ]
  },
  "kick": {
-  "yayin_sayisi": 40,
+  "yayin_sayisi": 41,
   "klip_sayisi": 126,
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-23T06:37:53+03:00","denendi":"2026-12-23T06:37:53+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"eski","guncellendi":"2026-12-24T12:39:37+03:00","denendi":"2026-12-24T12:39:37+03:00","kaynaklar":{"data":"eski","videolar":"ok","elle_takipci":"ok"}};
