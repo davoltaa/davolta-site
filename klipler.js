@@ -70,7 +70,7 @@ window.DAVOLTA_CLIPS=[
   "title": "bilek güreşi 2-0 dan 2-3 ",
   "thumb": "https://clips.kick.com/clips/7c/clip_01M91H546FJ2D7Y0M5PCR70RKH/thumbnail.webp",
   "dur": 180,
-  "views": 30,
+  "views": 31,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-12-05",
@@ -88,4 +88,4 @@ window.DAVOLTA_CLIPS=[
   "zaman": "2026-12-02T02:16:45+03:00"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-23T22:32:44+03:00","denendi":"2026-12-23T22:32:44+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-24T05:15:49+03:00","denendi":"2026-12-24T05:15:49+03:00"};
