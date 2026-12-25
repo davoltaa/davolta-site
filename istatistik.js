@@ -3,7 +3,7 @@ window.DAVOLTA_ISTAT={
   "kick": {
    "n": 538,
    "kaynak": "oto",
-   "tarih": "2026-12-24"
+   "tarih": "2026-12-25"
   },
   "youtube": {
    "n": 1540,
@@ -25,7 +25,7 @@ window.DAVOLTA_ISTAT={
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 89,
-  "toplam_izlenme": 52190,
+  "toplam_izlenme": 52192,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -187,7 +187,7 @@ window.DAVOLTA_ISTAT={
     "title": "GTA6 TÜRKÇE ALTYAZILI Bölüm #1 Sktredin kimse izlemedi",
     "url": "https://www.youtube.com/watch?v=m4BNMGFhgVM",
     "img": "https://i.ytimg.com/vi/m4BNMGFhgVM/mqdefault.jpg",
-    "views": 43,
+    "views": 44,
     "dur": 2680,
     "date": "2026-11-19",
     "ts": "2026-11-19T08:39:54+03:00",
@@ -213,4 +213,4 @@ window.DAVOLTA_ISTAT={
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"eski","guncellendi":"2026-12-24T12:39:37+03:00","denendi":"2026-12-24T12:39:37+03:00","kaynaklar":{"data":"eski","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-25T12:41:54+03:00","denendi":"2026-12-25T12:41:54+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
