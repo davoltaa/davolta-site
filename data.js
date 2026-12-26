@@ -2,39 +2,39 @@ window.DAVOLTA={
  "periods": {
   "day": {
    "ok": true,
-   "since": "2026-12-24",
+   "since": "2026-12-25",
    "top": []
   },
   "week": {
    "ok": true,
-   "since": "2026-12-18",
+   "since": "2026-12-19",
    "top": [
     {
      "name": "PeaceKeeperY",
      "level": 19,
      "since": "2026-06-03",
-     "hours": 2.8,
-     "xp": 300,
+     "hours": 2.4,
+     "xp": 270,
      "gifts": 0,
-     "score": 4.3
+     "score": 3.8
     },
     {
      "name": "RematchTR1",
      "level": 19,
      "since": "2026-05-23",
-     "hours": 2.0,
-     "xp": 330,
+     "hours": 1.8,
+     "xp": 290,
      "gifts": 0,
-     "score": 3.6
+     "score": 3.2
     },
     {
      "name": "Nerisssaa",
      "level": 28,
      "since": "2026-05-24",
-     "hours": 2.9,
-     "xp": 140,
+     "hours": 1.8,
+     "xp": 100,
      "gifts": 0,
-     "score": 3.6
+     "score": 2.2
     },
     {
      "name": "ZeynePUlaan",
@@ -49,19 +49,19 @@ window.DAVOLTA={
      "name": "KIHUSHNA",
      "level": 13,
      "since": "2026-04-15",
-     "hours": 1.0,
-     "xp": 210,
+     "hours": 0.6,
+     "xp": 160,
      "gifts": 0,
-     "score": 2.0
+     "score": 1.4
     },
     {
      "name": "Yaman22ghhf",
      "level": 15,
      "since": "2026-09-21",
-     "hours": 1.0,
-     "xp": 200,
+     "hours": 0.3,
+     "xp": 30,
      "gifts": 0,
-     "score": 2.0
+     "score": 0.5
     },
     {
      "name": "ozanyetkin00",
@@ -216,7 +216,7 @@ window.DAVOLTA={
    ]
   }
  },
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "kick_followers": 538,
  "loyal": [
   {
@@ -424,4 +424,4 @@ window.DAVOLTA={
   }
  ]
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["data"]={"durum":"ok","guncellendi":"2026-12-25T12:41:42+03:00","denendi":"2026-12-25T12:41:43+03:00","kaynaklar":{"botrix":"ok","kick_hediye":"ok","kick_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["data"]={"durum":"ok","guncellendi":"2026-12-26T12:15:23+03:00","denendi":"2026-12-26T12:15:24+03:00","kaynaklar":{"botrix":"ok","kick_hediye":"ok","kick_takipci":"ok"}};

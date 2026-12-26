@@ -3,7 +3,7 @@ window.DAVOLTA_ISTAT={
   "kick": {
    "n": 538,
    "kaynak": "oto",
-   "tarih": "2026-12-25"
+   "tarih": "2026-12-26"
   },
   "youtube": {
    "n": 1540,
@@ -25,7 +25,7 @@ window.DAVOLTA_ISTAT={
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 89,
-  "toplam_izlenme": 52192,
+  "toplam_izlenme": 52197,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -199,7 +199,7 @@ window.DAVOLTA_ISTAT={
     "title": "Bu Dedeye Bulaşmayın! | Scary Game 2",
     "url": "https://www.youtube.com/watch?v=M5R8bby6OHw",
     "img": "https://i.ytimg.com/vi/M5R8bby6OHw/mqdefault.jpg",
-    "views": 60,
+    "views": 62,
     "dur": 2361,
     "date": "2026-11-16",
     "ts": "2026-11-16T20:48:00+03:00",
@@ -213,4 +213,4 @@ window.DAVOLTA_ISTAT={
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-25T12:41:54+03:00","denendi":"2026-12-25T12:41:54+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-26T12:15:32+03:00","denendi":"2026-12-26T12:15:32+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
