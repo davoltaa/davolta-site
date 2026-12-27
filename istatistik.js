@@ -3,7 +3,7 @@ window.DAVOLTA_ISTAT={
   "kick": {
    "n": 538,
    "kaynak": "oto",
-   "tarih": "2026-12-26"
+   "tarih": "2026-12-27"
   },
   "youtube": {
    "n": 1540,
@@ -25,7 +25,7 @@ window.DAVOLTA_ISTAT={
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 89,
-  "toplam_izlenme": 52197,
+  "toplam_izlenme": 52203,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -175,7 +175,7 @@ window.DAVOLTA_ISTAT={
     "title": "Hayalimdeki Müzikli Oyunu Buldum! | Dead as Disco İnceleme",
     "url": "https://www.youtube.com/watch?v=Fvrknf_1sls",
     "img": "https://i.ytimg.com/vi/Fvrknf_1sls/mqdefault.jpg",
-    "views": 203,
+    "views": 206,
     "dur": 418,
     "date": "2026-11-27",
     "ts": "2026-11-27T19:55:24+03:00",
@@ -213,4 +213,4 @@ window.DAVOLTA_ISTAT={
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-26T12:15:32+03:00","denendi":"2026-12-26T12:15:32+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2026-12-27T12:40:09+03:00","denendi":"2026-12-27T12:40:09+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
