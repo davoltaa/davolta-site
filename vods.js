@@ -1,5 +1,16 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "01a2bded-1140-7116-87b4-98f69fc65bc7",
+  "title": "Valheim Tarım ve Hayvancılık L.T.D. Ş.T.İ.",
+  "game": "Valheim",
+  "start": "2026-12-28",
+  "baslangic": "2026-12-28T21:32:40+03:00",
+  "bitis": "2026-12-29T07:55:18+03:00",
+  "dur": 37358,
+  "views": 56,
+  "img": null
+ },
+ {
   "uuid": "01a2b8c2-8ec0-77c7-8b03-ae5f618fd09b",
   "title": "Valheim İnşaat L.T.D Ş.T.İ !site !dc",
   "game": "Valheim",
@@ -20,17 +31,6 @@ window.DAVOLTA_VODS=[
   "dur": 23982,
   "views": 40,
   "img": null
- },
- {
-  "uuid": "01a299e1-6be8-762d-810e-742f816a890f",
-  "title": "Valheim Devam !site !dc",
-  "game": "Valheim",
-  "start": "2026-12-21",
-  "baslangic": "2026-12-21T21:33:37+03:00",
-  "bitis": "2026-12-22T07:00:38+03:00",
-  "dur": 34021,
-  "views": 36,
-  "img": null
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-28T07:47:17+03:00","denendi":"2026-12-28T07:47:17+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-29T07:57:14+03:00","denendi":"2026-12-29T07:57:14+03:00"};
