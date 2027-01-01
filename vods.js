@@ -1,5 +1,16 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "01a2cd73-f778-77a3-9057-131ea1d55a64",
+  "title": "Hayırlı neoller qardiş !site !dc !bilmemne",
+  "game": "Valheim",
+  "start": "2026-12-31",
+  "baslangic": "2026-12-31T21:54:19+03:00",
+  "bitis": "2027-01-01T05:09:12+03:00",
+  "dur": 26093,
+  "views": 56,
+  "img": null
+ },
+ {
   "uuid": "01a2c85c-a320-75b9-8e23-b7e9406efc36",
   "title": "Valheim İnşaat L.T.D. Ş.T.İ. !site !dc",
   "game": "Valheim",
@@ -31,17 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 37358,
   "views": 56,
   "img": null
- },
- {
-  "uuid": "01a2b8c2-8ec0-77c7-8b03-ae5f618fd09b",
-  "title": "Valheim İnşaat L.T.D Ş.T.İ !site !dc",
-  "game": "Valheim",
-  "start": "2026-12-27",
-  "baslangic": "2026-12-27T21:28:08+03:00",
-  "bitis": "2026-12-28T07:45:24+03:00",
-  "dur": 37036,
-  "views": 60,
-  "img": null
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2026-12-31T17:23:57+03:00","denendi":"2026-12-31T17:23:57+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2027-01-01T05:11:03+03:00","denendi":"2027-01-01T05:11:03+03:00"};

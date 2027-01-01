@@ -15,7 +15,7 @@ window.DAVOLTA_CLIPS=[
   "title": "kurku uyunu",
   "thumb": "https://clips.kick.com/clips/37/clip_01M99EFPN0SJB4N0YN29K4JKMH/thumbnail.webp",
   "dur": 18,
-  "views": 2,
+  "views": 3,
   "game": "Wardogs",
   "by": "Davoltaa",
   "at": "2026-12-08",
@@ -26,7 +26,7 @@ window.DAVOLTA_CLIPS=[
   "title": "2 shots 2 hs wtf",
   "thumb": "https://clips.kick.com/clips/10/clip_01M999WWW9H5A2R023BRNGP7A5/thumbnail.webp",
   "dur": 28,
-  "views": 4,
+  "views": 5,
   "game": "Wardogs",
   "by": "Davoltaa",
   "at": "2026-12-08",
@@ -37,7 +37,7 @@ window.DAVOLTA_CLIPS=[
   "title": "kurwa roketaaaa",
   "thumb": "https://clips.kick.com/clips/58/clip_01M96ZPHZE5ZP793RTYPV9JM31/thumbnail.webp",
   "dur": 20,
-  "views": 2,
+  "views": 3,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-12-07",
@@ -48,7 +48,7 @@ window.DAVOLTA_CLIPS=[
   "title": "suprise mf",
   "thumb": "https://clips.kick.com/clips/a2/clip_01M96YKK2DSTBKQNG5FAWPJQ5K/thumbnail.webp",
   "dur": 20,
-  "views": 2,
+  "views": 3,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-12-07",
@@ -59,7 +59,7 @@ window.DAVOLTA_CLIPS=[
   "title": "1111",
   "thumb": "https://clips.kick.com/clips/89/clip_01M96XGA4PEW9XR467Z999SFG7/thumbnail.webp",
   "dur": 30,
-  "views": 3,
+  "views": 4,
   "game": "Just Chatting",
   "by": "Davoltaa",
   "at": "2026-12-07",
@@ -81,11 +81,11 @@ window.DAVOLTA_CLIPS=[
   "title": "Drift işinde varız ",
   "thumb": "https://clips.kick.com/clips/6f/clip_01M8SY92VW0ND50ZB19EV8HT8Z/thumbnail.webp",
   "dur": 40,
-  "views": 6,
+  "views": 7,
   "game": "CarX Street",
   "by": "Davoltaa",
   "at": "2026-12-02",
   "zaman": "2026-12-02T02:16:45+03:00"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2026-12-31T17:23:57+03:00","denendi":"2026-12-31T17:23:57+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2027-01-01T05:11:04+03:00","denendi":"2027-01-01T05:11:04+03:00"};
