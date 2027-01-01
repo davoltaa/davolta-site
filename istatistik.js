@@ -1,9 +1,9 @@
 window.DAVOLTA_ISTAT={
  "takipci": {
   "kick": {
-   "n": 540,
+   "n": 544,
    "kaynak": "oto",
-   "tarih": "2026-12-31"
+   "tarih": "2027-01-01"
   },
   "youtube": {
    "n": 1540,
@@ -21,11 +21,11 @@ window.DAVOLTA_ISTAT={
    "tarih": "2026-11-30"
   }
  },
- "toplam_takipci": 3714,
+ "toplam_takipci": 3718,
  "youtube": {
   "video_sayisi": 29,
   "short_sayisi": 89,
-  "toplam_izlenme": 52216,
+  "toplam_izlenme": 52317,
   "en_cok_izlenen": [
    {
     "t": "video",
@@ -55,7 +55,7 @@ window.DAVOLTA_ISTAT={
     "title": "Havit gk65 Mikrofon aldım denedim (kendi paramla)",
     "url": "https://www.youtube.com/watch?v=HwyoyySY8xw",
     "img": "https://i.ytimg.com/vi/HwyoyySY8xw/mqdefault.jpg",
-    "views": 3600,
+    "views": 3700,
     "dur": 217,
     "date": "",
     "game": "İnceleme"
@@ -151,7 +151,7 @@ window.DAVOLTA_ISTAT={
     "title": "Havit gk65 Mikrofon aldım denedim (kendi paramla)",
     "url": "https://www.youtube.com/watch?v=HwyoyySY8xw",
     "img": "https://i.ytimg.com/vi/HwyoyySY8xw/mqdefault.jpg",
-    "views": 3600,
+    "views": 3700,
     "dur": 217,
     "date": "",
     "game": "İnceleme"
@@ -208,9 +208,9 @@ window.DAVOLTA_ISTAT={
   ]
  },
  "kick": {
-  "yayin_sayisi": 44,
+  "yayin_sayisi": 46,
   "klip_sayisi": 126,
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"eski","guncellendi":"2026-12-31T12:59:02+03:00","denendi":"2026-12-31T12:59:02+03:00","kaynaklar":{"data":"eski","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2027-01-01T13:29:20+03:00","denendi":"2027-01-01T13:29:20+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
