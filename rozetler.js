@@ -1,6 +1,6 @@
 window.DAVOLTA_ROZET={
- "updated": "2027-01-01",
- "snapshots": 33,
+ "updated": "2027-01-02",
+ "snapshots": 34,
  "defs": {
   "ay1": {
    "i": "🥇",
@@ -316,7 +316,7 @@ window.DAVOLTA_ROZET={
    },
    {
     "id": "seri7",
-    "x": "12"
+    "x": "13"
    },
    {
     "id": "mesaj500"
@@ -399,7 +399,7 @@ window.DAVOLTA_ROZET={
    },
    {
     "id": "seri7",
-    "x": "15"
+    "x": "16"
    },
    {
     "id": "mesaj500"
@@ -443,9 +443,6 @@ window.DAVOLTA_ROZET={
    {
     "id": "seri7",
     "x": "9"
-   },
-   {
-    "id": "sohbet"
    },
    {
     "id": "mesaj500"
@@ -880,6 +877,14 @@ window.DAVOLTA_ROZET={
     "id": "hediye1"
    }
   ],
+  "summergulu": [
+   {
+    "id": "sohbet"
+   },
+   {
+    "id": "mesaj100"
+   }
+  ],
   "aodlada": [
    {
     "id": "mesaj100"
@@ -903,11 +908,11 @@ window.DAVOLTA_ROZET={
  },
  "stats": {
   "nerisssaa": {
-   "saat": 404,
+   "saat": 405,
    "seviye": 28,
    "takip_ay": 7,
    "takip_tarih": "2026-05-24",
-   "mesaj": 990
+   "mesaj": 992
   },
   "sonik0002": {
    "saat": 219,
@@ -918,11 +923,11 @@ window.DAVOLTA_ROZET={
    "mesaj": 771
   },
   "rematchtr1": {
-   "saat": 192,
+   "saat": 193,
    "seviye": 19,
    "takip_ay": 7,
    "takip_tarih": "2026-05-23",
-   "mesaj": 522
+   "mesaj": 527
   },
   "peacekeepery": {
    "saat": 254,
@@ -1015,7 +1020,7 @@ window.DAVOLTA_ROZET={
   "qatarin": {
    "saat": 87,
    "seviye": 8,
-   "takip_ay": 10,
+   "takip_ay": 11,
    "takip_tarih": "2026-02-02",
    "mesaj": 41
   },
@@ -1043,10 +1048,10 @@ window.DAVOLTA_ROZET={
    "mesaj": 205
   },
   "mormaymun12": {
-   "mesaj": 116
+   "mesaj": 125
   },
   "summergulu": {
-   "mesaj": 97
+   "mesaj": 108
   },
   "chontr": {
    "mesaj": 84
@@ -1112,7 +1117,7 @@ window.DAVOLTA_ROZET={
    "mesaj": 5
   },
   "apocalypto34": {
-   "mesaj": 5
+   "mesaj": 9
   },
   "wsty0103": {
    "mesaj": 4
@@ -1163,4 +1168,4 @@ window.DAVOLTA_ROZET={
  },
  "mesaj_baslangic": "2026-12"
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["rozetler"]={"durum":"ok","guncellendi":"2027-01-01T13:29:13+03:00","denendi":"2027-01-01T13:29:13+03:00","kaynaklar":{"data":"ok","klip":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["rozetler"]={"durum":"ok","guncellendi":"2027-01-02T12:45:46+03:00","denendi":"2027-01-02T12:45:46+03:00","kaynaklar":{"data":"ok","klip":"ok"}};

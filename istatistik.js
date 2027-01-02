@@ -3,7 +3,7 @@ window.DAVOLTA_ISTAT={
   "kick": {
    "n": 544,
    "kaynak": "oto",
-   "tarih": "2027-01-01"
+   "tarih": "2027-01-02"
   },
   "youtube": {
    "n": 1540,
@@ -208,9 +208,9 @@ window.DAVOLTA_ISTAT={
   ]
  },
  "kick": {
-  "yayin_sayisi": 46,
+  "yayin_sayisi": 47,
   "klip_sayisi": 126,
   "klip_sayisi_tam": true
  }
 };
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2027-01-01T13:29:20+03:00","denendi":"2027-01-01T13:29:20+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["istatistik"]={"durum":"ok","guncellendi":"2027-01-02T12:45:55+03:00","denendi":"2027-01-02T12:45:55+03:00","kaynaklar":{"data":"ok","videolar":"ok","elle_takipci":"ok"}};
