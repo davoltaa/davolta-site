@@ -4,7 +4,7 @@ window.DAVOLTA_CLIPS=[
   "title": "göklerde kartal gibiydim",
   "thumb": "https://clips.kick.com/clips/ab/clip_01M9AR87JSKV20BFDFSDJ7TS7S/thumbnail.webp",
   "dur": 20,
-  "views": 6,
+  "views": 7,
   "game": "Wardogs",
   "by": "Qatarin",
   "at": "2026-12-08",
@@ -88,4 +88,4 @@ window.DAVOLTA_CLIPS=[
   "zaman": "2026-12-02T02:16:45+03:00"
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2027-01-01T05:11:04+03:00","denendi":"2027-01-01T05:11:04+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["klipler"]={"durum":"ok","guncellendi":"2027-01-02T03:49:11+03:00","denendi":"2027-01-02T03:49:11+03:00"};

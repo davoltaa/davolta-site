@@ -1,5 +1,16 @@
 window.DAVOLTA_VODS=[
  {
+  "uuid": "01a2d28e-7850-756a-98ee-f2ba3b84be57",
+  "title": "Gün 400+ !site !dc",
+  "game": "Valheim",
+  "start": "2027-01-01",
+  "baslangic": "2027-01-01T21:41:22+03:00",
+  "bitis": "2027-01-02T03:47:24+03:00",
+  "dur": 21962,
+  "views": 36,
+  "img": null
+ },
+ {
   "uuid": "01a2cd73-f778-77a3-9057-131ea1d55a64",
   "title": "Hayırlı neoller qardiş !site !dc !bilmemne",
   "game": "Valheim",
@@ -31,17 +42,6 @@ window.DAVOLTA_VODS=[
   "dur": 46170,
   "views": 72,
   "img": null
- },
- {
-  "uuid": "01a2bded-1140-7116-87b4-98f69fc65bc7",
-  "title": "Valheim Tarım ve Hayvancılık L.T.D. Ş.T.İ.",
-  "game": "Valheim",
-  "start": "2026-12-28",
-  "baslangic": "2026-12-28T21:32:40+03:00",
-  "bitis": "2026-12-29T07:55:18+03:00",
-  "dur": 37358,
-  "views": 56,
-  "img": null
  }
 ];
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2027-01-01T05:11:03+03:00","denendi":"2027-01-01T05:11:03+03:00"};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["vods"]={"durum":"ok","guncellendi":"2027-01-02T03:49:11+03:00","denendi":"2027-01-02T03:49:11+03:00"};

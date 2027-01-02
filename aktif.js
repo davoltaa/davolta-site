@@ -1,2 +1,2 @@
-window.DAVOLTA_AKTIF={"month":"2027-01","yayinlar":[]};
-(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["aktif"]={"durum":"ok","guncellendi":"2027-01-01T05:11:03+03:00","denendi":"2027-01-01T05:11:03+03:00"};
+window.DAVOLTA_AKTIF={"month":"2027-01","yayinlar":[{"yayin":"2027-01-01_2141","basladi":"2027-01-01T21:41:25+03:00","bitti":"2027-01-02T03:49:05+03:00","sure_dk":367,"users":{"mormaymun12":{"id":30062188,"aktif_dk":38},"Summergulu":{"id":31262461,"aktif_dk":20},"Nerisssaa":{"id":65571855,"aktif_dk":20},"RematchTR1":{"id":44780540,"aktif_dk":11},"ApoCalypto34":{"id":36780052,"aktif_dk":10}}}]};
+(window.DAVOLTA_DURUM=window.DAVOLTA_DURUM||{})["aktif"]={"durum":"ok","guncellendi":"2027-01-02T03:49:10+03:00","denendi":"2027-01-02T03:49:10+03:00"};
